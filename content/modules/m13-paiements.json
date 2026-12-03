@@ -1,0 +1,1485 @@
+{
+  "id": "m13-paiements",
+  "order": 13,
+  "parcours": "construire",
+  "title": "Mettre en place les paiements",
+  "emoji": "💳",
+  "description": "Encaisse tes premières ventes sereinement : solutions, frais, sécurité, litiges, remboursements et TVA, sans jargon.",
+  "objectives": [
+    "Expliquer le trajet d'un paiement, du clic du client à ton compte bancaire",
+    "Choisir une solution de paiement adaptée à ta boutique et comparer les frais",
+    "Proposer les bons moyens de paiement (carte, wallets, paiement fractionné)",
+    "Comprendre les bases de la sécurité : 3D Secure, DSP2, PCI-DSS",
+    "Prévenir la fraude et gérer un litige ou un remboursement",
+    "Calculer un prix HT/TTC et savoir quoi mettre sur une facture"
+  ],
+  "lessons": [
+    {
+      "id": "m13-l01",
+      "title": "Le voyage d'un paiement",
+      "summary": "Ce qui se passe entre le clic sur « Payer » et l'argent sur ton compte.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Quatre acteurs en coulisses",
+          "body": "Quand Léa paie avec sa carte, plusieurs acteurs entrent en scène :\n- **Le client** et **sa banque** (la banque émettrice de la carte)\n- **Toi**, le marchand\n- **Le prestataire de paiement** (PSP) qui encaisse pour toi\n- **Le réseau de carte** (Visa, Mastercard, CB…) qui relie tout ce petit monde."
+        },
+        {
+          "type": "concept",
+          "title": "Autorisation, puis règlement",
+          "body": "1. **Autorisation** : la banque du client vérifie en quelques secondes qu'il y a assez d'argent et que la carte est valide.\n2. **Capture** : le paiement est confirmé.\n3. **Règlement** : l'argent arrive sur ton solde chez le PSP.\n4. **Versement** : le PSP vire ton solde sur ton compte bancaire, souvent quelques jours plus tard."
+        },
+        {
+          "type": "example",
+          "title": "La bougie de Léa",
+          "body": "Lundi, Léa achète une bougie à **28 €**. Le paiement est accepté en 3 secondes. Mais tu ne vois l'argent sur ton compte pro que **quelques jours après**, une fois les frais déduits. C'est normal : on appelle ça le **délai de versement**."
+        },
+        {
+          "type": "tip",
+          "body": "Prévois toujours un peu de trésorerie : entre la vente et le versement, il y a un décalage. Le délai exact dépend de ton prestataire et de ton ancienneté, vérifie-le dans ton tableau de bord."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l01-e01",
+          "type": "mcq",
+          "prompt": "Qui vérifie que le client a assez d'argent au moment du paiement ?",
+          "choices": [
+            "Ton prestataire de paiement",
+            "Toi, le marchand",
+            "La banque du client",
+            "Le transporteur"
+          ],
+          "answer": 2,
+          "explanation": "C'est la **banque émettrice** (celle du client) qui donne l'autorisation : elle seule connaît le solde et l'état de la carte."
+        },
+        {
+          "id": "m13-l01-e02",
+          "type": "order",
+          "prompt": "Remets les étapes d'un paiement par carte dans l'ordre.",
+          "items": [
+            "Le client saisit sa carte",
+            "La banque du client autorise le paiement",
+            "Le paiement est capturé",
+            "L'argent arrive sur ton solde PSP",
+            "Le PSP vire l'argent sur ton compte bancaire"
+          ],
+          "explanation": "D'abord la saisie, puis l'**autorisation**, la **capture**, le **règlement** sur ton solde et enfin le **versement** sur ton compte."
+        },
+        {
+          "id": "m13-l01-e03",
+          "type": "true_false",
+          "statement": "Dès que le client clique sur « Payer », l'argent est immédiatement disponible sur ton compte bancaire.",
+          "answer": false,
+          "explanation": "Le paiement est accepté tout de suite, mais le **versement** sur ton compte arrive généralement quelques jours plus tard."
+        },
+        {
+          "id": "m13-l01-e04",
+          "type": "fill_blank",
+          "prompt": "L'entreprise qui encaisse les paiements en ligne pour toi s'appelle un ___.",
+          "choices": [
+            "prestataire de paiement (PSP)",
+            "réseau de carte",
+            "hébergeur web",
+            "transporteur"
+          ],
+          "answer": 0,
+          "explanation": "Le **PSP** (Payment Service Provider) fait le lien entre ta boutique, les réseaux de carte et les banques."
+        },
+        {
+          "id": "m13-l01-e05",
+          "type": "match",
+          "prompt": "Associe chaque acteur à son rôle.",
+          "pairs": [
+            [
+              "Banque émettrice",
+              "Autorise ou refuse le paiement du client"
+            ],
+            [
+              "Prestataire de paiement",
+              "Encaisse et te reverse l'argent"
+            ],
+            [
+              "Réseau de carte",
+              "Relie les banques entre elles"
+            ],
+            [
+              "Marchand",
+              "Vend le produit et reçoit le paiement"
+            ]
+          ],
+          "explanation": "Chacun a son rôle : la banque du client **autorise**, le réseau **transporte** l'info, le PSP **encaisse** et toi, tu **vends**."
+        },
+        {
+          "id": "m13-l01-e06",
+          "type": "scenario",
+          "context": "Tu as fait **450 €** de ventes ce week-end. Lundi matin, ton compte bancaire n'affiche encore rien. Ton tableau de bord indique « Versement prévu jeudi ».",
+          "prompt": "Que se passe-t-il ?",
+          "choices": [
+            "Les paiements ont échoué, il faut contacter les clients",
+            "Les clients ont tous demandé un remboursement",
+            "Ta banque bloque ton compte",
+            "C'est le délai de versement normal du prestataire"
+          ],
+          "answer": 3,
+          "explanation": "Les ventes sont bien enregistrées : le PSP regroupe ton solde et le **verse plus tard**. Le décalage de quelques jours est classique."
+        },
+        {
+          "id": "m13-l01-e07",
+          "type": "mcq",
+          "prompt": "Que signifie « paiement refusé » au moment de l'achat ?",
+          "choices": [
+            "Ta boutique est piratée",
+            "La banque du client n'a pas donné son autorisation",
+            "Le client a changé d'avis",
+            "Ton stock est vide"
+          ],
+          "answer": 1,
+          "explanation": "Un refus vient le plus souvent de l'**autorisation** : solde insuffisant, plafond atteint, carte expirée ou vérification échouée."
+        },
+        {
+          "id": "m13-l01-e08",
+          "type": "calc",
+          "context": "Ton prestataire verse ton solde **une fois par semaine**. Cette semaine, tu as encaissé 12 commandes à **35 €**. On ignore les frais pour cet exercice.",
+          "prompt": "Quel montant sera versé sur ton compte ?",
+          "answer": 420,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "12 × 35 = **420 €**. En vrai, les frais de transaction seront déduits avant le versement : on verra ça bientôt."
+        },
+        {
+          "id": "m13-l01-e09",
+          "type": "true_false",
+          "statement": "Visa, Mastercard et CB sont des réseaux de carte, pas des banques.",
+          "answer": true,
+          "explanation": "Ce sont des **réseaux** : ils font circuler l'information entre la banque du client et celle du marchand."
+        }
+      ]
+    },
+    {
+      "id": "m13-l02",
+      "title": "Choisir sa solution de paiement",
+      "summary": "Stripe, PayPal, Shopify Payments et compagnie : qui fait quoi.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux grandes familles",
+          "body": "- **Le paiement intégré à ta plateforme** (ex. Shopify Payments) : rien à brancher, tout est dans ton back-office.\n- **Les prestataires indépendants** (ex. Stripe, PayPal, Mollie, Adyen…) : tu les connectes à ta boutique, ton site ou ton app.\nBeaucoup de boutiques combinent les deux : un paiement par carte principal + PayPal en option."
+        },
+        {
+          "type": "example",
+          "title": "Trois profils, trois choix",
+          "body": "- **Inès**, boutique Shopify : elle active le paiement intégré en 10 minutes.\n- **Hugo**, site WooCommerce : il installe l'extension Stripe.\n- **Malik**, vend des formations : il ajoute PayPal, car une partie de ses clients ne veut pas sortir sa carte."
+        },
+        {
+          "type": "tip",
+          "body": "Pour comparer, regarde : les **frais**, les **pays et devises** acceptés, les **moyens de paiement** disponibles, le **délai de versement** et la qualité du **support**. Les conditions changent souvent : vérifie toujours sur le site du prestataire."
+        },
+        {
+          "type": "warning",
+          "body": "Certaines plateformes ajoutent des frais supplémentaires si tu n'utilises pas leur solution de paiement maison. Lis bien la grille tarifaire avant de choisir."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage d'un paiement intégré à ta plateforme e-commerce ?",
+          "choices": [
+            "Il s'active en quelques clics, sans brancher d'outil externe",
+            "Il accepte toutes les devises du monde",
+            "Il protège à 100 % contre la fraude",
+            "Il est toujours gratuit"
+          ],
+          "answer": 0,
+          "explanation": "Sa force, c'est la **simplicité** : tout est déjà relié à tes commandes. Il n'est ni gratuit, ni magique contre la fraude."
+        },
+        {
+          "id": "m13-l02-e02",
+          "type": "true_false",
+          "statement": "Tu peux proposer plusieurs solutions de paiement en même temps sur ta boutique.",
+          "answer": true,
+          "explanation": "Oui ! C'est même courant : carte bancaire via un prestataire principal, plus PayPal ou un autre wallet en option."
+        },
+        {
+          "id": "m13-l02-e03",
+          "type": "scenario",
+          "context": "Hugo a un site **WooCommerce** et veut accepter les cartes bancaires. Il n'utilise pas Shopify.",
+          "prompt": "Quelle option est la plus logique pour lui ?",
+          "choices": [
+            "Activer Shopify Payments",
+            "Demander aux clients de faire un virement à chaque fois",
+            "Installer l'extension d'un prestataire comme Stripe",
+            "Coder lui-même un système de paiement"
+          ],
+          "answer": 2,
+          "explanation": "Shopify Payments ne fonctionne que sur Shopify. Sur WooCommerce, on **connecte un prestataire** via son extension officielle."
+        },
+        {
+          "id": "m13-l02-e04",
+          "type": "match",
+          "prompt": "Associe chaque situation à la solution la plus adaptée.",
+          "pairs": [
+            [
+              "Boutique Shopify",
+              "Paiement intégré de la plateforme"
+            ],
+            [
+              "Site WooCommerce",
+              "Extension d'un prestataire (Stripe, Mollie…)"
+            ],
+            [
+              "Clients qui ne veulent pas saisir leur carte",
+              "Ajouter PayPal en option"
+            ],
+            [
+              "Vente en face à face sur un marché",
+              "Terminal de paiement mobile"
+            ]
+          ],
+          "explanation": "Le bon outil dépend de **là où tu vends** et des **habitudes de tes clients**."
+        },
+        {
+          "id": "m13-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Avant de choisir un prestataire, compare ses frais, ses moyens de paiement et son délai de ___.",
+          "choices": [
+            "livraison",
+            "versement",
+            "fabrication",
+            "rétractation"
+          ],
+          "answer": 1,
+          "explanation": "Le **délai de versement** impacte ta trésorerie : plus il est long, plus tu attends ton argent."
+        },
+        {
+          "id": "m13-l02-e06",
+          "type": "scenario",
+          "context": "Clara vend des bijoux faits main. Ses clientes sont surtout en **France, Belgique et Suisse**. Elle hésite entre deux prestataires aux frais proches.",
+          "prompt": "Quel critère doit-elle vérifier en priorité ?",
+          "choices": [
+            "La couleur du logo du prestataire",
+            "Le nombre d'abonnés Instagram du prestataire",
+            "Le pays de naissance du fondateur",
+            "La prise en charge du franc suisse et des moyens de paiement locaux"
+          ],
+          "answer": 3,
+          "explanation": "Avec des clientes suisses, il faut vérifier les **devises** (CHF) et les **moyens de paiement** populaires dans chaque pays."
+        },
+        {
+          "id": "m13-l02-e07",
+          "type": "mcq",
+          "prompt": "Pourquoi beaucoup de boutiques ajoutent PayPal en plus de la carte ?",
+          "choices": [
+            "Parce que c'est obligatoire par la loi",
+            "Parce que certains clients préfèrent payer sans saisir leur carte",
+            "Parce que PayPal livre les colis",
+            "Parce que la carte bancaire ne marche pas en ligne"
+          ],
+          "answer": 1,
+          "explanation": "Proposer le moyen de paiement **préféré** du client réduit les abandons de panier. Rien d'obligatoire, c'est du confort."
+        },
+        {
+          "id": "m13-l02-e08",
+          "type": "true_false",
+          "statement": "Les grilles tarifaires des prestataires de paiement ne changent jamais : tu peux te fier à un article de blog d'il y a 3 ans.",
+          "answer": false,
+          "explanation": "Les tarifs et conditions **évoluent régulièrement**. Vérifie toujours sur la page officielle du prestataire."
+        },
+        {
+          "id": "m13-l02-e09",
+          "type": "order",
+          "prompt": "Range les étapes pour mettre en place ton premier prestataire.",
+          "items": [
+            "Comparer 2 ou 3 solutions",
+            "Créer ton compte et vérifier ton identité",
+            "Connecter le prestataire à ta boutique",
+            "Faire une commande test",
+            "Ouvrir les ventes"
+          ],
+          "explanation": "On compare, on crée le compte (avec vérification d'identité), on connecte, on **teste**, puis on lance. Ne saute jamais le test !"
+        }
+      ]
+    },
+    {
+      "id": "m13-l03",
+      "title": "Les frais de transaction",
+      "summary": "Combien te coûte vraiment chaque vente encaissée.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un pourcentage + un fixe",
+          "body": "La plupart des prestataires prennent **un pourcentage du montant** + **un petit montant fixe** par transaction. Exemple fictif : **1,5 % + 0,25 €**. Les frais varient selon le pays de la carte, le type de carte et ton abonnement."
+        },
+        {
+          "type": "example",
+          "title": "Calcul sur une commande",
+          "body": "Avec des frais d'exemple de **1,5 % + 0,25 €** sur une commande de **40 €** :\n- 1,5 % de 40 € = **0,60 €**\n- + 0,25 € de fixe\n- Frais totaux : **0,85 €**\nTu touches donc **39,15 €**."
+        },
+        {
+          "type": "warning",
+          "body": "Le fixe pèse lourd sur les **petits paniers**. Sur un article à 5 €, 0,25 € de fixe, c'est déjà 5 % ! Méfie-toi aussi des frais cachés : conversion de devises, cartes étrangères, abonnements."
+        },
+        {
+          "type": "tip",
+          "body": "Les taux de cet écran sont des **exemples pour s'entraîner**. Les vrais tarifs changent selon les prestataires et dans le temps : consulte leur page « Tarifs »."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l03-e01",
+          "type": "calc",
+          "context": "Ton prestataire prend **1,5 % + 0,25 €** par transaction (tarif d'exemple). Un client commande pour **50 €**.",
+          "prompt": "Combien de frais paies-tu sur cette commande ?",
+          "answer": 1,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "1,5 % de 50 € = 0,75 €. On ajoute le fixe : 0,75 + 0,25 = **1 €**."
+        },
+        {
+          "id": "m13-l03-e02",
+          "type": "calc",
+          "context": "Même tarif d'exemple : **1,5 % + 0,25 €**. Une cliente achète un porte-clés à **10 €**.",
+          "prompt": "Quel pourcentage du prix part en frais ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "Frais : 0,15 + 0,25 = 0,40 €. 0,40 ÷ 10 = **4 %**. Le fixe fait grimper le pourcentage sur les petits montants."
+        },
+        {
+          "id": "m13-l03-e03",
+          "type": "calc",
+          "context": "Avec un tarif d'exemple de **2,9 % + 0,30 €**, tu as encaissé **100 commandes** de **30 €** chacune ce mois-ci.",
+          "prompt": "Quel est le total des frais du mois ?",
+          "answer": 117,
+          "tolerance": 0.5,
+          "unit": "€",
+          "explanation": "Par commande : 2,9 % × 30 = 0,87 € + 0,30 € = 1,17 €. Sur 100 commandes : **117 €**."
+        },
+        {
+          "id": "m13-l03-e04",
+          "type": "mcq",
+          "prompt": "Sur quel type de commande les frais fixes pèsent-ils le plus, en proportion ?",
+          "choices": [
+            "Une commande de 5 €",
+            "Une commande de 80 €",
+            "Une commande de 200 €",
+            "Ça ne change rien"
+          ],
+          "answer": 0,
+          "explanation": "Le fixe est le même quel que soit le montant : sur **5 €**, il représente une part bien plus grosse que sur 200 €."
+        },
+        {
+          "id": "m13-l03-e05",
+          "type": "true_false",
+          "statement": "Un paiement par une carte émise hors d'Europe peut coûter plus cher en frais qu'une carte européenne.",
+          "answer": true,
+          "explanation": "Beaucoup de prestataires appliquent un **taux plus élevé** aux cartes internationales et à la conversion de devises. Vérifie leur grille."
+        },
+        {
+          "id": "m13-l03-e06",
+          "type": "scenario",
+          "context": "Tom vend des stickers à **3 €** l'unité. Il remarque que les frais de paiement mangent une grosse part de sa marge.",
+          "prompt": "Quelle idée l'aide le plus ?",
+          "choices": [
+            "Supprimer le paiement par carte",
+            "Augmenter ses frais de port à 15 €",
+            "Proposer des packs de stickers pour augmenter le montant par commande",
+            "Changer de nom de boutique"
+          ],
+          "answer": 2,
+          "explanation": "Un **panier plus gros** dilue le frais fixe. Un pack à 12 € paie un seul fixe au lieu de quatre."
+        },
+        {
+          "id": "m13-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Les frais de transaction combinent souvent un pourcentage et un montant ___ par paiement.",
+          "choices": [
+            "variable",
+            "annuel",
+            "fixe",
+            "remboursable"
+          ],
+          "answer": 2,
+          "explanation": "Formule classique : **pourcentage + fixe**. Par exemple 1,5 % + 0,25 € (chiffres fictifs)."
+        },
+        {
+          "id": "m13-l03-e08",
+          "type": "match",
+          "prompt": "Associe chaque frais à sa description.",
+          "pairs": [
+            [
+              "Frais de transaction",
+              "Prélevés sur chaque paiement encaissé"
+            ],
+            [
+              "Frais de conversion",
+              "Quand le client paie dans une autre devise"
+            ],
+            [
+              "Frais de litige",
+              "Quand un client conteste un paiement"
+            ],
+            [
+              "Abonnement",
+              "Montant fixe payé chaque mois"
+            ]
+          ],
+          "explanation": "Le coût réel d'une solution, c'est **l'addition** de tous ces frais, pas seulement le pourcentage affiché en gros."
+        },
+        {
+          "id": "m13-l03-e09",
+          "type": "calc",
+          "context": "Une commande de **40 €**, frais d'exemple **1,5 % + 0,25 €**.",
+          "prompt": "Combien touches-tu une fois les frais déduits ?",
+          "answer": 39.15,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Frais : 0,60 + 0,25 = 0,85 €. Tu touches 40 − 0,85 = **39,15 €**."
+        }
+      ]
+    },
+    {
+      "id": "m13-l04",
+      "title": "Quels moyens de paiement proposer ?",
+      "summary": "Carte, wallets, paiement en plusieurs fois : les bons choix pour vendre plus.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le trio de base",
+          "body": "- **La carte bancaire** : incontournable.\n- **Les wallets** (Apple Pay, Google Pay, PayPal…) : payer en 2 clics, surtout sur mobile.\n- **Le paiement fractionné** (« payer en 3 ou 4 fois ») : utile pour les paniers plus élevés.\nSelon les pays, des moyens locaux comptent aussi (ex. Bancontact en Belgique, TWINT en Suisse)."
+        },
+        {
+          "type": "example",
+          "title": "Le canapé de Sami",
+          "body": "Sami vend des fauteuils à **480 €**. Il active le paiement en 4 fois : la cliente paie **120 €** par échéance. Le prestataire de paiement fractionné prend le risque et verse en général le montant à Sami, contre une commission plus élevée qu'une carte classique."
+        },
+        {
+          "type": "tip",
+          "body": "Sur mobile, chaque champ à remplir est un risque d'abandon. Les wallets évitent de taper 16 chiffres avec le pouce : propose-les si ta clientèle achète depuis son téléphone."
+        },
+        {
+          "type": "warning",
+          "body": "Trop de logos au checkout peut perdre le client. Garde l'essentiel : ce que **tes** clients utilisent vraiment. Et le paiement fractionné est encadré (information sur le crédit) : suis les conditions de ton prestataire."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l04-e01",
+          "type": "calc",
+          "context": "Sami vend un fauteuil à **480 €** et propose le paiement en **4 fois sans frais** pour la cliente.",
+          "prompt": "Combien la cliente paie-t-elle à chaque échéance ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "480 ÷ 4 = **120 €** par échéance."
+        },
+        {
+          "id": "m13-l04-e02",
+          "type": "mcq",
+          "prompt": "Quel est l'atout principal d'un wallet comme Apple Pay ou Google Pay ?",
+          "choices": [
+            "Le client paie en quelques secondes sans saisir sa carte",
+            "Il est accepté sans aucun frais",
+            "Il remplace la livraison",
+            "Il rend les remboursements impossibles"
+          ],
+          "answer": 0,
+          "explanation": "La **rapidité** : les infos de carte sont déjà enregistrées. Idéal sur mobile pour éviter l'abandon de panier."
+        },
+        {
+          "id": "m13-l04-e03",
+          "type": "scenario",
+          "context": "Nora vend des **cours de cuisine en ligne à 390 €**. Beaucoup de visiteurs ajoutent au panier puis partent en voyant le prix.",
+          "prompt": "Quel moyen de paiement peut l'aider ?",
+          "choices": [
+            "Supprimer PayPal",
+            "Le chèque par courrier",
+            "Le paiement uniquement par virement",
+            "Le paiement en plusieurs fois"
+          ],
+          "answer": 3,
+          "explanation": "Sur un **panier élevé**, découper le prix en plusieurs échéances rend l'achat plus accessible."
+        },
+        {
+          "id": "m13-l04-e04",
+          "type": "match",
+          "prompt": "Associe chaque moyen de paiement à sa force.",
+          "pairs": [
+            [
+              "Carte bancaire",
+              "Le standard que presque tout le monde a"
+            ],
+            [
+              "Wallet mobile",
+              "Paiement express sur smartphone"
+            ],
+            [
+              "Paiement en plusieurs fois",
+              "Rend un gros panier plus accessible"
+            ],
+            [
+              "Moyen de paiement local",
+              "Rassure les clients d'un pays précis"
+            ]
+          ],
+          "explanation": "Chaque moyen répond à un **besoin client** différent. Choisis selon ton panier moyen et ton public."
+        },
+        {
+          "id": "m13-l04-e05",
+          "type": "true_false",
+          "statement": "Plus tu affiches de moyens de paiement, plus tu vends : il faut tous les activer.",
+          "answer": false,
+          "explanation": "Trop d'options peut **embrouiller** le client. Active ceux que ta clientèle utilise vraiment."
+        },
+        {
+          "id": "m13-l04-e06",
+          "type": "fill_blank",
+          "prompt": "En général, le paiement fractionné coûte au marchand une commission ___ que la carte classique.",
+          "choices": [
+            "identique",
+            "plus élevée",
+            "nulle",
+            "plus basse"
+          ],
+          "answer": 1,
+          "explanation": "Le prestataire avance l'argent et prend le **risque d'impayé** : sa commission est généralement plus élevée. Vérifie les tarifs."
+        },
+        {
+          "id": "m13-l04-e07",
+          "type": "scenario",
+          "context": "Lucas lance une boutique de chaussettes à **9 €**. Il hésite à activer le paiement en 4 fois.",
+          "prompt": "Qu'en penses-tu ?",
+          "choices": [
+            "Peu utile : sur un si petit panier, personne n'a besoin d'étaler",
+            "Indispensable, ça va tripler ses ventes",
+            "Obligatoire par la loi",
+            "Il doit le proposer à la place de la carte"
+          ],
+          "answer": 0,
+          "explanation": "Le fractionné brille sur les **gros paniers**. À 9 €, il coûte plus cher que ce qu'il rapporte."
+        },
+        {
+          "id": "m13-l04-e08",
+          "type": "mcq",
+          "prompt": "Ta boutique vise surtout la **Belgique**. Que dois-tu vérifier ?",
+          "choices": [
+            "Que ton site est en anglais uniquement",
+            "Que tu livres en camion frigorifique",
+            "Que tu acceptes un moyen de paiement local populaire là-bas",
+            "Rien de spécial"
+          ],
+          "answer": 2,
+          "explanation": "Certains pays ont leurs **habitudes de paiement** (Bancontact en Belgique, par exemple). Les proposer rassure et convertit mieux."
+        },
+        {
+          "id": "m13-l04-e09",
+          "type": "calc",
+          "context": "Un client achète un vélo à **900 €** en **3 fois** sans frais.",
+          "prompt": "Montant de chaque échéance ?",
+          "answer": 300,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "900 ÷ 3 = **300 €** par échéance. Toi, tu reçois en général le montant total via le prestataire, moins sa commission."
+        }
+      ]
+    },
+    {
+      "id": "m13-l05",
+      "title": "Sécurité : 3D Secure, DSP2, PCI-DSS",
+      "summary": "Les trois sigles à connaître pour encaisser en toute sécurité.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "DSP2 et l'authentification forte",
+          "body": "En Europe, la directive **DSP2** impose en principe une **authentification forte** du client pour beaucoup de paiements en ligne : il doit prouver qui il est avec 2 éléments parmi :\n- ce qu'il **sait** (code)\n- ce qu'il **possède** (téléphone)\n- ce qu'il **est** (empreinte, visage)\nCertaines exemptions existent (petits montants, abonnements…)."
+        },
+        {
+          "type": "concept",
+          "title": "3D Secure, l'outil",
+          "body": "**3D Secure** est le système qui réalise cette authentification : c'est l'écran où la banque demande de valider dans son appli. Bonus : quand le paiement a été authentifié, la responsabilité en cas de fraude est souvent **transférée à la banque** du client."
+        },
+        {
+          "type": "concept",
+          "title": "PCI-DSS, la norme des données de carte",
+          "body": "**PCI-DSS** est la norme de sécurité pour tous ceux qui traitent des numéros de carte. Bonne nouvelle : si tu passes par un prestataire reconnu et ne stockes **jamais** de numéros de carte toi-même, c'est lui qui gère l'essentiel."
+        },
+        {
+          "type": "warning",
+          "body": "Ne demande **jamais** un numéro de carte par email, DM ou téléphone pour « dépanner » un client. C'est risqué pour lui, et pour toi."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque sigle à sa définition.",
+          "pairs": [
+            [
+              "DSP2",
+              "Directive européenne sur les services de paiement"
+            ],
+            [
+              "3D Secure",
+              "Système qui authentifie le client lors du paiement"
+            ],
+            [
+              "PCI-DSS",
+              "Norme de sécurité des données de carte"
+            ]
+          ],
+          "explanation": "DSP2 fixe la **règle**, 3D Secure est **l'outil** d'authentification, PCI-DSS encadre la **protection des données** de carte."
+        },
+        {
+          "id": "m13-l05-e02",
+          "type": "mcq",
+          "prompt": "Lequel de ces combos est une authentification forte ?",
+          "choices": [
+            "Numéro de carte + date d'expiration",
+            "Code secret + validation sur le téléphone du client",
+            "Nom + adresse email",
+            "Adresse de livraison + numéro de téléphone"
+          ],
+          "answer": 1,
+          "explanation": "Il faut **2 catégories différentes** : ce que tu sais (code) + ce que tu possèdes (téléphone). Les infos de carte seules ne suffisent pas."
+        },
+        {
+          "id": "m13-l05-e03",
+          "type": "true_false",
+          "statement": "Si tu utilises un prestataire reconnu et ne stockes jamais de numéros de carte, l'essentiel de la conformité PCI-DSS est géré par lui.",
+          "answer": true,
+          "explanation": "Le prestataire héberge les données sensibles. Toi, tu as en général un **questionnaire simplifié** à remplir et de bonnes pratiques à suivre."
+        },
+        {
+          "id": "m13-l05-e04",
+          "type": "scenario",
+          "context": "Un client t'écrit en DM : « Mon paiement bloque, je t'envoie mon numéro de carte et le code au dos, tu peux passer la commande pour moi ? »",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu acceptes, c'est pour rendre service",
+            "Tu lui demandes aussi son code PIN",
+            "Tu notes la carte dans un fichier Excel",
+            "Tu refuses et proposes un autre moyen de paiement ou de réessayer plus tard"
+          ],
+          "answer": 3,
+          "explanation": "On ne manipule **jamais** de données de carte à la main. Propose un wallet, PayPal ou un nouveau lien de paiement sécurisé."
+        },
+        {
+          "id": "m13-l05-e05",
+          "type": "fill_blank",
+          "prompt": "Quand un paiement est authentifié par 3D Secure, la responsabilité d'une fraude est souvent transférée à la ___.",
+          "choices": [
+            "Poste",
+            "banque du client",
+            "plateforme e-commerce",
+            "police"
+          ],
+          "answer": 1,
+          "explanation": "C'est le **transfert de responsabilité** : un avantage majeur de 3D Secure pour le marchand. Les conditions exactes dépendent des réseaux."
+        },
+        {
+          "id": "m13-l05-e06",
+          "type": "mcq",
+          "prompt": "Quel élément correspond à « ce que le client **est** » ?",
+          "choices": [
+            "Son empreinte digitale",
+            "Son smartphone",
+            "Son mot de passe",
+            "Son adresse email"
+          ],
+          "answer": 0,
+          "explanation": "« Ce que tu es » = la **biométrie** : empreinte, visage. Le mot de passe, c'est ce que tu sais ; le téléphone, ce que tu possèdes."
+        },
+        {
+          "id": "m13-l05-e07",
+          "type": "true_false",
+          "statement": "Avec la DSP2, absolument tous les paiements en ligne demandent une authentification forte, sans aucune exception.",
+          "answer": false,
+          "explanation": "Il existe des **exemptions** (petits montants, paiements récurrents, transactions jugées peu risquées…). Le prestataire les gère pour toi."
+        },
+        {
+          "id": "m13-l05-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un paiement avec 3D Secure.",
+          "items": [
+            "Le client saisit sa carte",
+            "La banque lui envoie une demande de validation",
+            "Il valide dans son appli bancaire",
+            "Le paiement est autorisé",
+            "La commande est confirmée"
+          ],
+          "explanation": "Saisie, **demande de validation**, confirmation par le client, autorisation, puis confirmation de commande."
+        },
+        {
+          "id": "m13-l05-e09",
+          "type": "scenario",
+          "context": "Emma a peur que l'étape de validation bancaire fasse fuir ses clients. Elle se demande si elle peut la désactiver complètement.",
+          "prompt": "Quel conseil lui donner ?",
+          "choices": [
+            "Oui, il suffit de cocher une case, c'est sans risque",
+            "Oui, en demandant aux clients d'envoyer leur carte par email",
+            "Non : l'authentification forte est en général exigée en Europe et la protège",
+            "Non, mais elle peut la remplacer par un captcha"
+          ],
+          "answer": 2,
+          "explanation": "L'authentification forte est un **cadre réglementaire** en Europe et elle te protège. Ton prestataire applique les exemptions possibles automatiquement."
+        }
+      ]
+    },
+    {
+      "id": "m13-l06",
+      "title": "Fraude et litiges",
+      "summary": "Repérer une commande suspecte et réagir à un chargeback.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le chargeback, c'est quoi ?",
+          "body": "Un **chargeback** (ou litige, rétrofacturation) arrive quand un client conteste un paiement **auprès de sa banque** plutôt qu'auprès de toi. La banque reprend l'argent en attendant l'enquête, et ton prestataire facture souvent des **frais de litige**, même si tu gagnes."
+        },
+        {
+          "type": "concept",
+          "title": "Les signaux d'alerte",
+          "body": "Une commande mérite un second regard si :\n- l'adresse de livraison est très loin du pays de la carte\n- plusieurs cartes différentes sont testées en quelques minutes\n- le panier est énorme pour un nouveau client\n- l'email ressemble à « xkq8821@… »\nUn seul signal ne prouve rien : c'est l'accumulation qui compte."
+        },
+        {
+          "type": "tip",
+          "title": "Ton dossier de défense",
+          "body": "Pour répondre à un litige, garde des **preuves** : numéro de suivi avec livraison confirmée, échanges avec le client, description du produit, conditions de vente acceptées. Réponds dans le **délai** indiqué par ton prestataire."
+        },
+        {
+          "type": "warning",
+          "body": "Un taux de litiges trop élevé peut entraîner des pénalités voire la fermeture de ton compte de paiement. Les seuils dépendent des réseaux et des prestataires."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l06-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un chargeback ?",
+          "choices": [
+            "Un remboursement que tu fais toi-même",
+            "Une réduction accordée à un client fidèle",
+            "Une contestation de paiement par le client auprès de sa banque",
+            "Un paiement en plusieurs fois"
+          ],
+          "answer": 2,
+          "explanation": "Le client passe par **sa banque**, pas par toi. La banque reprend l'argent le temps de trancher."
+        },
+        {
+          "id": "m13-l06-e02",
+          "type": "calc",
+          "context": "Un client conteste une commande de **60 €**. Tu perds le litige. Ton prestataire facture **15 €** de frais de litige (montant fictif). Le produit ne t'est pas retourné.",
+          "prompt": "Combien perds-tu en argent encaissé, frais inclus (hors coût du produit) ?",
+          "answer": 75,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Tu rends les 60 € et tu paies 15 € de frais : **75 €**. Et tu as en plus perdu le produit ! D'où l'intérêt de prévenir."
+        },
+        {
+          "id": "m13-l06-e03",
+          "type": "calc",
+          "context": "Ce trimestre, tu as eu **4 litiges** sur **800 commandes**.",
+          "prompt": "Quel est ton taux de litiges ?",
+          "answer": 0.5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "4 ÷ 800 = 0,005, soit **0,5 %**. Surveille ce chiffre : les prestataires n'aiment pas les taux qui grimpent."
+        },
+        {
+          "id": "m13-l06-e04",
+          "type": "scenario",
+          "context": "Nouvelle commande : 6 casques audio à **1 200 €**, carte émise au Canada, livraison express dans un autre pays, email « zz91kq@… ». Ton premier gros client ?",
+          "prompt": "Quelle est la meilleure réaction ?",
+          "choices": [
+            "Mettre la commande en attente et vérifier (contact client, outils anti-fraude)",
+            "Expédier vite avant qu'il change d'avis",
+            "Annuler toutes les commandes du jour",
+            "Lui offrir un 7e casque"
+          ],
+          "answer": 0,
+          "explanation": "Plusieurs **signaux cumulés** : gros panier, pays différents, email étrange. On vérifie avant d'expédier. Dans le doute, on rembourse."
+        },
+        {
+          "id": "m13-l06-e05",
+          "type": "true_false",
+          "statement": "Tu peux répondre à un litige en fournissant des preuves comme le suivi de livraison et vos échanges.",
+          "answer": true,
+          "explanation": "Oui : tu montes un **dossier de défense** via ton prestataire. Plus tes preuves sont solides, plus tu as de chances de gagner."
+        },
+        {
+          "id": "m13-l06-e06",
+          "type": "match",
+          "prompt": "Associe chaque motif de litige à la meilleure preuve.",
+          "pairs": [
+            [
+              "« Je n'ai jamais reçu le colis »",
+              "Suivi avec livraison confirmée"
+            ],
+            [
+              "« Le produit ne correspond pas »",
+              "Fiche produit et photos détaillées"
+            ],
+            [
+              "« Je n'ai pas fait cet achat »",
+              "Paiement authentifié par 3D Secure"
+            ],
+            [
+              "« J'ai annulé mais pas été remboursé »",
+              "Preuve du remboursement effectué"
+            ]
+          ],
+          "explanation": "Chaque motif a sa **preuve clé**. Garde tout, ça peut sauver une vente."
+        },
+        {
+          "id": "m13-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Un litige, même gagné, peut te coûter des frais de ___ facturés par ton prestataire.",
+          "choices": [
+            "livraison",
+            "marketing",
+            "stockage",
+            "litige"
+          ],
+          "answer": 3,
+          "explanation": "Beaucoup de prestataires facturent des **frais de litige** à l'ouverture. Certains les rendent si tu gagnes : vérifie leurs conditions."
+        },
+        {
+          "id": "m13-l06-e08",
+          "type": "mcq",
+          "prompt": "Quel est le meilleur moyen d'éviter beaucoup de litiges ?",
+          "choices": [
+            "Ignorer les emails des clients",
+            "Un service client réactif et un remboursement facile quand c'est justifié",
+            "Cacher ton adresse email",
+            "Ne jamais envoyer de numéro de suivi"
+          ],
+          "answer": 1,
+          "explanation": "Un client qui obtient une réponse de **toi** n'a pas besoin d'aller voir sa banque. La réactivité est ta meilleure protection."
+        },
+        {
+          "id": "m13-l06-e09",
+          "type": "order",
+          "prompt": "Que fais-tu quand tu reçois une notification de litige ?",
+          "items": [
+            "Lire le motif du litige",
+            "Rassembler tes preuves",
+            "Envoyer ta réponse avant la date limite",
+            "Noter la leçon pour éviter le prochain"
+          ],
+          "explanation": "Comprendre, prouver, répondre **dans les délais**, puis améliorer ton process. Et si tu peux, contacte aussi le client : un litige se règle parfois à l'amiable."
+        }
+      ]
+    },
+    {
+      "id": "m13-l07",
+      "title": "Remboursements et politique de retour",
+      "summary": "Rembourser proprement et écrire une politique de retour claire.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le droit de rétractation",
+          "body": "Dans l'Union européenne, un particulier qui achète en ligne dispose en principe d'un **droit de rétractation de 14 jours** pour changer d'avis, sans se justifier. Il existe des exceptions (produits personnalisés, denrées périssables, contenus numériques déjà téléchargés avec accord…). Vérifie les règles de ton pays."
+        },
+        {
+          "type": "concept",
+          "title": "Ta politique de retour",
+          "body": "Ta page « Retours » doit répondre clairement à :\n- **Combien de temps** pour retourner ?\n- **Qui paie** le retour ?\n- **Dans quel état** le produit doit revenir ?\n- **Comment** et **quand** le client est remboursé ?\nUne politique claire rassure avant l'achat."
+        },
+        {
+          "type": "example",
+          "title": "Un remboursement partiel",
+          "body": "Julie commande 3 t-shirts à **25 €** et en renvoie 1. Tu fais un **remboursement partiel** de 25 € depuis ton back-office, sur le moyen de paiement d'origine. Elle garde les 2 autres. Simple et propre."
+        },
+        {
+          "type": "tip",
+          "body": "Rembourser **toi-même** rapidement coûte souvent moins cher qu'un litige. Et note bien : selon les prestataires, les frais de transaction initiaux ne sont pas toujours rendus en cas de remboursement."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l07-e01",
+          "type": "true_false",
+          "statement": "Dans l'UE, un particulier qui achète en ligne a en principe 14 jours pour se rétracter.",
+          "answer": true,
+          "explanation": "C'est le **droit de rétractation**, avec des exceptions (produits personnalisés, périssables…). Vérifie les règles exactes de ton pays."
+        },
+        {
+          "id": "m13-l07-e02",
+          "type": "calc",
+          "context": "Julie a commandé **3 t-shirts à 25 €** et **1 tote bag à 12 €**. Elle renvoie 1 t-shirt et le tote bag.",
+          "prompt": "Quel montant rembourses-tu (hors frais de port) ?",
+          "answer": 37,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "1 t-shirt (25 €) + 1 tote bag (12 €) = **37 €**. Elle garde les 2 autres t-shirts."
+        },
+        {
+          "id": "m13-l07-e03",
+          "type": "scenario",
+          "context": "Paul a fait graver le prénom de sa fille sur une tasse. Une semaine après réception, il veut la renvoyer car « finalement, la couleur ne lui plaît pas ».",
+          "prompt": "Que dis-tu ?",
+          "choices": [
+            "Un produit personnalisé fait en principe partie des exceptions au droit de rétractation",
+            "Tu dois obligatoirement reprendre la tasse",
+            "Tu lui rembourses le double",
+            "Tu ignores son message"
+          ],
+          "answer": 0,
+          "explanation": "Les produits **personnalisés** sont une exception classique. Tu peux quand même faire un geste commercial si tu le souhaites, avec bienveillance."
+        },
+        {
+          "id": "m13-l07-e04",
+          "type": "mcq",
+          "prompt": "Quelle info ne doit PAS manquer dans ta politique de retour ?",
+          "choices": [
+            "Ton plat préféré",
+            "Le nombre de followers de ta marque",
+            "Qui paie les frais de retour",
+            "Ton chiffre d'affaires"
+          ],
+          "answer": 2,
+          "explanation": "Le client veut savoir **qui paie le retour**, le délai, l'état exigé et quand il sera remboursé."
+        },
+        {
+          "id": "m13-l07-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le traitement d'un retour.",
+          "items": [
+            "Le client fait sa demande de retour",
+            "Tu lui envoies les instructions",
+            "Le colis revient chez toi",
+            "Tu vérifies l'état du produit",
+            "Tu effectues le remboursement"
+          ],
+          "explanation": "Demande, instructions, réception, vérification, puis **remboursement** sur le moyen de paiement d'origine."
+        },
+        {
+          "id": "m13-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Quand le client ne renvoie qu'une partie de sa commande, tu fais un remboursement ___.",
+          "choices": [
+            "total",
+            "partiel",
+            "en espèces",
+            "fictif"
+          ],
+          "answer": 1,
+          "explanation": "Le **remboursement partiel** se fait en quelques clics depuis ton back-office ou ton prestataire."
+        },
+        {
+          "id": "m13-l07-e07",
+          "type": "scenario",
+          "context": "Inès reçoit un pull taché à cause d'un défaut de fabrication. Elle t'écrit, un peu énervée.",
+          "prompt": "Quelle réponse est la meilleure ?",
+          "choices": [
+            "« Ce n'est pas ma faute, voyez avec le fabricant. »",
+            "« Les retours sont à vos frais, comme indiqué. »",
+            "« Lavez-le, ça partira peut-être. »",
+            "« Désolé ! Retour gratuit, puis remboursement ou échange, au choix. »"
+          ],
+          "answer": 3,
+          "explanation": "Produit **défectueux** = c'est à toi d'assumer. Excuses, solution simple, retour gratuit : tu gardes une cliente (et tu évites un litige)."
+        },
+        {
+          "id": "m13-l07-e08",
+          "type": "true_false",
+          "statement": "Quand tu rembourses une commande, ton prestataire te rend toujours les frais de transaction payés au départ.",
+          "answer": false,
+          "explanation": "Ça **dépend des prestataires** : certains les gardent. Vérifie leurs conditions pour savoir ce que coûte vraiment un remboursement."
+        },
+        {
+          "id": "m13-l07-e09",
+          "type": "match",
+          "prompt": "Associe chaque cas à la bonne réaction.",
+          "pairs": [
+            [
+              "Produit défectueux",
+              "Retour gratuit + remboursement ou échange"
+            ],
+            [
+              "Changement d'avis sous 14 jours",
+              "Appliquer le droit de rétractation"
+            ],
+            [
+              "Produit personnalisé, simple regret",
+              "Exception possible, geste commercial au choix"
+            ],
+            [
+              "Un article renvoyé sur trois",
+              "Remboursement partiel"
+            ]
+          ],
+          "explanation": "Chaque situation a sa règle. Une politique **claire et écrite** t'évite d'improviser."
+        }
+      ]
+    },
+    {
+      "id": "m13-l08",
+      "title": "Factures et TVA",
+      "summary": "HT, TTC, TVA et factures : les bases pour vendre dans les règles.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "HT, TVA, TTC",
+          "body": "- **HT** : hors taxes, ce que tu gardes (avant tes charges).\n- **TVA** : la taxe que tu collectes pour l'État.\n- **TTC** : toutes taxes comprises, ce que paie le client.\nEn France, le taux normal est de **20 %** sur la plupart des produits. TTC = HT × 1,20."
+        },
+        {
+          "type": "example",
+          "title": "Le carnet à 24 € TTC",
+          "body": "Ton carnet est affiché **24 € TTC**. Avec une TVA à 20 % :\n- HT = 24 ÷ 1,20 = **20 €**\n- TVA = 24 − 20 = **4 €**\nCes 4 € ne sont pas à toi : tu les reverses à l'État."
+        },
+        {
+          "type": "concept",
+          "title": "La facture",
+          "body": "Une facture contient au minimum : un **numéro unique** et chronologique, la date, ton identité et celle du client, la désignation des produits, les montants HT, la TVA et le TTC. Si tu bénéficies d'une franchise de TVA, une **mention spéciale** remplace la TVA."
+        },
+        {
+          "type": "warning",
+          "body": "Seuils de franchise, taux, vente à l'étranger (guichet unique OSS), facturation électronique : ces règles **changent régulièrement**. Vérifie sur le site officiel des impôts ou avec un comptable."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m13-l08-e01",
+          "type": "calc",
+          "context": "Un sweat est vendu **60 € TTC**. Le taux de TVA est de **20 %**.",
+          "prompt": "Quel est son prix HT ?",
+          "answer": 50,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "HT = TTC ÷ 1,20 = 60 ÷ 1,20 = **50 €**. Attention : ce n'est pas 60 − 20 % (48 €) !"
+        },
+        {
+          "id": "m13-l08-e02",
+          "type": "calc",
+          "context": "Tu veux toucher **25 € HT** sur un bol en céramique. La TVA est de **20 %**.",
+          "prompt": "À quel prix TTC dois-tu l'afficher ?",
+          "answer": 30,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "TTC = HT × 1,20 = 25 × 1,20 = **30 €**."
+        },
+        {
+          "id": "m13-l08-e03",
+          "type": "calc",
+          "context": "Ton carnet est vendu **24 € TTC**, TVA à **20 %**.",
+          "prompt": "Combien de TVA reverses-tu à l'État sur une vente ?",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "HT = 24 ÷ 1,20 = 20 €. TVA = 24 − 20 = **4 €**."
+        },
+        {
+          "id": "m13-l08-e04",
+          "type": "mcq",
+          "prompt": "Que signifie TTC ?",
+          "choices": [
+            "Taxe sur le transport commercial",
+            "Toutes taxes comprises",
+            "Total des transactions de carte",
+            "Tarif tout compris hors livraison"
+          ],
+          "answer": 1,
+          "explanation": "**TTC = toutes taxes comprises** : c'est le prix final que paie le client particulier."
+        },
+        {
+          "id": "m13-l08-e05",
+          "type": "true_false",
+          "statement": "La TVA collectée sur tes ventes fait partie de ton bénéfice.",
+          "answer": false,
+          "explanation": "La TVA appartient à **l'État** : tu la collectes puis tu la reverses. Ne la compte pas dans ton bénéfice !"
+        },
+        {
+          "id": "m13-l08-e06",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "HT",
+              "Prix hors taxes"
+            ],
+            [
+              "TVA",
+              "Taxe collectée pour l'État"
+            ],
+            [
+              "TTC",
+              "Prix payé par le client"
+            ],
+            [
+              "Franchise de TVA",
+              "Régime où tu ne factures pas de TVA, sous conditions"
+            ]
+          ],
+          "explanation": "HT + TVA = TTC. La **franchise** dispense, sous un certain seuil, de facturer la TVA (seuils à vérifier)."
+        },
+        {
+          "id": "m13-l08-e07",
+          "type": "fill_blank",
+          "prompt": "Chaque facture doit avoir un numéro ___ qui suit une suite chronologique.",
+          "choices": [
+            "unique",
+            "aléatoire",
+            "secret",
+            "facultatif"
+          ],
+          "answer": 0,
+          "explanation": "Un numéro **unique et chronologique**, sans trou : c'est une obligation de base. Ton outil e-commerce peut le générer."
+        },
+        {
+          "id": "m13-l08-e08",
+          "type": "scenario",
+          "context": "Yanis démarre en micro-entreprise et bénéficie de la franchise de TVA. Il prépare son modèle de facture.",
+          "prompt": "Que doit-il faire concernant la TVA ?",
+          "choices": [
+            "Ajouter 20 % de TVA quand même",
+            "Ne rien indiquer du tout",
+            "Ne pas facturer de TVA et ajouter la mention légale prévue",
+            "Facturer 10 % pour être prudent"
+          ],
+          "answer": 2,
+          "explanation": "En franchise, pas de TVA sur la facture, mais une **mention obligatoire** l'indique. Le texte exact et les seuils sont à vérifier sur le site des impôts."
+        },
+        {
+          "id": "m13-l08-e09",
+          "type": "scenario",
+          "context": "Clara vend de plus en plus à des particuliers en **Allemagne et en Italie**. Elle se demande comment gérer la TVA de ces pays.",
+          "prompt": "Quel est le bon réflexe ?",
+          "choices": [
+            "Ignorer, la TVA ne concerne que la France",
+            "Doubler ses prix",
+            "Se renseigner sur la vente à distance dans l'UE (guichet OSS) ou voir un comptable",
+            "Arrêter de vendre à l'étranger"
+          ],
+          "answer": 2,
+          "explanation": "Au-delà d'un certain seuil de ventes dans l'UE, la TVA du **pays du client** peut s'appliquer. Le guichet **OSS** simplifie les déclarations. Vérifie les seuils actuels."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m13-g01",
+      "type": "simulator",
+      "title": "Dilue les frais fixes",
+      "intro": "Les frais te mangent 4,6 % de chaque vente. Ajuste le prix et le nombre d'articles par panier pour descendre à 2,5 % ou moins.",
+      "afterLesson": 3,
+      "xp": 20,
+      "context": "Tu vends des bracelets à **8 €** pièce. Ton prestataire prend (exemple fictif) **1,5 % + 0,25 €** par transaction. Sur une commande de 8 €, le fixe fait très mal. Joue avec le prix et les lots (« 3 bracelets pour… »).",
+      "variables": [
+        {
+          "id": "prix",
+          "label": "Prix d'un bracelet",
+          "min": 6,
+          "max": 15,
+          "step": 1,
+          "default": 8,
+          "unit": "€"
+        },
+        {
+          "id": "articles",
+          "label": "Articles par commande",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 1,
+          "unit": ""
+        }
+      ],
+      "formula": "(prix * articles * 1.5 / 100 + 0.25) / (prix * articles) * 100",
+      "resultLabel": "Frais en % de la commande",
+      "resultUnit": "%",
+      "target": {
+        "min": 0,
+        "max": 2.5
+      },
+      "successText": "Exactement ! Le **fixe** pèse lourd sur les petits paniers. Lots, bundles et seuil de livraison offerte augmentent le panier… et diluent les frais.",
+      "hint": "Le 0,25 € fixe ne bouge pas : vise une commande d'au moins 25 € pour qu'il ne pèse plus qu'1 %."
+    },
+    {
+      "id": "m13-g02",
+      "type": "spot_error",
+      "title": "L'email de confirmation piégé",
+      "intro": "Cet email de confirmation de commande contient 3 erreurs qui peuvent coûter cher. Trouve-les !",
+      "afterLesson": 7,
+      "xp": 20,
+      "context": "Camille vient de commander 2 bougies chez Lumea. Voici l'email automatique qu'elle reçoit. Ton stagiaire l'a « amélioré » tout seul…",
+      "mock": "email",
+      "blocks": [
+        {
+          "id": "objet",
+          "role": "meta",
+          "text": "De : commandes@lumea.fr · Objet : Merci Camille, ta commande n°1042 est confirmée !"
+        },
+        {
+          "id": "titre",
+          "role": "title",
+          "text": "Merci pour ta commande !"
+        },
+        {
+          "id": "recap",
+          "role": "text",
+          "text": "2 bougies Cèdre & Vanille – 48,00 € TTC · Livraison point relais : 4,90 €"
+        },
+        {
+          "id": "paiement",
+          "role": "text",
+          "text": "Payé avec la carte 4970 1234 5678 4242, expiration 09/28, cryptogramme 123"
+        },
+        {
+          "id": "retours",
+          "role": "text",
+          "text": "Attention : toutes les ventes sont définitives, aucun retour ni remboursement."
+        },
+        {
+          "id": "suivi",
+          "role": "button",
+          "text": "Suivre ma commande"
+        },
+        {
+          "id": "souci",
+          "role": "text",
+          "text": "Un problème ? Conteste directement le paiement auprès de ta banque, c'est plus rapide !"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "paiement",
+          "why": "On n'affiche **jamais** un numéro de carte complet, encore moins le cryptogramme. Tes clients ne doivent voir que les 4 derniers chiffres, et tu ne stockes jamais ces données."
+        },
+        {
+          "blockId": "retours",
+          "why": "Dans l'UE, un particulier a en principe **14 jours** pour se rétracter (sauf exceptions, comme les produits personnalisés). Des bougies standard ne sont pas une exception."
+        },
+        {
+          "blockId": "souci",
+          "why": "Tu pousses ta cliente vers un **chargeback** ! Frais de litige, argent bloqué, compte en danger. Invite-la plutôt à te contacter : un remboursement rapide coûte moins cher."
+        }
+      ]
+    },
+    {
+      "id": "m13-g03",
+      "type": "speed_round",
+      "title": "Chrono de la caisse",
+      "intro": "Frais, sécurité, litiges, TVA : vrai ou faux ? Réponds avant que le client ne s'impatiente au checkout !",
+      "afterLesson": 8,
+      "xp": 20,
+      "durationSec": 75,
+      "statements": [
+        {
+          "text": "Dès que le client paie, l'argent arrive instantanément sur ton compte bancaire.",
+          "answer": false
+        },
+        {
+          "text": "Les frais de paiement combinent souvent un pourcentage et un montant fixe.",
+          "answer": true
+        },
+        {
+          "text": "Le fixe par transaction pèse plus lourd sur un petit panier.",
+          "answer": true
+        },
+        {
+          "text": "Les wallets comme Apple Pay accélèrent le paiement sur mobile.",
+          "answer": true
+        },
+        {
+          "text": "Plus tu affiches de logos de paiement au checkout, plus tu vends.",
+          "answer": false
+        },
+        {
+          "text": "3D Secure, c'est l'étape où la banque demande au client de valider le paiement.",
+          "answer": true
+        },
+        {
+          "text": "Tu peux garder les numéros de carte de tes clients dans un tableur.",
+          "answer": false
+        },
+        {
+          "text": "Un chargeback, c'est un client qui conteste le paiement auprès de sa banque.",
+          "answer": true
+        },
+        {
+          "text": "Si tu gagnes un litige, tu n'as jamais aucun frais à payer.",
+          "answer": false
+        },
+        {
+          "text": "Dans l'UE, un achat en ligne ouvre en principe 14 jours de rétractation.",
+          "answer": true
+        },
+        {
+          "text": "Un produit personnalisé peut être exclu du droit de rétractation.",
+          "answer": true
+        },
+        {
+          "text": "Avec une TVA à 20 %, un article à 24 € TTC vaut 20 € HT.",
+          "answer": true
+        },
+        {
+          "text": "La TVA que tu collectes fait partie de ton bénéfice.",
+          "answer": false
+        },
+        {
+          "text": "Demander un numéro de carte par DM pour dépanner un client, c'est ok.",
+          "answer": false
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m13-q01",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le trajet d'un paiement.",
+        "items": [
+          "Saisie de la carte",
+          "Autorisation par la banque du client",
+          "Capture du paiement",
+          "Versement sur ton compte bancaire"
+        ],
+        "explanation": "Saisie, **autorisation**, capture, puis **versement** quelques jours plus tard."
+      },
+      {
+        "id": "m13-q02",
+        "type": "calc",
+        "context": "Frais d'exemple : **2 % + 0,20 €** par transaction. Une commande de **45 €**.",
+        "prompt": "Combien de frais paies-tu ?",
+        "answer": 1.1,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "2 % de 45 € = 0,90 €, + 0,20 € = **1,10 €**."
+      },
+      {
+        "id": "m13-q03",
+        "type": "mcq",
+        "prompt": "Sur une boutique Shopify, quelle option de paiement par carte s'active le plus simplement ?",
+        "choices": [
+          "Le paiement intégré de la plateforme",
+          "Coder une passerelle maison",
+          "Le virement manuel",
+          "L'envoi de chèques"
+        ],
+        "answer": 0,
+        "explanation": "Le **paiement intégré** est déjà relié à la plateforme : quelques clics suffisent (sous réserve de disponibilité dans ton pays)."
+      },
+      {
+        "id": "m13-q04",
+        "type": "scenario",
+        "context": "Tu vends des tables en bois à **750 €**. Le taux d'abandon de panier est élevé au moment du paiement.",
+        "prompt": "Quelle option tester en premier ?",
+        "choices": [
+          "Augmenter le prix",
+          "Supprimer la carte bancaire",
+          "Ajouter un captcha de plus",
+          "Le paiement en plusieurs fois"
+        ],
+        "answer": 3,
+        "explanation": "Sur un **gros panier**, le paiement fractionné lève souvent le frein du prix."
+      },
+      {
+        "id": "m13-q05",
+        "type": "match",
+        "prompt": "Associe chaque sigle à son rôle.",
+        "pairs": [
+          [
+            "DSP2",
+            "Fixe le cadre européen des paiements"
+          ],
+          [
+            "3D Secure",
+            "Authentifie le client au paiement"
+          ],
+          [
+            "PCI-DSS",
+            "Protège les données de carte"
+          ]
+        ],
+        "explanation": "La **règle** (DSP2), l'**outil** (3D Secure), la **norme de données** (PCI-DSS)."
+      },
+      {
+        "id": "m13-q06",
+        "type": "true_false",
+        "statement": "Un client qui conteste un paiement auprès de sa banque déclenche un chargeback.",
+        "answer": true,
+        "explanation": "C'est la définition du **chargeback** : la banque reprend l'argent le temps d'examiner le litige."
+      },
+      {
+        "id": "m13-q07",
+        "type": "scenario",
+        "context": "Un client t'écrit : « Je n'ai jamais reçu mon colis, je vais faire opposition. » Ton suivi indique « livré » il y a 2 jours.",
+        "prompt": "Que fais-tu d'abord ?",
+        "choices": [
+          "Tu bloques le client",
+          "Tu lui réponds vite, partages le suivi et proposes d'ouvrir une enquête transporteur",
+          "Tu ne réponds pas, ta preuve suffit",
+          "Tu le rembourses deux fois"
+        ],
+        "answer": 1,
+        "explanation": "Le **dialogue** évite souvent le litige. Et si litige il y a, garde le suivi comme preuve."
+      },
+      {
+        "id": "m13-q08",
+        "type": "calc",
+        "context": "Une lampe est vendue **84 € TTC**, TVA à **20 %**.",
+        "prompt": "Quel est son prix HT ?",
+        "answer": 70,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "84 ÷ 1,20 = **70 €** HT. La TVA est donc de 14 €."
+      },
+      {
+        "id": "m13-q09",
+        "type": "fill_blank",
+        "prompt": "Dans l'UE, le droit de rétractation pour un achat en ligne est en principe de ___ jours.",
+        "choices": [
+          "7",
+          "14",
+          "30",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "**14 jours** en principe, avec des exceptions (produits personnalisés, périssables…)."
+      },
+      {
+        "id": "m13-q10",
+        "type": "mcq",
+        "prompt": "Un client veut te donner son numéro de carte par message. Quelle est la bonne réponse ?",
+        "choices": [
+          "Accepter et le noter dans un tableur",
+          "Lui demander aussi son code PIN",
+          "Refuser et lui envoyer un lien de paiement sécurisé",
+          "Accepter seulement si c'est un ami"
+        ],
+        "answer": 2,
+        "explanation": "On ne manipule **jamais** de données de carte à la main. Un lien de paiement sécurisé fait le travail."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Caissier·ère de l'espace",
+    "description": "Tu encaisses, tu sécurises, tu rembourses et tu factures comme un pro."
+  },
+  "toVerify": [
+    "Tarifs et structures de frais des prestataires (Stripe, PayPal, Shopify Payments, Mollie, Adyen…) : les taux utilisés sont fictifs",
+    "Délais de versement des prestataires",
+    "Disponibilité de Shopify Payments selon les pays et frais supplémentaires en cas d'utilisation d'un prestataire externe sur Shopify",
+    "Moyens de paiement locaux cités (Bancontact, TWINT) et leur popularité",
+    "Encadrement réglementaire du paiement fractionné (crédit à la consommation, directive européenne)",
+    "Exemptions DSP2 à l'authentification forte et règles de transfert de responsabilité 3D Secure",
+    "Seuils de taux de litiges et montants des frais de litige chez les prestataires",
+    "Remboursement ou non des frais de transaction en cas de remboursement selon les prestataires",
+    "Droit de rétractation de 14 jours et liste des exceptions",
+    "Taux de TVA en France (20 % normal), seuils de franchise en base, mention légale exacte",
+    "Seuil de vente à distance UE et fonctionnement du guichet unique OSS",
+    "Calendrier de la facturation électronique obligatoire en France"
+  ],
+  "lastReviewed": "2026-12"
+}

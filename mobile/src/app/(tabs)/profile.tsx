@@ -1,0 +1,233 @@
+import { router } from "expo-router";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Button } from "../../components/Button";
+import { ProgressBar } from "../../components/ProgressBar";
+import { ReferralCodeInput } from "../../components/ReferralCodeInput";
+import { Puffy } from "../../components/Puffy";
+import { ThemePicker } from "../../components/ThemePicker";
+import { Txt } from "../../components/Txt";
+import { formatEnergyEnd } from "../../features/lives/format";
+import { useLives } from "../../features/lives/useLives";
+import { useStats } from "../../hooks/useStats";
+import { MODULES } from "../../lib/content";
+import { formatDuration, MAX_HEARTS } from "../../lib/gamification";
+import { streakPose } from "../../mascot/getPuffy";
+import { useEntitlements, useIsPro } from "../../store/entitlementsStore";
+import { useProgress } from "../../store/progressStore";
+import { fonts, radius, space } from "../../theme/tokens";
+import { useColors } from "../../theme/useTheme";
+
+export default function Profile() {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  const { xp, level, streak, streakLost } = useStats();
+  const passedQuizzes = useProgress((s) => s.passedQuizzes);
+  const completedCount = useProgress((s) => Object.keys(s.completedLessons).length);
+  const reset = useProgress((s) => s.reset);
+
+  const isPro = useIsPro();
+  const proPurchased = useEntitlements((s) => s.proPurchased);
+  const proUntil = useEntitlements((s) => s.proUntil);
+  const resetPurchases = useEntitlements((s) => s.resetPurchases);
+  const untilText =
+    !proPurchased && proUntil ? new Date(proUntil).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : null;
+
+  const lives = useLives();
+  const badges = MODULES.filter((m) => m.id in passedQuizzes);
+
+  const confirmReset = () =>
+    Alert.alert(
+      "Réinitialiser la progression ?",
+      "XP, série, leçons et badges seront effacés. Ton thème est conservé.",
+      [
+        { text: "Annuler", style: "cancel" },
+        {
+          text: "Réinitialiser",
+          style: "destructive",
+          onPress: () => {
+            reset();
+            router.replace("/learn");
+          },
+        },
+      ],
+    );
+
+  return (
+    <ScrollView
+      style={{ backgroundColor: c.bg }}
+      contentContainerStyle={[styles.scroll, { paddingTop: insets.top + space.md }]}
+    >
+      <View style={styles.hero}>
+        <Puffy size={140} pose={streakPose(streak, streakLost)} />
+        <Txt variant="title" accessibilityRole="header">
+          Ton profil
+        </Txt>
+      </View>
+
+      <View style={styles.statsGrid}>
+        <Stat icon="⚡" label="XP total" value={String(xp)} />
+        <Stat icon="🔥" label="Série" value={`${streak} j`} />
+        <Stat icon="📚" label="Leçons" value={String(completedCount)} />
+        <Stat icon="🏅" label="Badges" value={String(badges.length)} />
+      </View>
+
+      <View style={[styles.box, { borderColor: c.line }]}>
+        <View style={styles.levelRow}>
+          <Txt variant="heading">Niveau {level.level}</Txt>
+          <Txt variant="caption" muted>
+            {level.current} / {level.needed} XP
+          </Txt>
+        </View>
+        <ProgressBar value={level.current / level.needed} accessibilityLabel={`Niveau ${level.level}`} />
+      </View>
+
+      {lives.mode !== "pro" && (
+        <Pressable
+          onPress={() => lives.blocked && router.push("/out-of-hearts")}
+          disabled={!lives.blocked}
+          accessibilityRole={lives.blocked ? "button" : "summary"}
+          style={[
+            styles.row,
+            lives.mode === "energy" ? { borderColor: c.xp, backgroundColor: c.surface } : { borderColor: c.line },
+          ]}
+        >
+          <Txt style={styles.proIcon}>{lives.mode === "energy" ? "⚡" : "❤️"}</Txt>
+          <View style={styles.flex}>
+            <Txt variant="bodyBold">
+              {lives.mode === "energy" && lives.energyUntil !== null
+                ? `Énergie active jusqu'à ${formatEnergyEnd(lives.energyUntil)}`
+                : `${lives.count} vie${lives.count > 1 ? "s" : ""}`}
+            </Txt>
+            <Txt variant="caption" muted>
+              {lives.mode === "energy"
+                ? `Vies illimitées · encore ${formatDuration(lives.energyMsLeft ?? 0)}`
+                : lives.nextHeartMs !== null
+                  ? `+1 vie dans ${formatDuration(lives.nextHeartMs)} (1 toutes les 4 h, jusqu'à ${MAX_HEARTS})`
+                  : lives.count > MAX_HEARTS
+                    ? `Recharge en pause au-dessus de ${MAX_HEARTS}`
+                    : "Tes vies sont au max"}
+            </Txt>
+          </View>
+          {lives.blocked && (
+            <Txt variant="bodyBold" muted>
+              ›
+            </Txt>
+          )}
+        </Pressable>
+      )}
+
+      <Pressable
+        onPress={() => router.push("/paywall")}
+        accessibilityRole="button"
+        style={[styles.proCard, { backgroundColor: isPro ? c.tint : c.ink }]}
+      >
+        <Txt style={styles.proIcon}>{isPro ? "⭐" : "🚀"}</Txt>
+        <View style={styles.flex}>
+          <Txt variant="bodyBold" color={isPro ? c.ink : c.bg}>
+            {isPro ? (untilText ? `Pro jusqu'au ${untilText}` : "Skalzy Pro actif") : "Passer à Skalzy Pro"}
+          </Txt>
+          <Txt variant="caption" color={isPro ? c.muted : c.line}>
+            {isPro ? "Tous les modules, vies illimitées" : "Tous les modules, mini-jeux et vies illimitées"}
+          </Txt>
+        </View>
+        {!isPro && (
+          <Txt variant="label" color={c.progress}>
+            Voir ›
+          </Txt>
+        )}
+      </Pressable>
+
+      <Pressable
+        onPress={() => router.push("/referral")}
+        accessibilityRole="button"
+        style={[styles.row, { borderColor: c.line }]}
+      >
+        <Txt style={styles.proIcon}>🎁</Txt>
+        <View style={styles.flex}>
+          <Txt variant="bodyBold">Parrainer mes amis</Txt>
+          <Txt variant="caption" muted>
+            1 ami inscrit = 1 jour de Pro offert
+          </Txt>
+        </View>
+        <Txt variant="bodyBold" muted>
+          ›
+        </Txt>
+      </Pressable>
+      <ReferralCodeInput collapsible />
+
+      <Txt variant="heading" accessibilityRole="header">
+        Badges
+      </Txt>
+      {badges.length === 0 ? (
+        <View style={[styles.box, { borderColor: c.line, backgroundColor: c.surface }]}>
+          <Txt variant="caption" muted center>
+            Réussis le quiz final d'un module pour gagner ton premier badge.
+          </Txt>
+        </View>
+      ) : (
+        <View style={styles.badges}>
+          {badges.map((m) => (
+            <View
+              key={m.id}
+              style={[styles.badge, { backgroundColor: c.tint, borderColor: c.line }]}
+              accessible
+              accessibilityLabel={`Badge ${m.badge.name}, module ${m.title}`}
+            >
+              <Txt style={styles.badgeEmoji}>{m.emoji}</Txt>
+              <Txt variant="caption" center numberOfLines={2} style={styles.badgeName}>
+                {m.badge.name}
+              </Txt>
+            </View>
+          ))}
+        </View>
+      )}
+
+      <Txt variant="heading" accessibilityRole="header">
+        Thème
+      </Txt>
+      <ThemePicker puffySize={72} />
+
+      <Button label="Réinitialiser la progression" variant="secondary" onPress={confirmReset} style={styles.reset} />
+      {__DEV__ && isPro && <Button label="DEV · Repasser en gratuit" variant="ghost" onPress={resetPurchases} />}
+      <View style={{ height: insets.bottom + space.xl }} />
+    </ScrollView>
+  );
+}
+
+function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
+  const c = useColors();
+  return (
+    <View style={styles.statCell}>
+      <View style={[styles.stat, { borderColor: c.line }]} accessible accessibilityLabel={`${label} : ${value}`}>
+        <Txt style={styles.statValue}>
+          {icon} {value}
+        </Txt>
+        <Txt variant="caption" muted>
+          {label}
+        </Txt>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  scroll: { paddingHorizontal: space.lg, gap: space.lg },
+  hero: { alignItems: "center", gap: space.xs },
+  statsGrid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
+  statCell: { width: "50%", padding: 6 },
+  stat: { borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: 2 },
+  statValue: { fontFamily: fonts.black, fontSize: 22, lineHeight: 28 },
+  box: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
+  levelRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  badges: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  badge: { width: "31%", borderWidth: 2, borderRadius: radius.md, padding: space.sm, alignItems: "center", gap: 4 },
+  badgeEmoji: { fontSize: 30, lineHeight: 38 },
+  badgeName: { fontFamily: fonts.bold },
+  reset: { marginTop: space.md },
+  proCard: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, padding: space.lg },
+  proIcon: { fontSize: 26, lineHeight: 32 },
+  flex: { flex: 1 },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
+});

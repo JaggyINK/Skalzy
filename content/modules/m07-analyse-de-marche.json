@@ -1,0 +1,1568 @@
+{
+  "id": "m07-analyse-de-marche",
+  "order": 7,
+  "parcours": "trouver",
+  "title": "Analyse de marché",
+  "emoji": "📊",
+  "description": "Avant de lancer ton produit, regarde le terrain : taille du marché, concurrents, prix, tendances. Fini les paris à l'aveugle !",
+  "objectives": [
+    "Expliquer pourquoi une analyse de marché évite des erreurs coûteuses",
+    "Estimer la taille d'un marché avec TAM, SAM et SOM",
+    "Trouver des données fiables et gratuites sur un marché",
+    "Repérer ses concurrents directs et indirects et analyser leurs pubs",
+    "Construire une analyse SWOT et choisir un positionnement prix",
+    "Repérer tendances et saisonnalité, puis tout résumer dans une fiche marché d'une page"
+  ],
+  "lessons": [
+    {
+      "id": "m07-l01",
+      "title": "Pourquoi analyser son marché ?",
+      "summary": "Quelques heures d'analyse peuvent t'éviter des mois (et des euros) perdus.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Regarder avant de sauter",
+          "body": "Une **analyse de marché**, c'est vérifier qu'il existe assez de clients prêts à payer pour ton produit, et comprendre ce qui se vend déjà.\n\nElle répond à 4 questions :\n- Qui achète ?\n- Combien de gens ?\n- Qui vend déjà ?\n- À quel prix ?"
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses tapis de yoga",
+          "body": "Léa voulait lancer des tapis de yoga « classiques ». En 2 heures de recherche, elle voit 50 boutiques qui vendent exactement les mêmes, souvent moins cher qu'elle ne pourrait.\n\nElle pivote vers des **tapis de yoga pour enfants** : moins de concurrence, des parents prêts à payer. Bien joué, Léa 🧘"
+        },
+        {
+          "type": "warning",
+          "body": "« Mes potes trouvent l'idée géniale » n'est **pas** une analyse de marché. Tes amis sont gentils. Le marché, lui, ne l'est pas."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l01-e01",
+          "type": "mcq",
+          "prompt": "Quel est le but principal d'une analyse de marché ?",
+          "choices": [
+            "Trouver un joli nom pour ta boutique",
+            "Choisir la couleur de ton logo",
+            "Vérifier qu'assez de clients sont prêts à payer pour ton produit",
+            "Remplir un dossier pour la banque, sans plus"
+          ],
+          "answer": 2,
+          "explanation": "L'analyse de marché sert à vérifier la **demande** réelle et à comprendre la concurrence, avant d'investir ton temps et ton argent."
+        },
+        {
+          "id": "m07-l01-e02",
+          "type": "true_false",
+          "statement": "Si tes amis adorent ton idée, c'est une preuve suffisante qu'elle va se vendre.",
+          "answer": false,
+          "explanation": "Tes proches veulent te faire plaisir et ne sont pas forcément ta cible. Seules des données sur de vrais acheteurs comptent."
+        },
+        {
+          "id": "m07-l01-e03",
+          "type": "match",
+          "prompt": "Relie chaque question à ce qu'elle permet de savoir.",
+          "pairs": [
+            [
+              "Qui achète ?",
+              "Ta cible"
+            ],
+            [
+              "Combien de gens ?",
+              "La taille du marché"
+            ],
+            [
+              "Qui vend déjà ?",
+              "La concurrence"
+            ],
+            [
+              "À quel prix ?",
+              "Le positionnement prix"
+            ]
+          ],
+          "explanation": "Ces 4 questions forment le squelette de toute analyse de marché. Tu vas les creuser une par une dans ce module."
+        },
+        {
+          "id": "m07-l01-e04",
+          "type": "scenario",
+          "context": "Tom veut vendre des gourdes isothermes. Il a déjà commandé 500 pièces à un fournisseur avant de regarder ce que font les autres vendeurs.",
+          "prompt": "Quel risque prend Tom ?",
+          "choices": [
+            "Découvrir trop tard un marché saturé ou des prix plus bas que les siens",
+            "Aucun, les gourdes se vendent toujours",
+            "Avoir trop de clients d'un coup",
+            "Payer moins cher la livraison"
+          ],
+          "answer": 0,
+          "explanation": "Sans analyse, Tom risque de se retrouver avec 500 gourdes face à des dizaines de concurrents moins chers. Analyser **avant** d'acheter du stock limite ce risque."
+        },
+        {
+          "id": "m07-l01-e05",
+          "type": "fill_blank",
+          "prompt": "Une analyse de marché se fait ___ de commander du stock.",
+          "choices": [
+            "avant",
+            "après",
+            "au lieu"
+          ],
+          "answer": 0,
+          "explanation": "On analyse **avant** d'engager de l'argent. Après, c'est un constat, plus une décision."
+        },
+        {
+          "id": "m07-l01-e06",
+          "type": "scenario",
+          "context": "Inès hésite entre deux idées : des bougies parfumées (très concurrentiel) et des bougies parfumées pensées pour les foyers avec chats, sans huiles essentielles toxiques pour eux (peu de vendeurs).",
+          "prompt": "Que lui apprend l'analyse de marché ?",
+          "choices": [
+            "Que les bougies, c'est fini",
+            "Qu'un sous-segment moins encombré peut être plus facile à attaquer, si la demande existe",
+            "Qu'il faut toujours choisir le marché le plus gros",
+            "Qu'il faut lancer les deux en même temps"
+          ],
+          "answer": 1,
+          "explanation": "Un segment plus petit mais moins concurrentiel peut être une meilleure porte d'entrée. À condition de vérifier qu'il y a bien des acheteurs."
+        },
+        {
+          "id": "m07-l01-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre logique les étapes d'un lancement prudent.",
+          "items": [
+            "Avoir une idée de produit",
+            "Analyser le marché",
+            "Tester avec un petit stock ou des précommandes",
+            "Commander en plus grande quantité"
+          ],
+          "explanation": "L'analyse vient juste après l'idée. On teste petit, puis on augmente si ça marche."
+        },
+        {
+          "id": "m07-l01-e08",
+          "type": "true_false",
+          "statement": "Beaucoup de concurrents peut être un bon signe : ça prouve qu'il existe une demande.",
+          "answer": true,
+          "explanation": "Des concurrents prouvent qu'il y a des acheteurs. Le vrai défi, c'est de trouver **ta** façon de te démarquer."
+        },
+        {
+          "id": "m07-l01-e09",
+          "type": "mcq",
+          "prompt": "Combien de temps faut-il consacrer à une première analyse de marché pour un petit projet ?",
+          "choices": [
+            "Six mois minimum, sinon ça ne compte pas",
+            "Quelques heures à quelques jours, c'est déjà très utile",
+            "Aucun, il faut foncer",
+            "Seulement le temps d'un sondage auprès de sa famille"
+          ],
+          "answer": 1,
+          "explanation": "Pas besoin d'une étude de 80 pages. Quelques heures bien utilisées suffisent à éviter les plus grosses erreurs."
+        }
+      ]
+    },
+    {
+      "id": "m07-l02",
+      "title": "TAM, SAM, SOM : la taille du gâteau",
+      "summary": "Trois chiffres pour savoir si ton marché vaut le coup.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois cercles emboîtés",
+          "body": "- **TAM** (marché total) : tout l'argent dépensé pour ce type de produit.\n- **SAM** (marché accessible) : la part que tu peux réellement servir (ton pays, ton canal, ta cible).\n- **SOM** (marché atteignable) : la part que tu peux raisonnablement gagner à court terme.\n\nTAM > SAM > SOM, toujours."
+        },
+        {
+          "type": "example",
+          "title": "Des croquettes bio pour chiens",
+          "body": "- TAM : toutes les croquettes pour chiens vendues en France.\n- SAM : les croquettes **bio** vendues **en ligne** en France.\n- SOM : ce que ta petite boutique peut capter la première année, par exemple **1 %** du SAM."
+        },
+        {
+          "type": "tip",
+          "body": "Calcule toujours : **nombre d'acheteurs × panier moyen × fréquence d'achat par an**. Et note d'où viennent tes chiffres !"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l02-e01",
+          "type": "match",
+          "prompt": "Relie chaque sigle à sa définition.",
+          "pairs": [
+            [
+              "TAM",
+              "Tout le marché pour ce type de produit"
+            ],
+            [
+              "SAM",
+              "La part que tu peux servir avec ton offre et tes canaux"
+            ],
+            [
+              "SOM",
+              "La part que tu peux réellement gagner à court terme"
+            ]
+          ],
+          "explanation": "On part du plus large (TAM) pour arriver au plus réaliste (SOM). Le SOM est celui qui compte pour ton business plan."
+        },
+        {
+          "id": "m07-l02-e02",
+          "type": "order",
+          "prompt": "Classe du plus grand au plus petit.",
+          "items": [
+            "TAM",
+            "SAM",
+            "SOM"
+          ],
+          "explanation": "Le SAM est inclus dans le TAM, et le SOM est inclus dans le SAM. Comme des poupées russes 🪆"
+        },
+        {
+          "id": "m07-l02-e03",
+          "type": "calc",
+          "context": "En France, environ **400 000** personnes achètent des tapis de yoga chaque année. Le prix moyen est de **40 €** et on en achète **1 par an**.",
+          "prompt": "Quel est le TAM, en euros ?",
+          "answer": 16000000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "TAM = 400 000 × 40 € × 1 = **16 000 000 €** (16 millions d'euros par an)."
+        },
+        {
+          "id": "m07-l02-e04",
+          "type": "calc",
+          "context": "Ton SAM (tapis éco-responsables vendus en ligne) représente **10 %** d'un TAM de **16 000 000 €**.",
+          "prompt": "Quel est ton SAM, en euros ?",
+          "answer": 1600000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "SAM = 16 000 000 × 10 % = **1 600 000 €**."
+        },
+        {
+          "id": "m07-l02-e05",
+          "type": "calc",
+          "context": "Ton SAM est de **1 600 000 €**. Tu vises raisonnablement **2 %** de ce SAM la première année.",
+          "prompt": "Quel est ton SOM, en euros ?",
+          "answer": 32000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "SOM = 1 600 000 × 2 % = **32 000 €** de chiffre d'affaires visé. Beaucoup plus parlant que « 16 millions », non ?"
+        },
+        {
+          "id": "m07-l02-e06",
+          "type": "scenario",
+          "context": "Karim présente son projet de coques de téléphone : « Le marché mondial des accessoires mobiles pèse des dizaines de milliards, donc je vais forcément cartonner ! »",
+          "prompt": "Quelle est l'erreur de Karim ?",
+          "choices": [
+            "Il devrait viser encore plus gros",
+            "Il a raison, un gros TAM garantit les ventes",
+            "Il aurait dû parler en dollars",
+            "Il confond le TAM avec ce qu'il peut réellement capter (SOM)"
+          ],
+          "answer": 3,
+          "explanation": "Un TAM énorme ne dit rien de **tes** ventes. Ce qui compte, c'est la part réaliste que tu peux gagner : le SOM."
+        },
+        {
+          "id": "m07-l02-e07",
+          "type": "fill_blank",
+          "prompt": "Pour estimer un marché : nombre d'acheteurs × ___ × fréquence d'achat.",
+          "choices": [
+            "panier moyen",
+            "nombre de concurrents",
+            "coût de la pub"
+          ],
+          "answer": 0,
+          "explanation": "Acheteurs × panier moyen × fréquence = l'argent dépensé chaque année sur ce marché."
+        },
+        {
+          "id": "m07-l02-e08",
+          "type": "true_false",
+          "statement": "Un SOM de 1 à 5 % du SAM la première année est une hypothèse plus prudente que 50 %.",
+          "answer": true,
+          "explanation": "Un nouveau venu capte rarement une grosse part tout de suite. Rester prudent rend ton plan plus crédible et évite les mauvaises surprises."
+        },
+        {
+          "id": "m07-l02-e09",
+          "type": "calc",
+          "context": "Des capsules de café compatibles : **50 000** acheteurs en ligne dans ta cible, panier moyen **15 €**, ils commandent **6 fois par an**.",
+          "prompt": "Quel est le SAM annuel, en euros ?",
+          "answer": 4500000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 000 × 15 € × 6 = **4 500 000 €**. La fréquence d'achat change tout : un produit racheté souvent fait grossir le marché."
+        }
+      ]
+    },
+    {
+      "id": "m07-l03",
+      "title": "Les sources de données gratuites",
+      "summary": "Pas besoin d'un budget d'étude : plein de chiffres sont gratuits.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ta boîte à outils gratuite",
+          "body": "- **Google Trends** : l'évolution de l'intérêt pour un mot-clé.\n- **Statistiques publiques** (en France, l'Insee par exemple) : population, ménages, dépenses.\n- **Fédérations professionnelles** et presse spécialisée : chiffres clés d'un secteur.\n- **Marketplaces** (Amazon, Etsy…) : avis, classements, nombre de vendeurs.\n- **Forums et réseaux** : ce que les gens disent vraiment."
+        },
+        {
+          "type": "example",
+          "title": "Sarah et les plantes d'intérieur",
+          "body": "Sarah tape « plante d'intérieur » sur Google Trends : l'intérêt est stable depuis des années. Sur Etsy, elle voit des milliers d'avis sur les cache-pots. Sur Reddit, des gens se plaignent que leurs plantes meurent en vacances.\n\nIdée : un kit d'arrosage automatique. Trois sources gratuites, une vraie piste 🌱"
+        },
+        {
+          "type": "warning",
+          "body": "Méfie-toi des « études » sans source, ou publiées par une marque qui vend le produit. Croise toujours **au moins deux sources** avant de croire un chiffre."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l03-e01",
+          "type": "match",
+          "prompt": "Relie chaque source à ce qu'elle t'apprend.",
+          "pairs": [
+            [
+              "Google Trends",
+              "L'évolution de l'intérêt pour un sujet"
+            ],
+            [
+              "Statistiques publiques",
+              "Population et dépenses des ménages"
+            ],
+            [
+              "Avis sur les marketplaces",
+              "Ce que les clients aiment ou détestent"
+            ],
+            [
+              "Forums et réseaux",
+              "Les vraies questions et frustrations des gens"
+            ]
+          ],
+          "explanation": "Chaque source éclaire un angle différent. En les combinant, tu obtiens une vue d'ensemble solide."
+        },
+        {
+          "id": "m07-l03-e02",
+          "type": "mcq",
+          "prompt": "Google Trends t'indique surtout…",
+          "choices": [
+            "Le nombre exact de ventes d'un produit",
+            "Le chiffre d'affaires de tes concurrents",
+            "L'intérêt relatif pour une recherche au fil du temps",
+            "Les prix pratiqués sur Amazon"
+          ],
+          "answer": 2,
+          "explanation": "Google Trends affiche un intérêt **relatif** (sur une échelle), pas un volume exact de recherches ni de ventes."
+        },
+        {
+          "id": "m07-l03-e03",
+          "type": "true_false",
+          "statement": "Un chiffre trouvé dans un article sponsorisé par une marque est forcément fiable.",
+          "answer": false,
+          "explanation": "Une marque a intérêt à présenter son marché sous un beau jour. Vérifie la source et croise avec une autre donnée."
+        },
+        {
+          "id": "m07-l03-e04",
+          "type": "scenario",
+          "context": "Hugo veut vendre des accessoires de pêche. Il trouve un blog qui dit : « 10 millions de pêcheurs en France ! » sans citer de source.",
+          "prompt": "Que devrait faire Hugo ?",
+          "choices": [
+            "Utiliser ce chiffre tel quel dans son business plan",
+            "Doubler le chiffre pour être ambitieux",
+            "Abandonner son idée",
+            "Chercher une source officielle (fédération, statistiques publiques) pour le vérifier"
+          ],
+          "answer": 3,
+          "explanation": "Un chiffre sans source reste une rumeur. Une fédération de pêche ou des statistiques publiques donneront une base plus solide."
+        },
+        {
+          "id": "m07-l03-e05",
+          "type": "fill_blank",
+          "prompt": "Avant de croire un chiffre, croise toujours au moins ___ sources.",
+          "choices": [
+            "deux",
+            "dix",
+            "zéro"
+          ],
+          "answer": 0,
+          "explanation": "Deux sources indépendantes qui disent la même chose, c'est déjà beaucoup plus solide qu'une seule."
+        },
+        {
+          "id": "m07-l03-e06",
+          "type": "scenario",
+          "context": "Sur une marketplace, Maya lit 200 avis sur des sacs à dos de rando. Beaucoup de clients se plaignent : « les bretelles font mal après 2 heures ».",
+          "prompt": "Que peut en tirer Maya ?",
+          "choices": [
+            "Rien, les avis négatifs sont toujours faux",
+            "Qu'il faut vendre le même sac, en moins cher",
+            "Une idée d'amélioration : un sac avec des bretelles vraiment rembourrées",
+            "Qu'il ne faut jamais lire les avis"
+          ],
+          "answer": 2,
+          "explanation": "Les avis négatifs sont une mine d'or : ils montrent ce que les clients attendent et que personne ne leur donne encore."
+        },
+        {
+          "id": "m07-l03-e07",
+          "type": "true_false",
+          "statement": "Le nombre d'avis sur un produit concurrent donne un indice sur son volume de ventes.",
+          "answer": true,
+          "explanation": "Seule une petite partie des acheteurs laisse un avis, mais beaucoup d'avis signale en général beaucoup de ventes. C'est un indice, pas un chiffre exact."
+        },
+        {
+          "id": "m07-l03-e08",
+          "type": "mcq",
+          "prompt": "Où trouver le plus facilement les frustrations réelles des clients, en mots à eux ?",
+          "choices": [
+            "Dans la fiche produit du fabricant",
+            "Dans les forums, groupes et commentaires sur les réseaux",
+            "Dans les publicités des concurrents",
+            "Dans les conditions générales de vente"
+          ],
+          "answer": 1,
+          "explanation": "Sur les forums et réseaux, les gens parlent librement de leurs problèmes. Les fiches produits et les pubs, elles, sont écrites pour vendre."
+        },
+        {
+          "id": "m07-l03-e09",
+          "type": "order",
+          "prompt": "Range ces étapes pour vérifier un chiffre trouvé en ligne.",
+          "items": [
+            "Repérer qui publie le chiffre",
+            "Vérifier la date et la méthode",
+            "Chercher une deuxième source indépendante",
+            "Utiliser le chiffre en citant la source"
+          ],
+          "explanation": "Qui, quand, comment, puis confirmation. Et on note la source pour pouvoir la retrouver plus tard."
+        }
+      ]
+    },
+    {
+      "id": "m07-l04",
+      "title": "Concurrents directs et indirects",
+      "summary": "Tes concurrents ne sont pas seulement ceux qui vendent le même produit.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux familles de concurrents",
+          "body": "- **Concurrent direct** : vend le même type de produit, à la même cible. Ex. une autre marque de gourdes isothermes.\n- **Concurrent indirect** : répond au même besoin autrement. Ex. les bouteilles d'eau jetables, ou le café du coin.\n\nLe client compare toujours avec **toutes** ses options."
+        },
+        {
+          "type": "example",
+          "title": "Un kit de cocktails à domicile",
+          "body": "Concurrents directs : les autres kits de cocktails en ligne.\nConcurrents indirects : le bar du quartier, une bouteille de vin, un cours de mixologie.\n\nLe vrai besoin ? « Passer une soirée sympa entre amis ». Tout ce qui y répond te fait concurrence 🍹"
+        },
+        {
+          "type": "tip",
+          "body": "Fais un tableau avec 5 concurrents : prix, points forts, points faibles, ton de marque, avis clients. 30 minutes, et tu vois déjà où te placer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l04-e01",
+          "type": "mcq",
+          "prompt": "Tu vends des carnets de notes en papier recyclé. Lequel est un concurrent **indirect** ?",
+          "choices": [
+            "Une autre marque de carnets recyclés",
+            "Un vendeur Etsy de carnets recyclés faits main",
+            "Une application de prise de notes sur smartphone",
+            "Une papeterie en ligne qui vend des carnets recyclés"
+          ],
+          "answer": 2,
+          "explanation": "L'appli répond au même besoin (prendre des notes) avec une autre solution. Les trois autres vendent le même type de produit : ce sont des concurrents directs."
+        },
+        {
+          "id": "m07-l04-e02",
+          "type": "match",
+          "prompt": "Tu vends des repas sains livrés en box. Classe chaque concurrent.",
+          "pairs": [
+            [
+              "Une autre marque de box repas",
+              "Direct"
+            ],
+            [
+              "Les plats préparés du supermarché",
+              "Indirect"
+            ],
+            [
+              "Une app de livraison de restaurants",
+              "Indirect"
+            ]
+          ],
+          "explanation": "Seule l'autre box repas vend la même chose. Les plats du supermarché et la livraison de restos répondent au même besoin (manger sans cuisiner)."
+        },
+        {
+          "id": "m07-l04-e03",
+          "type": "true_false",
+          "statement": "Si personne ne vend exactement ton produit, tu n'as aucun concurrent.",
+          "answer": false,
+          "explanation": "Il y a toujours des concurrents indirects : ce que le client fait **aujourd'hui** pour régler son problème. Parfois, c'est juste « ne rien faire »."
+        },
+        {
+          "id": "m07-l04-e04",
+          "type": "fill_blank",
+          "prompt": "Un concurrent ___ répond au même besoin que toi, mais avec une solution différente.",
+          "choices": [
+            "indirect",
+            "direct",
+            "fournisseur"
+          ],
+          "answer": 0,
+          "explanation": "Indirect = même besoin, solution différente. Direct = même type de produit, même cible."
+        },
+        {
+          "id": "m07-l04-e05",
+          "type": "scenario",
+          "context": "Chloé lance des crèmes solaires minérales pour enfants. Elle tape « crème solaire enfant bio » sur Google et sur une marketplace, et liste les marques qui apparaissent en premier.",
+          "prompt": "Qu'est-ce que Chloé est en train d'identifier ?",
+          "choices": [
+            "Ses concurrents indirects",
+            "Ses fournisseurs",
+            "Ses futurs clients",
+            "Ses concurrents directs"
+          ],
+          "answer": 3,
+          "explanation": "Ces marques vendent le même type de produit à la même cible : ce sont ses concurrents directs. Bonne méthode pour démarrer !"
+        },
+        {
+          "id": "m07-l04-e06",
+          "type": "scenario",
+          "context": "Dans son tableau, Chloé remarque que ses 5 concurrents ont tous un packaging très « pharmacie » et des avis qui disent « texture trop épaisse, blanche sur la peau ».",
+          "prompt": "Quelle piste de différenciation en tire-t-elle ?",
+          "choices": [
+            "Copier exactement le packaging des concurrents",
+            "Une texture plus légère et un univers ludique pour les enfants",
+            "Baisser son prix de 70 %",
+            "Ne rien changer, les clients sont habitués"
+          ],
+          "answer": 1,
+          "explanation": "L'analyse concurrentielle révèle les points faibles communs. Les corriger devient ton argument de vente."
+        },
+        {
+          "id": "m07-l04-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une analyse concurrentielle rapide.",
+          "items": [
+            "Lister 5 concurrents directs et 2-3 indirects",
+            "Noter prix, points forts et points faibles",
+            "Lire leurs avis clients",
+            "Repérer ce que personne ne fait bien"
+          ],
+          "explanation": "On liste, on compare, on écoute les clients, puis on cherche le trou dans la raquette 🎾"
+        },
+        {
+          "id": "m07-l04-e08",
+          "type": "true_false",
+          "statement": "« Ne rien faire » peut être ton principal concurrent.",
+          "answer": true,
+          "explanation": "Beaucoup de clients vivent avec leur problème sans rien acheter. Ton marketing doit les convaincre que ça vaut le coup d'agir."
+        },
+        {
+          "id": "m07-l04-e09",
+          "type": "mcq",
+          "prompt": "Que mettre en priorité dans ton tableau de concurrents ?",
+          "choices": [
+            "La date de création de leur entreprise",
+            "Prix, points forts, points faibles et avis clients",
+            "Le prénom de leur fondateur",
+            "Le nombre de salariés exact"
+          ],
+          "answer": 1,
+          "explanation": "Ces infos te disent comment te positionner. Le reste est souvent anecdotique pour démarrer."
+        }
+      ]
+    },
+    {
+      "id": "m07-l05",
+      "title": "Espionner les pubs concurrentes",
+      "summary": "Les bibliothèques publicitaires te montrent les pubs de tes concurrents. Légalement !",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Des vitrines publiques",
+          "body": "Meta (Facebook, Instagram) et TikTok proposent des **bibliothèques publicitaires** publiques : tu peux y chercher une marque et voir ses pubs en cours.\n\nTu y repères les **accroches**, les **formats** (vidéo, carrousel…), les **offres** et parfois depuis quand une pub tourne."
+        },
+        {
+          "type": "example",
+          "title": "Le signe d'une pub qui marche",
+          "body": "Une marque de brosses lissantes fait tourner la même vidéo depuis 3 mois, avec plusieurs variantes.\n\nUne marque ne paie pas longtemps une pub qui perd de l'argent. Une pub qui **dure** est souvent une pub **rentable**. Indice précieux !"
+        },
+        {
+          "type": "warning",
+          "body": "Inspire-toi, ne copie pas. Reprendre la vidéo, les photos ou les textes d'un concurrent peut te valoir un signalement, et ça n'aide pas à construire ta marque. Les filtres et infos affichées dans ces bibliothèques évoluent : vérifie sur place."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l05-e01",
+          "type": "mcq",
+          "prompt": "À quoi sert une bibliothèque publicitaire comme celle de Meta ?",
+          "choices": [
+            "À acheter des pubs moins cher",
+            "À télécharger les fichiers clients de tes concurrents",
+            "À connaître le budget exact de chaque pub",
+            "À voir les pubs que diffusent les annonceurs, dont tes concurrents"
+          ],
+          "answer": 3,
+          "explanation": "Elle rend visibles les pubs diffusées. Tu n'y vois pas les données privées des concurrents (clients, budget précis dans la plupart des cas)."
+        },
+        {
+          "id": "m07-l05-e02",
+          "type": "true_false",
+          "statement": "Une pub qui tourne depuis plusieurs mois est souvent un signe qu'elle est rentable.",
+          "answer": true,
+          "explanation": "Les annonceurs coupent vite les pubs qui ne rapportent pas. La durée est donc un bon indice (pas une preuve absolue)."
+        },
+        {
+          "id": "m07-l05-e03",
+          "type": "scenario",
+          "context": "Nadia trouve la pub vidéo d'un concurrent qui cartonne. Elle propose de télécharger la vidéo et de la publier avec son logo par-dessus.",
+          "prompt": "Qu'en penses-tu ?",
+          "choices": [
+            "Mauvaise idée : mieux vaut s'inspirer de la structure et créer sa propre vidéo",
+            "Bonne idée, c'est rapide et gratuit",
+            "Bonne idée si elle change la musique",
+            "Bonne idée si le concurrent est étranger"
+          ],
+          "answer": 0,
+          "explanation": "Copier le contenu d'un autre expose à un signalement et ne crée pas ta marque. Retiens l'**idée** (accroche, structure), refais le contenu toi-même."
+        },
+        {
+          "id": "m07-l05-e04",
+          "type": "match",
+          "prompt": "Relie ce que tu observes à ce que ça t'apprend.",
+          "pairs": [
+            [
+              "Les 3 premières secondes de la vidéo",
+              "L'accroche qui retient l'attention"
+            ],
+            [
+              "« -20 % sur ta 1re commande »",
+              "L'offre utilisée pour convaincre"
+            ],
+            [
+              "Plusieurs versions d'une même pub",
+              "La marque teste ce qui marche le mieux"
+            ],
+            [
+              "Une pub active depuis longtemps",
+              "Un message probablement efficace"
+            ]
+          ],
+          "explanation": "Chaque détail d'une pub est un indice sur ce qui fonctionne auprès de la cible."
+        },
+        {
+          "id": "m07-l05-e05",
+          "type": "fill_blank",
+          "prompt": "Face aux pubs des concurrents, on ___ leur structure, on ne copie pas leur contenu.",
+          "choices": [
+            "télécharge",
+            "republie",
+            "s'inspire de"
+          ],
+          "answer": 2,
+          "explanation": "S'inspirer d'une structure (problème → solution → preuve), oui. Reprendre les images ou les textes, non."
+        },
+        {
+          "id": "m07-l05-e06",
+          "type": "scenario",
+          "context": "En regardant 10 pubs de concurrents dans les gourdes, Yanis remarque que 8 d'entre elles montrent quelqu'un au sport, et aucune ne parle du bureau.",
+          "prompt": "Quelle idée peut-il tester ?",
+          "choices": [
+            "Faire exactement comme les 8 autres",
+            "Arrêter toute pub",
+            "Faire une pub sans montrer le produit",
+            "Un angle « gourde pour le bureau » que personne n'exploite"
+          ],
+          "answer": 3,
+          "explanation": "Repérer un angle inexploité, c'est un moyen de se démarquer. À tester, bien sûr : il faut vérifier que la cible répond."
+        },
+        {
+          "id": "m07-l05-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre ta veille publicitaire.",
+          "items": [
+            "Lister tes concurrents principaux",
+            "Les chercher dans les bibliothèques publicitaires",
+            "Noter accroches, formats et offres des pubs qui durent",
+            "En tirer 2-3 idées d'angles à tester pour toi"
+          ],
+          "explanation": "On ne regarde pas les pubs pour le plaisir : on termine toujours par des idées concrètes à tester."
+        },
+        {
+          "id": "m07-l05-e08",
+          "type": "true_false",
+          "statement": "Les infos affichées dans les bibliothèques publicitaires (filtres, dates, données) peuvent changer selon la plateforme et le pays.",
+          "answer": true,
+          "explanation": "Les plateformes font évoluer ces outils, et certaines données dépendent du pays ou du type de pub. Vérifie toujours directement sur l'outil."
+        },
+        {
+          "id": "m07-l05-e09",
+          "type": "mcq",
+          "prompt": "Tu trouves une pub concurrente lancée hier. Que peux-tu en conclure ?",
+          "choices": [
+            "Pas grand-chose encore : elle est peut-être en test",
+            "Qu'elle est forcément rentable",
+            "Qu'elle va forcément échouer",
+            "Qu'il faut la copier tout de suite"
+          ],
+          "answer": 0,
+          "explanation": "Une pub toute neuve peut être un simple test. C'est la **durée** qui donne un indice de performance."
+        }
+      ]
+    },
+    {
+      "id": "m07-l06",
+      "title": "L'analyse SWOT",
+      "summary": "Forces, faiblesses, opportunités, menaces : ta situation en un coup d'œil.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "4 cases, 2 regards",
+          "body": "**Interne** (ce qui dépend de toi) :\n- **S**trengths = Forces\n- **W**eaknesses = Faiblesses\n\n**Externe** (le marché autour de toi) :\n- **O**pportunities = Opportunités\n- **T**hreats = Menaces\n\nEn français, on dit aussi **FFOM**."
+        },
+        {
+          "type": "example",
+          "title": "Le SWOT de Julie, céramiste en ligne",
+          "body": "- Force : elle fabrique elle-même, pièces uniques.\n- Faiblesse : petite production, délais longs.\n- Opportunité : goût croissant pour le fait main.\n- Menace : copies industrielles bon marché.\n\nStratégie : miser sur l'unique et le fait main, assumer des délais clairs ✨"
+        },
+        {
+          "type": "tip",
+          "body": "Un SWOT ne sert que s'il débouche sur des actions : utilise tes forces pour saisir les opportunités, et réduis les faiblesses qui t'exposent aux menaces."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l06-e01",
+          "type": "match",
+          "prompt": "Relie chaque lettre à sa signification.",
+          "pairs": [
+            [
+              "S",
+              "Forces"
+            ],
+            [
+              "W",
+              "Faiblesses"
+            ],
+            [
+              "O",
+              "Opportunités"
+            ],
+            [
+              "T",
+              "Menaces"
+            ]
+          ],
+          "explanation": "Strengths, Weaknesses, Opportunities, Threats. En français : FFOM."
+        },
+        {
+          "id": "m07-l06-e02",
+          "type": "mcq",
+          "prompt": "Quelles cases du SWOT concernent l'**extérieur** de ton entreprise ?",
+          "choices": [
+            "Forces et Faiblesses",
+            "Forces et Opportunités",
+            "Opportunités et Menaces",
+            "Faiblesses et Menaces"
+          ],
+          "answer": 2,
+          "explanation": "Opportunités et menaces viennent du marché (tendances, concurrents, lois). Forces et faiblesses viennent de toi."
+        },
+        {
+          "id": "m07-l06-e03",
+          "type": "scenario",
+          "context": "Tu vends des accessoires pour vélos. Une nouvelle piste cyclable géante est annoncée dans ta région et de plus en plus de gens passent au vélo pour aller au travail.",
+          "prompt": "Dans quelle case du SWOT le mets-tu ?",
+          "choices": [
+            "Force",
+            "Opportunité",
+            "Faiblesse",
+            "Menace"
+          ],
+          "answer": 1,
+          "explanation": "C'est un événement **externe** et **favorable** : une opportunité. Tu n'y es pour rien, mais tu peux en profiter."
+        },
+        {
+          "id": "m07-l06-e04",
+          "type": "scenario",
+          "context": "Même boutique vélo. Tu n'as aucune expérience en photo produit, et tes visuels sont moins beaux que ceux des concurrents.",
+          "prompt": "Dans quelle case du SWOT le mets-tu ?",
+          "choices": [
+            "Opportunité",
+            "Menace",
+            "Faiblesse",
+            "Force"
+          ],
+          "answer": 2,
+          "explanation": "C'est **interne** (ça dépend de toi) et **défavorable** : une faiblesse. Bonne nouvelle, une faiblesse se travaille."
+        },
+        {
+          "id": "m07-l06-e05",
+          "type": "true_false",
+          "statement": "L'arrivée d'un grand concurrent avec des prix très bas est une faiblesse.",
+          "answer": false,
+          "explanation": "C'est externe : c'est une **menace**. Une faiblesse, c'est quelque chose d'interne à ton entreprise."
+        },
+        {
+          "id": "m07-l06-e06",
+          "type": "fill_blank",
+          "prompt": "En français, l'analyse SWOT s'appelle aussi ___.",
+          "choices": [
+            "FFOM",
+            "TAM",
+            "ROI"
+          ],
+          "answer": 0,
+          "explanation": "FFOM = Forces, Faiblesses, Opportunités, Menaces. Même outil, version française."
+        },
+        {
+          "id": "m07-l06-e07",
+          "type": "match",
+          "prompt": "Boutique de thés bio : classe chaque élément.",
+          "pairs": [
+            [
+              "Tu as un fournisseur de thé exclusif",
+              "Force"
+            ],
+            [
+              "Ton site est lent",
+              "Faiblesse"
+            ],
+            [
+              "L'intérêt pour les boissons sans sucre augmente",
+              "Opportunité"
+            ],
+            [
+              "Le prix du thé importé monte",
+              "Menace"
+            ]
+          ],
+          "explanation": "Interne positif = force, interne négatif = faiblesse, externe positif = opportunité, externe négatif = menace."
+        },
+        {
+          "id": "m07-l06-e08",
+          "type": "mcq",
+          "prompt": "Ton SWOT est rempli. Et maintenant ?",
+          "choices": [
+            "Tu le ranges dans un tiroir",
+            "Tu le publies sur ton site",
+            "Tu en refais un chaque jour",
+            "Tu en tires des actions : miser sur tes forces, corriger les faiblesses critiques"
+          ],
+          "answer": 3,
+          "explanation": "Un SWOT qui ne mène à aucune décision ne sert à rien. Termine toujours par 2-3 actions concrètes."
+        },
+        {
+          "id": "m07-l06-e09",
+          "type": "true_false",
+          "statement": "Les forces et faiblesses sont des éléments sur lesquels tu as du contrôle.",
+          "answer": true,
+          "explanation": "Elles sont internes : ton savoir-faire, ton budget, ton produit. Tu peux agir dessus, contrairement au marché."
+        }
+      ]
+    },
+    {
+      "id": "m07-l07",
+      "title": "Prix et positionnement",
+      "summary": "Premium, milieu de gamme ou petit prix : où te places-tu ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le prix raconte une histoire",
+          "body": "Ton prix dit au client **qui tu es** :\n- **Entrée de gamme** : petit prix, gros volumes, marge serrée.\n- **Milieu de gamme** : bon rapport qualité-prix.\n- **Premium** : prix élevé, justifié par la qualité, la marque, l'expérience.\n\nRelève les prix d'au moins 5 concurrents pour voir la fourchette."
+        },
+        {
+          "type": "example",
+          "title": "Les bougies de Mehdi",
+          "body": "Mehdi relève les prix des bougies parfumées : de 12 € à 45 €, la plupart autour de 25 €.\n\nSes bougies sont en cire végétale, coulées à la main, avec un joli coffret. Il se place à **35 €** : au-dessus de la moyenne, mais justifié. Et il le **montre** sur sa fiche produit 🕯️"
+        },
+        {
+          "type": "warning",
+          "body": "Être le moins cher est rarement une bonne stratégie pour débuter : un gros concurrent pourra toujours baisser plus que toi. Et ta marge risque de fondre."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l07-e01",
+          "type": "calc",
+          "context": "Tu relèves les prix de 4 concurrents pour une lampe de chevet : **29 €**, **35 €**, **39 €** et **45 €**.",
+          "prompt": "Quel est le prix moyen ?",
+          "answer": 37,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "(29 + 35 + 39 + 45) ÷ 4 = 148 ÷ 4 = **37 €**."
+        },
+        {
+          "id": "m07-l07-e02",
+          "type": "match",
+          "prompt": "Relie chaque positionnement à sa logique.",
+          "pairs": [
+            [
+              "Entrée de gamme",
+              "Petit prix, gros volumes"
+            ],
+            [
+              "Milieu de gamme",
+              "Bon rapport qualité-prix"
+            ],
+            [
+              "Premium",
+              "Prix élevé justifié par la valeur perçue"
+            ]
+          ],
+          "explanation": "Chaque positionnement a sa logique. Ce qui compte, c'est la cohérence entre prix, produit et image."
+        },
+        {
+          "id": "m07-l07-e03",
+          "type": "scenario",
+          "context": "Lucas vend des t-shirts basiques imprimés à la demande. Il veut être le moins cher du marché : 9 € le t-shirt, alors que sa production lui coûte déjà 11 €.",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Aucun, il va vendre énormément",
+            "Il perd de l'argent sur chaque vente",
+            "Son prix est trop élevé",
+            "Il devrait vendre à 8 €"
+          ],
+          "answer": 1,
+          "explanation": "Vendre en dessous de son coût, c'est perdre 2 € (au moins !) par t-shirt. Plus il vend, plus il perd."
+        },
+        {
+          "id": "m07-l07-e04",
+          "type": "true_false",
+          "statement": "Un prix premium doit être justifié par quelque chose que le client perçoit : qualité, marque, service, expérience.",
+          "answer": true,
+          "explanation": "Le client paie plus s'il comprend **pourquoi**. Sans justification visible, un prix élevé fait juste fuir."
+        },
+        {
+          "id": "m07-l07-e05",
+          "type": "calc",
+          "context": "Le prix moyen de tes concurrents est de **40 €**. Tu veux te positionner **20 % au-dessus**, en premium.",
+          "prompt": "À quel prix vends-tu ?",
+          "answer": 48,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "40 € × 1,20 = **48 €**. Pense à justifier cet écart sur ta fiche produit."
+        },
+        {
+          "id": "m07-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Pour connaître la fourchette de prix du marché, relève les prix d'au moins ___ concurrents.",
+          "choices": [
+            "1",
+            "5",
+            "100"
+          ],
+          "answer": 1,
+          "explanation": "Avec 5 concurrents ou plus, tu vois déjà le prix le plus bas, le plus haut et la zone où la plupart se situent."
+        },
+        {
+          "id": "m07-l07-e07",
+          "type": "mcq",
+          "prompt": "Pourquoi être le moins cher est-il risqué pour un débutant ?",
+          "choices": [
+            "Parce que c'est interdit",
+            "Parce que les clients n'aiment pas les petits prix",
+            "Parce que les plateformes refusent les prix bas",
+            "Parce qu'un gros concurrent peut toujours baisser plus et que ta marge fond"
+          ],
+          "answer": 3,
+          "explanation": "Les gros acteurs achètent en volume et peuvent casser les prix. Un petit vendeur gagne plutôt sur la différence que sur le prix."
+        },
+        {
+          "id": "m07-l07-e08",
+          "type": "scenario",
+          "context": "Trois concurrents vendent des colliers pour chien entre 15 € et 20 €. Le tien est en cuir végétal, personnalisé avec le nom du chien, et fabriqué en France.",
+          "prompt": "Quel positionnement semble le plus cohérent ?",
+          "choices": [
+            "Autour de 30 €, en mettant en avant la personnalisation et la fabrication",
+            "12 €, pour écraser la concurrence",
+            "18 €, sans rien expliquer",
+            "100 €, pour faire luxe"
+          ],
+          "answer": 0,
+          "explanation": "Ton produit apporte plus de valeur : un prix au-dessus du marché est cohérent, s'il est expliqué. 100 € serait sans doute trop éloigné de la fourchette."
+        },
+        {
+          "id": "m07-l07-e09",
+          "type": "calc",
+          "context": "Prix des concurrents pour un coussin de méditation : **25 €**, **30 €**, **32 €**, **38 €** et **50 €**.",
+          "prompt": "Quel est l'écart entre le prix le plus haut et le plus bas ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 − 25 = **25 €**. Une fourchette large signale souvent qu'il y a de la place pour plusieurs positionnements."
+        }
+      ]
+    },
+    {
+      "id": "m07-l08",
+      "title": "Tendances et saisonnalité",
+      "summary": "Mode passagère ou vraie tendance ? Et quand ton produit se vend-il ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois courbes à reconnaître",
+          "body": "- **Mode passagère** : pic énorme puis chute (le hand spinner, par exemple).\n- **Tendance de fond** : hausse lente et régulière sur des années.\n- **Saisonnalité** : des pics qui reviennent à la même période chaque année (maillots en été, décorations à Noël)."
+        },
+        {
+          "type": "example",
+          "title": "Les plaids de Zoé",
+          "body": "Zoé regarde « plaid » sur Google Trends sur 5 ans : chaque année, l'intérêt grimpe en octobre et culmine en novembre-décembre, puis retombe au printemps.\n\nElle prévoit son stock en septembre et ses pubs dès octobre. En juin ? Elle prépare la saison suivante ☕"
+        },
+        {
+          "type": "tip",
+          "body": "Regarde toujours une tendance sur **au moins 5 ans**. Sur 3 mois, une saison peut ressembler à un boom… ou à une chute."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l08-e01",
+          "type": "match",
+          "prompt": "Relie chaque courbe à son type.",
+          "pairs": [
+            [
+              "Pic énorme en 2 mois, puis chute brutale",
+              "Mode passagère"
+            ],
+            [
+              "Hausse lente et régulière depuis 5 ans",
+              "Tendance de fond"
+            ],
+            [
+              "Pic chaque été, creux chaque hiver",
+              "Saisonnalité"
+            ]
+          ],
+          "explanation": "Savoir reconnaître ces 3 courbes t'évite de miser gros sur une mode qui s'éteint ou de paniquer pendant un creux saisonnier."
+        },
+        {
+          "id": "m07-l08-e02",
+          "type": "scenario",
+          "context": "En juillet, Paul voit que les recherches pour « doudoune » sont au plus bas. Il en conclut que plus personne n'achète de doudounes.",
+          "prompt": "Quelle est son erreur ?",
+          "choices": [
+            "Aucune, le marché est mort",
+            "Il aurait dû regarder un seul jour",
+            "Il confond un creux saisonnier avec un déclin",
+            "Il aurait dû regarder en août"
+          ],
+          "answer": 2,
+          "explanation": "La doudoune est saisonnière : creux en été, pic en hiver. Il faut regarder plusieurs années pour voir le vrai motif."
+        },
+        {
+          "id": "m07-l08-e03",
+          "type": "fill_blank",
+          "prompt": "Pour juger une tendance, observe la courbe sur au moins ___.",
+          "choices": [
+            "5 ans",
+            "1 semaine",
+            "3 jours"
+          ],
+          "answer": 0,
+          "explanation": "Sur plusieurs années, tu distingues la saisonnalité (pics réguliers) de la tendance de fond (direction générale)."
+        },
+        {
+          "id": "m07-l08-e04",
+          "type": "calc",
+          "context": "Ta boutique de décorations vend en moyenne **200** articles par mois. En décembre, tes ventes sont **4 fois** plus élevées que la moyenne.",
+          "prompt": "Combien d'articles prévois-tu de vendre en décembre ?",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "articles",
+          "explanation": "200 × 4 = **800 articles**. Prévois ton stock bien à l'avance, car les fournisseurs sont aussi débordés avant Noël."
+        },
+        {
+          "id": "m07-l08-e05",
+          "type": "true_false",
+          "statement": "Un produit saisonnier est forcément une mauvaise idée.",
+          "answer": false,
+          "explanation": "Pas du tout ! Il faut juste anticiper : stock, pubs, trésorerie. Beaucoup de boutiques complètent avec des produits d'une autre saison."
+        },
+        {
+          "id": "m07-l08-e06",
+          "type": "scenario",
+          "context": "Un gadget explose sur TikTok depuis 3 semaines. Ton fournisseur propose 2 000 pièces livrées dans 6 semaines.",
+          "prompt": "Quel est le principal risque ?",
+          "choices": [
+            "Que la mode soit passée quand ton stock arrive",
+            "Que le gadget devienne une tendance de fond",
+            "Qu'il y ait trop peu de concurrents",
+            "Que les clients achètent trop vite"
+          ],
+          "answer": 0,
+          "explanation": "Une mode passagère peut retomber en quelques semaines. Avec 2 000 pièces sur les bras, la chute fait mal. Commence petit."
+        },
+        {
+          "id": "m07-l08-e07",
+          "type": "order",
+          "prompt": "Ton produit culmine en décembre. Remets ta préparation dans l'ordre.",
+          "items": [
+            "Analyser les ventes et recherches des années passées",
+            "Commander le stock en avance",
+            "Lancer pubs et contenus avant le pic",
+            "Vendre pendant le pic de décembre"
+          ],
+          "explanation": "En e-commerce saisonnier, tout se joue **avant** le pic. En décembre, il est trop tard pour commander."
+        },
+        {
+          "id": "m07-l08-e08",
+          "type": "mcq",
+          "prompt": "Quel outil gratuit t'aide le plus à repérer une saisonnalité ?",
+          "choices": [
+            "Un traitement de texte",
+            "Ta boîte mail",
+            "Google Trends",
+            "Un générateur de logo"
+          ],
+          "answer": 2,
+          "explanation": "Google Trends montre l'intérêt mois par mois sur plusieurs années : les pics saisonniers sautent aux yeux."
+        },
+        {
+          "id": "m07-l08-e09",
+          "type": "calc",
+          "context": "Sur Google Trends, l'intérêt pour « maillot de bain » est à **25** en février et à **100** en juin.",
+          "prompt": "Par combien l'intérêt est-il multiplié entre février et juin ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "100 ÷ 25 = **4**. L'intérêt est multiplié par 4 : de quoi prévoir ton stock et ton budget pub."
+        }
+      ]
+    },
+    {
+      "id": "m07-l09",
+      "title": "La fiche marché d'une page",
+      "summary": "Tout ce que tu as appris, résumé sur une seule page.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une page, pas plus",
+          "body": "Ta **fiche marché** rassemble :\n- Ta cible en une phrase\n- TAM / SAM / SOM (avec sources)\n- 3 à 5 concurrents clés\n- Fourchette de prix et ton positionnement\n- Ton SWOT en résumé\n- Tendance et saisonnalité\n- Ta décision : go, no-go ou à tester"
+        },
+        {
+          "type": "example",
+          "title": "La fiche d'Amel (thés glacés maison)",
+          "body": "Cible : actifs 25-40 ans qui veulent moins de sucre. SOM visé : environ 25 000 € la 1re année. Concurrents : 4 marques en ligne, prix 3 à 5 € la bouteille. Positionnement : 4,50 €, bio et peu sucré. Saison : pic en été. Décision : **test** avec 300 bouteilles en mai 🧊"
+        },
+        {
+          "type": "tip",
+          "body": "Mets ta fiche à jour tous les 6 mois environ. Un marché bouge : nouveaux concurrents, nouvelles tendances, nouveaux prix."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m07-l09-e01",
+          "type": "mcq",
+          "prompt": "Quel élément n'a **pas** sa place dans une fiche marché ?",
+          "choices": [
+            "La fourchette de prix des concurrents",
+            "La liste de tes musiques préférées pour travailler",
+            "Le TAM, SAM, SOM avec leurs sources",
+            "Ta décision : go, no-go ou à tester"
+          ],
+          "answer": 1,
+          "explanation": "La fiche marché ne garde que l'essentiel pour décider. Ta playlist, aussi géniale soit-elle, reste hors fiche 🎧"
+        },
+        {
+          "id": "m07-l09-e02",
+          "type": "order",
+          "prompt": "Remets dans un ordre logique la construction de ta fiche marché.",
+          "items": [
+            "Définir ta cible",
+            "Estimer la taille du marché",
+            "Analyser concurrents et prix",
+            "Faire ton SWOT",
+            "Prendre ta décision"
+          ],
+          "explanation": "On part du client, on mesure le marché, on regarde la concurrence, on fait le bilan, puis on décide."
+        },
+        {
+          "id": "m07-l09-e03",
+          "type": "true_false",
+          "statement": "Une fiche marché doit faire au moins 20 pages pour être sérieuse.",
+          "answer": false,
+          "explanation": "Une page bien remplie vaut mieux que 20 pages jamais relues. L'objectif : décider vite et bien."
+        },
+        {
+          "id": "m07-l09-e04",
+          "type": "scenario",
+          "context": "La fiche marché de Sofia (housses de couette en lin) montre : forte concurrence, prix de 60 à 150 €, tendance de fond positive, et aucun concurrent spécialisé dans les lits enfants.",
+          "prompt": "Quelle décision paraît la plus logique ?",
+          "choices": [
+            "Abandonner, il y a trop de concurrents",
+            "Commander 5 000 housses adultes tout de suite",
+            "Tester un petit lot de housses en lin pour lits enfants",
+            "Vendre à 20 € pour gagner"
+          ],
+          "answer": 2,
+          "explanation": "La fiche révèle un créneau libre sur un marché en croissance. On le **teste** à petite échelle avant de miser plus gros."
+        },
+        {
+          "id": "m07-l09-e05",
+          "type": "fill_blank",
+          "prompt": "La fiche marché se termine toujours par une ___ : go, no-go ou à tester.",
+          "choices": [
+            "décision",
+            "blague",
+            "facture"
+          ],
+          "answer": 0,
+          "explanation": "Toute l'analyse sert à décider. Sans décision, ce n'est qu'un exposé."
+        },
+        {
+          "id": "m07-l09-e06",
+          "type": "match",
+          "prompt": "Relie chaque rubrique de la fiche à un exemple.",
+          "pairs": [
+            [
+              "Cible",
+              "Parents de 30-45 ans, urbains"
+            ],
+            [
+              "Taille du marché",
+              "SOM visé : environ 20 000 € la 1re année"
+            ],
+            [
+              "Positionnement",
+              "Milieu de gamme, 35 €"
+            ],
+            [
+              "Saisonnalité",
+              "Pic à la rentrée de septembre"
+            ]
+          ],
+          "explanation": "Chaque rubrique tient en une ou deux lignes. C'est le secret d'une fiche lisible."
+        },
+        {
+          "id": "m07-l09-e07",
+          "type": "calc",
+          "context": "Amel vise un SOM de **25 000 €** la première année. Elle vend ses bouteilles **4,50 €** pièce (prix TTC, on simplifie).",
+          "prompt": "Combien de bouteilles doit-elle vendre pour atteindre ce SOM ? (arrondis à l'unité)",
+          "answer": 5556,
+          "tolerance": 1,
+          "unit": "bouteilles",
+          "explanation": "25 000 ÷ 4,50 ≈ **5 556 bouteilles**, soit environ 463 par mois. Traduire un SOM en unités rend l'objectif concret."
+        },
+        {
+          "id": "m07-l09-e08",
+          "type": "mcq",
+          "prompt": "Tous les combien est-il raisonnable de mettre à jour ta fiche marché ?",
+          "choices": [
+            "Jamais, une fois suffit",
+            "Toutes les heures",
+            "Seulement si tu fermes ta boutique",
+            "Environ tous les 6 mois, ou dès qu'un gros changement arrive"
+          ],
+          "answer": 3,
+          "explanation": "Les marchés évoluent : concurrents, prix, tendances. Un point régulier garde ta stratégie à jour."
+        },
+        {
+          "id": "m07-l09-e09",
+          "type": "true_false",
+          "statement": "Une décision « no-go » est un échec de l'analyse de marché.",
+          "answer": false,
+          "explanation": "Au contraire ! Un no-go bien argumenté t'évite de perdre de l'argent. C'est l'analyse qui a parfaitement fait son travail."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m07-q01",
+        "type": "mcq",
+        "prompt": "Quel cercle représente la part de marché que tu peux réellement gagner à court terme ?",
+        "choices": [
+          "TAM",
+          "SOM",
+          "SAM",
+          "SWOT"
+        ],
+        "answer": 1,
+        "explanation": "Le SOM (marché atteignable) est le plus petit cercle, et le plus réaliste pour ton plan."
+      },
+      {
+        "id": "m07-q02",
+        "type": "calc",
+        "context": "**80 000** acheteurs potentiels en ligne, panier moyen **25 €**, **2 achats** par an.",
+        "prompt": "Quel est le marché annuel, en euros ?",
+        "answer": 4000000,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "80 000 × 25 € × 2 = **4 000 000 €** par an."
+      },
+      {
+        "id": "m07-q03",
+        "type": "scenario",
+        "context": "Tu vends des liseuses lumineuses pour lire au lit. Une appli de livres audio gagne des utilisateurs.",
+        "prompt": "Que représente cette appli pour toi ?",
+        "choices": [
+          "Un concurrent direct",
+          "Un concurrent indirect",
+          "Un fournisseur",
+          "Rien du tout"
+        ],
+        "answer": 1,
+        "explanation": "Elle répond au même besoin (profiter de livres le soir) avec une autre solution : c'est un concurrent indirect."
+      },
+      {
+        "id": "m07-q04",
+        "type": "true_false",
+        "statement": "Dans un SWOT, une nouvelle réglementation qui complique ton activité est une menace.",
+        "answer": true,
+        "explanation": "C'est externe et défavorable : une menace. Tu ne la contrôles pas, mais tu peux t'y préparer."
+      },
+      {
+        "id": "m07-q05",
+        "type": "match",
+        "prompt": "Relie chaque outil à son usage.",
+        "pairs": [
+          [
+            "Google Trends",
+            "Voir l'évolution de l'intérêt"
+          ],
+          [
+            "Bibliothèque publicitaire",
+            "Voir les pubs des concurrents"
+          ],
+          [
+            "Avis clients",
+            "Repérer les frustrations"
+          ],
+          [
+            "SWOT",
+            "Faire le bilan forces/menaces"
+          ]
+        ],
+        "explanation": "Chaque outil a son rôle. Ensemble, ils te donnent une image complète du marché."
+      },
+      {
+        "id": "m07-q06",
+        "type": "calc",
+        "context": "Les prix de 3 concurrents : **18 €**, **24 €** et **30 €**. Tu veux te placer **10 % sous** la moyenne.",
+        "prompt": "Quel sera ton prix ?",
+        "answer": 21.6,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "Moyenne = (18 + 24 + 30) ÷ 3 = 24 €. Puis 24 × 0,90 = **21,60 €**."
+      },
+      {
+        "id": "m07-q07",
+        "type": "scenario",
+        "context": "Une pub concurrente pour des coussins ergonomiques tourne depuis 4 mois, en 5 variantes, toutes avec la même accroche : « Ton dos te dit merci ».",
+        "prompt": "Que peux-tu en déduire ?",
+        "choices": [
+          "La marque gaspille son argent",
+          "Il faut copier la vidéo telle quelle",
+          "Les coussins ergonomiques ne se vendent pas",
+          "Cette accroche fonctionne probablement bien auprès de la cible"
+        ],
+        "answer": 3,
+        "explanation": "Une pub qui dure et se décline est un bon indice d'efficacité. Inspire-toi de l'angle (le confort du dos), avec ton propre contenu."
+      },
+      {
+        "id": "m07-q08",
+        "type": "fill_blank",
+        "prompt": "Un pic de recherches qui revient chaque année à la même période, c'est de la ___.",
+        "choices": [
+          "saisonnalité",
+          "mode passagère",
+          "concurrence"
+        ],
+        "answer": 0,
+        "explanation": "La saisonnalité se répète d'année en année. Une mode passagère, elle, ne fait qu'un seul pic."
+      },
+      {
+        "id": "m07-q09",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la démarche d'analyse de marché vue dans ce module.",
+        "items": [
+          "Estimer la taille du marché",
+          "Analyser les concurrents et leurs pubs",
+          "Faire le SWOT et choisir son prix",
+          "Rédiger la fiche marché et décider"
+        ],
+        "explanation": "On mesure, on observe, on fait le bilan, puis on tranche. Simple et efficace."
+      },
+      {
+        "id": "m07-q10",
+        "type": "mcq",
+        "prompt": "Un chiffre de marché trouvé sur un blog, sans source. Que fais-tu ?",
+        "choices": [
+          "Je l'utilise directement",
+          "Je le multiplie par deux par sécurité",
+          "Je le vérifie avec une source fiable avant de l'utiliser",
+          "Je l'ignore et je n'en cherche aucun autre"
+        ],
+        "answer": 2,
+        "explanation": "Un chiffre non sourcé se vérifie. Croise-le avec des statistiques publiques ou des fédérations professionnelles."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Radar à marchés",
+    "description": "Tu scannes un marché comme un pro : taille, concurrents, prix et tendances n'ont plus de secrets pour toi."
+  },
+  "toVerify": [
+    "Disponibilité et fonctionnalités des bibliothèques publicitaires Meta et TikTok (pays couverts, filtres, affichage de la date de début, données de dépenses)",
+    "Fonctionnement de Google Trends (échelle relative de 0 à 100, périodes disponibles)",
+    "Exemples de sources publiques citées (Insee, fédérations professionnelles) : toujours accessibles et gratuites"
+  ],
+  "lastReviewed": "2026-12",
+  "games": [
+    {
+      "id": "m07-g01",
+      "type": "simulator",
+      "title": "Calcule ton SOM",
+      "intro": "Tu vends des croquettes bio en ligne. Règle panier, fréquence d'achat et part captée pour viser un SOM d'au moins 30 000 € la 1re année.",
+      "afterLesson": 2,
+      "xp": 20,
+      "context": "Ton SAM : environ **20 000 foyers** qui achètent des croquettes bio en ligne dans ta zone (chiffre d'exemple). Formule : **acheteurs × panier moyen × achats par an × part captée**. Pour débuter, reste raisonnable : 2 % de part au maximum.",
+      "variables": [
+        {
+          "id": "panier",
+          "label": "Panier moyen",
+          "min": 20,
+          "max": 50,
+          "step": 5,
+          "default": 30,
+          "unit": "€"
+        },
+        {
+          "id": "frequence",
+          "label": "Achats par an et par client",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 2,
+          "unit": ""
+        },
+        {
+          "id": "part",
+          "label": "Part du SAM captée",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.5,
+          "default": 1,
+          "unit": "%"
+        }
+      ],
+      "formula": "20000 * panier * frequence * part / 100",
+      "resultLabel": "SOM (1re année)",
+      "resultUnit": "€",
+      "target": {
+        "min": 30000,
+        "max": 10000000
+      },
+      "successText": "Des croquettes, ça se rachète régulièrement ! La **fréquence d'achat** pèse autant que le nombre de clients. Oublie-la et tu sous-estimes ton marché.",
+      "hint": "Un chien mange tous les jours : ton client achète-t-il vraiment ses croquettes 2 fois par an ?"
+    },
+    {
+      "id": "m07-g02",
+      "type": "swipe",
+      "title": "Direct ou indirect ?",
+      "intro": "Tu vends des tapis de yoga pour enfants. Range chaque concurrent : il vend la même chose, ou il répond au même besoin autrement ?",
+      "afterLesson": 4,
+      "xp": 15,
+      "leftLabel": "Concurrent direct",
+      "rightLabel": "Concurrent indirect",
+      "cards": [
+        {
+          "text": "Une autre boutique en ligne de tapis de yoga pour enfants",
+          "side": "left",
+          "why": "Même produit, même cible : concurrent direct, le plus évident."
+        },
+        {
+          "text": "Un tapis de yoga enfant vendu par une grande enseigne de sport",
+          "side": "left",
+          "why": "Même produit pour la même cible, même s'il est vendu en magasin : direct."
+        },
+        {
+          "text": "Un pack tapis + cartes de postures pour enfants, sur une marketplace",
+          "side": "left",
+          "why": "Le parent compare directement ce pack avec ton tapis : concurrent direct."
+        },
+        {
+          "text": "Un cours de yoga parents-enfants au centre du quartier",
+          "side": "right",
+          "why": "Même besoin (faire du yoga avec son enfant), autre solution : indirect."
+        },
+        {
+          "text": "Une appli de relaxation pour enfants",
+          "side": "right",
+          "why": "Elle répond au besoin « aider mon enfant à se calmer » sans tapis : indirect."
+        },
+        {
+          "text": "Une serviette de plage pliée en deux, déjà à la maison",
+          "side": "right",
+          "why": "« Je fais avec ce que j'ai » est souvent ton premier concurrent, et il est gratuit."
+        },
+        {
+          "text": "Le tapis de jeu en mousse déjà posé dans la chambre",
+          "side": "right",
+          "why": "Il peut faire l'affaire pour quelques postures : même besoin, autre solution."
+        },
+        {
+          "text": "Une créatrice Etsy qui coud des tapis de yoga pour enfants",
+          "side": "left",
+          "why": "Fait main ou pas, c'est le même type de produit pour la même cible : direct."
+        }
+      ]
+    },
+    {
+      "id": "m07-g03",
+      "type": "speed_round",
+      "title": "Chrono du marché",
+      "intro": "60 secondes pour réviser toute l'analyse de marché. Vrai ou faux ? Va vite, mais ne te fais pas piéger !",
+      "afterLesson": 9,
+      "xp": 25,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "TAM > SAM > SOM, toujours.",
+          "answer": true
+        },
+        {
+          "text": "Le SOM, c'est tout l'argent dépensé pour ce type de produit.",
+          "answer": false
+        },
+        {
+          "text": "Google Trends donne le nombre exact de recherches.",
+          "answer": false
+        },
+        {
+          "text": "Une pub qui tourne depuis des mois est souvent rentable.",
+          "answer": true
+        },
+        {
+          "text": "Reprendre la vidéo d'un concurrent, c'est juste de la veille.",
+          "answer": false
+        },
+        {
+          "text": "Le bar du quartier peut concurrencer un kit de cocktails.",
+          "answer": true
+        },
+        {
+          "text": "Dans un SWOT, les menaces viennent de l'intérieur de ton entreprise.",
+          "answer": false
+        },
+        {
+          "text": "Être le moins cher, c'est la meilleure stratégie pour débuter.",
+          "answer": false
+        },
+        {
+          "text": "Des pics qui reviennent chaque année, c'est de la saisonnalité.",
+          "answer": true
+        },
+        {
+          "text": "3 mois de Google Trends suffisent pour juger une tendance.",
+          "answer": false
+        },
+        {
+          "text": "Avant de croire un chiffre, croise au moins deux sources.",
+          "answer": true
+        },
+        {
+          "text": "Une fiche marché peut conclure par « à tester ».",
+          "answer": true
+        },
+        {
+          "text": "« Mes potes adorent l'idée », c'est une analyse de marché.",
+          "answer": false
+        }
+      ]
+    }
+  ]
+}

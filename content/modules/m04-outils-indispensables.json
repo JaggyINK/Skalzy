@@ -1,0 +1,1450 @@
+{
+  "id": "m04-outils-indispensables",
+  "order": 4,
+  "parcours": "demarrer",
+  "title": "Les outils indispensables",
+  "emoji": "🧰",
+  "description": "Boutique, design, stats, emails, IA… Découvre les outils qui font tourner un business en ligne, et monte ta stack sans exploser ton budget.",
+  "objectives": [
+    "Comparer les grandes plateformes de boutique et choisir celle qui te correspond",
+    "Savoir à quoi servent les outils de design, d'analyse, d'emailing et de productivité",
+    "Utiliser une IA généraliste efficacement et sans tomber dans ses pièges",
+    "Faire de la veille et de la recherche produit avec des outils gratuits",
+    "Construire une stack d'outils adaptée à ton budget et à ton stade"
+  ],
+  "lessons": [
+    {
+      "id": "m04-l01",
+      "title": "Les plateformes de boutique",
+      "summary": "Shopify, WooCommerce, Wix, marketplaces : qui fait quoi, et pour qui.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux grandes familles",
+          "body": "**Plateforme hébergée** (Shopify, Wix, Squarespace) : tu paies un abonnement, et l'hébergement, la sécurité, les mises à jour sont gérés pour toi.\n\n**Solution auto-hébergée** (WooCommerce sur WordPress, PrestaShop) : le logiciel est gratuit, mais tu gères l'hébergement et la maintenance. Plus de liberté, plus de responsabilités."
+        },
+        {
+          "type": "example",
+          "title": "Et les marketplaces ?",
+          "body": "Etsy, Amazon, Vinted Pro… Ce ne sont pas *ta* boutique : tu loues une place dans leur centre commercial. Avantage : du trafic dès le jour 1. Inconvénient : leurs règles, leurs commissions, et le client reste le leur."
+        },
+        {
+          "type": "tip",
+          "body": "La plupart des plateformes hébergées proposent un **essai gratuit**. Teste 2 ou 3 interfaces avant de choisir : celle où tu te sens à l'aise est souvent la bonne."
+        },
+        {
+          "type": "warning",
+          "body": "Les tarifs, frais de transaction et durées d'essai changent souvent. Vérifie toujours la page tarifs officielle avant de te décider."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l01-e01",
+          "type": "mcq",
+          "prompt": "Quelle solution est une extension de WordPress ?",
+          "choices": [
+            "Shopify",
+            "WooCommerce",
+            "Wix",
+            "Etsy"
+          ],
+          "answer": 1,
+          "explanation": "**WooCommerce** s'installe sur un site WordPress pour le transformer en boutique. Shopify et Wix sont des plateformes hébergées, Etsy est une marketplace."
+        },
+        {
+          "id": "m04-l01-e02",
+          "type": "true_false",
+          "statement": "WooCommerce est gratuit, donc ta boutique ne te coûtera rien.",
+          "answer": false,
+          "explanation": "Le plugin est gratuit, mais il faut payer un **hébergement**, un **nom de domaine**, et souvent des thèmes ou extensions premium. Gratuit ≠ sans frais."
+        },
+        {
+          "id": "m04-l01-e03",
+          "type": "match",
+          "prompt": "Associe chaque solution à sa description.",
+          "pairs": [
+            [
+              "Shopify",
+              "Boutique hébergée clé en main, avec abonnement"
+            ],
+            [
+              "WooCommerce",
+              "Extension e-commerce pour WordPress"
+            ],
+            [
+              "Wix",
+              "Créateur de site tout-en-un avec option boutique"
+            ],
+            [
+              "Etsy",
+              "Marketplace centrée sur le fait-main et le vintage"
+            ]
+          ],
+          "explanation": "Chaque outil a son profil : clé en main (Shopify), sur-mesure (WooCommerce), site vitrine + boutique (Wix), place de marché (Etsy)."
+        },
+        {
+          "id": "m04-l01-e04",
+          "type": "scenario",
+          "context": "Léa fabrique des bougies parfumées. Elle a 25 produits, zéro compétence technique et veut lancer sa boutique en un week-end.",
+          "prompt": "Quelle option lui conseilles-tu ?",
+          "choices": [
+            "Installer WooCommerce sur un serveur qu'elle configure seule",
+            "Coder son site de zéro pour qu'il soit unique",
+            "Une plateforme hébergée type Shopify ou Wix",
+            "Attendre d'avoir appris le développement web"
+          ],
+          "answer": 2,
+          "explanation": "Une plateforme **hébergée** est faite pour ça : on choisit un thème, on ajoute ses produits, et la technique est gérée. Parfait pour lancer vite sans compétences."
+        },
+        {
+          "id": "m04-l01-e05",
+          "type": "scenario",
+          "context": "Karim tient depuis 3 ans un blog WordPress sur le café, avec environ 20 000 visiteurs par mois. Il veut vendre ses propres mélanges.",
+          "prompt": "Quelle solution est la plus logique pour lui ?",
+          "choices": [
+            "Tout migrer sur une marketplace et fermer son blog",
+            "Ajouter WooCommerce à son site WordPress existant",
+            "Créer un second site séparé sans lien avec son blog",
+            "Vendre uniquement par messages privés Instagram"
+          ],
+          "answer": 1,
+          "explanation": "Karim a déjà WordPress **et** du trafic. WooCommerce lui permet de vendre directement là où son audience se trouve, sans repartir de zéro."
+        },
+        {
+          "id": "m04-l01-e06",
+          "type": "fill_blank",
+          "prompt": "Avec une plateforme ___, l'hébergement, la sécurité et les mises à jour sont gérés pour toi.",
+          "choices": [
+            "hébergée",
+            "auto-hébergée",
+            "open source installée sur ton serveur"
+          ],
+          "answer": 0,
+          "explanation": "C'est tout l'intérêt de l'**hébergé** (SaaS) : tu paies un abonnement et tu te concentres sur ta boutique, pas sur les serveurs."
+        },
+        {
+          "id": "m04-l01-e07",
+          "type": "calc",
+          "context": "Imagine un abonnement de boutique à **39 €/mois** et deux applications à **10 €/mois** chacune.",
+          "prompt": "Combien coûtent ces outils sur 12 mois ?",
+          "answer": 708,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "(39 + 10 + 10) × 12 = 59 × 12 = **708 €**. Les petites applis s'additionnent vite : pense toujours en coût annuel."
+        },
+        {
+          "id": "m04-l01-e08",
+          "type": "mcq",
+          "prompt": "Quel est le principal inconvénient de vendre uniquement sur une marketplace ?",
+          "choices": [
+            "Il n'y a jamais de trafic",
+            "C'est interdit pour les débutants",
+            "C'est toujours plus cher à créer qu'un site",
+            "Tu dépends de leurs règles et le client reste le leur"
+          ],
+          "answer": 3,
+          "explanation": "Sur une marketplace, tu profites de son trafic, mais elle fixe les règles, les commissions, et garde la relation client. Un changement de règle peut tout bouleverser."
+        },
+        {
+          "id": "m04-l01-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes pour choisir ta plateforme.",
+          "items": [
+            "Lister tes besoins : nombre de produits, budget, compétences",
+            "Présélectionner 2 ou 3 plateformes",
+            "Tester leurs essais gratuits",
+            "Comparer les coûts réels sur 12 mois",
+            "Choisir et lancer"
+          ],
+          "explanation": "On part de **ses besoins**, pas de la mode. Puis on teste en vrai et on compare les coûts annuels avant de s'engager."
+        }
+      ]
+    },
+    {
+      "id": "m04-l02",
+      "title": "Les outils de design",
+      "summary": "Canva, Figma, CapCut : de beaux visuels et vidéos sans être graphiste.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un outil, une spécialité",
+          "body": "- **Canva** : visuels réseaux sociaux, logos simples, bannières, à partir de modèles.\n- **Figma** : maquettes de site et d'appli, plus précis, plus « pro ».\n- **CapCut** : montage de vidéos courtes (TikTok, Reels), sous-titres, effets.\n\nTous ont une version gratuite pour démarrer."
+        },
+        {
+          "type": "example",
+          "title": "La semaine d'Inès",
+          "body": "Inès vend des tote bags brodés. Lundi, elle fait 5 visuels Instagram sur **Canva**. Mercredi, elle dessine sa future page produit sur **Figma**. Vendredi, elle monte une vidéo de 20 secondes sur **CapCut** pour TikTok. Coût : 0 €."
+        },
+        {
+          "type": "warning",
+          "body": "Une musique tendance ou une image trouvée sur Google n'est pas forcément utilisable **pour vendre**. Vérifie la licence : usage commercial autorisé ou pas ?"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque besoin à l'outil le plus adapté.",
+          "pairs": [
+            [
+              "Un carrousel Instagram à partir d'un modèle",
+              "Canva"
+            ],
+            [
+              "La maquette d'une page produit",
+              "Figma"
+            ],
+            [
+              "Une vidéo TikTok avec sous-titres",
+              "CapCut"
+            ]
+          ],
+          "explanation": "Canva pour les visuels rapides, Figma pour les maquettes d'interface, CapCut pour la vidéo courte."
+        },
+        {
+          "id": "m04-l02-e02",
+          "type": "mcq",
+          "prompt": "Pourquoi Canva est-il si populaire chez les débutants ?",
+          "choices": [
+            "Il crée automatiquement ta boutique",
+            "Il propose des milliers de modèles prêts à personnaliser",
+            "Il remplace un logiciel de comptabilité",
+            "Il garantit que tes visuels vont vendre"
+          ],
+          "answer": 1,
+          "explanation": "Les **modèles** évitent la page blanche : tu changes les couleurs, le texte, la photo, et c'est prêt. Aucun outil ne garantit des ventes, par contre."
+        },
+        {
+          "id": "m04-l02-e03",
+          "type": "true_false",
+          "statement": "Si une musique est tendance sur TikTok, tu peux forcément l'utiliser dans ta publicité.",
+          "answer": false,
+          "explanation": "Une musique disponible pour un post perso n'est pas forcément autorisée pour un **usage commercial** ou une pub. Privilégie les bibliothèques libres de droits pour les marques."
+        },
+        {
+          "id": "m04-l02-e04",
+          "type": "scenario",
+          "context": "Tom veut montrer à un développeur freelance à quoi doit ressembler sa future page d'accueil, au pixel près, avec les boutons et les menus.",
+          "prompt": "Quel outil est le plus adapté ?",
+          "choices": [
+            "CapCut, pour en faire une vidéo",
+            "Un tableur Google Sheets",
+            "Figma, pour faire une maquette d'interface",
+            "Un post Instagram"
+          ],
+          "answer": 2,
+          "explanation": "**Figma** sert précisément à dessiner des interfaces (sites, applis) qu'on partage ensuite avec un développeur."
+        },
+        {
+          "id": "m04-l02-e05",
+          "type": "calc",
+          "context": "Le format vertical pour TikTok et Reels est en **9:16**. Ta vidéo fait **1080 pixels** de large.",
+          "prompt": "Quelle doit être sa hauteur en pixels ?",
+          "answer": 1920,
+          "tolerance": 0,
+          "unit": "px",
+          "explanation": "Hauteur = 1080 × 16 ÷ 9 = **1920 px**. Le classique 1080 × 1920 remplit tout l'écran d'un téléphone."
+        },
+        {
+          "id": "m04-l02-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'une vidéo produit.",
+          "items": [
+            "Filmer plusieurs plans courts du produit",
+            "Importer les rushs dans CapCut",
+            "Couper, ajouter texte et sous-titres",
+            "Exporter en format vertical",
+            "Publier et regarder les statistiques"
+          ],
+          "explanation": "Tourner, monter, exporter, publier, puis **analyser** : c'est en regardant les stats que tu améliores la vidéo suivante."
+        },
+        {
+          "id": "m04-l02-e07",
+          "type": "fill_blank",
+          "prompt": "Pour une boutique, mieux vaut garder les mêmes couleurs et polices partout : c'est ta ___ visuelle.",
+          "choices": [
+            "identité",
+            "licence",
+            "résolution",
+            "connexion"
+          ],
+          "answer": 0,
+          "explanation": "Une **identité visuelle** cohérente rend ta marque reconnaissable. Beaucoup d'outils permettent d'enregistrer ses couleurs et polices pour les réutiliser."
+        },
+        {
+          "id": "m04-l02-e08",
+          "type": "calc",
+          "context": "Option A : payer un graphiste **300 €** une fois pour tes visuels de lancement. Option B : un outil de design payant à **12 €/mois** que tu fais toi-même.",
+          "prompt": "Au bout de combien de mois l'option B coûte-t-elle autant que A ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "mois",
+          "explanation": "300 ÷ 12 = **25 mois**. Mais attention, l'option B te coûte aussi du **temps**. Le bon choix dépend de ton budget et de tes compétences."
+        },
+        {
+          "id": "m04-l02-e09",
+          "type": "scenario",
+          "context": "Sarah a trouvé sur Google une super photo de plage pour la bannière de sa boutique de maillots. Elle ne sait pas d'où elle vient.",
+          "prompt": "Que devrait-elle faire ?",
+          "choices": [
+            "L'utiliser, puisqu'elle est sur Google",
+            "L'utiliser en ajoutant juste un filtre",
+            "Utiliser une image libre de droits ou ses propres photos",
+            "L'utiliser et retirer la photo si quelqu'un se plaint"
+          ],
+          "answer": 2,
+          "explanation": "Une image trouvée sur Google appartient à quelqu'un. Un filtre ne change rien. Les banques d'images libres, les visuels intégrés aux outils ou tes propres photos sont la voie sûre."
+        }
+      ]
+    },
+    {
+      "id": "m04-l03",
+      "title": "Les outils d'analyse",
+      "summary": "Google Analytics et pixels pub : savoir ce qui se passe sur ta boutique.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Mesurer, c'est voir clair",
+          "body": "**Google Analytics** te dit combien de visiteurs arrivent, d'où ils viennent (Google, Instagram, email…) et ce qu'ils font.\n\nUn **pixel publicitaire** (Meta, TikTok, Pinterest…) est un petit code sur ton site. Il dit à la plateforme pub qui a vu, ajouté au panier ou acheté, pour mesurer et optimiser tes campagnes."
+        },
+        {
+          "type": "example",
+          "title": "Les chiffres de Mila",
+          "body": "Ce mois-ci, la boutique de bijoux de Mila a eu **2 000 visiteurs** et **40 commandes**. Taux de conversion : 40 ÷ 2 000 = **2 %**. Analytics lui montre que les visiteurs venant de Pinterest achètent deux fois plus que ceux d'Instagram. Elle sait où mettre son énergie."
+        },
+        {
+          "type": "warning",
+          "body": "En Europe, la plupart des outils de suivi demandent le **consentement** du visiteur (bannière cookies). Les règles évoluent : vérifie ce qui s'applique à ton site."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l03-e01",
+          "type": "mcq",
+          "prompt": "À quoi sert principalement un pixel publicitaire ?",
+          "choices": [
+            "À accélérer le chargement de ton site",
+            "À protéger ta boutique contre le piratage",
+            "À mesurer les actions des visiteurs venant de tes pubs",
+            "À créer automatiquement des visuels"
+          ],
+          "answer": 2,
+          "explanation": "Le pixel transmet à la plateforme pub les actions (vue, panier, achat). Elle peut ainsi mesurer tes résultats et mieux cibler."
+        },
+        {
+          "id": "m04-l03-e02",
+          "type": "calc",
+          "context": "Ta boutique a reçu **2 500 visiteurs** ce mois-ci et enregistré **50 commandes**.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "Taux de conversion = commandes ÷ visiteurs × 100 = 50 ÷ 2 500 × 100 = **2 %**."
+        },
+        {
+          "id": "m04-l03-e03",
+          "type": "calc",
+          "context": "Ta boutique a fait **1 800 €** de chiffre d'affaires avec **40 commandes**.",
+          "prompt": "Quel est ton panier moyen ?",
+          "answer": 45,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Panier moyen = chiffre d'affaires ÷ nombre de commandes = 1 800 ÷ 40 = **45 €**."
+        },
+        {
+          "id": "m04-l03-e04",
+          "type": "match",
+          "prompt": "Associe chaque question à l'endroit où trouver la réponse.",
+          "pairs": [
+            [
+              "D'où viennent mes visiteurs ?",
+              "Google Analytics"
+            ],
+            [
+              "Ma pub Instagram génère-t-elle des achats ?",
+              "Le pixel Meta"
+            ],
+            [
+              "Combien de commandes hier ?",
+              "Le tableau de bord de ta boutique"
+            ]
+          ],
+          "explanation": "Chaque outil répond à sa question : trafic global (Analytics), performance pub (pixel), ventes (ta plateforme)."
+        },
+        {
+          "id": "m04-l03-e05",
+          "type": "true_false",
+          "statement": "Si tu fais de la pub sur TikTok, c'est le pixel TikTok qu'il faut installer, pas seulement celui de Meta.",
+          "answer": true,
+          "explanation": "Chaque plateforme pub a son propre pixel (ou outil équivalent). Le pixel Meta ne renseigne pas TikTok sur tes ventes."
+        },
+        {
+          "id": "m04-l03-e06",
+          "type": "scenario",
+          "context": "Hugo a lancé sa boutique et des pubs Meta il y a 2 semaines. Il a installé le pixel, mais Meta n'affiche aucun achat alors qu'il a eu 8 commandes.",
+          "prompt": "Quelle est la piste la plus probable ?",
+          "choices": [
+            "Les pubs Meta ne fonctionnent pas en France",
+            "Le pixel est mal installé ou l'événement « achat » ne remonte pas",
+            "Les 8 commandes sont forcément des fraudes",
+            "Il faut attendre 6 mois pour voir des achats"
+          ],
+          "answer": 1,
+          "explanation": "Le cas classique : pixel installé mais événement d'achat non configuré ou mal relié. Les outils de test de la plateforme permettent de le vérifier."
+        },
+        {
+          "id": "m04-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Le ___ de conversion, c'est la part des visiteurs qui passent commande.",
+          "choices": [
+            "taux",
+            "pixel",
+            "panier",
+            "coût"
+          ],
+          "answer": 0,
+          "explanation": "Le **taux de conversion** se calcule en divisant les commandes par les visiteurs. C'est l'un des chiffres les plus suivis en e-commerce."
+        },
+        {
+          "id": "m04-l03-e08",
+          "type": "scenario",
+          "context": "Mila voit dans Analytics : Pinterest = 400 visiteurs et 16 commandes ; Instagram = 1 000 visiteurs et 20 commandes.",
+          "prompt": "Quelle source convertit le mieux ?",
+          "choices": [
+            "Instagram, car il apporte plus de commandes",
+            "Les deux se valent",
+            "On ne peut pas comparer",
+            "Pinterest, avec 4 % contre 2 %"
+          ],
+          "answer": 3,
+          "explanation": "Pinterest : 16 ÷ 400 = **4 %**. Instagram : 20 ÷ 1 000 = **2 %**. Instagram apporte plus de volume, mais Pinterest convertit deux fois mieux."
+        },
+        {
+          "id": "m04-l03-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le parcours d'un client venu d'une pub.",
+          "items": [
+            "Il voit ta pub",
+            "Il clique et arrive sur ta page produit",
+            "Il ajoute le produit au panier",
+            "Il passe commande"
+          ],
+          "explanation": "La plateforme voit la pub et le clic ; le pixel remonte la visite, l'ajout au panier et l'achat. Tu vois ainsi à quelle étape les gens décrochent."
+        }
+      ]
+    },
+    {
+      "id": "m04-l04",
+      "title": "Emailing et SMS",
+      "summary": "Klaviyo, Brevo & co : parler à tes clients sans dépendre des algorithmes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ta liste t'appartient",
+          "body": "Sur les réseaux, l'algorithme décide qui voit tes posts. Ta **liste email** (et SMS), elle, est à toi.\n\nDeux usages :\n- **Campagnes** : un envoi ponctuel (soldes, nouveauté).\n- **Automatisations** : des messages qui partent tout seuls (bienvenue, panier abandonné, remerciement)."
+        },
+        {
+          "type": "example",
+          "title": "Quelques outils connus",
+          "body": "- **Klaviyo** : très utilisé en e-commerce, segmentation poussée.\n- **Brevo** (ex-Sendinblue) : français, email + SMS, apprécié des petits budgets.\n- **Mailchimp**, **Omnisend** : d'autres classiques.\n\nLa plupart ont une offre gratuite limitée en contacts ou en envois."
+        },
+        {
+          "type": "warning",
+          "body": "Pas de consentement, pas d'envoi marketing ! En Europe, la personne doit en général avoir accepté de recevoir tes messages, et pouvoir se désinscrire facilement. Acheter une liste d'emails est une très mauvaise idée."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l04-e01",
+          "type": "mcq",
+          "prompt": "Quelle est la différence entre une campagne et une automatisation ?",
+          "choices": [
+            "La campagne est ponctuelle, l'automatisation part seule selon une action",
+            "La campagne est gratuite, l'automatisation est payante",
+            "La campagne est par SMS, l'automatisation par email",
+            "Il n'y a aucune différence"
+          ],
+          "answer": 0,
+          "explanation": "Une **campagne** = un envoi que tu programmes (ex. Black Friday). Une **automatisation** se déclenche toute seule (ex. inscription, panier abandonné)."
+        },
+        {
+          "id": "m04-l04-e02",
+          "type": "true_false",
+          "statement": "Acheter une liste de 10 000 emails est un bon moyen de démarrer vite.",
+          "answer": false,
+          "explanation": "Ces personnes n'ont rien demandé : c'est en général illégal en Europe, ça finit en spam, et ça abîme la réputation de ton domaine d'envoi."
+        },
+        {
+          "id": "m04-l04-e03",
+          "type": "calc",
+          "context": "Tu envoies une newsletter à **1 200 abonnés**. **35 %** l'ouvrent.",
+          "prompt": "Combien de personnes l'ont ouverte ?",
+          "answer": 420,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "1 200 × 0,35 = **420** ouvertures. Les taux d'ouverture sont des indicateurs approximatifs : certaines messageries les faussent."
+        },
+        {
+          "id": "m04-l04-e04",
+          "type": "calc",
+          "context": "Ce mois-ci, **200 paniers** ont été abandonnés. Ton email de relance en récupère **5 %**. Panier moyen : **50 €**.",
+          "prompt": "Combien de chiffre d'affaires cette automatisation a-t-elle récupéré ?",
+          "answer": 500,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "200 × 5 % = 10 commandes. 10 × 50 € = **500 €**, pour un email écrit une seule fois. C'est pour ça qu'on l'appelle souvent l'automatisation n°1."
+        },
+        {
+          "id": "m04-l04-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une séquence de bienvenue classique.",
+          "items": [
+            "Le visiteur s'inscrit via un formulaire",
+            "Email 1 : merci + ton code de bienvenue",
+            "Email 2 : l'histoire de la marque",
+            "Email 3 : tes produits best-sellers"
+          ],
+          "explanation": "D'abord la promesse tenue (le code), puis on crée du lien (l'histoire), puis on présente les produits. Doux mais efficace."
+        },
+        {
+          "id": "m04-l04-e06",
+          "type": "scenario",
+          "context": "Nadia lance sa boutique de thés. Elle a 80 abonnés et presque pas de budget. Elle hésite entre plusieurs outils d'emailing.",
+          "prompt": "Quel est le choix le plus raisonnable ?",
+          "choices": [
+            "Prendre l'offre la plus chère pour être sûre d'avoir tout",
+            "Commencer avec l'offre gratuite d'un outil adapté à l'e-commerce",
+            "Envoyer ses emails un par un depuis sa boîte perso",
+            "Attendre d'avoir 10 000 abonnés pour commencer"
+          ],
+          "answer": 1,
+          "explanation": "Avec 80 contacts, une offre **gratuite** suffit largement. Elle passera à une offre payante quand sa liste et ses besoins grandiront."
+        },
+        {
+          "id": "m04-l04-e07",
+          "type": "fill_blank",
+          "prompt": "Le SMS est très lu, mais plus ___ que l'email : à réserver aux messages importants.",
+          "choices": [
+            "lent et invisible",
+            "intrusif et coûteux",
+            "gratuit et illimité"
+          ],
+          "answer": 1,
+          "explanation": "Un SMS arrive directement dans la poche de ton client, et chaque envoi est en général facturé. Trop de SMS = désinscriptions."
+        },
+        {
+          "id": "m04-l04-e08",
+          "type": "match",
+          "prompt": "Associe chaque déclencheur à l'automatisation correspondante.",
+          "pairs": [
+            [
+              "Inscription à la newsletter",
+              "Séquence de bienvenue"
+            ],
+            [
+              "Panier rempli mais pas payé",
+              "Relance de panier abandonné"
+            ],
+            [
+              "Commande livrée",
+              "Demande d'avis client"
+            ],
+            [
+              "Aucun achat depuis 6 mois",
+              "Email de reconquête"
+            ]
+          ],
+          "explanation": "Chaque moment du parcours client a son automatisation. On les met en place une fois, elles travaillent ensuite pour toi."
+        },
+        {
+          "id": "m04-l04-e09",
+          "type": "true_false",
+          "statement": "Chaque email marketing doit permettre de se désinscrire facilement.",
+          "answer": true,
+          "explanation": "Un lien de désinscription clair est une obligation légale courante et une marque de respect. La plupart des outils l'ajoutent automatiquement."
+        }
+      ]
+    },
+    {
+      "id": "m04-l05",
+      "title": "Les outils de productivité",
+      "summary": "Notion, Google Workspace, Trello : un business bien rangé.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ton bureau virtuel",
+          "body": "- **Google Workspace** : email pro, Drive, Docs, Sheets. Le socle administratif.\n- **Notion** : un carnet géant pour tes notes, process, idées produits, bases de données.\n- **Trello** : des tableaux en colonnes (méthode **Kanban**) pour suivre tes tâches."
+        },
+        {
+          "type": "example",
+          "title": "Le tableau de Yanis",
+          "body": "Yanis lance sa boutique de matériel de pêche. Sur Trello, 3 colonnes : **À faire**, **En cours**, **Fait**. Chaque tâche est une carte : « Photos produits », « Écrire FAQ », « Configurer livraison ». Il déplace les cartes au fil de la semaine. Fini le chaos dans sa tête."
+        },
+        {
+          "type": "tip",
+          "body": "Un seul outil bien utilisé vaut mieux que cinq abandonnés. Commence par le plus simple, et ajoute quand tu ressens un vrai manque."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque outil à son usage principal.",
+          "pairs": [
+            [
+              "Trello",
+              "Suivre ses tâches en colonnes"
+            ],
+            [
+              "Notion",
+              "Centraliser notes, process et bases d'idées"
+            ],
+            [
+              "Google Sheets",
+              "Faire des tableaux de calcul"
+            ],
+            [
+              "Gmail pro",
+              "Envoyer des emails avec ton nom de domaine"
+            ]
+          ],
+          "explanation": "Chaque outil a son terrain de jeu. Ensemble, ils forment ton bureau virtuel."
+        },
+        {
+          "id": "m04-l05-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les colonnes d'un tableau Kanban classique.",
+          "items": [
+            "À faire",
+            "En cours",
+            "Fait"
+          ],
+          "explanation": "Une tâche avance de gauche à droite. Simple, visuel, et très satisfaisant quand la colonne « Fait » se remplit."
+        },
+        {
+          "id": "m04-l05-e03",
+          "type": "mcq",
+          "prompt": "Pourquoi utiliser une adresse email à ton nom de domaine (contact@tamarque.fr) ?",
+          "choices": [
+            "C'est obligatoire pour ouvrir une boutique",
+            "Les emails arrivent deux fois plus vite",
+            "C'est gratuit partout",
+            "Ça inspire plus confiance aux clients et partenaires"
+          ],
+          "answer": 3,
+          "explanation": "Une adresse pro fait plus sérieux qu'un pseudo sur une messagerie gratuite. Ce n'est pas obligatoire, mais ça rassure."
+        },
+        {
+          "id": "m04-l05-e04",
+          "type": "scenario",
+          "context": "Clara répond chaque jour aux mêmes questions clients : délais, retours, tailles. Elle réécrit tout à la main à chaque fois.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Arrêter de répondre aux clients",
+            "Créer une page Notion ou un doc avec ses réponses types à copier-coller",
+            "Acheter un nouvel ordinateur plus rapide",
+            "Répondre seulement une fois par mois"
+          ],
+          "answer": 1,
+          "explanation": "Des **réponses types** documentées font gagner un temps fou, et ça servira aussi le jour où elle délèguera le service client."
+        },
+        {
+          "id": "m04-l05-e05",
+          "type": "calc",
+          "context": "Grâce à ses réponses types, Clara gagne **15 minutes par jour**.",
+          "prompt": "Combien d'heures gagne-t-elle sur 30 jours ?",
+          "answer": 7.5,
+          "tolerance": 0.01,
+          "unit": "h",
+          "explanation": "15 × 30 = 450 minutes, soit 450 ÷ 60 = **7,5 heures**. Presque une journée de travail récupérée chaque mois !"
+        },
+        {
+          "id": "m04-l05-e06",
+          "type": "true_false",
+          "statement": "Pour être productif, il faut installer le plus d'outils possible dès le départ.",
+          "answer": false,
+          "explanation": "Trop d'outils = trop d'endroits où chercher l'info. Commence léger et ajoute un outil uniquement pour résoudre un vrai problème."
+        },
+        {
+          "id": "m04-l05-e07",
+          "type": "fill_blank",
+          "prompt": "Écrire noir sur blanc comment tu fais une tâche répétitive, c'est créer un ___.",
+          "choices": [
+            "pixel",
+            "prototype",
+            "process",
+            "panier"
+          ],
+          "answer": 2,
+          "explanation": "Un **process** documenté évite d'oublier des étapes et te permettra un jour de déléguer sans tout réexpliquer."
+        },
+        {
+          "id": "m04-l05-e08",
+          "type": "scenario",
+          "context": "Yanis a ses factures dans ses emails, ses photos produits sur son téléphone et ses idées sur des post-it. Il perd un temps fou à chercher.",
+          "prompt": "Quel est le meilleur premier pas ?",
+          "choices": [
+            "Tout centraliser dans un espace partagé, type Drive, avec des dossiers clairs",
+            "Acheter plus de post-it de couleurs différentes",
+            "Tout garder dans sa tête",
+            "Supprimer les vieux fichiers sans regarder"
+          ],
+          "answer": 0,
+          "explanation": "Un espace central avec des dossiers bien nommés (Factures, Photos, Idées) règle la majorité du chaos. Simple et efficace."
+        }
+      ]
+    },
+    {
+      "id": "m04-l06",
+      "title": "Les IA généralistes",
+      "summary": "ChatGPT, Claude, Gemini : ton assistant, pas ton cerveau.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un assistant qui ne dort jamais",
+          "body": "Les IA conversationnelles comme **ChatGPT**, **Claude** ou **Gemini** t'aident à :\n- rédiger fiches produits, emails, posts\n- trouver des idées de noms ou d'angles\n- résumer des avis clients\n- reformuler, traduire, structurer\n\nElles vont vite. Mais c'est toi le pilote."
+        },
+        {
+          "type": "example",
+          "title": "Un bon prompt",
+          "body": "❌ « Écris une description de produit. »\n✅ « Tu es rédacteur e-commerce. Écris une description de 80 mots pour une gourde isotherme 500 ml, cible : randonneurs. Ton chaleureux, 3 bénéfices en liste. »\n\n**Rôle, contexte, tâche, format** : le résultat n'a plus rien à voir."
+        },
+        {
+          "type": "warning",
+          "body": "Une IA peut **inventer** des chiffres, des sources ou des règles avec un aplomb total. Vérifie toute info factuelle. Et ne colle pas de données personnelles de clients dans un outil sans savoir ce qu'il en fait."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l06-e01",
+          "type": "true_false",
+          "statement": "Une IA peut affirmer une statistique fausse avec beaucoup d'assurance.",
+          "answer": true,
+          "explanation": "C'est ce qu'on appelle une **hallucination**. L'IA produit un texte plausible, pas forcément vrai. Vérifie les chiffres à la source."
+        },
+        {
+          "id": "m04-l06-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les éléments d'un prompt bien construit.",
+          "items": [
+            "Le rôle : « Tu es rédacteur e-commerce »",
+            "Le contexte : le produit et la cible",
+            "La tâche : ce que tu veux obtenir",
+            "Le format : longueur, ton, structure"
+          ],
+          "explanation": "Rôle, contexte, tâche, format : plus ton brief est précis, plus la réponse est utilisable du premier coup."
+        },
+        {
+          "id": "m04-l06-e03",
+          "type": "mcq",
+          "prompt": "Lequel de ces usages de l'IA est le plus pertinent pour un débutant ?",
+          "choices": [
+            "Lui demander quel produit va forcément cartonner",
+            "Lui confier les mots de passe de ta boutique",
+            "Lui faire rédiger un premier jet de fiche produit que tu retravailles",
+            "Publier ses textes sans les relire"
+          ],
+          "answer": 2,
+          "explanation": "L'IA excelle pour un **premier jet**. Toi, tu ajoutes ta connaissance du produit, tu vérifies et tu personnalises. Personne ne peut prédire un succès à coup sûr."
+        },
+        {
+          "id": "m04-l06-e04",
+          "type": "scenario",
+          "context": "Lucas demande à une IA les règles de retour légales pour la vente en ligne en France. Elle lui donne une réponse précise, avec un numéro d'article de loi.",
+          "prompt": "Que doit-il faire ?",
+          "choices": [
+            "Copier la réponse telle quelle dans ses CGV",
+            "Vérifier sur une source officielle avant de l'utiliser",
+            "Demander la même chose à une autre IA et prendre la majorité",
+            "Ignorer complètement le sujet"
+          ],
+          "answer": 1,
+          "explanation": "Pour tout ce qui est **légal**, vérifie sur un site officiel ou auprès d'un pro. Deux IA d'accord peuvent avoir tort ensemble."
+        },
+        {
+          "id": "m04-l06-e05",
+          "type": "fill_blank",
+          "prompt": "Quand une IA invente une info qui a l'air vraie, on parle d'___.",
+          "choices": [
+            "optimisation",
+            "hallucination",
+            "conversion",
+            "indexation"
+          ],
+          "answer": 1,
+          "explanation": "Une **hallucination**, c'est une réponse inventée mais convaincante. D'où la règle d'or : vérifier les faits."
+        },
+        {
+          "id": "m04-l06-e06",
+          "type": "scenario",
+          "context": "Emma a 150 avis clients sur ses tapis de yoga. Elle n'a pas le temps de tout lire et veut savoir ce que les clients aiment et détestent.",
+          "prompt": "Comment l'IA peut-elle l'aider au mieux ?",
+          "choices": [
+            "En inventant de nouveaux avis positifs",
+            "En supprimant les avis négatifs",
+            "En lui donnant directement le prix idéal",
+            "En résumant les points positifs et négatifs les plus fréquents"
+          ],
+          "answer": 3,
+          "explanation": "Résumer et regrouper des textes, c'est un point fort des IA. Emma relit ensuite quelques avis pour vérifier que le résumé est fidèle. Inventer des avis, en revanche, c'est trompeur et risqué."
+        },
+        {
+          "id": "m04-l06-e07",
+          "type": "calc",
+          "context": "Écrire une fiche produit à la main prend **30 minutes** à Emma. Avec un premier jet IA qu'elle relit et retouche, il lui faut **10 minutes**.",
+          "prompt": "Combien de minutes gagne-t-elle sur 24 fiches ?",
+          "answer": 480,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "Gain par fiche : 30 − 10 = 20 min. Sur 24 fiches : 20 × 24 = **480 minutes**, soit 8 heures."
+        },
+        {
+          "id": "m04-l06-e08",
+          "type": "true_false",
+          "statement": "Coller la liste complète de tes clients (noms, adresses, emails) dans une IA gratuite est sans risque.",
+          "answer": false,
+          "explanation": "Ce sont des **données personnelles**. Selon l'outil et ses réglages, elles peuvent être conservées. Anonymise ou évite. La protection des données clients est ta responsabilité."
+        },
+        {
+          "id": "m04-l06-e09",
+          "type": "match",
+          "prompt": "Associe chaque tâche à l'aide que l'IA peut apporter.",
+          "pairs": [
+            [
+              "Trouver un nom de marque",
+              "Proposer une liste d'idées à trier"
+            ],
+            [
+              "Répondre à un client mécontent",
+              "Suggérer une réponse polie à adapter"
+            ],
+            [
+              "Vendre à l'étranger",
+              "Traduire une fiche produit à faire relire"
+            ]
+          ],
+          "explanation": "Dans chaque cas, l'IA propose et toi tu décides, tu adaptes ou tu fais vérifier."
+        }
+      ]
+    },
+    {
+      "id": "m04-l07",
+      "title": "Recherche produit et veille",
+      "summary": "Les outils pour repérer les tendances et surveiller la concurrence.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Observer avant d'agir",
+          "body": "Quelques outils gratuits ou presque :\n- **Google Trends** : l'intérêt pour un mot-clé dans le temps.\n- **Bibliothèques publicitaires** (Meta, TikTok…) : les pubs actives des marques.\n- **Classements best-sellers** des marketplaces (Amazon, Etsy…).\n- **Alertes Google** et newsletters concurrentes pour suivre ton marché."
+        },
+        {
+          "type": "example",
+          "title": "Le détective Malik",
+          "body": "Malik s'intéresse aux accessoires pour chats. Il voit sur Google Trends que « fontaine à eau chat » monte depuis 3 ans. Dans une bibliothèque pub, il repère 5 marques qui diffusent la même pub depuis des mois. Signe que ça vend. Il s'abonne à leurs newsletters pour suivre leurs promos."
+        },
+        {
+          "type": "tip",
+          "body": "Une pub qui tourne **depuis longtemps** est souvent une pub rentable : une marque ne paie pas indéfiniment pour une pub qui perd de l'argent."
+        },
+        {
+          "type": "warning",
+          "body": "Il existe aussi des outils payants d'espionnage publicitaire. Leurs fonctions et prix changent vite : teste les versions gratuites avant de t'abonner."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l07-e01",
+          "type": "match",
+          "prompt": "Associe chaque outil à ce qu'il t'apprend.",
+          "pairs": [
+            [
+              "Google Trends",
+              "L'évolution de l'intérêt pour un mot-clé"
+            ],
+            [
+              "Bibliothèque publicitaire Meta",
+              "Les pubs actives d'une marque"
+            ],
+            [
+              "Classement best-sellers d'une marketplace",
+              "Les produits qui se vendent le plus en ce moment"
+            ],
+            [
+              "Alerte Google",
+              "Les nouvelles mentions d'un sujet sur le web"
+            ]
+          ],
+          "explanation": "Chaque outil donne une pièce du puzzle : intérêt, publicité, ventes, actualité."
+        },
+        {
+          "id": "m04-l07-e02",
+          "type": "true_false",
+          "statement": "Une pub qui tourne depuis plusieurs mois est souvent un signe qu'elle est rentable.",
+          "answer": true,
+          "explanation": "Les marques coupent vite les pubs qui ne rapportent pas. Une pub qui dure est un bon indice, pas une preuve absolue."
+        },
+        {
+          "id": "m04-l07-e03",
+          "type": "scenario",
+          "context": "Sur Google Trends, Jade compare « gourde isotherme » et « spinner ». La gourde est stable depuis 5 ans. Le spinner a fait un pic énorme puis s'est effondré.",
+          "prompt": "Que peut-elle en conclure ?",
+          "choices": [
+            "Le spinner est un meilleur produit car son pic était plus haut",
+            "Les deux produits sont identiques en potentiel",
+            "La gourde a une demande durable, le spinner était une mode passagère",
+            "Google Trends ne sert à rien"
+          ],
+          "answer": 2,
+          "explanation": "Une courbe **stable** = demande durable. Un **pic puis chute** = effet de mode. Pour un débutant, la stabilité est souvent plus sûre."
+        },
+        {
+          "id": "m04-l07-e04",
+          "type": "mcq",
+          "prompt": "Pourquoi s'abonner à la newsletter de ses concurrents ?",
+          "choices": [
+            "Pour copier leurs textes mot pour mot",
+            "Pour observer leurs promos, lancements et façon de communiquer",
+            "Pour leur envoyer des messages",
+            "Pour faire baisser leurs statistiques"
+          ],
+          "answer": 1,
+          "explanation": "C'est de la **veille** : tu vois leur rythme d'envoi, leurs offres, leur ton. Tu t'inspires, sans copier."
+        },
+        {
+          "id": "m04-l07-e05",
+          "type": "fill_blank",
+          "prompt": "Surveiller régulièrement son marché et ses concurrents, c'est faire de la ___.",
+          "choices": [
+            "comptabilité",
+            "logistique",
+            "veille",
+            "prospection"
+          ],
+          "answer": 2,
+          "explanation": "La **veille** te permet de repérer tendances, nouveaux concurrents et changements avant qu'ils te surprennent."
+        },
+        {
+          "id": "m04-l07-e06",
+          "type": "scenario",
+          "context": "Thomas hésite à payer un outil d'espionnage publicitaire. Il n'a encore jamais utilisé les bibliothèques publicitaires gratuites.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Payer l'abonnement annuel tout de suite pour avoir une réduction",
+            "Ne faire aucune recherche et se fier à son instinct",
+            "Acheter trois outils pour comparer",
+            "Commencer par les outils gratuits, puis payer seulement s'il bloque"
+          ],
+          "answer": 3,
+          "explanation": "Les outils gratuits couvrent déjà beaucoup de besoins. Un outil payant se justifie quand tu sais exactement ce qui te manque."
+        },
+        {
+          "id": "m04-l07-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une petite routine de veille hebdomadaire.",
+          "items": [
+            "Regarder l'évolution de tes mots-clés sur Google Trends",
+            "Parcourir les nouvelles pubs de tes concurrents",
+            "Lire leurs dernières newsletters",
+            "Noter les idées dans ton carnet de veille"
+          ],
+          "explanation": "Observer, puis **noter**. Sans trace écrite, la veille s'oublie en deux jours."
+        },
+        {
+          "id": "m04-l07-e08",
+          "type": "calc",
+          "context": "Malik consacre **20 minutes** à sa routine de veille chaque semaine.",
+          "prompt": "Combien d'heures y passe-t-il sur 52 semaines (arrondi au dixième) ?",
+          "answer": 17.3,
+          "tolerance": 0.1,
+          "unit": "h",
+          "explanation": "20 × 52 = 1 040 minutes, soit 1 040 ÷ 60 ≈ **17,3 heures** par an. Peu de temps pour rester à jour sur tout ton marché."
+        },
+        {
+          "id": "m04-l07-e09",
+          "type": "true_false",
+          "statement": "Si un produit est numéro 1 des ventes sur une marketplace, il se vendra forcément aussi bien sur ta boutique.",
+          "answer": false,
+          "explanation": "Sur ta boutique, tu n'as ni le trafic, ni les avis, ni la confiance de la marketplace. Un best-seller est un indice de demande, pas une garantie."
+        }
+      ]
+    },
+    {
+      "id": "m04-l08",
+      "title": "Construire sa stack selon son budget",
+      "summary": "Assembler ses outils sans se ruiner en abonnements.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "C'est quoi une stack ?",
+          "body": "Ta **stack**, c'est l'ensemble de tes outils : boutique, design, emailing, analyse, organisation.\n\nLa règle d'or : **le minimum qui fonctionne**. Un outil s'ajoute quand il résout un problème concret ou fait gagner plus qu'il ne coûte."
+        },
+        {
+          "type": "example",
+          "title": "Deux stacks de départ",
+          "body": "**Stack « 0 € »** : versions gratuites de Canva, CapCut, Google Analytics, Trello, un outil d'emailing gratuit, une IA gratuite. Seul vrai coût : la boutique.\n\n**Stack « on accélère »** : boutique + quelques applis, emailing payant quand la liste grossit, outil de design payant. Les montants varient selon les offres du moment."
+        },
+        {
+          "type": "warning",
+          "body": "Les petits abonnements s'empilent sans bruit. Fais l'inventaire de tes outils **chaque trimestre** et résilie ceux que tu n'utilises plus."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m04-l08-e01",
+          "type": "calc",
+          "context": "Ta stack mensuelle : boutique **39 €**, emailing **20 €**, design **12 €**, IA **0 €**, analyse **0 €**.",
+          "prompt": "Combien coûte ta stack par mois ?",
+          "answer": 71,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "39 + 20 + 12 + 0 + 0 = **71 €** par mois, soit 852 € par an. Les outils gratuits allègent bien la facture."
+        },
+        {
+          "id": "m04-l08-e02",
+          "type": "calc",
+          "context": "Ta stack coûte **71 €/mois**. Ce mois-ci, ta boutique a fait **1 000 €** de chiffre d'affaires.",
+          "prompt": "Quel pourcentage du chiffre d'affaires part dans tes outils ?",
+          "answer": 7.1,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "71 ÷ 1 000 × 100 = **7,1 %**. Exprimer ses coûts fixes en % du CA aide à voir s'ils sont raisonnables."
+        },
+        {
+          "id": "m04-l08-e03",
+          "type": "scenario",
+          "context": "Inès débute, elle n'a encore aucune vente. Un ami lui conseille de prendre tout de suite 8 applis payantes « pour faire pro ».",
+          "prompt": "Que devrait-elle faire ?",
+          "choices": [
+            "Tout installer, ça fera plus sérieux",
+            "Rester sur une stack minimale et ajouter selon ses vrais besoins",
+            "Ne rien installer du tout, même pas de boutique",
+            "Prendre seulement les applis les plus chères"
+          ],
+          "answer": 1,
+          "explanation": "Avant les premières ventes, chaque euro compte. Une stack **minimale** suffit pour lancer. Les applis viendront quand un problème réel apparaîtra."
+        },
+        {
+          "id": "m04-l08-e04",
+          "type": "true_false",
+          "statement": "Un outil payant se justifie s'il te rapporte ou te fait gagner plus qu'il ne coûte.",
+          "answer": true,
+          "explanation": "C'est le bon réflexe : un outil est un **investissement**. S'il te fait gagner 5 heures ou 100 € par mois pour 20 €, il vaut le coup."
+        },
+        {
+          "id": "m04-l08-e05",
+          "type": "calc",
+          "context": "Un outil d'emailing coûte **20 €/mois**. Ses automatisations te rapportent environ **240 €** de ventes par mois, avec **30 %** de marge.",
+          "prompt": "Quelle marge nette te reste-t-il après avoir payé l'outil ?",
+          "answer": 52,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Marge sur ventes : 240 × 0,30 = 72 €. Moins l'outil : 72 − 20 = **52 €**. On compare le coût à la **marge**, pas au chiffre d'affaires."
+        },
+        {
+          "id": "m04-l08-e06",
+          "type": "match",
+          "prompt": "Associe chaque besoin à une option gratuite pour démarrer.",
+          "pairs": [
+            [
+              "Visuels réseaux sociaux",
+              "Version gratuite de Canva"
+            ],
+            [
+              "Montage vidéo",
+              "Version gratuite de CapCut"
+            ],
+            [
+              "Suivi du trafic",
+              "Google Analytics"
+            ],
+            [
+              "Organisation des tâches",
+              "Trello en version gratuite"
+            ]
+          ],
+          "explanation": "Pour presque chaque besoin, il existe une option gratuite suffisante au début. Vérifie les limites de chaque offre gratuite."
+        },
+        {
+          "id": "m04-l08-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la bonne façon d'ajouter un outil à ta stack.",
+          "items": [
+            "Identifier un problème concret",
+            "Chercher si un outil déjà en place peut le régler",
+            "Tester une solution en version gratuite ou d'essai",
+            "Calculer si le gain dépasse le coût",
+            "Adopter l'outil ou le résilier"
+          ],
+          "explanation": "Le problème d'abord, l'outil ensuite. Et souvent, un outil que tu as déjà sait faire ce dont tu as besoin."
+        },
+        {
+          "id": "m04-l08-e08",
+          "type": "fill_blank",
+          "prompt": "Faire l'inventaire de ses abonnements chaque ___ évite de payer des outils oubliés.",
+          "choices": [
+            "décennie",
+            "heure",
+            "trimestre"
+          ],
+          "answer": 2,
+          "explanation": "Un point **trimestriel** est un bon rythme : assez fréquent pour couper les outils inutiles, pas trop pour ne pas y passer ta vie."
+        },
+        {
+          "id": "m04-l08-e09",
+          "type": "mcq",
+          "prompt": "Quel est le seul coût difficilement évitable pour une boutique en ligne indépendante ?",
+          "choices": [
+            "Un outil d'espionnage publicitaire",
+            "Un logiciel de montage professionnel",
+            "Un abonnement à trois IA différentes",
+            "La plateforme ou l'hébergement de la boutique"
+          ],
+          "answer": 3,
+          "explanation": "Que ce soit un abonnement hébergé ou un hébergement pour WooCommerce, ta boutique doit vivre quelque part. Le reste a souvent une alternative gratuite."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m04-g01",
+      "type": "spot_error",
+      "title": "L'email écrit trop vite",
+      "intro": "Hugo a demandé à une IA d'écrire son email de lancement et l'envoie dans 5 minutes. Repère les erreurs avant qu'il clique sur « Envoyer » !",
+      "afterLesson": 6,
+      "xp": 20,
+      "context": "Hugo lance **Gourdo**, une gourde isotherme pour randonneurs. Il a écrit cet email avec une IA et l'a programmé dans son outil d'emailing.",
+      "mock": "email",
+      "blocks": [
+        {
+          "id": "sender",
+          "role": "meta",
+          "text": "À : « 10 000 emails de randonneurs », fichier acheté 49 € sur un forum"
+        },
+        {
+          "id": "subject",
+          "role": "title",
+          "text": "Ta gourde reste fraîche toute la journée, même au sommet 🏔️"
+        },
+        {
+          "id": "image",
+          "role": "image",
+          "text": "Photo de la gourde Gourdo sur un sac de rando, prise au smartphone en lumière naturelle"
+        },
+        {
+          "id": "stat",
+          "role": "text",
+          "text": "Selon une étude scientifique, 87 % des randonneurs se déshydratent sans s'en rendre compte."
+        },
+        {
+          "id": "price",
+          "role": "price",
+          "text": "Prix de lancement : 29 € la première semaine (35 € ensuite)"
+        },
+        {
+          "id": "cta",
+          "role": "button",
+          "text": "Je prends ma gourde"
+        },
+        {
+          "id": "footer",
+          "role": "meta",
+          "text": "Gourdo · Lyon · Tu reçois cet email parce que… voilà. (aucun lien de désinscription)"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "sender",
+          "why": "Acheter une liste d'emails, c'est une très mauvaise idée : ces personnes n'ont **jamais consenti** à recevoir tes messages. Risque légal, spam, et zéro confiance."
+        },
+        {
+          "blockId": "stat",
+          "why": "Quelle étude ? L'IA peut **inventer** des chiffres avec un aplomb total. Sans source vérifiée, on supprime."
+        },
+        {
+          "blockId": "footer",
+          "why": "Un email marketing doit permettre de **se désinscrire facilement**. Pas de lien = message non conforme et clients agacés."
+        }
+      ]
+    },
+    {
+      "id": "m04-g02",
+      "type": "builder",
+      "title": "Ta stack à 0 €",
+      "intro": "Assemble une stack de départ qui fait le job sans vider ton compte. Un outil par besoin !",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Tu lances une boutique de bijoux avec un tout petit budget. Ton seul vrai coût : l'abonnement à ta plateforme de boutique. Pour le reste, choisis l'outil le plus adapté… et gratuit pour démarrer.",
+      "slots": [
+        {
+          "label": "Visuels Instagram",
+          "options": [
+            "Figma, pour dessiner chaque story au pixel près",
+            "Canva, à partir de modèles",
+            "Une agence de design au mois"
+          ],
+          "answer": 1,
+          "why": "**Canva** est fait pour les visuels réseaux sociaux à partir de modèles, avec une version gratuite. Figma est plutôt pour les maquettes de site et d'appli."
+        },
+        {
+          "label": "Vidéos TikTok et Reels",
+          "options": [
+            "CapCut",
+            "Google Trends",
+            "Notion"
+          ],
+          "answer": 0,
+          "why": "**CapCut** sert à monter des vidéos courtes : découpe, sous-titres, effets. Google Trends mesure l'intérêt pour un mot-clé, Notion range tes notes."
+        },
+        {
+          "label": "Savoir d'où viennent tes visiteurs",
+          "options": [
+            "Une bibliothèque publicitaire",
+            "Un outil d'emailing",
+            "Google Analytics"
+          ],
+          "answer": 2,
+          "why": "**Google Analytics** montre combien de visiteurs arrivent, d'où ils viennent et ce qu'ils font. La bibliothèque pub, elle, sert à espionner les pubs des autres."
+        },
+        {
+          "label": "Email de bienvenue automatique",
+          "options": [
+            "Un outil d'emailing en offre gratuite",
+            "Des emails envoyés un par un depuis ta boîte perso",
+            "Un fichier de 5 000 emails acheté en ligne"
+          ],
+          "answer": 0,
+          "why": "Les outils d'emailing (Brevo, Mailchimp…) ont souvent une offre gratuite limitée et gèrent les **automatisations**. Et une liste achetée, c'est non : pas de consentement."
+        },
+        {
+          "label": "Suivre tes tâches",
+          "options": [
+            "Cinq applis de productivité, pour être sûr·e",
+            "Un tableau Trello : À faire, En cours, Fait",
+            "Tout garder en tête"
+          ],
+          "answer": 1,
+          "why": "Un seul outil bien utilisé vaut mieux que cinq abandonnés. **Trello** et sa méthode Kanban suffisent largement pour démarrer."
+        }
+      ]
+    },
+    {
+      "id": "m04-g03",
+      "type": "speed_round",
+      "title": "Chrono : boîte à outils",
+      "intro": "Plateformes, design, analyse, emailing, IA… Vrai ou faux ? Le chrono tourne !",
+      "afterLesson": 8,
+      "xp": 20,
+      "durationSec": 75,
+      "statements": [
+        {
+          "text": "Shopify est une plateforme hébergée : sécurité et mises à jour sont gérées pour toi.",
+          "answer": true
+        },
+        {
+          "text": "Avec WooCommerce, tu n'as jamais à t'occuper de l'hébergement.",
+          "answer": false
+        },
+        {
+          "text": "Une marketplace t'apporte du trafic dès le premier jour.",
+          "answer": true
+        },
+        {
+          "text": "Sur une marketplace, les clients et les règles t'appartiennent.",
+          "answer": false
+        },
+        {
+          "text": "CapCut sert surtout à monter des vidéos courtes.",
+          "answer": true
+        },
+        {
+          "text": "Une image trouvée sur Google peut toujours servir à vendre.",
+          "answer": false
+        },
+        {
+          "text": "Un pixel publicitaire aide à mesurer les achats venus de tes pubs.",
+          "answer": true
+        },
+        {
+          "text": "2 000 visiteurs et 40 commandes, c'est 5 % de conversion.",
+          "answer": false
+        },
+        {
+          "text": "Un email de bienvenue qui part tout seul, c'est une automatisation.",
+          "answer": true
+        },
+        {
+          "text": "Acheter une liste d'emails, c'est un bon raccourci pour démarrer.",
+          "answer": false
+        },
+        {
+          "text": "Une IA peut inventer des chiffres avec beaucoup d'aplomb.",
+          "answer": true
+        },
+        {
+          "text": "Une pub qui tourne depuis des mois est souvent une pub rentable.",
+          "answer": true
+        },
+        {
+          "text": "Plus ta stack compte d'outils payants, plus tu vends.",
+          "answer": false
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m04-q01",
+        "type": "mcq",
+        "prompt": "Quelle solution te laisse gérer toi-même l'hébergement et la maintenance ?",
+        "choices": [
+          "Shopify",
+          "Wix",
+          "WooCommerce",
+          "Etsy"
+        ],
+        "answer": 2,
+        "explanation": "**WooCommerce** est auto-hébergé : liberté maximale, mais technique à ta charge. Shopify et Wix sont hébergés, Etsy est une marketplace."
+      },
+      {
+        "id": "m04-q02",
+        "type": "match",
+        "prompt": "Associe chaque outil à sa catégorie.",
+        "pairs": [
+          [
+            "CapCut",
+            "Design et vidéo"
+          ],
+          [
+            "Klaviyo",
+            "Emailing"
+          ],
+          [
+            "Google Analytics",
+            "Analyse"
+          ],
+          [
+            "Notion",
+            "Productivité"
+          ]
+        ],
+        "explanation": "Savoir ranger ses outils par catégorie aide à repérer les doublons et les manques dans sa stack."
+      },
+      {
+        "id": "m04-q03",
+        "type": "calc",
+        "context": "Ta boutique a eu **3 200 visiteurs** et **48 commandes** ce mois-ci.",
+        "prompt": "Quel est ton taux de conversion ?",
+        "answer": 1.5,
+        "tolerance": 0.01,
+        "unit": "%",
+        "explanation": "48 ÷ 3 200 × 100 = **1,5 %**. Commandes divisées par visiteurs, fois 100."
+      },
+      {
+        "id": "m04-q04",
+        "type": "true_false",
+        "statement": "Le pixel Meta te permet de savoir si tes pubs Facebook et Instagram génèrent des achats.",
+        "answer": true,
+        "explanation": "C'est son rôle : remonter les actions des visiteurs (panier, achat) à Meta pour mesurer et optimiser tes campagnes."
+      },
+      {
+        "id": "m04-q05",
+        "type": "scenario",
+        "context": "Ton IA te propose une fiche produit qui affirme : « Testé et approuvé par 97 % des dermatologues. » Tu n'as jamais fait ce test.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu publies, ça fait vendre",
+          "Tu changes 97 % en 90 % pour être prudent",
+          "Tu supprimes cette phrase inventée avant de publier",
+          "Tu ajoutes « environ » devant"
+        ],
+        "answer": 2,
+        "explanation": "C'est une **hallucination** et une allégation trompeuse. On ne publie jamais un chiffre qu'on ne peut pas prouver, même arrondi."
+      },
+      {
+        "id": "m04-q06",
+        "type": "calc",
+        "context": "Ce mois-ci, **300 paniers** ont été abandonnés. Ta relance automatique en récupère **4 %**, avec un panier moyen de **55 €**.",
+        "prompt": "Combien de chiffre d'affaires récupères-tu ?",
+        "answer": 660,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "300 × 4 % = 12 commandes. 12 × 55 € = **660 €** récupérés automatiquement."
+      },
+      {
+        "id": "m04-q07",
+        "type": "fill_blank",
+        "prompt": "Sur Google Trends, une courbe ___ indique plutôt une demande durable.",
+        "choices": [
+          "stable sur plusieurs années",
+          "en pic soudain puis en chute",
+          "vide"
+        ],
+        "answer": 0,
+        "explanation": "Une demande **stable** dans le temps est un bon signe. Un pic suivi d'une chute ressemble à une mode passagère."
+      },
+      {
+        "id": "m04-q08",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la création d'un visuel produit avec l'IA et Canva.",
+        "items": [
+          "Demander à l'IA 5 idées d'accroches",
+          "Choisir la meilleure et vérifier qu'elle ne promet rien de faux",
+          "Créer le visuel sur Canva à partir d'un modèle",
+          "Publier et regarder les statistiques"
+        ],
+        "explanation": "L'IA propose, **toi tu choisis et vérifies**, Canva met en forme, puis les stats te disent ce qui marche. Chaque outil à sa place."
+      },
+      {
+        "id": "m04-q09",
+        "type": "mcq",
+        "prompt": "Quelle pratique d'emailing est à proscrire ?",
+        "choices": [
+          "Envoyer un email de bienvenue",
+          "Relancer les paniers abandonnés",
+          "Ajouter un lien de désinscription",
+          "Importer une liste d'emails achetée"
+        ],
+        "answer": 3,
+        "explanation": "Une liste achetée = des gens qui n'ont pas consenti. C'est en général illégal en Europe et ça détruit ta réputation d'expéditeur."
+      },
+      {
+        "id": "m04-q10",
+        "type": "scenario",
+        "context": "Ta stack coûte **150 €/mois** et ta boutique fait **600 €** de chiffre d'affaires mensuel.",
+        "prompt": "Quelle est la meilleure réaction ?",
+        "choices": [
+          "Ajouter encore des outils pour vendre plus",
+          "Faire l'inventaire et couper ce qui n'apporte pas de gain clair",
+          "Ne rien changer, c'est normal",
+          "Fermer la boutique immédiatement"
+        ],
+        "answer": 1,
+        "explanation": "150 € sur 600 € = **25 %** du CA dans les outils : c'est lourd. On fait le tri avant d'ajouter quoi que ce soit."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Couteau suisse du e-commerce",
+    "description": "Tu connais tes outils sur le bout des doigts et tu sais lesquels valent vraiment leur prix."
+  },
+  "toVerify": [
+    "Tarifs, essais gratuits et frais de transaction de Shopify, Wix, Squarespace et des hébergeurs WordPress",
+    "Limites des offres gratuites de Canva, CapCut, Trello, Notion, Klaviyo, Brevo, Mailchimp, Omnisend",
+    "Conditions d'usage commercial des musiques et visuels intégrés à CapCut et Canva",
+    "Noms et disponibilité des bibliothèques publicitaires (Meta Ad Library, TikTok Creative Center)",
+    "Règles européennes de consentement cookies et d'emailing (RGPD, ePrivacy, recommandations CNIL)",
+    "Nom de l'outil d'emailing Brevo (ex-Sendinblue) et version actuelle de Google Analytics",
+    "Politique de conservation des données des IA généralistes (ChatGPT, Claude, Gemini) en version gratuite"
+  ],
+  "lastReviewed": "2026-12"
+}

@@ -1,0 +1,14 @@
+# Dépendances et builds
+node_modules/
+dist/
+
+# Secrets : ne jamais committer de clés
+.env
+.env.*
+!.env.example
+
+# Brouillons de génération d'images
+assets/mascot/drafts/
+
+# macOS
+.DS_Store

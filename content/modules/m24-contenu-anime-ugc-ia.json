@@ -1,0 +1,1601 @@
+{
+  "id": "m24-contenu-anime-ugc-ia",
+  "order": 24,
+  "parcours": "ia",
+  "title": "Contenu animé & UGC IA",
+  "emoji": "🎬",
+  "description": "Scripts UGC qui accrochent, avatars et voix IA, vidéos produit animées : crée des pubs qui vendent, sans studio et en restant honnête.",
+  "objectives": [
+    "Expliquer ce qu'est l'UGC et pourquoi il convertit souvent mieux qu'une pub léchée",
+    "Choisir entre UGC humain et UGC IA selon ton budget et ton produit",
+    "Écrire un script UGC complet : hook, problème, démo, preuve, appel à l'action",
+    "Produire une vidéo produit animée avec l'IA, du texte animé et des sous-titres",
+    "Respecter la transparence, les règles des plateformes et le droit à l'image",
+    "Tester plusieurs créas en pub et garder celle qui vend vraiment"
+  ],
+  "lessons": [
+    {
+      "id": "m24-l01",
+      "title": "L'UGC, c'est quoi ?",
+      "summary": "Comprendre pourquoi une vidéo filmée au téléphone peut battre une pub de studio.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "User Generated Content",
+          "body": "L'**UGC** (User Generated Content), c'est du contenu qui ressemble à ce qu'un vrai client publierait : filmé au téléphone, face caméra, ton naturel.\n\nAujourd'hui, beaucoup de marques **paient des créateurs** pour produire ce style exprès. On parle encore d'UGC, car c'est le **format** qui compte : authentique, proche, sans chichis."
+        },
+        {
+          "type": "concept",
+          "title": "Pourquoi ça convertit",
+          "body": "- **Ça ne ressemble pas à une pub** : on scrolle moins vite.\n- **Preuve sociale** : « quelqu'un comme moi l'utilise ».\n- **Démo réelle** : on voit le produit en action.\n- **Pas cher à produire** : un téléphone et une bonne lumière suffisent.\n\nRésultat : sur les réseaux, ce format performe souvent mieux qu'un spot très produit. Souvent, pas toujours : on teste !"
+        },
+        {
+          "type": "example",
+          "title": "La gourde isotherme de Léa",
+          "body": "Léa vend une gourde à 29 €. Sa pub « studio » (fond blanc, musique épique) fait un taux de clic de **0,8 %**.\n\nElle teste une vidéo d'une cliente : « J'ai mis des glaçons à 8 h, regarde à 18 h… » et secoue la gourde. Taux de clic : **2,1 %**. Même produit, autre format."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l01-e01",
+          "type": "mcq",
+          "prompt": "Que signifie UGC ?",
+          "choices": [
+            "Ultra Graphic Content",
+            "User Generated Content",
+            "Unique Growth Campaign",
+            "Universal Gallery Creator"
+          ],
+          "answer": 1,
+          "explanation": "UGC = **User Generated Content**, du contenu « fait par les utilisateurs ». Par extension, tout contenu qui en reprend le style authentique."
+        },
+        {
+          "id": "m24-l01-e02",
+          "type": "true_false",
+          "statement": "Une vidéo UGC doit forcément être tournée par un client qui a acheté le produit sans être payé.",
+          "answer": false,
+          "explanation": "Beaucoup d'UGC est **commandé à des créateurs rémunérés**. Ce qui définit l'UGC, c'est le style naturel et proche, pas le statut de la personne."
+        },
+        {
+          "id": "m24-l01-e03",
+          "type": "mcq",
+          "prompt": "Quelle est la principale raison pour laquelle l'UGC accroche sur les réseaux ?",
+          "choices": [
+            "Il ressemble au contenu normal du fil, donc on scrolle moins vite",
+            "Il est toujours plus long qu'une pub classique",
+            "Il utilise toujours des effets spéciaux impressionnants",
+            "Il est obligatoirement diffusé sans publicité payante"
+          ],
+          "answer": 0,
+          "explanation": "L'UGC se **fond dans le fil** : on croit voir le post d'une vraie personne. Le cerveau ne déclenche pas son réflexe « pub, je zappe »."
+        },
+        {
+          "id": "m24-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Quand quelqu'un qui me ressemble recommande un produit, c'est de la ___ sociale.",
+          "choices": [
+            "publicité",
+            "pression",
+            "preuve",
+            "politique"
+          ],
+          "answer": 2,
+          "explanation": "La **preuve sociale** : on fait plus confiance à un pair qu'à une marque. C'est un des moteurs de l'UGC."
+        },
+        {
+          "id": "m24-l01-e05",
+          "type": "calc",
+          "context": "Ta pub UGC a été affichée **12 000 fois**. Son taux de clic (CTR) est de **2 %**.",
+          "prompt": "Combien de clics a-t-elle générés ?",
+          "answer": 240,
+          "tolerance": 0,
+          "unit": "clics",
+          "explanation": "Clics = impressions × CTR = 12 000 × 0,02 = **240 clics**."
+        },
+        {
+          "id": "m24-l01-e06",
+          "type": "calc",
+          "context": "Pub studio : CTR de **0,8 %**. Pub UGC : CTR de **2 %**. Même budget, même audience.",
+          "prompt": "Le CTR de la pub UGC est combien de fois plus élevé ?",
+          "answer": 2.5,
+          "tolerance": 0.05,
+          "unit": "×",
+          "explanation": "2 ÷ 0,8 = **2,5**. La pub UGC génère 2,5 fois plus de clics pour le même nombre d'affichages."
+        },
+        {
+          "id": "m24-l01-e07",
+          "type": "scenario",
+          "context": "Tu vends un sérum anti-cernes à 24 €. Tu hésites entre deux vidéos pour ta première pub TikTok.",
+          "prompt": "Laquelle a le plus de chances d'être un format UGC efficace ?",
+          "choices": [
+            "Un flacon qui tourne sur fond noir avec une musique de parfum de luxe",
+            "Le logo de la marque en grand pendant 10 secondes",
+            "Un texte animé qui liste les 12 ingrédients du sérum",
+            "Une cliente face caméra, au réveil, qui applique le sérum et montre l'avant/après"
+          ],
+          "answer": 3,
+          "explanation": "Face caméra, situation réelle, **démo visible** : tous les codes de l'UGC. Les autres options sont des pubs « marque » qui se repèrent tout de suite."
+        },
+        {
+          "id": "m24-l01-e08",
+          "type": "match",
+          "prompt": "Relie chaque atout de l'UGC à ce qu'il apporte.",
+          "pairs": [
+            [
+              "Ton naturel",
+              "On ne scrolle pas tout de suite"
+            ],
+            [
+              "Avis d'une personne réelle",
+              "Preuve sociale"
+            ],
+            [
+              "Produit utilisé à l'écran",
+              "Démo concrète"
+            ],
+            [
+              "Tournage au téléphone",
+              "Coût de production faible"
+            ]
+          ],
+          "explanation": "Chaque ingrédient de l'UGC joue un rôle : attirer l'attention, rassurer, montrer, et tout ça pour pas cher."
+        },
+        {
+          "id": "m24-l01-e09",
+          "type": "true_false",
+          "statement": "L'UGC fonctionne mieux qu'une pub studio dans 100 % des cas, inutile de tester.",
+          "answer": false,
+          "explanation": "C'est **souvent** vrai, jamais garanti. Certains produits premium marchent mieux avec un visuel soigné. Seul le test te dira ce qui vend chez toi."
+        }
+      ]
+    },
+    {
+      "id": "m24-l02",
+      "title": "UGC humain vs UGC IA",
+      "summary": "Peser le pour et le contre entre un créateur réel et une vidéo générée par IA.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux façons de produire",
+          "body": "**UGC humain** : un créateur filme ton produit en vrai. Authentique, crédible, mais plus cher et plus lent (envoi du produit, tournage, retouches).\n\n**UGC IA** : un avatar, une voix ou des images générés par IA. Rapide, peu cher par vidéo, facile à décliner… mais parfois moins crédible, et soumis à des règles de transparence."
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de Malik",
+          "body": "Malik vend des coques de téléphone. Un créateur lui demande environ **120 €** par vidéo. Avec un outil d'avatar IA, il peut produire **20 variantes** de hook en une après-midi.\n\nSa stratégie : tester vite les angles avec l'IA, puis payer un vrai créateur pour l'angle gagnant. Le meilleur des deux mondes."
+        },
+        {
+          "type": "warning",
+          "body": "L'IA ne peut **pas** montrer une vraie utilisation de ton produit. Un avatar qui « tient » une crème qu'il n'a jamais touchée, ça peut vite sonner faux. Et inventer un faux témoignage client, c'est trompeur : interdit."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage de l'UGC IA ?",
+          "choices": [
+            "Il est toujours plus crédible qu'un humain",
+            "Il remplace les tests publicitaires",
+            "Il évite toute règle de transparence",
+            "Il permet de produire beaucoup de variantes vite et pour pas cher"
+          ],
+          "answer": 3,
+          "explanation": "La force de l'IA, c'est le **volume** et la **vitesse** : idéal pour tester plein d'angles. Elle n'est pas forcément plus crédible et reste soumise à des règles."
+        },
+        {
+          "id": "m24-l02-e02",
+          "type": "true_false",
+          "statement": "Un avatar IA peut présenter un faux avis client inventé (« J'ai perdu 5 kg grâce à ce thé ! ») tant que la vidéo est jolie.",
+          "answer": false,
+          "explanation": "Un **faux témoignage** est une pratique commerciale trompeuse, IA ou pas. Un avatar peut présenter le produit, pas inventer une expérience vécue."
+        },
+        {
+          "id": "m24-l02-e03",
+          "type": "calc",
+          "context": "Un créateur facture **120 €** par vidéo. Un outil IA coûte **45 €** par mois et te permet de produire **15 vidéos** ce mois-ci.",
+          "prompt": "Quel est le coût par vidéo avec l'outil IA ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "45 ÷ 15 = **3 € par vidéo**. Bien moins cher que 120 €, mais il faut compter ton temps et une crédibilité parfois moindre."
+        },
+        {
+          "id": "m24-l02-e04",
+          "type": "calc",
+          "context": "Tu veux 10 vidéos. Créateur : **120 €** la vidéo. IA : abonnement de **45 €** + **2 h** de ton temps par vidéo, que tu valorises à **15 €/h**.",
+          "prompt": "Combien te coûtent les 10 vidéos IA, temps compris ?",
+          "answer": 345,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Temps : 10 × 2 h × 15 € = 300 €. Plus l'abonnement : 300 + 45 = **345 €**, contre 1 200 € chez le créateur. Ton temps a une valeur, compte-le !"
+        },
+        {
+          "id": "m24-l02-e05",
+          "type": "scenario",
+          "context": "Tu lances une crème pour peaux atopiques. Tes clientes veulent voir la texture et le résultat sur une vraie peau avant d'acheter.",
+          "prompt": "Quel format privilégier pour la pub principale ?",
+          "choices": [
+            "Un UGC humain : une vraie personne applique la crème et montre sa peau",
+            "Un avatar IA qui décrit la crème sans la montrer",
+            "Une image générée d'une peau parfaite avant/après",
+            "Un texte animé avec la liste des ingrédients"
+          ],
+          "answer": 0,
+          "explanation": "Ici, la **preuve visuelle réelle** est décisive. Un avant/après généré par IA serait trompeur. L'humain gagne."
+        },
+        {
+          "id": "m24-l02-e06",
+          "type": "match",
+          "prompt": "Associe chaque situation à la solution la plus adaptée.",
+          "pairs": [
+            [
+              "Tester 15 hooks différents en 2 jours",
+              "UGC IA"
+            ],
+            [
+              "Montrer la texture d'un produit de soin",
+              "UGC humain"
+            ],
+            [
+              "Traduire une pub en 5 langues",
+              "Voix off IA"
+            ],
+            [
+              "Animer la vraie photo d'un produit",
+              "Image vers vidéo IA"
+            ]
+          ],
+          "explanation": "L'IA brille pour le volume et la déclinaison. L'humain reste roi pour la preuve réelle, comme la texture sur une vraie peau."
+        },
+        {
+          "id": "m24-l02-e07",
+          "type": "fill_blank",
+          "prompt": "Stratégie maligne : tester les angles avec l'IA, puis tourner l'angle ___ avec un vrai créateur.",
+          "choices": [
+            "le plus long",
+            "gagnant",
+            "le moins cher",
+            "le plus ancien"
+          ],
+          "answer": 1,
+          "explanation": "L'IA sert de **labo de test** pas cher. Une fois l'angle gagnant identifié, tu investis dans une version humaine plus crédible."
+        },
+        {
+          "id": "m24-l02-e08",
+          "type": "mcq",
+          "prompt": "Quel est le principal risque de l'UGC IA ?",
+          "choices": [
+            "Il coûte toujours plus cher que l'humain",
+            "Il est impossible à publier sur les réseaux",
+            "Il prend des semaines à produire",
+            "Il peut sembler artificiel et faire baisser la confiance"
+          ],
+          "answer": 3,
+          "explanation": "Si le public sent l'artifice, la **confiance** chute, et la confiance, c'est tout l'intérêt de l'UGC. D'où l'importance de tester et d'être transparent."
+        },
+        {
+          "id": "m24-l02-e09",
+          "type": "true_false",
+          "statement": "Combiner UGC IA et UGC humain dans une même stratégie est une approche courante.",
+          "answer": true,
+          "explanation": "Oui : beaucoup de marques utilisent l'IA pour explorer vite et l'humain pour les créas qui tournent longtemps. Les deux se complètent."
+        }
+      ]
+    },
+    {
+      "id": "m24-l03",
+      "title": "Écrire un script UGC",
+      "summary": "Hook, problème, démo, preuve, appel à l'action : la recette d'une vidéo qui vend.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La structure en 5 temps",
+          "body": "1. **Hook** (0–3 s) : une phrase ou une image qui stoppe le scroll.\n2. **Problème** : la galère que vit ta cible.\n3. **Démo** : le produit qui règle la galère, à l'écran.\n4. **Preuve** : avis, chiffre, résultat visible.\n5. **Appel à l'action** (CTA) : ce qu'on doit faire maintenant."
+        },
+        {
+          "type": "example",
+          "title": "Script : la brosse anti-poils (19 €)",
+          "body": "**Hook** : « Mon canapé était plus poilu que mon chat. »\n**Problème** : « J'ai tout essayé : rouleau, aspi… rien. »\n**Démo** : un passage de brosse, les poils s'enroulent.\n**Preuve** : « 4,8/5 sur plus de 2 000 avis. »\n**CTA** : « Lien en bio, elle est à 19 €. »\n\nDurée : environ 25 secondes."
+        },
+        {
+          "type": "tip",
+          "body": "Un bon hook parle à **une** personne, avec une situation précise. « Les parents de chats, cette vidéo est pour vous » bat « Découvrez notre nouveau produit » à tous les coups. Écris 5 hooks par script et teste-les."
+        },
+        {
+          "type": "warning",
+          "body": "La preuve doit être **vraie**. N'affiche jamais une note, un nombre d'avis ou un résultat que tu ne peux pas justifier. C'est trompeur, et les plateformes peuvent refuser ou suspendre ta pub."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l03-e01",
+          "type": "order",
+          "prompt": "Remets les 5 étapes d'un script UGC dans l'ordre.",
+          "items": [
+            "Hook",
+            "Problème",
+            "Démo",
+            "Preuve",
+            "Appel à l'action"
+          ],
+          "explanation": "On **accroche**, on fait ressentir le **problème**, on **montre** la solution, on **rassure**, puis on dit quoi **faire**."
+        },
+        {
+          "id": "m24-l03-e02",
+          "type": "mcq",
+          "prompt": "Lequel de ces hooks est le plus efficace pour une lampe de luminothérapie ?",
+          "choices": [
+            "« Découvrez notre lampe innovante. »",
+            "« Notre marque existe depuis 2019. »",
+            "« Si tu te lèves dans le noir tout l'hiver, regarde ça. »",
+            "« Lampe 10 000 lux, 3 modes, câble USB-C. »"
+          ],
+          "answer": 2,
+          "explanation": "Il **interpelle une cible précise** avec une situation qu'elle vit. Les autres parlent de la marque ou des specs : personne ne s'arrête pour ça."
+        },
+        {
+          "id": "m24-l03-e03",
+          "type": "match",
+          "prompt": "Associe chaque phrase à son étape du script (tapis de yoga antidérapant).",
+          "pairs": [
+            [
+              "« Arrête de glisser en chien tête en bas. »",
+              "Hook"
+            ],
+            [
+              "« Mes mains glissaient dès que je transpirais. »",
+              "Problème"
+            ],
+            [
+              "On verse de l'eau, puis on pose la main : elle tient.",
+              "Démo"
+            ],
+            [
+              "« Code YOGA10 pour -10 %, lien en bio. »",
+              "Appel à l'action"
+            ]
+          ],
+          "explanation": "Chaque phrase a un **rôle** précis. Si une phrase n'en a pas, coupe-la : en vidéo courte, chaque seconde compte."
+        },
+        {
+          "id": "m24-l03-e04",
+          "type": "calc",
+          "context": "En vidéo, on parle en moyenne à environ **2,5 mots par seconde**. Ta vidéo UGC doit durer **30 secondes**.",
+          "prompt": "Combien de mots ton script peut-il contenir au maximum ?",
+          "answer": 75,
+          "tolerance": 3,
+          "unit": "mots",
+          "explanation": "2,5 × 30 = **75 mots**. C'est court ! D'où l'intérêt de couper tout ce qui ne sert pas une étape du script."
+        },
+        {
+          "id": "m24-l03-e05",
+          "type": "scenario",
+          "context": "Tu écris un script pour une poêle antiadhésive à 39 €. Tu as ton hook, ton problème et ta démo (un œuf qui glisse sans huile). Il te manque la preuve.",
+          "prompt": "Quelle preuve choisir ?",
+          "choices": [
+            "« Tout le monde dit qu'elle est géniale », sans source",
+            "Une note inventée de 5/5 pour rassurer",
+            "« Testée par 10 000 chefs étoilés », sans vérification",
+            "Un vrai avis client à l'écran : « 6 mois, toujours rien qui colle »"
+          ],
+          "answer": 3,
+          "explanation": "Une preuve doit être **vraie et vérifiable**. Un vrai avis client, avec sa durée d'usage, est concret et crédible. Les autres sont vagues ou trompeuses."
+        },
+        {
+          "id": "m24-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Le hook doit capter l'attention dans les ___ premières secondes.",
+          "choices": [
+            "60",
+            "15",
+            "30",
+            "3"
+          ],
+          "answer": 3,
+          "explanation": "Sur les réseaux, la décision « je reste ou je scrolle » se prend en **2 à 3 secondes**. Si le hook rate, le reste n'est jamais vu."
+        },
+        {
+          "id": "m24-l03-e07",
+          "type": "scenario",
+          "context": "Ton script pour un sac à dos anti-vol finit par : « Voilà, c'était notre sac. »",
+          "prompt": "Par quoi remplacer cette fin ?",
+          "choices": [
+            "« Merci d'avoir regardé ! »",
+            "« N'hésitez pas à nous suivre peut-être. »",
+            "« Il est à 49 € aujourd'hui, clique sur le lien pour le recevoir avant ton voyage. »",
+            "Rien, la vidéo peut s'arrêter sans conclusion"
+          ],
+          "answer": 2,
+          "explanation": "Un bon CTA dit **quoi faire**, **pourquoi maintenant**, et donne souvent le prix. Sans CTA, tu laisses le spectateur repartir les mains vides."
+        },
+        {
+          "id": "m24-l03-e08",
+          "type": "true_false",
+          "statement": "Pour un même script, tester plusieurs hooks différents est une bonne pratique.",
+          "answer": true,
+          "explanation": "Le hook est la partie qui fait le plus varier les résultats. Garder le même corps de vidéo et tester **3 à 5 hooks**, c'est simple et très efficace."
+        },
+        {
+          "id": "m24-l03-e09",
+          "type": "calc",
+          "context": "Ton script fait **90 mots**. Ton créateur parle à environ **2,5 mots par seconde**.",
+          "prompt": "Combien de secondes durera la vidéo parlée ?",
+          "answer": 36,
+          "tolerance": 1,
+          "unit": "s",
+          "explanation": "90 ÷ 2,5 = **36 secondes**. Si tu vises 30 s, il faut couper une quinzaine de mots."
+        }
+      ]
+    },
+    {
+      "id": "m24-l04",
+      "title": "Avatars IA et voix off IA",
+      "summary": "Utiliser un présentateur virtuel et une voix de synthèse, sans tomber dans le malaise.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Avatar IA et voix IA",
+          "body": "**Avatar IA** : une personne virtuelle (ou le clone d'une vraie, avec son accord) qui récite ton script face caméra.\n\n**Voix off IA** : un texte transformé en voix réaliste (« text-to-speech »). Pratique pour narrer une démo, ou décliner une pub en plusieurs langues.\n\nLes outils évoluent très vite : compare les offres du moment et lis toujours leurs conditions d'usage commercial."
+        },
+        {
+          "type": "example",
+          "title": "La voix de Sofia",
+          "body": "Sofia vend des bougies parfumées. Elle filme ses mains qui allument une bougie, puis ajoute une **voix off IA** chaleureuse qui lit son script.\n\nEn 10 minutes, elle crée aussi la version espagnole et italienne. Sans studio, sans comédien."
+        },
+        {
+          "type": "tip",
+          "body": "Pour un rendu naturel :\n- Écris comme on **parle** : phrases courtes, « tu ».\n- Ajoute des pauses avec la ponctuation.\n- Choisis une voix qui colle à ta **cible**.\n- Écoute en entier avant de publier : les noms de marque sont souvent mal prononcés."
+        },
+        {
+          "type": "warning",
+          "body": "Ne clone **jamais** la voix ou le visage de quelqu'un sans son autorisation écrite. Imiter une célébrité pour vendre, c'est un gros risque juridique et une violation des règles des plateformes."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l04-e01",
+          "type": "mcq",
+          "prompt": "Que fait un outil de « text-to-speech » ?",
+          "choices": [
+            "Il transforme une vidéo en texte",
+            "Il transforme un texte écrit en voix parlée",
+            "Il traduit automatiquement les commentaires",
+            "Il génère une musique de fond"
+          ],
+          "answer": 1,
+          "explanation": "Text-to-speech = **du texte vers la voix**. C'est la base des voix off IA. L'inverse (voix vers texte) sert aux sous-titres."
+        },
+        {
+          "id": "m24-l04-e02",
+          "type": "true_false",
+          "statement": "Tu peux cloner la voix d'un humoriste connu pour ta pub, tant que tu ne cites pas son nom.",
+          "answer": false,
+          "explanation": "La voix est un attribut de la **personnalité**. L'imiter sans autorisation pour vendre expose à des poursuites, nom cité ou pas."
+        },
+        {
+          "id": "m24-l04-e03",
+          "type": "calc",
+          "context": "Une voix off lit environ **150 mots par minute**. Ton script fait **45 mots**.",
+          "prompt": "Combien de secondes dure la voix off ?",
+          "answer": 18,
+          "tolerance": 1,
+          "unit": "s",
+          "explanation": "150 mots/min = 2,5 mots/s. 45 ÷ 2,5 = **18 secondes**."
+        },
+        {
+          "id": "m24-l04-e04",
+          "type": "scenario",
+          "context": "Ta voix off IA prononce ta marque « Lumea » comme « Lu-mé-a » au lieu de « Lou-mi-a ».",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu publies quand même, personne ne remarquera",
+            "Tu supprimes la voix off de toutes tes vidéos",
+            "Tu changes le nom de ta marque",
+            "Tu l'écris « Loumia » dans le script ou tu règles la prononciation"
+          ],
+          "answer": 3,
+          "explanation": "Astuce classique : **écrire comme ça se prononce** dans le texte envoyé à la voix IA, ou utiliser un réglage de prononciation si l'outil en propose un."
+        },
+        {
+          "id": "m24-l04-e05",
+          "type": "fill_blank",
+          "prompt": "Pour utiliser l'avatar d'une vraie personne, il faut son autorisation ___.",
+          "choices": [
+            "écrite",
+            "supposée",
+            "orale vague",
+            "facultative"
+          ],
+          "answer": 0,
+          "explanation": "Une **autorisation écrite** précise (usage, durée, supports) te protège, et protège la personne. Un « oui » oral flou ne suffit pas."
+        },
+        {
+          "id": "m24-l04-e06",
+          "type": "match",
+          "prompt": "Associe chaque besoin à l'outil IA adapté.",
+          "pairs": [
+            [
+              "Narrer une démo filmée sur tes mains",
+              "Voix off IA"
+            ],
+            [
+              "Présentateur face caméra sans tournage",
+              "Avatar IA"
+            ],
+            [
+              "Décliner une pub en allemand",
+              "Traduction + doublage IA"
+            ],
+            [
+              "Afficher les paroles à l'écran",
+              "Sous-titres automatiques"
+            ]
+          ],
+          "explanation": "Chaque outil a son rôle. Souvent, une bonne pub mélange un vrai tournage simple + une voix off IA + des sous-titres."
+        },
+        {
+          "id": "m24-l04-e07",
+          "type": "mcq",
+          "prompt": "Quel script sonnera le plus naturel lu par une voix IA ?",
+          "choices": [
+            "« Notre produit, conçu avec des matériaux de qualité, offre une expérience unique. »",
+            "« Produit. Qualité. Incomparable. Achetez. »",
+            "« LE MEILLEUR PRODUIT DU MONDE !!! »",
+            "« Tu sais ce qui m'a changé la vie ? Cette bougie. Elle sent le linge propre. »"
+          ],
+          "answer": 3,
+          "explanation": "Phrases **courtes**, tutoiement, ton conversationnel : c'est ce qui sonne humain. Le style « plaquette commerciale » sonne robot, même avec une belle voix."
+        },
+        {
+          "id": "m24-l04-e08",
+          "type": "calc",
+          "context": "Doubler ta pub par un comédien coûte environ **150 €** par langue. Avec une voix IA, ton abonnement est de **30 €**/mois. Tu veux **4 langues** ce mois-ci.",
+          "prompt": "Combien économises-tu avec l'IA ?",
+          "answer": 570,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Comédien : 4 × 150 = 600 €. IA : 30 €. Économie : 600 − 30 = **570 €**. Pense quand même à faire relire chaque langue par un natif."
+        },
+        {
+          "id": "m24-l04-e09",
+          "type": "true_false",
+          "statement": "Avant de choisir un outil de voix ou d'avatar IA, il faut vérifier que ses conditions autorisent l'usage commercial.",
+          "answer": true,
+          "explanation": "Certaines offres (souvent gratuites) **interdisent l'usage publicitaire**. Lis les conditions avant de lancer une pub."
+        }
+      ]
+    },
+    {
+      "id": "m24-l05",
+      "title": "Générer des vidéos produit avec l'IA",
+      "summary": "Animer une photo produit et créer des plans qui donnent envie, avec un bon prompt.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux méthodes",
+          "body": "- **Texte vers vidéo** : tu décris une scène, l'IA la génère.\n- **Image vers vidéo** : tu donnes une **photo de ton produit**, l'IA l'anime (rotation, zoom, décor qui bouge).\n\nPour l'e-commerce, l'image vers vidéo est souvent plus sûre : ton produit reste **reconnaissable**. Les clips générés sont en général courts (quelques secondes) : on les assemble ensuite au montage."
+        },
+        {
+          "type": "example",
+          "title": "Un bon prompt vidéo",
+          "body": "Produit : un mug en céramique bleu.\n\n« **Plan rapproché**, le mug bleu posé sur une table en bois, **vapeur** qui monte doucement, **lumière du matin** par la fenêtre, **caméra qui tourne lentement** autour, ambiance cosy. »\n\nSujet + décor + mouvement + lumière + caméra + ambiance. Plus tu es précis, moins tu gaspilles de crédits."
+        },
+        {
+          "type": "warning",
+          "body": "Vérifie chaque plan **image par image** : logo déformé, texte illisible, objet qui change de forme… L'IA invente parfois des détails. Une vidéo qui montre un produit différent de ce que le client recevra, c'est trompeur."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l05-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi l'« image vers vidéo » est-elle souvent préférée pour une fiche produit ?",
+          "choices": [
+            "Parce qu'elle part de la vraie photo, donc le produit reste fidèle",
+            "Parce qu'elle est toujours gratuite",
+            "Parce qu'elle génère des vidéos d'une heure",
+            "Parce qu'elle n'a jamais d'erreurs"
+          ],
+          "answer": 0,
+          "explanation": "Partir de ta **vraie photo** limite les inventions de l'IA : ton produit garde sa forme, sa couleur, son logo. Mais il faut quand même vérifier."
+        },
+        {
+          "id": "m24-l05-e02",
+          "type": "order",
+          "prompt": "Range les étapes pour créer une vidéo produit IA.",
+          "items": [
+            "Prendre une photo produit nette et bien éclairée",
+            "Écrire un prompt avec décor, mouvement et lumière",
+            "Générer plusieurs variantes",
+            "Vérifier chaque plan (logo, forme, couleurs)",
+            "Assembler les meilleurs plans au montage"
+          ],
+          "explanation": "Bonne photo en entrée, prompt précis, plusieurs essais, **contrôle qualité**, puis montage. Sauter la vérification, c'est risquer une vidéo trompeuse."
+        },
+        {
+          "id": "m24-l05-e03",
+          "type": "fill_blank",
+          "prompt": "Un bon prompt vidéo précise le sujet, le décor, la lumière et le ___ de caméra.",
+          "choices": [
+            "poids",
+            "prix",
+            "mouvement",
+            "code promo"
+          ],
+          "answer": 2,
+          "explanation": "Le **mouvement de caméra** (zoom, rotation, travelling) donne vie au plan. Sans indication, l'IA choisit au hasard."
+        },
+        {
+          "id": "m24-l05-e04",
+          "type": "scenario",
+          "context": "Tu génères une vidéo de ton parfum. Le flacon est superbe, mais le nom de ta marque sur l'étiquette est devenu « LUMRAE » au lieu de « LUMEA ».",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu publies, c'est presque pareil",
+            "Tu régénères ou tu recouvres l'étiquette par ta vraie photo/logo au montage",
+            "Tu changes le nom de ta marque en LUMRAE",
+            "Tu ajoutes un filtre flou sur toute la vidéo"
+          ],
+          "answer": 1,
+          "explanation": "Les IA vidéo déforment souvent le **texte**. Régénère, ou incruste ton vrai logo au montage. Jamais de produit « approximatif » dans une pub."
+        },
+        {
+          "id": "m24-l05-e05",
+          "type": "calc",
+          "context": "Ton outil vidéo IA facture **20 crédits** par clip de 5 secondes. Tu as **500 crédits**.",
+          "prompt": "Combien de clips peux-tu générer ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "clips",
+          "explanation": "500 ÷ 20 = **25 clips**. Pense que tu en jetteras une bonne partie : un prompt précis évite de gaspiller."
+        },
+        {
+          "id": "m24-l05-e06",
+          "type": "calc",
+          "context": "Pour obtenir **1 bon clip**, tu dois en générer **4** en moyenne. Ta vidéo finale de 20 s demande **4 clips** utilisables de 5 s. Chaque génération coûte **20 crédits**.",
+          "prompt": "Combien de crédits prévoir ?",
+          "answer": 320,
+          "tolerance": 0,
+          "unit": "crédits",
+          "explanation": "4 clips × 4 essais = 16 générations. 16 × 20 = **320 crédits**. Compte toujours les ratés dans ton budget."
+        },
+        {
+          "id": "m24-l05-e07",
+          "type": "mcq",
+          "prompt": "Lequel de ces prompts donnera le résultat le plus maîtrisé ?",
+          "choices": [
+            "« Une belle vidéo de mon sac. »",
+            "« Sac, cool, stylé, vente, pub, TikTok. »",
+            "« Sac en cuir camel sur un banc, rue pavée, soleil couchant, travelling lent. »",
+            "« Fais la meilleure vidéo possible. »"
+          ],
+          "answer": 2,
+          "explanation": "Il décrit **sujet, décor, lumière, mouvement**. Les autres laissent l'IA deviner, et elle devine rarement ce que tu as en tête."
+        },
+        {
+          "id": "m24-l05-e08",
+          "type": "true_false",
+          "statement": "Si l'IA ajoute à ton produit une fonction qu'il n'a pas (ex. un écran sur une montre classique), tu peux garder le plan s'il est joli.",
+          "answer": false,
+          "explanation": "La vidéo doit montrer **ce que le client recevra**. Un détail inventé = publicité trompeuse et clients déçus. Retours et mauvais avis garantis."
+        },
+        {
+          "id": "m24-l05-e09",
+          "type": "match",
+          "prompt": "Associe chaque mot du prompt à ce qu'il contrôle.",
+          "pairs": [
+            [
+              "« Plan rapproché »",
+              "Cadrage"
+            ],
+            [
+              "« Lumière du matin »",
+              "Éclairage"
+            ],
+            [
+              "« Rotation lente »",
+              "Mouvement de caméra"
+            ],
+            [
+              "« Ambiance cosy »",
+              "Atmosphère"
+            ]
+          ],
+          "explanation": "Penser comme un réalisateur : **cadrage, lumière, mouvement, ambiance**. Ce vocabulaire rend tes prompts bien plus efficaces."
+        }
+      ]
+    },
+    {
+      "id": "m24-l06",
+      "title": "Texte animé et motion design simple",
+      "summary": "Faire bouger du texte et des formes pour rendre une vidéo lisible et dynamique.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le motion design, version débutant",
+          "body": "Le **motion design**, c'est animer du texte, des formes et des icônes. Pas besoin d'être graphiste : beaucoup d'éditeurs vidéo et d'outils de design proposent des **modèles animés** prêts à l'emploi.\n\nUsages courants :\n- Titre qui apparaît sur le hook\n- Prix ou promo qui « pop »\n- Liste de bénéfices qui défile\n- Flèche qui pointe un détail"
+        },
+        {
+          "type": "example",
+          "title": "La pub de 10 secondes de Hugo",
+          "body": "Hugo vend un chargeur solaire à 34 €. Sans tournage, il fait :\n\n0–2 s : « Plus de batterie en rando ? » (texte qui tape)\n2–6 s : photo produit + 3 icônes animées (soleil, batterie, sac)\n6–8 s : « 34 € » qui rebondit\n8–10 s : « Lien en bio » + flèche\n\nSimple, lisible, efficace."
+        },
+        {
+          "type": "tip",
+          "body": "Règles d'or :\n- **Une idée par écran**.\n- Texte **gros** et contrasté (lisible sur téléphone).\n- Laisse le temps de lire : environ 1 seconde pour 3 mots.\n- Garde les marges : l'interface de l'appli (boutons, légende) cache souvent les bords et le bas de l'écran."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l06-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce que le motion design ?",
+          "choices": [
+            "Filmer des gens qui courent",
+            "L'animation de textes, formes et icônes",
+            "Un type de pub radio",
+            "La retouche de photos fixes"
+          ],
+          "answer": 1,
+          "explanation": "Motion design = **graphisme en mouvement**. Texte qui apparaît, icône qui bouge, prix qui rebondit."
+        },
+        {
+          "id": "m24-l06-e02",
+          "type": "calc",
+          "context": "Règle pratique : on lit environ **3 mots par seconde** à l'écran. Ton texte animé fait **12 mots**.",
+          "prompt": "Combien de secondes au minimum doit-il rester affiché ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "s",
+          "explanation": "12 ÷ 3 = **4 secondes**. Moins, et personne n'arrive à le lire en entier."
+        },
+        {
+          "id": "m24-l06-e03",
+          "type": "true_false",
+          "statement": "Mettre 3 phrases différentes à l'écran en même temps rend la vidéo plus riche et plus efficace.",
+          "answer": false,
+          "explanation": "Trop d'infos d'un coup = on ne lit rien. **Une idée par écran**, c'est la règle de base du texte animé."
+        },
+        {
+          "id": "m24-l06-e04",
+          "type": "scenario",
+          "context": "Ton texte « -30 % ce week-end » est placé tout en bas de ta vidéo verticale. Sur TikTok, il est caché par la légende et les boutons.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu le remontes dans la zone centrale de l'écran",
+            "Tu le réduis encore pour qu'il passe",
+            "Tu le laisses, les gens lèveront le doigt",
+            "Tu le mets en blanc sur fond blanc pour être discret"
+          ],
+          "answer": 0,
+          "explanation": "Les bords et le bas de l'écran sont souvent couverts par l'interface. Place les infos clés dans la **zone centrale** sûre."
+        },
+        {
+          "id": "m24-l06-e05",
+          "type": "fill_blank",
+          "prompt": "Sur mobile, le texte doit être gros et bien ___ avec le fond.",
+          "choices": [
+            "assorti",
+            "contrasté",
+            "fondu",
+            "transparent"
+          ],
+          "answer": 1,
+          "explanation": "Texte blanc sur fond clair = invisible. Un bon **contraste** (ou un bandeau derrière le texte) garantit la lisibilité."
+        },
+        {
+          "id": "m24-l06-e06",
+          "type": "order",
+          "prompt": "Range ces écrans dans l'ordre logique d'une pub animée de 10 s.",
+          "items": [
+            "Question qui interpelle (« Plus de batterie en rando ? »)",
+            "Le produit et ses bénéfices en icônes",
+            "Le prix qui apparaît",
+            "« Lien en bio » avec une flèche"
+          ],
+          "explanation": "On retrouve la structure d'un script : **hook**, solution, offre, **appel à l'action**. Même sans voix, la logique est la même."
+        },
+        {
+          "id": "m24-l06-e07",
+          "type": "match",
+          "prompt": "Associe chaque animation à son usage.",
+          "pairs": [
+            [
+              "Texte qui s'écrit lettre par lettre",
+              "Créer du suspense sur le hook"
+            ],
+            [
+              "Prix qui rebondit",
+              "Attirer l'œil sur l'offre"
+            ],
+            [
+              "Flèche animée",
+              "Pointer un détail du produit"
+            ],
+            [
+              "Liste qui défile",
+              "Énumérer des bénéfices"
+            ]
+          ],
+          "explanation": "Chaque animation doit **servir le message**. Une animation qui ne sert à rien distrait au lieu d'aider."
+        },
+        {
+          "id": "m24-l06-e08",
+          "type": "calc",
+          "context": "Ta pub dure **15 secondes**. Tu veux afficher **5 écrans de texte** de même durée.",
+          "prompt": "Combien de secondes par écran ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "s",
+          "explanation": "15 ÷ 5 = **3 secondes** par écran. Soit environ 9 mots maximum chacun, à 3 mots/seconde."
+        },
+        {
+          "id": "m24-l06-e09",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage d'une pub 100 % texte animé + photo produit ?",
+          "choices": [
+            "Elle est toujours plus performante qu'un UGC",
+            "Elle ne nécessite aucun produit réel",
+            "Elle se produit vite, sans tournage ni comédien",
+            "Elle n'a pas besoin d'appel à l'action"
+          ],
+          "answer": 2,
+          "explanation": "Pas de tournage, pas de casting : idéal pour démarrer ou décliner une promo vite. Mais pas forcément plus performante qu'un UGC : à tester."
+        }
+      ]
+    },
+    {
+      "id": "m24-l07",
+      "title": "Montage et sous-titres",
+      "summary": "Couper, rythmer et sous-titrer pour garder l'attention jusqu'au bout.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le rythme fait tout",
+          "body": "Sur les réseaux, un montage efficace :\n- **Coupe les blancs** et les « euh ».\n- Change de plan toutes les **2 à 3 secondes** (zoom, angle, gros plan).\n- Commence **direct** par le hook, sans intro.\n- Finit sur le CTA, sans traîner.\n\nBeaucoup d'applis de montage proposent la coupe automatique des silences."
+        },
+        {
+          "type": "concept",
+          "title": "Les sous-titres, indispensables",
+          "body": "Une grande partie des gens regarde les vidéos **sans le son** (transports, bureau, lit…). Sans sous-titres, ton message est perdu.\n\nLes outils de **sous-titrage automatique** (reconnaissance vocale) font 90 % du travail. Toi, tu **relis** : noms de marque, chiffres, fautes."
+        },
+        {
+          "type": "example",
+          "title": "Avant / après",
+          "body": "**Avant** : 52 s, intro « Salut tout le monde », pas de sous-titres. 15 % des gens restent après 3 s.\n\n**Après** : 28 s, hook direct, coupes rapides, sous-titres gros et centrés. 32 % restent après 3 s.\n\nMême tournage, juste un meilleur montage."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l07-e01",
+          "type": "true_false",
+          "statement": "Commencer une vidéo pub par « Salut tout le monde, aujourd'hui je vais vous parler de… » est une bonne idée.",
+          "answer": false,
+          "explanation": "Ces 3 secondes sont **précieuses** : c'est là que les gens décident de rester. Commence directement par le hook."
+        },
+        {
+          "id": "m24-l07-e02",
+          "type": "mcq",
+          "prompt": "Pourquoi les sous-titres sont-ils essentiels ?",
+          "choices": [
+            "Parce qu'ils sont obligatoires sur toutes les plateformes",
+            "Parce que beaucoup de gens regardent sans le son",
+            "Parce qu'ils rendent la vidéo plus longue",
+            "Parce qu'ils remplacent l'appel à l'action"
+          ],
+          "answer": 1,
+          "explanation": "Une bonne partie des vues se fait **son coupé**. Les sous-titres rendent ton message compréhensible pour tout le monde (et plus accessible)."
+        },
+        {
+          "id": "m24-l07-e03",
+          "type": "calc",
+          "context": "Ta vidéo a été vue **10 000 fois**. **3 500** personnes ont regardé au-delà de 3 secondes.",
+          "prompt": "Quel est ton taux d'accroche (hook rate) ?",
+          "answer": 35,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "3 500 ÷ 10 000 × 100 = **35 %**. C'est l'indicateur clé pour juger ton hook et le début de ton montage."
+        },
+        {
+          "id": "m24-l07-e04",
+          "type": "calc",
+          "context": "Ta vidéo brute dure **52 secondes**. Tu coupes **9 s** d'intro, **11 s** de silences et « euh », et **4 s** de fin inutile.",
+          "prompt": "Combien dure la vidéo finale ?",
+          "answer": 28,
+          "tolerance": 0,
+          "unit": "s",
+          "explanation": "52 − 9 − 11 − 4 = **28 secondes**. Presque deux fois plus court, et sans rien perdre du message."
+        },
+        {
+          "id": "m24-l07-e05",
+          "type": "scenario",
+          "context": "Les sous-titres automatiques de ta vidéo écrivent « la crème Nouria » au lieu de « la crème Nuria », et « 2 9 € » au lieu de « 29 € ».",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu publies : c'est automatique, donc fiable",
+            "Tu supprimes les sous-titres",
+            "Tu corriges à la main le nom de marque et le prix avant de publier",
+            "Tu ajoutes un commentaire « désolé pour les fautes »"
+          ],
+          "answer": 2,
+          "explanation": "Les sous-titres auto se trompent souvent sur les **noms propres et chiffres**, justement les infos qui vendent. Relis toujours."
+        },
+        {
+          "id": "m24-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Dans un montage dynamique, on change de plan environ toutes les ___ secondes.",
+          "choices": [
+            "60",
+            "15 à 20",
+            "30",
+            "2 à 3"
+          ],
+          "answer": 3,
+          "explanation": "Un changement toutes les **2 à 3 secondes** (zoom, angle, plan produit) relance l'attention. Plus lent, le spectateur décroche."
+        },
+        {
+          "id": "m24-l07-e07",
+          "type": "order",
+          "prompt": "Range les étapes de montage dans l'ordre.",
+          "items": [
+            "Importer les rushes",
+            "Couper les silences et les ratés",
+            "Ajouter les plans produit et le texte animé",
+            "Générer puis corriger les sous-titres",
+            "Exporter au format vertical"
+          ],
+          "explanation": "On nettoie d'abord, on enrichit ensuite, on sous-titre la version finale (sinon il faut tout refaire), puis on exporte."
+        },
+        {
+          "id": "m24-l07-e08",
+          "type": "match",
+          "prompt": "Associe chaque problème à sa solution de montage.",
+          "pairs": [
+            [
+              "Les gens partent à la 2e seconde",
+              "Mettre le hook dès la première image"
+            ],
+            [
+              "Vidéo incompréhensible son coupé",
+              "Ajouter des sous-titres"
+            ],
+            [
+              "Plan fixe de 12 secondes ennuyeux",
+              "Insérer des zooms et gros plans"
+            ],
+            [
+              "Format carré avec bandes noires",
+              "Exporter en vertical 9:16"
+            ]
+          ],
+          "explanation": "Chaque souci de rétention a sa solution simple. Le montage, c'est souvent là que se gagne une pub."
+        },
+        {
+          "id": "m24-l07-e09",
+          "type": "mcq",
+          "prompt": "Quel format d'image privilégier pour TikTok, Reels et Shorts ?",
+          "choices": [
+            "Horizontal 16:9",
+            "Carré 1:1",
+            "Panoramique 21:9",
+            "Vertical 9:16"
+          ],
+          "answer": 3,
+          "explanation": "Ces formats sont pensés pour le téléphone tenu droit : le **vertical 9:16** occupe tout l'écran. Vérifie les specs à jour de chaque plateforme."
+        }
+      ]
+    },
+    {
+      "id": "m24-l08",
+      "title": "Transparence, règles et droit à l'image",
+      "summary": "Utiliser l'IA et l'UGC sans tromper personne ni risquer ton compte.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Être transparent",
+          "body": "Deux règles de bon sens, de plus en plus inscrites dans la loi et les règles des plateformes :\n- **Contenu réaliste généré par IA** : beaucoup de plateformes demandent de l'**indiquer** (étiquette, mention). Les règles changent : vérifie celles de chaque réseau au moment de publier.\n- **Partenariat payé** : un créateur rémunéré doit le **signaler** (mention « publicité » ou « collaboration commerciale »)."
+        },
+        {
+          "type": "concept",
+          "title": "Le droit à l'image",
+          "body": "Chaque personne a un droit sur son **image** et sa **voix**. Pour utiliser une vidéo d'un client ou d'un créateur dans une pub, il te faut son **accord écrit** : quels supports, quelle durée, payé ou non.\n\nRepartager la vidéo TikTok d'une cliente dans ta pub sans lui demander ? Non. Même si elle dit du bien de toi."
+        },
+        {
+          "type": "warning",
+          "body": "Interdits absolus :\n- Faux avis ou faux témoignages (humains ou IA)\n- Avant/après générés ou retouchés pour exagérer\n- Imiter une célébrité ou utiliser son visage\n- Musique sous droits sans licence\n\nRisques : pub refusée, compte suspendu, sanctions."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l08-e01",
+          "type": "true_false",
+          "statement": "Une cliente a posté une vidéo élogieuse de ton produit : tu peux l'utiliser dans tes pubs sans lui demander.",
+          "answer": false,
+          "explanation": "Son image lui appartient. Il te faut son **accord écrit** pour l'usage publicitaire, même si elle te fait des compliments."
+        },
+        {
+          "id": "m24-l08-e02",
+          "type": "mcq",
+          "prompt": "Un créateur que tu paies publie une vidéo sur ton produit. Que doit-il faire ?",
+          "choices": [
+            "Rien, c'est son compte",
+            "Signaler clairement qu'il s'agit d'une collaboration commerciale",
+            "Cacher le lien pour paraître naturel",
+            "Dire qu'il a acheté le produit lui-même"
+          ],
+          "answer": 1,
+          "explanation": "Un partenariat rémunéré doit être **signalé**. Le cacher, c'est tromper le public, et c'est sanctionnable."
+        },
+        {
+          "id": "m24-l08-e03",
+          "type": "scenario",
+          "context": "Tu crées une pub avec un avatar IA très réaliste qui présente ton diffuseur d'huiles essentielles. Tu publies sur une plateforme qui propose une option « contenu généré par IA ».",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu actives l'étiquette IA et vérifies les règles à jour de la plateforme",
+            "Tu laisses l'option décochée pour que ça paraisse plus vrai",
+            "Tu publies d'abord et verras si on te le reproche",
+            "Tu indiques que l'avatar est une vraie cliente"
+          ],
+          "answer": 0,
+          "explanation": "La **transparence** protège ta marque et ton compte. Les règles évoluent vite : vérifie-les à chaque publication."
+        },
+        {
+          "id": "m24-l08-e04",
+          "type": "match",
+          "prompt": "Associe chaque situation à ce qu'il faut faire.",
+          "pairs": [
+            [
+              "Vidéo d'une cliente pour ta pub",
+              "Obtenir son accord écrit"
+            ],
+            [
+              "Créateur rémunéré",
+              "Mention de collaboration commerciale"
+            ],
+            [
+              "Avatar IA réaliste",
+              "Indiquer le contenu généré par IA"
+            ],
+            [
+              "Musique populaire en fond",
+              "Avoir une licence ou utiliser une bibliothèque autorisée"
+            ]
+          ],
+          "explanation": "Chaque situation a sa règle. Les retenir t'évite des pubs refusées, voire un compte suspendu."
+        },
+        {
+          "id": "m24-l08-e05",
+          "type": "mcq",
+          "prompt": "Lequel de ces usages de l'IA est trompeur ?",
+          "choices": [
+            "Une voix off IA qui décrit le produit",
+            "Une animation IA du produit à partir de sa vraie photo",
+            "Un avant/après généré pour montrer une perte de poids qui n'a jamais eu lieu",
+            "Des sous-titres générés automatiquement"
+          ],
+          "answer": 2,
+          "explanation": "Un **résultat inventé** présenté comme réel, c'est de la publicité trompeuse. Les autres usages aident à présenter le produit sans mentir."
+        },
+        {
+          "id": "m24-l08-e06",
+          "type": "fill_blank",
+          "prompt": "Comme son visage, la ___ d'une personne est protégée : pas de clonage sans son accord.",
+          "choices": [
+            "voiture",
+            "taille",
+            "voix",
+            "adresse e-mail"
+          ],
+          "answer": 2,
+          "explanation": "La **voix** est aussi un attribut personnel protégé. D'où l'interdiction de cloner une voix sans accord."
+        },
+        {
+          "id": "m24-l08-e07",
+          "type": "scenario",
+          "context": "Un créateur te livre une super vidéo. Votre accord dit : « usage sur ton compte Instagram organique, 3 mois ». Tu veux la mettre en pub payante sur TikTok pendant 6 mois.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu la diffuses, tu as déjà payé la vidéo",
+            "Tu la diffuses, mais seulement 3 mois",
+            "Tu renégocies avec le créateur pour étendre les droits (pub, TikTok, 6 mois)",
+            "Tu recadres la vidéo pour qu'on ne le reconnaisse pas"
+          ],
+          "answer": 2,
+          "explanation": "Les droits sont limités à ce qui est **écrit** : support, usage, durée. Pour la pub payante sur un autre réseau, il faut un nouvel accord (souvent payant)."
+        },
+        {
+          "id": "m24-l08-e08",
+          "type": "true_false",
+          "statement": "Les règles d'étiquetage du contenu IA sont les mêmes sur toutes les plateformes et ne changent jamais.",
+          "answer": false,
+          "explanation": "Chaque plateforme a ses règles, et elles **évoluent souvent**, tout comme la loi. Réflexe : vérifier avant chaque campagne."
+        },
+        {
+          "id": "m24-l08-e09",
+          "type": "order",
+          "prompt": "Range les étapes pour utiliser légalement la vidéo d'une cliente.",
+          "items": [
+            "Contacter la cliente et expliquer l'usage prévu",
+            "Préciser supports, durée et rémunération éventuelle",
+            "Obtenir son accord écrit",
+            "Diffuser la vidéo dans le cadre convenu"
+          ],
+          "explanation": "On explique, on précise, on **signe**, puis on diffuse. Simple, et ça évite les mauvaises surprises."
+        }
+      ]
+    },
+    {
+      "id": "m24-l09",
+      "title": "Tester ses créas en publicité",
+      "summary": "Lancer plusieurs vidéos, lire les chiffres et garder celle qui vend.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le test créatif",
+          "body": "Tu ne sais jamais à l'avance quelle vidéo va marcher. Alors tu en lances **plusieurs** avec le même budget et la même audience, et tu laisses les chiffres décider.\n\nLa règle d'or : changer **une seule chose** à la fois (le hook, le format, l'avatar…). Sinon, impossible de savoir ce qui a fait la différence."
+        },
+        {
+          "type": "concept",
+          "title": "Les chiffres à suivre",
+          "body": "- **Hook rate** : % qui regarde après 3 s. Juge ton début.\n- **CTR** : % qui clique. Juge l'envie créée.\n- **CPA** (coût par achat) : dépense ÷ ventes. Juge la rentabilité.\n\nC'est le **CPA** (ou le ROAS) qui tranche au final. Une vidéo très vue qui ne vend pas, c'est un joli divertissement, pas une bonne pub."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Nina",
+          "body": "Nina teste 3 hooks pour son tapis de bain absorbant, **100 € chacun** :\n- A « Ton sol est trempé ? » : 5 ventes\n- B « Ce tapis boit l'eau » : 10 ventes\n- C « Avis de ma belle-mère » : 4 ventes\n\nCPA : A = 20 €, B = **10 €**, C = 25 €. Elle coupe A et C, et met le budget sur B."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m24-l09-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi ne changer qu'une seule chose entre deux créas testées ?",
+          "choices": [
+            "Pour savoir exactement ce qui a fait la différence",
+            "Parce que les plateformes l'imposent",
+            "Pour dépenser moins de crédits IA",
+            "Parce que ça rend les vidéos plus courtes"
+          ],
+          "answer": 0,
+          "explanation": "Si tu changes le hook ET la musique ET l'avatar, tu ne sauras pas lequel a fait gagner la vidéo. **Une variable à la fois.**"
+        },
+        {
+          "id": "m24-l09-e02",
+          "type": "calc",
+          "context": "Créa A : **300 €** dépensés, **12 ventes**.",
+          "prompt": "Quel est son coût par achat (CPA) ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CPA = dépense ÷ ventes = 300 ÷ 12 = **25 €** par vente."
+        },
+        {
+          "id": "m24-l09-e03",
+          "type": "scenario",
+          "context": "Créa A : hook rate 40 %, CTR 2,5 %, CPA 32 €. Créa B : hook rate 25 %, CTR 1,6 %, CPA 18 €. Ton produit coûte 45 € et ta marge te permet un CPA max de 25 €.",
+          "prompt": "Quelle créa garder ?",
+          "choices": [
+            "A, car elle accroche plus",
+            "Aucune, il faut tout arrêter",
+            "B, car c'est elle qui vend de façon rentable",
+            "A, car son CTR est plus élevé"
+          ],
+          "answer": 2,
+          "explanation": "Seul le **CPA** dit si tu gagnes de l'argent. B est sous ton seuil de 25 €, A au-dessus. Tu peux retravailler A, mais B mérite le budget."
+        },
+        {
+          "id": "m24-l09-e04",
+          "type": "calc",
+          "context": "Tu testes **5 créas** à **20 €** par jour chacune, pendant **4 jours**.",
+          "prompt": "Quel budget total prévoir ?",
+          "answer": 400,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "5 × 20 × 4 = **400 €**. Prévois toujours ton budget de test avant de lancer."
+        },
+        {
+          "id": "m24-l09-e05",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à ce qu'il mesure.",
+          "pairs": [
+            [
+              "Hook rate",
+              "La force des 3 premières secondes"
+            ],
+            [
+              "CTR",
+              "L'envie de cliquer"
+            ],
+            [
+              "CPA",
+              "Le coût pour obtenir une vente"
+            ],
+            [
+              "ROAS",
+              "Les ventes générées par euro de pub"
+            ]
+          ],
+          "explanation": "Chaque indicateur éclaire une étape. Hook rate et CTR aident à **diagnostiquer**, CPA et ROAS disent si c'est **rentable**."
+        },
+        {
+          "id": "m24-l09-e06",
+          "type": "calc",
+          "context": "Ta créa gagnante a coûté **250 €** de pub et généré **1 000 €** de ventes.",
+          "prompt": "Quel est son ROAS ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "ROAS = ventes ÷ dépense = 1 000 ÷ 250 = **4**. Chaque euro de pub a rapporté 4 € de chiffre d'affaires."
+        },
+        {
+          "id": "m24-l09-e07",
+          "type": "true_false",
+          "statement": "Une vidéo avec beaucoup de vues et de likes est forcément ta meilleure pub.",
+          "answer": false,
+          "explanation": "Les vues ne paient pas tes factures. Une pub se juge sur les **ventes** qu'elle génère, donc sur le CPA ou le ROAS."
+        },
+        {
+          "id": "m24-l09-e08",
+          "type": "scenario",
+          "context": "Ta créa a un très bon hook rate (45 %) mais un CTR faible (0,5 %). Les gens regardent le début puis ne cliquent pas.",
+          "prompt": "Que tester en priorité ?",
+          "choices": [
+            "Un nouveau hook",
+            "Le milieu et la fin : démo plus claire, preuve et CTA plus fort",
+            "Une autre audience complètement différente",
+            "Doubler le budget"
+          ],
+          "answer": 1,
+          "explanation": "Le hook fait son job : le problème est **après**. Renforce la démo, la preuve et l'appel à l'action pour transformer l'attention en clics."
+        },
+        {
+          "id": "m24-l09-e09",
+          "type": "order",
+          "prompt": "Range les étapes d'un test créatif.",
+          "items": [
+            "Produire plusieurs variantes (ex. 3 hooks)",
+            "Les lancer avec le même budget et la même audience",
+            "Attendre assez de données",
+            "Comparer les CPA",
+            "Couper les perdantes et augmenter la gagnante"
+          ],
+          "explanation": "Produire, lancer à égalité, **patienter**, comparer, décider. Et on recommence avec de nouvelles variantes de la gagnante !"
+        },
+        {
+          "id": "m24-l09-e10",
+          "type": "fill_blank",
+          "prompt": "Pour décider quelle créa garder, l'indicateur qui tranche est le ___.",
+          "choices": [
+            "nombre de likes",
+            "CPA",
+            "nombre d'abonnés",
+            "temps de montage"
+          ],
+          "answer": 1,
+          "explanation": "Le **CPA** (ou le ROAS) mesure la rentabilité. Les likes et abonnés sont agréables, mais ne prouvent pas que ta pub vend."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m24-g01",
+      "type": "simulator",
+      "title": "UGC humain ou IA : fais tes comptes",
+      "intro": "Choisis ta part de vidéos IA face aux vidéos de créateurs, règle la qualité du script, et fais baisser le coût de chaque vidéo gagnante.",
+      "afterLesson": 2,
+      "xp": 25,
+      "context": "Tu testes **10 vidéos**. Chiffres d'exemple : **200 €** la vidéo de créateur, **30 €** la vidéo IA (outil + ton temps). Les vidéos humaines gagnent 1,5 fois plus souvent. Le **script** fixe le taux de gagnantes. Vise moins de **250 €** par gagnante.",
+      "variables": [
+        {
+          "id": "part_ia",
+          "label": "Vidéos faites en IA",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "id": "script",
+          "label": "Taux de gagnantes (qualité du script)",
+          "min": 4,
+          "max": 20,
+          "step": 1,
+          "default": 6,
+          "unit": "%"
+        }
+      ],
+      "formula": "(part_ia * 30 + (100 - part_ia) * 200) / (part_ia * script + (100 - part_ia) * script * 1.5) * 100",
+      "resultLabel": "Coût par vidéo gagnante",
+      "resultUnit": "€",
+      "target": {
+        "min": 0,
+        "max": 250
+      },
+      "successText": "Bien joué ! L'IA rend chaque test moins cher, mais c'est le **script** qui fait chuter le coût par gagnante. Une IA avec un script mou, ce sont juste des vidéos ratées… moins chères.",
+      "hint": "Regarde d'abord le prix d'un test, puis ce qui fait qu'une vidéo gagne vraiment."
+    },
+    {
+      "id": "m24-g02",
+      "type": "spot_error",
+      "title": "Script UGC : où ça coince ?",
+      "intro": "Ce script de pub de 25 secondes a l'air propre… mais 3 passages vont faire fuir (ou tromper) ton audience. Trouve-les !",
+      "afterLesson": 3,
+      "xp": 20,
+      "context": "Script d'une vidéo UGC pour une **crème mains réparatrice**, découpé seconde par seconde. Rappel de la recette : hook, problème, démo, preuve, appel à l'action.",
+      "mock": "ad",
+      "blocks": [
+        {
+          "id": "format",
+          "role": "meta",
+          "text": "Pub vidéo verticale 9:16 · 25 s · crème mains réparatrice"
+        },
+        {
+          "id": "decor",
+          "role": "image",
+          "text": "Léa filmée au téléphone dans sa cuisine, lumière naturelle, crème à la main"
+        },
+        {
+          "id": "hook",
+          "role": "text",
+          "text": "0-3 s : « Bonjour à tous, je m'appelle Léa et aujourd'hui je vais vous présenter une marque que j'aime beaucoup… »"
+        },
+        {
+          "id": "probleme",
+          "role": "text",
+          "text": "3-8 s : « Chaque hiver, mes mains craquent tellement que même mes gants me font mal. »"
+        },
+        {
+          "id": "demo",
+          "role": "text",
+          "text": "8-16 s : gros plan, une noisette de crème, elle pénètre en quelques secondes, pas de film gras."
+        },
+        {
+          "id": "preuve",
+          "role": "text",
+          "text": "16-21 s : « Elle guérit l'eczéma en 3 jours, c'est garanti. »"
+        },
+        {
+          "id": "cta",
+          "role": "text",
+          "text": "21-25 s : musique, logo de la marque, écran noir."
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "hook",
+          "why": "Trois secondes de présentation polie : on a déjà scrollé. Le hook doit attaquer direct, par le problème ou un résultat visible."
+        },
+        {
+          "blockId": "preuve",
+          "why": "Promesse médicale invérifiable : c'est trompeur et risqué pour ton compte pub. Une preuve, c'est un avant/après réel ou un avis authentique."
+        },
+        {
+          "blockId": "cta",
+          "why": "Aucun appel à l'action ! Dis quoi faire : « Teste-la, lien juste en dessous ». Sans consigne, la personne repart."
+        }
+      ]
+    },
+    {
+      "id": "m24-g03",
+      "type": "speed_round",
+      "title": "Chrono UGC & IA",
+      "intro": "Hooks, avatars, sous-titres, tests de créas : vrai ou faux ? Réponds avant la fin du chrono !",
+      "afterLesson": 9,
+      "xp": 20,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "L'UGC imite le style d'un client qui se filme avec son téléphone.",
+          "answer": true
+        },
+        {
+          "text": "Une vidéo UGC doit être tournée en studio pour être crédible.",
+          "answer": false
+        },
+        {
+          "text": "Le hook se joue dans les toutes premières secondes.",
+          "answer": true
+        },
+        {
+          "text": "Un avatar IA peut se présenter comme une vraie cliente satisfaite.",
+          "answer": false
+        },
+        {
+          "text": "Les sous-titres aident ceux qui regardent sans le son.",
+          "answer": true
+        },
+        {
+          "text": "Une voix IA prononce toujours parfaitement les noms de marque.",
+          "answer": false
+        },
+        {
+          "text": "Pour comparer deux créas, on change idéalement un seul élément à la fois.",
+          "answer": true
+        },
+        {
+          "text": "Si une vidéo est générée par IA, on peut utiliser le visage de n'importe qui.",
+          "answer": false
+        },
+        {
+          "text": "Animer une photo produit peut donner une vidéo sans aucun tournage.",
+          "answer": true
+        },
+        {
+          "text": "Plus une vidéo coûte cher à produire, plus elle vend en pub.",
+          "answer": false
+        },
+        {
+          "text": "Les règles des plateformes sur le contenu IA évoluent : vérifie-les avant de publier.",
+          "answer": true
+        },
+        {
+          "text": "Un texte animé doit rester lisible sur un petit écran de téléphone.",
+          "answer": true
+        },
+        {
+          "text": "Une créa avec beaucoup de clics vend forcément beaucoup.",
+          "answer": false
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m24-q01",
+        "type": "mcq",
+        "prompt": "Qu'est-ce qui définit avant tout un contenu UGC ?",
+        "choices": [
+          "Il est forcément gratuit",
+          "Il est tourné en studio",
+          "Son style authentique, comme le post d'un vrai utilisateur",
+          "Il dure plus d'une minute"
+        ],
+        "answer": 2,
+        "explanation": "L'UGC se définit par son **style** naturel et proche. Il peut être payé, mais il doit ressembler au contenu d'une vraie personne."
+      },
+      {
+        "id": "m24-q02",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la production d'une pub UGC avec l'IA.",
+        "items": [
+          "Écrire le script : hook, problème, démo, preuve, CTA",
+          "Générer la vidéo avec l'avatar ou la voix off IA",
+          "Vérifier le rendu et corriger les sous-titres",
+          "Publier avec l'étiquette « contenu IA » si proposée",
+          "Comparer les CPA des variantes"
+        ],
+        "explanation": "Script, production, **contrôle qualité**, publication transparente, puis test : tout le module en une seule chaîne."
+      },
+      {
+        "id": "m24-q03",
+        "type": "calc",
+        "context": "Tu vises une vidéo de **20 secondes**. On parle à environ **2,5 mots par seconde**.",
+        "prompt": "Combien de mots maximum dans ton script ?",
+        "answer": 50,
+        "tolerance": 2,
+        "unit": "mots",
+        "explanation": "20 × 2,5 = **50 mots**. Chaque mot doit servir le hook, le problème, la démo, la preuve ou le CTA."
+      },
+      {
+        "id": "m24-q04",
+        "type": "true_false",
+        "statement": "Un avatar IA peut raconter qu'il a « testé la crème pendant 3 mois » pour rendre la pub plus crédible.",
+        "answer": false,
+        "explanation": "Un avatar n'a rien vécu : présenter cette expérience comme réelle est un **faux témoignage**, donc trompeur."
+      },
+      {
+        "id": "m24-q05",
+        "type": "scenario",
+        "context": "Ta vidéo IA de chaussures est superbe, mais les lacets ont changé de couleur à mi-chemin et le logo est déformé.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu publies, le rendu global est beau",
+          "Tu baisses la qualité pour masquer les défauts",
+          "Tu ajoutes « images non contractuelles » et tu publies",
+          "Tu régénères ou corriges ces plans : la vidéo doit montrer le vrai produit"
+        ],
+        "answer": 3,
+        "explanation": "Une pub doit montrer **ce que le client recevra**. Corrige ou régénère, sinon clients déçus et retours assurés."
+      },
+      {
+        "id": "m24-q06",
+        "type": "match",
+        "prompt": "Associe chaque outil à son usage.",
+        "pairs": [
+          [
+            "Voix off IA",
+            "Narrer une démo ou traduire une pub"
+          ],
+          [
+            "Avatar IA",
+            "Présentateur sans tournage"
+          ],
+          [
+            "Image vers vidéo",
+            "Animer une vraie photo produit"
+          ],
+          [
+            "Sous-titres automatiques",
+            "Rendre la vidéo lisible sans le son"
+          ]
+        ],
+        "explanation": "Chaque outil IA résout un problème précis de production. Combine-les selon ton besoin."
+      },
+      {
+        "id": "m24-q07",
+        "type": "calc",
+        "context": "Ta pub a été vue **8 000 fois**. **2 400** personnes ont regardé au-delà de 3 secondes.",
+        "prompt": "Quel est ton hook rate ?",
+        "answer": 30,
+        "tolerance": 0,
+        "unit": "%",
+        "explanation": "2 400 ÷ 8 000 × 100 = **30 %**."
+      },
+      {
+        "id": "m24-q08",
+        "type": "fill_blank",
+        "prompt": "Pour utiliser la vidéo d'une cliente en pub, il te faut son accord ___.",
+        "choices": [
+          "facultatif",
+          "implicite",
+          "supposé",
+          "écrit"
+        ],
+        "answer": 3,
+        "explanation": "Le droit à l'image impose un **accord écrit** qui précise supports, durée et conditions."
+      },
+      {
+        "id": "m24-q09",
+        "type": "calc",
+        "context": "Créa A : **200 €** dépensés, **8 ventes**. Créa B : **200 €** dépensés, **5 ventes**.",
+        "prompt": "Quel est le CPA de la meilleure créa ?",
+        "answer": 25,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "A : 200 ÷ 8 = **25 €**. B : 200 ÷ 5 = 40 €. A gagne avec un CPA de 25 €."
+      },
+      {
+        "id": "m24-q10",
+        "type": "mcq",
+        "prompt": "Un créateur rémunéré publie sur ton produit sans mentionner le partenariat. Quel est le problème ?",
+        "choices": [
+          "Aucun, c'est son choix",
+          "La vidéo sera moins vue",
+          "Il risque de perdre des abonnés",
+          "C'est une publicité déguisée, qui trompe le public"
+        ],
+        "answer": 3,
+        "explanation": "Un partenariat payé doit être **signalé**. Le cacher, c'est de la publicité déguisée, sanctionnable par la loi et par les plateformes."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Réalisateur de poche",
+    "description": "Tu sais écrire, produire et tester des vidéos qui vendent, avec ou sans IA, et toujours honnêtement."
+  },
+  "toVerify": [
+    "Règles d'étiquetage du contenu généré par IA sur TikTok, Meta (Instagram/Facebook) et YouTube : options disponibles et obligations au moment de la publication",
+    "Cadre légal européen et français sur la transparence des contenus IA (AI Act, obligations d'étiquetage des deepfakes et calendrier d'application)",
+    "Obligations de mention des partenariats commerciaux pour les influenceurs en France (loi influenceurs de 2023 et éventuelles évolutions)",
+    "Ordres de grandeur des tarifs UGC créateurs (120 €/vidéo utilisé comme exemple) et des abonnements d'outils IA vidéo/voix (30–45 €/mois utilisés comme exemples)",
+    "Coût en crédits des générations vidéo IA et durée typique des clips générés (exemple : 20 crédits pour 5 s)",
+    "Conditions d'usage commercial des outils d'avatars et de voix IA (offres gratuites vs payantes)",
+    "Zones de sécurité et formats recommandés (9:16) pour TikTok, Reels et Shorts",
+    "Règles des plateformes publicitaires sur les avant/après, les témoignages et l'usage de personnalités"
+  ],
+  "lastReviewed": "2026-12"
+}

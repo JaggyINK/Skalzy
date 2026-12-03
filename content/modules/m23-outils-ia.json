@@ -1,0 +1,1752 @@
+{
+  "id": "m23-outils-ia",
+  "order": 23,
+  "parcours": "ia",
+  "title": "Maîtriser les outils IA",
+  "emoji": "🧠",
+  "description": "Comprends comment marchent les IA, écris des prompts qui font mouche et utilise-les pour écrire, créer et analyser, sans tomber dans leurs pièges.",
+  "objectives": [
+    "Expliquer simplement comment fonctionne une IA générative",
+    "Choisir un assistant IA selon la tâche, sans dépendre d'un seul outil",
+    "Écrire un prompt complet : rôle, contexte, tâche, format",
+    "Améliorer les résultats avec des exemples, des étapes et des itérations",
+    "Utiliser l'IA pour écrire, créer des images, des vidéos et des voix",
+    "Analyser des données avec l'IA en vérifiant les chiffres",
+    "Repérer les hallucinations et protéger les données personnelles",
+    "Construire une boîte à outils IA adaptée à son business et à son budget"
+  ],
+  "lessons": [
+    {
+      "id": "m23-l01",
+      "title": "Comment fonctionne une IA générative",
+      "summary": "Une IA générative prédit la suite la plus probable : impressionnant, mais pas magique.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un super prédicteur de texte",
+          "body": "Une IA générative de texte a été **entraînée** sur d'énormes quantités de textes. Quand tu lui écris, elle prédit, morceau par morceau, **la suite la plus probable**. Elle ne « sait » pas les choses comme toi : elle reproduit des schémas. C'est pour ça qu'elle peut écrire très bien… et se tromper avec aplomb."
+        },
+        {
+          "type": "example",
+          "title": "Le jeu de la phrase à compléter",
+          "body": "Si tu lis « Le client a commandé une tasse, mais elle est arrivée… », tu devines « cassée ». L'IA fait pareil, à une échelle gigantesque. Elle découpe le texte en petits morceaux appelés **tokens** et choisit le suivant selon des probabilités. Une part de hasard explique pourquoi la même question donne des réponses un peu différentes."
+        },
+        {
+          "type": "tip",
+          "body": "Retiens 3 limites : ses connaissances ont une **date de coupure**, elle a une **mémoire limitée** par conversation (la « fenêtre de contexte »), et elle peut **inventer**. Certaines IA peuvent chercher sur le web, mais pas toutes, ni tout le temps."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l01-e01",
+          "type": "mcq",
+          "prompt": "Comment une IA générative de texte produit-elle sa réponse ?",
+          "choices": [
+            "Elle recopie une page web trouvée au hasard",
+            "Un humain répond en direct derrière l'écran",
+            "Elle consulte une base de réponses toutes prêtes et vérifiées",
+            "Elle prédit la suite la plus probable, morceau par morceau"
+          ],
+          "answer": 3,
+          "explanation": "Elle **prédit** la suite du texte à partir de ce qu'elle a appris pendant son entraînement. Elle ne consulte pas une base de réponses vérifiées."
+        },
+        {
+          "id": "m23-l01-e02",
+          "type": "true_false",
+          "statement": "Si tu poses deux fois la même question à une IA, tu obtiendras forcément exactement la même réponse.",
+          "answer": false,
+          "explanation": "Il y a une part de **hasard** dans le choix des mots. Les réponses se ressemblent souvent, mais varient. Pratique pour obtenir plusieurs versions !"
+        },
+        {
+          "id": "m23-l01-e03",
+          "type": "fill_blank",
+          "prompt": "L'IA découpe le texte en petits morceaux appelés ___.",
+          "choices": [
+            "pixels",
+            "cookies",
+            "tokens",
+            "hashtags"
+          ],
+          "answer": 2,
+          "explanation": "Les **tokens** sont des morceaux de mots. Les limites des IA (longueur, prix des API) sont souvent exprimées en tokens."
+        },
+        {
+          "id": "m23-l01-e04",
+          "type": "match",
+          "prompt": "Associe chaque notion à sa définition simple.",
+          "pairs": [
+            [
+              "Entraînement",
+              "Apprentissage sur d'énormes quantités de textes"
+            ],
+            [
+              "Token",
+              "Petit morceau de texte"
+            ],
+            [
+              "Fenêtre de contexte",
+              "Ce que l'IA peut garder en tête dans une conversation"
+            ],
+            [
+              "Date de coupure",
+              "Limite de ses connaissances apprises"
+            ]
+          ],
+          "explanation": "Ces 4 notions expliquent l'essentiel des forces **et** des limites des IA génératives."
+        },
+        {
+          "id": "m23-l01-e05",
+          "type": "scenario",
+          "context": "Tu demandes à une IA sans accès au web : « Quel est le prix actuel de l'abonnement Shopify ? ». Elle te répond un prix précis, avec assurance.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu vérifies sur le site officiel de Shopify",
+            "Tu notes le prix dans ton business plan sans vérifier",
+            "Tu lui demandes de le répéter pour être sûr",
+            "Tu en conclus que l'IA a accès au web"
+          ],
+          "answer": 0,
+          "explanation": "Ses connaissances ont une **date de coupure** et les prix changent. Une réponse assurée n'est pas une réponse vérifiée. Lui faire répéter ne prouve rien."
+        },
+        {
+          "id": "m23-l01-e06",
+          "type": "calc",
+          "context": "Tu veux faire résumer un document de **6 000 mots**. L'outil que tu utilises accepte environ **2 500 mots** par message.",
+          "prompt": "En combien de morceaux minimum dois-tu le découper ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "morceaux",
+          "explanation": "6 000 ÷ 2 500 = 2,4. On ne peut pas envoyer 0,4 morceau : il faut arrondir au-dessus, donc **3 morceaux**. (Les limites réelles varient selon les outils.)"
+        },
+        {
+          "id": "m23-l01-e07",
+          "type": "true_false",
+          "statement": "Une IA générative peut produire une réponse fausse tout en ayant l'air parfaitement sûre d'elle.",
+          "answer": true,
+          "explanation": "Elle génère un texte **plausible**, pas forcément **vrai**. Le ton assuré ne garantit rien : c'est ce qu'on appelle une hallucination."
+        },
+        {
+          "id": "m23-l01-e08",
+          "type": "scenario",
+          "context": "Au bout d'une très longue conversation, l'IA semble avoir « oublié » les consignes que tu lui as données au début (ton, longueur).",
+          "prompt": "Quelle est l'explication la plus probable ?",
+          "choices": [
+            "L'IA est fâchée contre toi",
+            "Ton abonnement a expiré",
+            "La conversation dépasse ce qu'elle garde bien en tête : rappelle les consignes",
+            "L'IA ne lit jamais le début des conversations"
+          ],
+          "answer": 2,
+          "explanation": "La **fenêtre de contexte** est limitée. Sur de longues conversations, rappelle les consignes clés ou démarre une nouvelle discussion avec un résumé."
+        },
+        {
+          "id": "m23-l01-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi dit-on que l'IA ne « sait » pas les choses comme un humain ?",
+          "choices": [
+            "Parce qu'elle reproduit des schémas appris sans vérifier les faits par elle-même",
+            "Parce qu'elle ne comprend que l'anglais",
+            "Parce qu'elle répond toujours au hasard complet",
+            "Parce qu'elle ne peut écrire que des textes courts"
+          ],
+          "answer": 0,
+          "explanation": "Elle s'appuie sur des **régularités statistiques**. Elle peut donc écrire juste la plupart du temps… et se tromper sans s'en rendre compte."
+        }
+      ]
+    },
+    {
+      "id": "m23-l02",
+      "title": "Les grands assistants IA et leurs points forts",
+      "summary": "Plusieurs assistants existent, chacun avec ses atouts. Teste-les sur tes vraies tâches.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un paysage qui bouge vite",
+          "body": "Les assistants les plus connus : **ChatGPT** (OpenAI), **Claude** (Anthropic), **Gemini** (Google), **Copilot** (Microsoft), **Le Chat** (Mistral, français), et **Perplexity**, orienté recherche avec sources. Ils sont tous capables d'écrire, résumer, analyser. Leurs modèles, fonctions et prix changent **tous les quelques mois**."
+        },
+        {
+          "type": "example",
+          "title": "Choisir selon la tâche",
+          "body": "Lina, qui vend des bijoux, teste la même tâche sur 3 assistants : « Écris 3 descriptions de bague en argent ». Elle compare le ton, la précision, la facilité. Pour ses recherches de fournisseurs, elle préfère un outil qui **cite ses sources**. Pour ses mails, elle utilise celui intégré à sa messagerie. Pas de « meilleur » absolu."
+        },
+        {
+          "type": "tip",
+          "body": "Critères pour choisir : **qualité** sur tes tâches, **accès au web** et aux sources, **intégrations** (mail, documents), **confidentialité** des données, **prix**. La plupart ont une version gratuite : teste avant de payer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l02-e01",
+          "type": "mcq",
+          "prompt": "Quelle est la meilleure façon de choisir un assistant IA pour ton business ?",
+          "choices": [
+            "Prendre celui dont tout le monde parle cette semaine",
+            "Prendre le plus cher, c'est forcément le meilleur",
+            "Choisir au hasard, ils sont tous identiques",
+            "Tester plusieurs assistants sur tes vraies tâches et comparer"
+          ],
+          "answer": 3,
+          "explanation": "Les classements changent vite et dépendent des tâches. **Tester sur ton cas réel** est le seul critère fiable."
+        },
+        {
+          "id": "m23-l02-e02",
+          "type": "true_false",
+          "statement": "Le classement des meilleurs assistants IA reste stable pendant plusieurs années.",
+          "answer": false,
+          "explanation": "De nouveaux modèles sortent **régulièrement**. Ce qui est en tête aujourd'hui peut être dépassé dans quelques mois."
+        },
+        {
+          "id": "m23-l02-e03",
+          "type": "match",
+          "prompt": "Associe chaque assistant à son éditeur.",
+          "pairs": [
+            [
+              "ChatGPT",
+              "OpenAI"
+            ],
+            [
+              "Claude",
+              "Anthropic"
+            ],
+            [
+              "Gemini",
+              "Google"
+            ],
+            [
+              "Le Chat",
+              "Mistral AI"
+            ]
+          ],
+          "explanation": "Connaître l'éditeur aide à comprendre les **intégrations** (Gemini avec les outils Google, Copilot avec Microsoft…)."
+        },
+        {
+          "id": "m23-l02-e04",
+          "type": "scenario",
+          "context": "Tu cherches des fournisseurs de packaging écologique en Europe et tu veux pouvoir vérifier chaque info.",
+          "prompt": "Quel type d'outil privilégier ?",
+          "choices": [
+            "Un générateur d'images",
+            "Un assistant sans accès au web",
+            "Un assistant qui fait des recherches web et cite ses sources",
+            "Un outil de montage vidéo"
+          ],
+          "answer": 2,
+          "explanation": "Pour une recherche factuelle, il te faut un outil qui **cherche en ligne** et donne des **liens**. Tu pourras vérifier chaque fournisseur toi-même."
+        },
+        {
+          "id": "m23-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Avant de payer un abonnement IA, teste la version ___ sur tes vraies tâches.",
+          "choices": [
+            "pirate",
+            "gratuite",
+            "la plus chère",
+            "d'un concurrent sans le dire"
+          ],
+          "answer": 1,
+          "explanation": "La plupart des assistants proposent un accès **gratuit** limité. Suffisant pour comparer la qualité avant d'investir."
+        },
+        {
+          "id": "m23-l02-e06",
+          "type": "calc",
+          "context": "Tu paies **3 abonnements IA** à environ **20 € par mois** chacun. Tu en utilises vraiment un seul.",
+          "prompt": "Combien économiserais-tu sur un an en gardant un seul abonnement ?",
+          "answer": 480,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "2 abonnements inutiles × 20 € × 12 mois = **480 € par an**. Fais régulièrement le tri dans tes outils. (Prix indicatif : vérifie les tarifs actuels.)"
+        },
+        {
+          "id": "m23-l02-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une méthode pour choisir ton assistant principal.",
+          "items": [
+            "Lister tes 3 tâches IA les plus fréquentes",
+            "Tester ces tâches sur 2 ou 3 assistants gratuits",
+            "Comparer qualité, confidentialité et intégrations",
+            "Choisir un outil principal",
+            "Réévaluer ton choix dans quelques mois"
+          ],
+          "explanation": "On part de **tes besoins**, on teste, on choisit… et on revérifie, car le marché bouge vite."
+        },
+        {
+          "id": "m23-l02-e08",
+          "type": "scenario",
+          "context": "Tu travailles toute la journée dans Gmail, Google Docs et Google Sheets. Tu veux une IA qui t'aide directement dans ces outils.",
+          "prompt": "Quel critère de choix devient prioritaire ?",
+          "choices": [
+            "Les intégrations avec les outils que tu utilises déjà",
+            "La couleur de l'interface",
+            "Le nombre d'abonnés de l'éditeur sur les réseaux",
+            "La capacité à générer de la musique"
+          ],
+          "answer": 0,
+          "explanation": "Une IA **intégrée** à tes outils quotidiens te fait gagner du temps sans copier-coller. Vérifie quelles intégrations sont disponibles dans ton offre."
+        },
+        {
+          "id": "m23-l02-e09",
+          "type": "true_false",
+          "statement": "Avant d'utiliser un assistant pour des documents sensibles, il est utile de vérifier comment il traite et conserve tes données.",
+          "answer": true,
+          "explanation": "Les politiques de **confidentialité** varient selon les outils et les offres (gratuites, payantes, entreprise). Lis les paramètres avant d'y mettre des infos sensibles."
+        }
+      ]
+    },
+    {
+      "id": "m23-l03",
+      "title": "L'art du prompt : rôle, contexte, tâche, format",
+      "summary": "Un bon prompt, c'est un brief clair : qui tu es, la situation, ce que tu veux, sous quelle forme.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La méthode RCTF",
+          "body": "- **Rôle** : « Tu es un copywriter e-commerce »\n- **Contexte** : ta marque, ton client cible, tes contraintes\n- **Tâche** : ce que tu veux, précisément\n- **Format** : longueur, structure, ton\nPlus ton brief est précis, moins l'IA doit deviner. Et moins elle devine, meilleur est le résultat."
+        },
+        {
+          "type": "example",
+          "title": "Avant / après",
+          "body": "Faible : « Écris une description de bougie. »\nFort : « Tu es copywriter e-commerce. Je vends des bougies végétales à 24 € à des femmes de 25-40 ans qui aiment les ambiances cosy. Écris la description de la bougie « Feu de bois ». **Format** : 1 accroche, 3 bénéfices en liste, 1 phrase finale. Ton chaleureux, 80 mots max. »"
+        },
+        {
+          "type": "tip",
+          "body": "Imagine que tu briefes un **freelance doué qui ne te connaît pas**. Tout ce qu'il devrait savoir pour bien faire le travail, écris-le dans le prompt."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l03-e01",
+          "type": "mcq",
+          "prompt": "Quel prompt donnera le meilleur résultat ?",
+          "choices": [
+            "« Fais-moi un post Instagram. »",
+            "« Post Instagram sur mes produits, sois créatif !!! »",
+            "« Tu es CM. Thé du soir, cible 30-45 ans stressés. Accroche, 3 lignes, ton apaisant. »",
+            "« Écris un truc qui marche bien sur Instagram, tu sais ce que je veux. »"
+          ],
+          "answer": 2,
+          "explanation": "Il contient le **rôle**, le **contexte** (produit, cible), la **tâche** et le **format**. L'IA n'a presque rien à deviner."
+        },
+        {
+          "id": "m23-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque morceau de prompt à sa partie RCTF.",
+          "pairs": [
+            [
+              "« Tu es expert en service client »",
+              "Rôle"
+            ],
+            [
+              "« Ma boutique vend des vélos d'occasion, clients à Lyon »",
+              "Contexte"
+            ],
+            [
+              "« Réponds à ce client mécontent »",
+              "Tâche"
+            ],
+            [
+              "« 5 phrases max, ton calme, vouvoiement »",
+              "Format"
+            ]
+          ],
+          "explanation": "Rôle, contexte, tâche, format : 4 briques qui transforment une demande vague en **brief précis**."
+        },
+        {
+          "id": "m23-l03-e03",
+          "type": "order",
+          "prompt": "Remets les parties d'un prompt dans l'ordre RCTF.",
+          "items": [
+            "Rôle",
+            "Contexte",
+            "Tâche",
+            "Format"
+          ],
+          "explanation": "L'ordre n'est pas obligatoire, mais RCTF est facile à retenir et ne fait rien oublier."
+        },
+        {
+          "id": "m23-l03-e04",
+          "type": "scenario",
+          "context": "Tu demandes : « Écris un email pour mes clients. » L'IA te répond un texte générique, trop long, qui parle de « nos produits de qualité ».",
+          "prompt": "Que manque-t-il surtout à ton prompt ?",
+          "choices": [
+            "Des emojis",
+            "Le contexte (qui sont tes clients, quel produit, quel objectif) et le format",
+            "Le mot « s'il te plaît »",
+            "Une demande en majuscules"
+          ],
+          "answer": 1,
+          "explanation": "Sans **contexte** ni **format**, l'IA remplit les trous avec du générique. La politesse ne fait pas de mal, mais ne remplace pas un brief."
+        },
+        {
+          "id": "m23-l03-e05",
+          "type": "fill_blank",
+          "prompt": "Dans un prompt, la partie ___ précise la longueur, la structure et le ton attendus.",
+          "choices": [
+            "rôle",
+            "contexte",
+            "tâche",
+            "format"
+          ],
+          "answer": 3,
+          "explanation": "Le **format** évite les surprises : « 3 puces », « 100 mots max », « tableau à 2 colonnes », « ton chaleureux »…"
+        },
+        {
+          "id": "m23-l03-e06",
+          "type": "true_false",
+          "statement": "Un prompt plus précis réduit le nombre d'allers-retours nécessaires pour obtenir un bon résultat.",
+          "answer": true,
+          "explanation": "Chaque info manquante est une chose que l'IA devine, souvent mal. Un brief clair dès le départ fait **gagner du temps**."
+        },
+        {
+          "id": "m23-l03-e07",
+          "type": "calc",
+          "context": "Avec un prompt vague, tu fais **6 allers-retours** de **3 minutes** chacun pour obtenir ta fiche produit. Avec un prompt RCTF, tu passes **4 minutes** à l'écrire et **1 seul** aller-retour de 3 minutes suffit.",
+          "prompt": "Combien de minutes gagnes-tu par fiche ?",
+          "answer": 11,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "Vague : 6 × 3 = 18 min. RCTF : 4 + 3 = 7 min. Gain : 18 − 7 = **11 minutes** par fiche. Sur 50 fiches, c'est plus de 9 heures !"
+        },
+        {
+          "id": "m23-l03-e08",
+          "type": "scenario",
+          "context": "Tu veux que l'IA t'aide à répondre à un avis 2 étoiles : « Taille trop petite, retour compliqué ». Tu vends des sneakers.",
+          "prompt": "Quel prompt choisis-tu ?",
+          "choices": [
+            "« Réponds à cet avis. »",
+            "« Écris une réponse qui prouve que le client a tort. »",
+            "« Réponds à un avis négatif. »",
+            "« Tu gères le SAV. Avis : [avis]. Excuse-toi, propose un échange. 4 phrases max »"
+          ],
+          "answer": 3,
+          "explanation": "Rôle, contexte (l'avis réel), tâche précise et format : l'IA peut écrire une réponse **utile et adaptée**. Donner tort au client publiquement fait fuir les autres."
+        },
+        {
+          "id": "m23-l03-e09",
+          "type": "mcq",
+          "prompt": "Quelle astuce aide à écrire un bon prompt ?",
+          "choices": [
+            "Imaginer que tu briefes un freelance doué qui ne connaît rien à ton business",
+            "Écrire le moins de mots possible",
+            "Toujours commencer par « Tu es une IA »",
+            "Ne jamais préciser le ton"
+          ],
+          "answer": 0,
+          "explanation": "Un freelance compétent mais nouveau a besoin du **contexte**. Si tu lui donnerais l'info, donne-la à l'IA aussi."
+        }
+      ]
+    },
+    {
+      "id": "m23-l04",
+      "title": "Techniques avancées : exemples, étapes, itérations",
+      "summary": "Montre des exemples, découpe en étapes et améliore par petites touches.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois techniques qui changent tout",
+          "body": "- **Donner des exemples** : colle 2-3 textes que tu aimes, l'IA imite le style.\n- **Découper en étapes** : « D'abord liste les bénéfices, ensuite écris l'accroche, puis la fiche. »\n- **Itérer** : au lieu de tout recommencer, demande des corrections précises (« plus court », « enlève le jargon », « ajoute un chiffre »)."
+        },
+        {
+          "type": "example",
+          "title": "Les exemples en action",
+          "body": "« Voici 2 de mes descriptions qui ont bien vendu : [exemple 1] [exemple 2]. Écris celle du **mug Montagne** dans le même style : même longueur, même ton, même structure. » L'IA capte ta patte bien mieux qu'avec « ton chaleureux et original »."
+        },
+        {
+          "type": "tip",
+          "body": "Demande aussi à l'IA de **te poser des questions** avant de répondre : « Avant d'écrire, pose-moi les 5 questions dont tu as besoin. » Tu découvriras souvent des infos que tu avais oublié de donner."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l04-e01",
+          "type": "mcq",
+          "prompt": "Tu veux que l'IA écrive comme toi. Quelle technique est la plus efficace ?",
+          "choices": [
+            "Lui dire « écris comme moi »",
+            "Lui demander d'être original",
+            "Écrire ton prompt en majuscules",
+            "Lui donner 2 ou 3 de tes textes en exemple"
+          ],
+          "answer": 3,
+          "explanation": "Des **exemples concrets** valent mieux que mille adjectifs. L'IA repère ton vocabulaire, ta longueur et ta structure."
+        },
+        {
+          "id": "m23-l04-e02",
+          "type": "scenario",
+          "context": "L'IA t'a écrit une fiche produit plutôt bonne, mais un peu longue et avec du jargon technique.",
+          "prompt": "Quelle est la meilleure suite ?",
+          "choices": [
+            "Tout effacer et recommencer une nouvelle conversation",
+            "Accepter tel quel, c'est déjà pas mal",
+            "Demander : « Raccourcis à 60 mots et remplace le jargon par des mots simples »",
+            "Écrire « Non, c'est nul » sans préciser"
+          ],
+          "answer": 2,
+          "explanation": "**Itérer** avec des consignes précises garde ce qui est bien et corrige le reste. « C'est nul » ne dit pas à l'IA quoi changer."
+        },
+        {
+          "id": "m23-l04-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un prompt découpé en étapes pour créer une page produit.",
+          "items": [
+            "Lister les problèmes du client cible",
+            "Transformer les caractéristiques en bénéfices",
+            "Proposer 3 accroches",
+            "Rédiger la description complète avec la meilleure accroche"
+          ],
+          "explanation": "Découper en **étapes** pousse l'IA à réfléchir dans l'ordre : du client vers le texte final."
+        },
+        {
+          "id": "m23-l04-e04",
+          "type": "true_false",
+          "statement": "Demander à l'IA de te poser des questions avant de répondre peut améliorer le résultat.",
+          "answer": true,
+          "explanation": "L'IA identifie les **infos manquantes**. Tu y réponds, et son texte final est bien plus ciblé."
+        },
+        {
+          "id": "m23-l04-e05",
+          "type": "calc",
+          "context": "Tu dois écrire **40 fiches produits**. À la main, il te faut **15 minutes** par fiche. Avec un prompt à exemples bien rodé + relecture, il te faut **4 minutes** par fiche.",
+          "prompt": "Combien de minutes gagnes-tu au total ?",
+          "answer": 440,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "Main : 40 × 15 = 600 min. IA : 40 × 4 = 160 min. Gain : 600 − 160 = **440 minutes**, soit plus de 7 heures. La relecture reste indispensable."
+        },
+        {
+          "id": "m23-l04-e06",
+          "type": "fill_blank",
+          "prompt": "Donner à l'IA quelques modèles de ce que tu attends s'appelle fournir des ___.",
+          "choices": [
+            "mots de passe",
+            "exemples",
+            "cookies",
+            "factures"
+          ],
+          "answer": 1,
+          "explanation": "Les **exemples** (on parle aussi de « few-shot ») montrent le résultat attendu au lieu de le décrire."
+        },
+        {
+          "id": "m23-l04-e07",
+          "type": "match",
+          "prompt": "Associe chaque technique à la situation où elle aide le plus.",
+          "pairs": [
+            [
+              "Donner des exemples",
+              "Reproduire ton style d'écriture"
+            ],
+            [
+              "Découper en étapes",
+              "Tâche complexe en plusieurs parties"
+            ],
+            [
+              "Itérer",
+              "Résultat presque bon à ajuster"
+            ],
+            [
+              "Faire poser des questions",
+              "Tu ne sais pas quelles infos donner"
+            ]
+          ],
+          "explanation": "Chaque technique répond à un problème précis. Combinées, elles donnent des résultats **pro**."
+        },
+        {
+          "id": "m23-l04-e08",
+          "type": "scenario",
+          "context": "Tu as trouvé un prompt qui donne d'excellentes fiches produits. Tu vas en écrire de nouvelles chaque semaine.",
+          "prompt": "Que fais-tu de ce prompt ?",
+          "choices": [
+            "Tu l'enregistres comme modèle réutilisable, avec des zones à remplir",
+            "Tu l'oublies, tu en réécriras un autre",
+            "Tu le gardes en tête de mémoire",
+            "Tu le partages sur les réseaux sans le tester à nouveau"
+          ],
+          "answer": 0,
+          "explanation": "Un **modèle de prompt** (ex. [NOM PRODUIT], [PRIX], [CIBLE]) te fait gagner du temps et garantit une qualité constante."
+        },
+        {
+          "id": "m23-l04-e09",
+          "type": "true_false",
+          "statement": "Quand le résultat n'est pas parfait, il faut toujours recommencer une nouvelle conversation de zéro.",
+          "answer": false,
+          "explanation": "Souvent, **itérer** dans la même conversation est plus rapide : l'IA garde le contexte. On repart de zéro surtout si la conversation est devenue trop longue ou confuse."
+        }
+      ]
+    },
+    {
+      "id": "m23-l05",
+      "title": "IA pour écrire : fiches produits, emails, scripts",
+      "summary": "L'IA écrit vite un premier jet ; toi, tu apportes les faits, la voix et la vérification.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ton assistant de rédaction",
+          "body": "L'IA est excellente pour :\n- **Fiches produits** : bénéfices, variantes, traductions\n- **Emails** : bienvenue, relance panier, SAV\n- **Scripts** : vidéos courtes, pubs, tutos\n- **Idées** : titres, accroches, angles\nElle produit un **premier jet**. Toi, tu vérifies les faits, tu ajoutes ta voix et tes vrais détails produit."
+        },
+        {
+          "type": "example",
+          "title": "Script TikTok en 2 minutes",
+          "body": "Prompt : « Tu es créateur UGC. Écris un script de 25 secondes pour une gourde isotherme à 29 €. Structure : accroche choc (3 s), problème, démo, bénéfice, appel à l'action. Ton fun. » Résultat : « Ton café est froid à 10 h ? 😩 … » Tu ajustes 2 mots, tu tournes."
+        },
+        {
+          "type": "warning",
+          "body": "L'IA peut **inventer des caractéristiques** (« garde au chaud 48 h » alors que c'est 12 h) ou des promesses interdites (santé, écologie). Une fiche produit fausse = retours, mauvais avis, voire problèmes légaux. **Relis tout.**"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l05-e01",
+          "type": "scenario",
+          "context": "L'IA t'écrit une fiche pour ta gourde : « Garde vos boissons chaudes pendant 48 heures ». Ta fiche fournisseur indique **12 heures**.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu laisses 48 h, ça vend mieux",
+            "Tu mets 24 h, un compromis",
+            "Tu supprimes toute mention de durée",
+            "Tu corriges à 12 h, conformément à la fiche fournisseur"
+          ],
+          "answer": 3,
+          "explanation": "Une caractéristique fausse = clients déçus, retours et risque de **pratique commerciale trompeuse**. Les faits viennent de toi, pas de l'IA."
+        },
+        {
+          "id": "m23-l05-e02",
+          "type": "mcq",
+          "prompt": "Quel est le meilleur rôle de l'IA dans la rédaction de tes emails marketing ?",
+          "choices": [
+            "Envoyer directement les emails sans relecture",
+            "Produire un premier jet que tu relis et personnalises",
+            "Remplacer complètement ta connaissance des clients",
+            "Inventer des témoignages clients"
+          ],
+          "answer": 1,
+          "explanation": "L'IA accélère le **premier jet**. Ta relecture garantit l'exactitude et le ton de ta marque. Inventer des témoignages est trompeur."
+        },
+        {
+          "id": "m23-l05-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la structure d'un script de vidéo courte demandée à l'IA.",
+          "items": [
+            "Accroche (2-3 secondes)",
+            "Problème du client",
+            "Démonstration du produit",
+            "Bénéfice principal",
+            "Appel à l'action"
+          ],
+          "explanation": "Donner cette structure à l'IA dans ton prompt garantit un script **rythmé** et orienté vente."
+        },
+        {
+          "id": "m23-l05-e04",
+          "type": "calc",
+          "context": "Tu as **120 fiches produits** à écrire. Un rédacteur freelance demande environ **15 €** par fiche. Avec l'IA, tu fais tout toi-même en relisant.",
+          "prompt": "Combien économises-tu par rapport au freelance ?",
+          "answer": 1800,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "120 × 15 € = **1 800 €**. Mais compte ton temps de relecture : il a aussi une valeur ! (Tarif freelance indicatif.)"
+        },
+        {
+          "id": "m23-l05-e05",
+          "type": "true_false",
+          "statement": "Tu peux demander à l'IA de traduire tes fiches produits, mais une relecture par quelqu'un qui maîtrise la langue reste recommandée.",
+          "answer": true,
+          "explanation": "Les traductions IA sont souvent bonnes, mais peuvent rater des **expressions**, des **tailles** ou des nuances culturelles. Une relecture évite les bourdes."
+        },
+        {
+          "id": "m23-l05-e06",
+          "type": "fill_blank",
+          "prompt": "Ce que l'IA écrit est un premier ___ : à toi de vérifier les faits et d'ajouter ta voix.",
+          "choices": [
+            "jet",
+            "contrat",
+            "devis",
+            "brevet"
+          ],
+          "answer": 0,
+          "explanation": "Considère toujours le texte de l'IA comme un **premier jet**. Il gagne en qualité avec ta relecture."
+        },
+        {
+          "id": "m23-l05-e07",
+          "type": "match",
+          "prompt": "Associe chaque type de texte au point de vigilance principal.",
+          "pairs": [
+            [
+              "Fiche produit",
+              "Caractéristiques exactes"
+            ],
+            [
+              "Email de relance",
+              "Ton pas trop insistant"
+            ],
+            [
+              "Script pub",
+              "Promesses autorisées et vraies"
+            ],
+            [
+              "Réponse SAV",
+              "Politique de retour réelle"
+            ]
+          ],
+          "explanation": "L'IA ne connaît pas ta politique de retour ni tes vraies caractéristiques : c'est toi qui dois les lui donner et les vérifier."
+        },
+        {
+          "id": "m23-l05-e08",
+          "type": "scenario",
+          "context": "Tu demandes à l'IA un email de relance de panier abandonné. Elle propose : « DERNIÈRE CHANCE !!! Votre panier sera supprimé dans 1 heure !!! ». C'est faux, ton site garde les paniers 30 jours.",
+          "prompt": "Quel ajustement demandes-tu ?",
+          "choices": [
+            "Garder, l'urgence fait vendre",
+            "Ajouter encore plus de points d'exclamation",
+            "Supprimer l'email de relance",
+            "« Retire la fausse urgence. Ton amical, rappelle le produit et propose de l'aide. »"
+          ],
+          "answer": 3,
+          "explanation": "Une **fausse urgence** est trompeuse et abîme la confiance. Une relance honnête et utile convertit très bien aussi."
+        },
+        {
+          "id": "m23-l05-e09",
+          "type": "mcq",
+          "prompt": "Que dois-tu absolument donner à l'IA pour une fiche produit fiable ?",
+          "choices": [
+            "Seulement le nom du produit",
+            "Le nom d'un concurrent à copier",
+            "Les vraies caractéristiques : matière, taille, usage, prix",
+            "Ta date de naissance"
+          ],
+          "answer": 2,
+          "explanation": "Sans les **vraies infos**, l'IA invente. Avec elles, elle se concentre sur ce qu'elle fait bien : formuler et mettre en valeur."
+        }
+      ]
+    },
+    {
+      "id": "m23-l06",
+      "title": "IA pour l'image",
+      "summary": "Visuels, mises en scène, retouches : l'IA image accélère, à condition de rester honnête sur le produit.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ce que l'IA image sait faire",
+          "body": "- **Générer** une image à partir d'un texte (bannière, illustration)\n- **Mettre en scène** une photo produit dans un décor\n- **Retoucher** : détourer, enlever un objet, agrandir\n- **Décliner** un visuel en plusieurs formats\nDe nombreux outils existent (générateurs dédiés, fonctions intégrées aux outils de design). Ils évoluent très vite."
+        },
+        {
+          "type": "example",
+          "title": "Un prompt d'image efficace",
+          "body": "« Photo d'une bougie en verre ambré sur une table en bois, lumière chaude de fin de journée, plaid en laine en arrière-plan flou, style photo lifestyle, format carré. »\nOn décrit : **sujet, décor, lumière, ambiance, style, format**. Plus c'est précis, moins il faut de tentatives."
+        },
+        {
+          "type": "warning",
+          "body": "Ne montre jamais un produit **différent du vrai** (couleur, taille, finition) : c'est trompeur. Évite les marques, logos et personnes réelles. Et le statut des droits d'auteur sur les images générées dépend des pays et des outils : lis les conditions d'utilisation."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l06-e01",
+          "type": "mcq",
+          "prompt": "Quel prompt d'image est le plus complet ?",
+          "choices": [
+            "« Une belle image de chaussure »",
+            "« Chaussure, joli, pro »",
+            "« Image qui fait vendre »",
+            "« Sneaker blanche sur béton, lumière du matin, fond urbain flou, photo pro, vertical »"
+          ],
+          "answer": 3,
+          "explanation": "Il précise **sujet, décor, lumière, ambiance, style et format**. Les autres laissent l'IA deviner presque tout."
+        },
+        {
+          "id": "m23-l06-e02",
+          "type": "scenario",
+          "context": "Ton sac est vendu en cuir marron mat. L'IA te génère un visuel magnifique… mais le sac paraît noir et brillant.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu l'utilises, il est plus beau que le vrai",
+            "Tu ne l'utilises pas comme photo produit et tu corriges ou refais le visuel",
+            "Tu l'utilises en précisant « photo non contractuelle » en tout petit",
+            "Tu changes la description pour dire « noir brillant »"
+          ],
+          "answer": 1,
+          "explanation": "Le client doit recevoir **ce qu'il a vu**. Un visuel trompeur génère des retours et des avis négatifs, mention en petit ou pas."
+        },
+        {
+          "id": "m23-l06-e03",
+          "type": "calc",
+          "context": "Tu as besoin de **6 visuels** différents. Chaque essai produit **4 images**. En moyenne, **1 essai sur 2** contient une image utilisable, et tu n'en gardes qu'**une par essai réussi**.",
+          "prompt": "Combien d'images devras-tu générer au total, en moyenne ?",
+          "answer": 48,
+          "tolerance": 0,
+          "unit": "images",
+          "explanation": "Il te faut 6 essais réussis. Comme 1 essai sur 2 réussit : 6 × 2 = 12 essais. 12 × 4 images = **48 images**. Un prompt précis augmente ton taux de réussite."
+        },
+        {
+          "id": "m23-l06-e04",
+          "type": "match",
+          "prompt": "Associe chaque besoin à la fonction d'IA image adaptée.",
+          "pairs": [
+            [
+              "Fond blanc pour marketplace",
+              "Détourage"
+            ],
+            [
+              "Photo produit dans un salon cosy",
+              "Mise en scène"
+            ],
+            [
+              "Bannière d'un format différent",
+              "Extension / agrandissement"
+            ],
+            [
+              "Illustration pour un article de blog",
+              "Génération à partir d'un texte"
+            ]
+          ],
+          "explanation": "L'IA image n'est pas qu'un générateur : la **retouche** et la **déclinaison** sont souvent les usages les plus rentables."
+        },
+        {
+          "id": "m23-l06-e05",
+          "type": "true_false",
+          "statement": "Tu peux générer une image avec le logo d'une grande marque connue et l'utiliser librement dans tes pubs.",
+          "answer": false,
+          "explanation": "Les **logos et marques** sont protégés. Les utiliser sans autorisation peut te valoir des ennuis juridiques et des refus de pub."
+        },
+        {
+          "id": "m23-l06-e06",
+          "type": "fill_blank",
+          "prompt": "Avant d'utiliser commercialement une image générée, lis les ___ de l'outil.",
+          "choices": [
+            "conditions d'utilisation",
+            "commentaires YouTube",
+            "notifications",
+            "statistiques de visite"
+          ],
+          "answer": 0,
+          "explanation": "Les **conditions d'utilisation** précisent ce que tu as le droit de faire (usage commercial, crédits, restrictions). Elles varient selon les outils et les offres."
+        },
+        {
+          "id": "m23-l06-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la description d'une image dans un prompt.",
+          "items": [
+            "Sujet principal",
+            "Décor",
+            "Lumière et ambiance",
+            "Style",
+            "Format"
+          ],
+          "explanation": "Du plus important (le sujet) au plus technique (le format) : cet ordre aide à ne rien oublier."
+        },
+        {
+          "id": "m23-l06-e08",
+          "type": "scenario",
+          "context": "Tu veux une photo « portée » de ton pull, mais tu n'as pas de mannequin. Tu penses générer une personne avec l'IA.",
+          "prompt": "Quelle approche est la plus sûre ?",
+          "choices": [
+            "Générer une célébrité connue qui porte ton pull",
+            "Utiliser la photo d'une influenceuse trouvée sur Instagram",
+            "Prendre une photo d'un inconnu dans la rue",
+            "Créer une personne fictive, en gardant le pull fidèle à la réalité"
+          ],
+          "answer": 3,
+          "explanation": "Utiliser l'image d'une **vraie personne** sans accord pose problème (droit à l'image). Une personne fictive évite ce risque, si le produit reste fidèle. Vérifie aussi les règles de transparence en vigueur."
+        },
+        {
+          "id": "m23-l06-e09",
+          "type": "true_false",
+          "statement": "Les règles sur les droits d'auteur des images générées par IA sont identiques dans tous les pays et ne changent pas.",
+          "answer": false,
+          "explanation": "C'est un sujet **juridique en évolution**, qui varie selon les pays. Reste prudent et informe-toi avant tout usage commercial important."
+        }
+      ]
+    },
+    {
+      "id": "m23-l07",
+      "title": "IA pour la vidéo et la voix",
+      "summary": "Voix off, sous-titres, montage, avatars : l'IA rend la vidéo accessible, avec des règles à respecter.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ce qui est possible",
+          "body": "- **Sous-titres automatiques** et transcriptions\n- **Montage assisté** : couper les blancs, recadrer en vertical\n- **Voix off** de synthèse à partir d'un texte\n- **Traduction / doublage** de vidéos\n- **Génération de clips** à partir d'un texte ou d'une image\n- **Avatars** qui lisent un script\nLa qualité progresse vite, mais varie beaucoup selon les outils."
+        },
+        {
+          "type": "example",
+          "title": "Le combo rapide",
+          "body": "Malik vend des accessoires vélo. Il filme 3 minutes de démo au smartphone. Un outil coupe les blancs et ajoute les sous-titres. L'IA texte lui écrit 3 accroches. Il en tire **3 vidéos courtes** en une heure, avec sa propre voix pour rester authentique."
+        },
+        {
+          "type": "warning",
+          "body": "Ne **clone jamais** la voix ou le visage de quelqu'un sans son accord écrit. Et de plus en plus de règles (plateformes, loi) exigent d'**indiquer** quand un contenu réaliste est généré par IA : vérifie les obligations en vigueur."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l07-e01",
+          "type": "match",
+          "prompt": "Associe chaque besoin vidéo à la fonction IA adaptée.",
+          "pairs": [
+            [
+              "Vidéo regardée sans le son",
+              "Sous-titres automatiques"
+            ],
+            [
+              "Passer d'un format 16:9 au vertical",
+              "Recadrage automatique"
+            ],
+            [
+              "Pas envie d'enregistrer ta voix",
+              "Voix de synthèse"
+            ],
+            [
+              "Vendre en Espagne",
+              "Traduction / doublage"
+            ]
+          ],
+          "explanation": "Chaque fonction résout un problème concret de production et te fait gagner du temps."
+        },
+        {
+          "id": "m23-l07-e02",
+          "type": "scenario",
+          "context": "Un ami te propose de cloner la voix d'un humoriste célèbre pour faire la voix off de ta pub. « Ça va buzzer ! »",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu refuses : utiliser sa voix sans accord est illégal et trompeur",
+            "Tu acceptes, c'est juste pour rire",
+            "Tu acceptes si tu changes légèrement la voix",
+            "Tu acceptes si la pub dure moins de 15 secondes"
+          ],
+          "answer": 0,
+          "explanation": "Imiter la voix d'une personne réelle sans **accord** porte atteinte à ses droits et trompe le public. Les plateformes publicitaires le sanctionnent aussi."
+        },
+        {
+          "id": "m23-l07-e03",
+          "type": "calc",
+          "context": "Une voix off lit environ **150 mots par minute**. Tu veux une voix off de **2 minutes** pour ton tutoriel.",
+          "prompt": "Combien de mots doit contenir ton script environ ?",
+          "answer": 300,
+          "tolerance": 0,
+          "unit": "mots",
+          "explanation": "150 × 2 = **300 mots**. C'est un ordre de grandeur : le débit varie selon la voix et le style."
+        },
+        {
+          "id": "m23-l07-e04",
+          "type": "true_false",
+          "statement": "Les sous-titres automatiques générés par IA peuvent contenir des erreurs et doivent être relus.",
+          "answer": true,
+          "explanation": "Noms de marques, termes techniques, accents : l'IA se trompe parfois. Une **relecture rapide** évite les fautes gênantes."
+        },
+        {
+          "id": "m23-l07-e05",
+          "type": "mcq",
+          "prompt": "Pour une marque personnelle, quel usage de l'IA vidéo préserve le mieux l'authenticité ?",
+          "choices": [
+            "Remplacer toutes tes apparitions par un avatar IA",
+            "Utiliser une voix de célébrité",
+            "Te filmer toi-même et utiliser l'IA pour le montage et les sous-titres",
+            "Générer de faux témoignages clients en vidéo"
+          ],
+          "answer": 2,
+          "explanation": "L'IA **t'assiste** sans te remplacer. Ton audience te voit vraiment. Les faux témoignages sont trompeurs, et souvent illégaux."
+        },
+        {
+          "id": "m23-l07-e06",
+          "type": "calc",
+          "context": "Monter une vidéo courte te prend **45 minutes** à la main. Avec un outil de montage assisté, il te faut **15 minutes**. Tu publies **12 vidéos** par mois.",
+          "prompt": "Combien d'heures gagnes-tu par mois ?",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "heures",
+          "explanation": "Gain par vidéo : 45 − 15 = 30 min. 12 × 30 = 360 min = **6 heures** par mois."
+        },
+        {
+          "id": "m23-l07-e07",
+          "type": "fill_blank",
+          "prompt": "Quand un contenu réaliste est généré par IA, il faut de plus en plus souvent le ___ au public.",
+          "choices": [
+            "cacher",
+            "signaler",
+            "vendre",
+            "supprimer"
+          ],
+          "answer": 1,
+          "explanation": "Les plateformes et la réglementation demandent de plus en plus de **signaler** les contenus générés ou modifiés par IA. Vérifie les règles à jour."
+        },
+        {
+          "id": "m23-l07-e08",
+          "type": "scenario",
+          "context": "Tu veux lancer ta boutique en Allemagne. Tes 10 meilleures vidéos sont en français.",
+          "prompt": "Quelle utilisation de l'IA est la plus pertinente ?",
+          "choices": [
+            "Tout retourner toi-même en apprenant l'allemand en 2 semaines",
+            "Publier les vidéos en français sans rien changer",
+            "Traduire et sous-titrer ou doubler les vidéos, puis faire relire par un germanophone",
+            "Abandonner l'idée de vendre en Allemagne"
+          ],
+          "answer": 2,
+          "explanation": "L'IA rend la **traduction** rapide et peu chère. La relecture par un natif évite les contresens qui feraient fuir les clients."
+        },
+        {
+          "id": "m23-l07-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'une vidéo courte assistée par IA.",
+          "items": [
+            "Écrire le script avec l'IA texte",
+            "Te filmer avec ton smartphone",
+            "Couper les blancs avec l'outil de montage",
+            "Ajouter et relire les sous-titres",
+            "Publier et analyser les résultats"
+          ],
+          "explanation": "L'IA intervient à **chaque étape**, mais ta présence, ta relecture et ton analyse restent indispensables."
+        }
+      ]
+    },
+    {
+      "id": "m23-l08",
+      "title": "IA pour l'analyse de données et la recherche",
+      "summary": "L'IA aide à lire tes chiffres et à chercher des infos, mais tu vérifies chaque calcul et chaque source.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ton analyste junior",
+          "body": "Avec l'IA, tu peux :\n- **Résumer** un export de ventes et repérer des tendances\n- **Calculer** panier moyen, taux de conversion, marges\n- **Classer** des avis clients par thème (livraison, qualité…)\n- **Rechercher** des infos marché avec des sources\nTraite-la comme un **analyste junior** : rapide, utile, mais à vérifier."
+        },
+        {
+          "type": "example",
+          "title": "Analyser des avis",
+          "body": "Tu colles 200 avis (sans noms ni emails). Prompt : « Classe ces avis par thème, donne le pourcentage de chaque thème et 2 citations représentatives. » Résultat : 38 % parlent de la taille, 22 % de la livraison. Action : tu ajoutes un **guide des tailles** clair sur tes fiches produits."
+        },
+        {
+          "type": "warning",
+          "body": "L'IA peut se tromper dans les calculs ou **inventer des sources**. Refais les calculs clés toi-même (ou demande-lui d'exécuter un calcul vérifiable, si l'outil le permet) et clique sur chaque lien cité."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l08-e01",
+          "type": "calc",
+          "context": "Ton export indique **12 400 €** de chiffre d'affaires pour **310 commandes**. L'IA te répond : « Votre panier moyen est de 38 €. »",
+          "prompt": "Quel est le vrai panier moyen ?",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Panier moyen = CA ÷ commandes = 12 400 ÷ 310 = **40 €**. L'IA s'est trompée : toujours vérifier les chiffres clés !"
+        },
+        {
+          "id": "m23-l08-e02",
+          "type": "calc",
+          "context": "Ta boutique a reçu **15 500 visites** et **310 commandes** ce mois-ci.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "310 ÷ 15 500 = 0,02 = **2 %**."
+        },
+        {
+          "id": "m23-l08-e03",
+          "type": "scenario",
+          "context": "Tu demandes à l'IA des statistiques sur le marché des cosmétiques bio en France. Elle cite « une étude de 2024 de l'Institut XYZ » avec un lien qui ne mène nulle part.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu cites l'étude dans ton business plan",
+            "Tu considères la source comme douteuse et cherches une source vérifiable",
+            "Tu modifies le lien pour qu'il marche",
+            "Tu demandes à l'IA de confirmer, et si elle dit oui, c'est bon"
+          ],
+          "answer": 1,
+          "explanation": "Un lien mort vers une étude introuvable est un signe classique de **source inventée**. Que l'IA « confirme » ne prouve rien : cherche la source originale."
+        },
+        {
+          "id": "m23-l08-e04",
+          "type": "true_false",
+          "statement": "Avant de coller un export clients dans une IA, il vaut mieux retirer les noms, emails et adresses.",
+          "answer": true,
+          "explanation": "Les **données personnelles** de tes clients sont protégées (RGPD). Pour une analyse, tu n'as souvent besoin que des chiffres et des contenus, pas des identités."
+        },
+        {
+          "id": "m23-l08-e05",
+          "type": "mcq",
+          "prompt": "Quel prompt est le plus utile pour analyser 150 avis clients ?",
+          "choices": [
+            "« Ces avis sont bien ? »",
+            "« Résume. »",
+            "« Classe par thème avec %, 2 citations par thème et 3 actions prioritaires. »",
+            "« Dis-moi que mes clients sont contents. »"
+          ],
+          "answer": 2,
+          "explanation": "Il demande une **structure** (thèmes, %), des **preuves** (citations) et des **actions**. Le dernier pousse l'IA à te flatter plutôt qu'à analyser."
+        },
+        {
+          "id": "m23-l08-e06",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à sa formule.",
+          "pairs": [
+            [
+              "Panier moyen",
+              "CA ÷ nombre de commandes"
+            ],
+            [
+              "Taux de conversion",
+              "Commandes ÷ visites"
+            ],
+            [
+              "Marge brute",
+              "Prix de vente − coût d'achat"
+            ],
+            [
+              "Taux de retour",
+              "Commandes retournées ÷ commandes"
+            ]
+          ],
+          "explanation": "Connaître ces formules te permet de **vérifier** les calculs de l'IA en quelques secondes."
+        },
+        {
+          "id": "m23-l08-e07",
+          "type": "calc",
+          "context": "L'IA a classé tes **200 avis** : **38 %** parlent de problèmes de taille.",
+          "prompt": "Combien d'avis cela représente-t-il ?",
+          "answer": 76,
+          "tolerance": 0,
+          "unit": "avis",
+          "explanation": "200 × 38 % = **76 avis**. Vérifie sur un échantillon que le classement de l'IA est juste avant de prendre une grosse décision."
+        },
+        {
+          "id": "m23-l08-e08",
+          "type": "fill_blank",
+          "prompt": "Pour l'analyse de données, traite l'IA comme un ___ : rapide et utile, mais à vérifier.",
+          "choices": [
+            "oracle infaillible",
+            "analyste junior",
+            "expert-comptable assermenté",
+            "client mystère"
+          ],
+          "answer": 1,
+          "explanation": "Un **analyste junior** fait gagner beaucoup de temps, mais on relit son travail avant de décider."
+        },
+        {
+          "id": "m23-l08-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une analyse de ventes avec l'IA.",
+          "items": [
+            "Exporter les données de ta boutique",
+            "Retirer les données personnelles",
+            "Demander une analyse structurée à l'IA",
+            "Vérifier les chiffres clés toi-même",
+            "Décider d'une action concrète"
+          ],
+          "explanation": "Préparer, anonymiser, analyser, **vérifier**, agir : l'IA accélère, mais la décision reste la tienne."
+        }
+      ]
+    },
+    {
+      "id": "m23-l09",
+      "title": "Limites : hallucinations, droits d'auteur, données personnelles",
+      "summary": "L'IA peut inventer, poser des questions de droits et exposer des données : voici comment te protéger.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 grands pièges",
+          "body": "- **Hallucinations** : l'IA invente des faits, chiffres, sources ou citations, avec un ton très sûr.\n- **Droits d'auteur** : le statut des contenus générés et l'usage d'œuvres existantes restent des sujets juridiques en évolution.\n- **Données personnelles** : ce que tu colles dans une IA peut être stocké ou utilisé selon les paramètres de l'outil."
+        },
+        {
+          "type": "example",
+          "title": "Une hallucination repérée",
+          "body": "Tu demandes : « Quel est le taux de TVA normal en France ? » L'IA répond « 25 % ». Toi, tu sais que c'est **20 %**. Si tu avais calculé tes prix TTC avec 25 %, tous tes prix auraient été faux. Les infos légales, fiscales et chiffrées se vérifient **toujours** sur une source officielle."
+        },
+        {
+          "type": "tip",
+          "body": "Règles d'or :\n- Vérifie tout chiffre, nom, loi ou source\n- Ne colle jamais de mots de passe, données bancaires ou infos clients identifiables\n- Ne demande pas de copier le style ou l'œuvre d'un auteur précis pour un usage commercial\n- Regarde les paramètres de confidentialité de ton outil"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l09-e01",
+          "type": "calc",
+          "context": "L'IA t'a dit que la TVA normale en France est de 25 %. Tu vérifies sur le site officiel : elle est de **20 %**. Ton produit coûte **50 € HT**.",
+          "prompt": "Quel est le bon prix TTC ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 × 1,20 = **60 € TTC**. Avec l'hallucination (25 %), tu aurais affiché 62,50 €. Une petite erreur, multipliée sur tout ton catalogue."
+        },
+        {
+          "id": "m23-l09-e02",
+          "type": "scenario",
+          "context": "Tu demandes à l'IA une citation inspirante pour ton post. Elle te donne : « Le succès, c'est d'oser vendre avant d'être prêt » — Steve Jobs.",
+          "prompt": "Quel est le bon réflexe ?",
+          "choices": [
+            "Publier, Steve Jobs a forcément dit ça",
+            "Vérifier la citation dans une source fiable avant de l'attribuer",
+            "Remplacer Steve Jobs par un autre nom célèbre",
+            "Demander à l'IA si elle est sûre, et publier si elle dit oui"
+          ],
+          "answer": 1,
+          "explanation": "Les IA **inventent souvent des citations** et les attribuent à des célébrités. Sans source fiable, ne l'attribue pas."
+        },
+        {
+          "id": "m23-l09-e03",
+          "type": "mcq",
+          "prompt": "Laquelle de ces infos peux-tu coller sans risque dans un assistant IA grand public ?",
+          "choices": [
+            "La liste de tes clients avec leurs emails et adresses",
+            "Le mot de passe de ta boutique",
+            "Les numéros de carte bancaire de tes clients",
+            "La description technique de ton propre produit"
+          ],
+          "answer": 3,
+          "explanation": "La description de ton produit n'est pas une donnée personnelle ni un secret sensible. Les données clients, mots de passe et infos bancaires ne doivent **jamais** y être collés."
+        },
+        {
+          "id": "m23-l09-e04",
+          "type": "true_false",
+          "statement": "Plus l'IA a l'air sûre d'elle, plus sa réponse est fiable.",
+          "answer": false,
+          "explanation": "Le ton de l'IA est **toujours** assuré, qu'elle ait raison ou tort. La confiance apparente ne dit rien de la vérité."
+        },
+        {
+          "id": "m23-l09-e05",
+          "type": "match",
+          "prompt": "Associe chaque risque à sa bonne pratique.",
+          "pairs": [
+            [
+              "Hallucination",
+              "Vérifier sur une source officielle"
+            ],
+            [
+              "Données clients",
+              "Anonymiser avant de coller"
+            ],
+            [
+              "Droits d'auteur",
+              "Ne pas copier une œuvre existante"
+            ],
+            [
+              "Source inventée",
+              "Cliquer et lire la source citée"
+            ]
+          ],
+          "explanation": "Chaque risque a une parade simple. Ces réflexes deviennent vite automatiques."
+        },
+        {
+          "id": "m23-l09-e06",
+          "type": "scenario",
+          "context": "Tu veux créer des illustrations pour tes tote bags. Tu penses demander : « Dessine Mickey Mouse en train de faire du yoga. »",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Aucun, l'IA a créé l'image donc elle est libre de droits",
+            "Le yoga est un sujet interdit",
+            "Mickey est un personnage protégé : le vendre sans licence est risqué",
+            "Les tote bags ne peuvent pas avoir d'illustrations"
+          ],
+          "answer": 2,
+          "explanation": "Un **personnage protégé** reste protégé, même dessiné par une IA. Crée tes propres personnages pour vendre sereinement."
+        },
+        {
+          "id": "m23-l09-e07",
+          "type": "fill_blank",
+          "prompt": "Quand une IA invente un fait ou une source avec assurance, on parle d'___.",
+          "choices": [
+            "hallucination",
+            "optimisation",
+            "indexation",
+            "itération"
+          ],
+          "answer": 0,
+          "explanation": "Une **hallucination** est une réponse plausible mais fausse. C'est une limite connue de toutes les IA génératives."
+        },
+        {
+          "id": "m23-l09-e08",
+          "type": "scenario",
+          "context": "L'IA t'écrit pour ta page CGV : « Conformément à l'article L.999-42 du Code de la consommation, aucun retour n'est accepté. »",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu publies, ça a l'air très officiel",
+            "Tu vérifies l'article sur une source officielle et fais relire tes CGV",
+            "Tu ajoutes d'autres articles inventés pour faire plus sérieux",
+            "Tu supprimes tes CGV"
+          ],
+          "answer": 1,
+          "explanation": "Un numéro d'article précis peut être **inventé**. En France, le droit de rétractation existe en général pour la vente en ligne : vérifie toujours le juridique sur une source officielle."
+        },
+        {
+          "id": "m23-l09-e09",
+          "type": "true_false",
+          "statement": "Les règles de confidentialité peuvent différer entre la version gratuite et une offre professionnelle d'un même outil IA.",
+          "answer": true,
+          "explanation": "Les conditions sur l'**utilisation de tes données** (stockage, entraînement) varient selon les offres et les paramètres. Vérifie-les dans les réglages de ton outil."
+        },
+        {
+          "id": "m23-l09-e10",
+          "type": "calc",
+          "context": "Pour vérifier un texte généré par l'IA, tu contrôles **10 chiffres**. Tu trouves **2 erreurs**.",
+          "prompt": "Quel pourcentage des chiffres était faux ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "2 ÷ 10 = **20 %**. Sur une fiche produit ou un business plan, 1 chiffre sur 5 faux, ce n'est pas acceptable : la vérification n'est pas optionnelle."
+        }
+      ]
+    },
+    {
+      "id": "m23-l10",
+      "title": "Construire sa boîte à outils IA",
+      "summary": "Peu d'outils, bien choisis, bien utilisés : ta stack IA doit te faire gagner plus qu'elle ne coûte.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une boîte à outils, pas un musée",
+          "body": "Une bonne boîte à outils IA de départ :\n- **1 assistant principal** (texte, analyse)\n- **1 outil image/design**\n- **1 outil vidéo/sous-titres** si tu fais de la vidéo\n- Ta **bibliothèque de prompts** (tes modèles qui marchent)\nAjoute un outil seulement s'il résout un **vrai problème** que tu as."
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de rentabilité",
+          "body": "Zoé paie environ **50 €/mois** d'outils IA. Ils lui font gagner **6 heures** par mois. Si elle estime son heure à 25 €, ça vaut **150 €**. Gain net : environ **100 €/mois**. Un outil qui coûte 30 € et ne fait gagner que 30 minutes ? Elle le résilie."
+        },
+        {
+          "type": "tip",
+          "body": "Fais un point **tous les 3 mois** : quels outils utilises-tu vraiment ? Les prix, fonctionnalités et nouveautés évoluent très vite. Note aussi où vont tes données pour chaque outil."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m23-l10-e01",
+          "type": "calc",
+          "context": "Tes outils IA coûtent **2 × 22 €** + **1 × 12 €** par mois. Ils te font gagner **6 heures** par mois. Tu estimes ton heure à **25 €**.",
+          "prompt": "Quel est ton gain net mensuel (valeur du temps gagné − coût des outils) ?",
+          "answer": 94,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Coût : 44 + 12 = 56 €. Valeur : 6 × 25 = 150 €. Gain net : 150 − 56 = **94 € par mois**."
+        },
+        {
+          "id": "m23-l10-e02",
+          "type": "mcq",
+          "prompt": "Quand ajouter un nouvel outil IA à ta boîte à outils ?",
+          "choices": [
+            "Dès qu'un influenceur en parle",
+            "Chaque mois, pour rester à jour",
+            "Jamais, un seul outil suffit pour tout",
+            "Quand il résout un vrai problème récurrent que tes outils actuels gèrent mal"
+          ],
+          "answer": 3,
+          "explanation": "Un outil se justifie par un **problème réel**. Sinon, c'est un abonnement de plus qui dort."
+        },
+        {
+          "id": "m23-l10-e03",
+          "type": "scenario",
+          "context": "Kevin a 9 abonnements IA. Il en utilise 2 chaque semaine, les autres une fois par mois ou jamais. Il paie 140 €/mois.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "En prendre 3 de plus pour être sûr de ne rien rater",
+            "Tout résilier, l'IA ne sert à rien",
+            "Lister l'usage réel, garder les 2 essentiels et résilier ou passer en gratuit le reste",
+            "Garder tout, on ne sait jamais"
+          ],
+          "answer": 2,
+          "explanation": "Un **audit d'usage** révèle vite les abonnements inutiles. Les outils rarement utilisés peuvent souvent passer en version gratuite."
+        },
+        {
+          "id": "m23-l10-e04",
+          "type": "match",
+          "prompt": "Associe chaque besoin à la catégorie d'outil adaptée.",
+          "pairs": [
+            [
+              "Écrire des emails et fiches",
+              "Assistant texte"
+            ],
+            [
+              "Créer des visuels pour Instagram",
+              "Outil image / design"
+            ],
+            [
+              "Sous-titrer tes vidéos",
+              "Outil vidéo"
+            ],
+            [
+              "Chercher des infos avec sources",
+              "Outil de recherche IA"
+            ]
+          ],
+          "explanation": "Raisonne par **catégories de besoins** plutôt que par noms d'outils : les noms changent, les besoins restent."
+        },
+        {
+          "id": "m23-l10-e05",
+          "type": "true_false",
+          "statement": "Une bibliothèque de prompts qui marchent fait partie de ta boîte à outils IA.",
+          "answer": true,
+          "explanation": "Tes **modèles de prompts** sont un actif : ils te font gagner du temps et restent utiles même si tu changes d'outil."
+        },
+        {
+          "id": "m23-l10-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la construction de ta boîte à outils IA.",
+          "items": [
+            "Lister tes tâches répétitives",
+            "Identifier celles où l'IA peut aider",
+            "Tester des outils gratuits sur ces tâches",
+            "Garder les plus utiles et créer tes prompts modèles",
+            "Faire le point tous les 3 mois"
+          ],
+          "explanation": "On part de **tes tâches**, pas des outils à la mode. Et on réévalue régulièrement."
+        },
+        {
+          "id": "m23-l10-e07",
+          "type": "fill_blank",
+          "prompt": "Fais un point sur tes outils IA environ tous les ___, car les prix et fonctionnalités évoluent vite.",
+          "choices": [
+            "10 ans",
+            "jours",
+            "5 minutes",
+            "3 mois"
+          ],
+          "answer": 3,
+          "explanation": "Tous les **3 mois** environ : assez souvent pour suivre le marché, pas trop pour ne pas y passer ta vie."
+        },
+        {
+          "id": "m23-l10-e08",
+          "type": "calc",
+          "context": "Un outil de sous-titres coûte **15 €/mois**. Il te fait gagner **20 minutes** par vidéo, et tu publies **6 vidéos** par mois. Ton heure vaut **25 €**.",
+          "prompt": "Combien vaut le temps gagné chaque mois ?",
+          "answer": 50,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "6 × 20 min = 120 min = 2 heures. 2 × 25 € = **50 €**. Pour 15 € d'abonnement, l'outil est rentable."
+        },
+        {
+          "id": "m23-l10-e09",
+          "type": "scenario",
+          "context": "Tu hésites entre un outil IA qui stocke tes documents sur des serveurs sans infos claires, et un autre qui explique précisément comment il traite les données. Tu vas y mettre des fichiers fournisseurs.",
+          "prompt": "Quel critère doit peser dans ta décision ?",
+          "choices": [
+            "La transparence sur le traitement et le stockage des données",
+            "La couleur du logo",
+            "Le nombre d'emojis dans l'interface",
+            "Celui qui a le nom le plus court"
+          ],
+          "answer": 0,
+          "explanation": "Pour des documents professionnels, savoir **où vont tes données** est essentiel. La transparence est un vrai critère de choix."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m23-g01",
+      "type": "builder",
+      "title": "Le prompt parfait",
+      "intro": "Rôle, contexte, tâche, format : choisis la meilleure pièce pour chaque case et monte un prompt qui fait mouche.",
+      "afterLesson": 3,
+      "xp": 20,
+      "context": "Tu veux que l'IA rédige la fiche produit de ta **bougie parfumée au figuier** (cire de soja, 40 h de combustion, 22 €). Assemble ton prompt case par case.",
+      "slots": [
+        {
+          "label": "Rôle",
+          "options": [
+            "Tu es une IA.",
+            "Tu es le meilleur rédacteur du monde, sois génial.",
+            "Tu es rédactrice e-commerce spécialisée en déco cosy, ton chaleureux."
+          ],
+          "answer": 2,
+          "why": "Un rôle précis donne un ton et une expertise. « Le meilleur du monde » flatte l'IA, mais ne lui dit rien d'utile."
+        },
+        {
+          "label": "Contexte",
+          "options": [
+            "Ma boutique vend des bougies, tu connais.",
+            "Fais comme d'habitude, tu sais ce que j'aime.",
+            "Cible : 25-40 ans fans de cocooning. Cire de soja, 40 h de combustion, 22 €."
+          ],
+          "answer": 2,
+          "why": "L'IA ne connaît ni ta cible ni ton produit : donne-lui les **faits**. Sinon, elle les invente."
+        },
+        {
+          "label": "Tâche",
+          "options": [
+            "Écris la fiche produit : un titre, une accroche et 3 bénéfices concrets.",
+            "Parle de la bougie.",
+            "Écris un truc qui vend beaucoup, vite."
+          ],
+          "answer": 0,
+          "why": "Une tâche claire dit exactement quoi produire. « Parle de la bougie » laisse l'IA deviner… et elle devine mal."
+        },
+        {
+          "label": "Format",
+          "options": [
+            "Le plus long possible, ça fait sérieux.",
+            "Peu importe, surprends-moi !",
+            "Moins de 120 mots, bénéfices en puces, et n'invente aucune info."
+          ],
+          "answer": 2,
+          "why": "Longueur + structure = un résultat prêt à coller. Et « n'invente aucune info » réduit le risque d'hallucination."
+        }
+      ]
+    },
+    {
+      "id": "m23-g02",
+      "type": "spot_error",
+      "title": "Chasse aux hallucinations",
+      "intro": "L'IA a rédigé ta fiche produit… un peu trop librement. Touche les éléments qu'elle a inventés.",
+      "afterLesson": 9,
+      "xp": 25,
+      "context": "Infos fournisseur données à l'IA : gourde inox **Nomade** 500 ml, isotherme **12 h froid / 6 h chaud**, sans BPA, 24,90 €. Ta boutique vient d'ouvrir : **aucun avis** pour l'instant.",
+      "mock": "product_page",
+      "blocks": [
+        {
+          "id": "title",
+          "role": "title",
+          "text": "Gourde isotherme Nomade 500 ml"
+        },
+        {
+          "id": "image",
+          "role": "image",
+          "text": "Gourde inox vert sauge posée sur un rocher, au bord d'un lac de montagne"
+        },
+        {
+          "id": "price",
+          "role": "price",
+          "text": "24,90 €"
+        },
+        {
+          "id": "badge",
+          "role": "badge",
+          "text": "Certifiée bio par un label européen"
+        },
+        {
+          "id": "promise",
+          "role": "text",
+          "text": "Garde tes boissons glacées jusqu'à 48 h, même en plein désert."
+        },
+        {
+          "id": "specs",
+          "role": "text",
+          "text": "Acier inoxydable, sans BPA, contenance 500 ml."
+        },
+        {
+          "id": "review",
+          "role": "review",
+          "text": "★★★★★ « Ma meilleure gourde, je ne pars plus sans elle ! » — Julie, cliente vérifiée"
+        },
+        {
+          "id": "cta",
+          "role": "button",
+          "text": "Ajouter au panier"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "badge",
+          "why": "Aucun label dans tes infos : l'IA l'a inventé. Afficher une certification que tu n'as pas, c'est tromper le client."
+        },
+        {
+          "blockId": "promise",
+          "why": "Le fournisseur annonce 12 h au froid, pas 48 h. L'IA a « embelli » : vérifie chaque chiffre avant de publier."
+        },
+        {
+          "blockId": "review",
+          "why": "Ta boutique n'a encore aucun avis : celui-ci est fabriqué de toutes pièces. Un faux avis trompe le client et détruit ta crédibilité."
+        }
+      ]
+    },
+    {
+      "id": "m23-g03",
+      "type": "simulator",
+      "title": "Ta stack IA est-elle rentable ?",
+      "intro": "Fiches rédigées, temps de relecture, abonnements : trouve le réglage où l'IA te fait vraiment gagner de l'argent.",
+      "afterLesson": 10,
+      "xp": 25,
+      "context": "À la main, une fiche te prend **30 min**. Avec l'IA, le premier jet sort en 1 min, puis tu relis. Ton temps vaut **20 €/h** et chaque abonnement coûte, par exemple, **20 €/mois**. Vise un gain net d'au moins **150 €/mois**.",
+      "variables": [
+        {
+          "id": "fiches",
+          "label": "Fiches rédigées par mois",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "fiches"
+        },
+        {
+          "id": "relecture",
+          "label": "Relecture par fiche",
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "default": 25,
+          "unit": "min"
+        },
+        {
+          "id": "outils",
+          "label": "Abonnements IA",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 4,
+          "unit": ""
+        }
+      ],
+      "formula": "fiches * (29 - relecture) / 60 * 20 - outils * 20",
+      "resultLabel": "Gain net mensuel",
+      "resultUnit": "€",
+      "target": {
+        "min": 150,
+        "max": 100000
+      },
+      "successText": "Bingo ! Le gain vient d'un **prompt précis** (moins de réécriture) et du **volume**, pas d'une pile d'abonnements. Garde une vraie relecture : c'est ton filet anti-hallucination.",
+      "hint": "Trop d'abonnements mangent ton gain. Et un prompt plus précis réduit la relecture… sans jamais la supprimer."
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m23-q01",
+        "type": "mcq",
+        "prompt": "Pourquoi une IA générative peut-elle se tromper avec assurance ?",
+        "choices": [
+          "Parce qu'elle ment volontairement",
+          "Parce qu'elle est mal branchée",
+          "Parce qu'elle prédit un texte plausible, pas forcément vrai",
+          "Parce qu'elle ne lit que la moitié des questions"
+        ],
+        "answer": 2,
+        "explanation": "Elle génère la suite **la plus probable**. Plausible ne veut pas dire vrai : d'où les hallucinations."
+      },
+      {
+        "id": "m23-q02",
+        "type": "order",
+        "prompt": "Remets dans l'ordre ta méthode pour obtenir une fiche produit fiable avec l'IA.",
+        "items": [
+          "Écrire un prompt RCTF avec les vraies caractéristiques",
+          "Lire le premier jet de l'IA",
+          "Demander des corrections précises",
+          "Vérifier chaque fait avant de publier"
+        ],
+        "explanation": "Un brief complet, un premier jet, des **itérations** précises, puis une **vérification** des faits : l'IA écrit, toi tu garantis."
+      },
+      {
+        "id": "m23-q03",
+        "type": "scenario",
+        "context": "Tu veux une description de ton savon à l'avoine (7,90 €, peaux sensibles, sans parfum). Voici trois prompts possibles.",
+        "prompt": "Lequel choisis-tu ?",
+        "choices": [
+          "« Écris une description de savon. »",
+          "« Fais un texte qui vend, sois créatif. »",
+          "« Décris un savon génial pour toute la famille. »",
+          "« Tu es copywriter. Savon avoine, 7,90 €, peaux sensibles. 3 bénéfices, 70 mots. »"
+        ],
+        "answer": 3,
+        "explanation": "Il donne le rôle, les **vraies caractéristiques**, la tâche et le format. Les autres laissent l'IA inventer."
+      },
+      {
+        "id": "m23-q04",
+        "type": "match",
+        "prompt": "Associe chaque technique avancée à son usage.",
+        "pairs": [
+          [
+            "Exemples",
+            "Imiter ton style"
+          ],
+          [
+            "Étapes",
+            "Découper une tâche complexe"
+          ],
+          [
+            "Itération",
+            "Ajuster un résultat presque bon"
+          ]
+        ],
+        "explanation": "Ces trois techniques font passer tes résultats IA de « correct » à « pro »."
+      },
+      {
+        "id": "m23-q05",
+        "type": "calc",
+        "context": "Ton export : **9 000 €** de CA pour **250 commandes**. L'IA annonce un panier moyen de 32 €.",
+        "prompt": "Quel est le vrai panier moyen ?",
+        "answer": 36,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "9 000 ÷ 250 = **36 €**. L'IA s'est trompée de 4 € : vérifie toujours les calculs clés."
+      },
+      {
+        "id": "m23-q06",
+        "type": "true_false",
+        "statement": "Coller la liste de tes clients avec noms, emails et adresses dans une IA grand public est sans risque.",
+        "answer": false,
+        "explanation": "Ce sont des **données personnelles** protégées. Anonymise toujours avant d'analyser avec une IA."
+      },
+      {
+        "id": "m23-q07",
+        "type": "scenario",
+        "context": "L'IA génère un superbe visuel de ta théière… mais en fonte noire, alors que la vraie est en céramique blanche.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu refais un visuel fidèle au vrai produit",
+          "Tu l'utilises, il est plus joli",
+          "Tu changes la description pour « fonte noire »",
+          "Tu l'utilises en ajoutant « photo non contractuelle »"
+        ],
+        "answer": 0,
+        "explanation": "Le visuel doit montrer **le vrai produit**. Sinon : clients trompés, retours et mauvais avis."
+      },
+      {
+        "id": "m23-q08",
+        "type": "fill_blank",
+        "prompt": "Cloner la voix d'une personne réelle nécessite toujours son ___.",
+        "choices": [
+          "numéro de téléphone",
+          "adresse",
+          "accord",
+          "nombre d'abonnés"
+        ],
+        "answer": 2,
+        "explanation": "Sans **accord**, cloner la voix de quelqu'un porte atteinte à ses droits et trompe le public."
+      },
+      {
+        "id": "m23-q09",
+        "type": "scenario",
+        "context": "L'IA te cite « l'étude Shopify 2025 sur les paniers abandonnés » avec un chiffre précis. Impossible de trouver cette étude en ligne.",
+        "prompt": "Quel est le bon réflexe ?",
+        "choices": [
+          "Utiliser le chiffre, l'IA l'a forcément trouvé quelque part",
+          "Considérer la source comme probablement inventée et ne pas l'utiliser sans vérification",
+          "Inventer un autre chiffre plus crédible",
+          "Demander à l'IA de reformuler la source"
+        ],
+        "answer": 1,
+        "explanation": "Une source introuvable est un signal d'**hallucination**. Sans source vérifiable, pas de chiffre dans tes documents."
+      },
+      {
+        "id": "m23-q10",
+        "type": "calc",
+        "context": "Tes outils IA coûtent **40 €/mois** et te font gagner **5 heures** par mois. Ton heure vaut **20 €**.",
+        "prompt": "Quel est ton gain net mensuel ?",
+        "answer": 60,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "Valeur du temps : 5 × 20 = 100 €. Gain net : 100 − 40 = **60 € par mois**."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Chuchoteur d'IA",
+    "description": "Tu parles aux IA comme un pro… et tu ne te laisses jamais embobiner par leurs hallucinations."
+  },
+  "toVerify": [
+    "Liste des principaux assistants IA, leurs éditeurs et leurs points forts actuels",
+    "Accès au web, citations de sources et intégrations (mail, documents) selon les assistants et les offres",
+    "Prix des abonnements IA (l'ordre de grandeur « environ 20 €/mois » est indicatif)",
+    "Politiques de confidentialité et d'utilisation des données (offres gratuites vs pro) des principaux outils",
+    "Limites de longueur / fenêtre de contexte des outils (exemple de 2 500 mots fictif)",
+    "Statut juridique des droits d'auteur sur les contenus générés par IA (France / UE)",
+    "Obligations de transparence sur les contenus générés par IA (AI Act européen, règles des plateformes)",
+    "Droit à la voix / droit à l'image : formulation « illégal » de m23-l07-e02 à faire valider (atteinte aux droits de la personnalité)",
+    "Règles sur le clonage de voix et l'utilisation de l'image d'une personne",
+    "Conditions d'utilisation commerciale des générateurs d'images et de vidéos",
+    "Taux de TVA normal en France (20 % au moment de la rédaction)",
+    "Tarifs indicatifs de rédaction freelance utilisés dans les exemples"
+  ],
+  "lastReviewed": "2026-12"
+}

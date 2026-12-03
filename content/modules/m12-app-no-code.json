@@ -1,0 +1,1437 @@
+{
+  "id": "m12-app-no-code",
+  "order": 12,
+  "parcours": "construire",
+  "title": "Créer une app no-code",
+  "emoji": "📱",
+  "description": "De l'idée à l'App Store sans coder : savoir quand une app vaut le coup, la concevoir, la connecter, la monétiser et la publier.",
+  "objectives": [
+    "Savoir quand une app est utile… et quand un site suffit",
+    "Choisir un outil no-code ou IA adapté à ton projet",
+    "Dessiner les écrans et le parcours utilisateur de ton app",
+    "Comprendre bases de données et comptes utilisateurs",
+    "Connecter ton app à ta boutique et la monétiser",
+    "Publier sur les stores et maintenir ton app dans la durée"
+  ],
+  "lessons": [
+    {
+      "id": "m12-l01",
+      "title": "Une app : bonne idée ou fausse bonne idée ?",
+      "summary": "Avant de construire, vérifie qu'une app apporte vraiment quelque chose.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Quand une app a du sens",
+          "body": "Une app est utile quand les gens l'utilisent **souvent** et qu'elle apporte ce qu'un site fait mal :\n- usage régulier (suivi, coaching, fidélité, réservation)\n- **notifications push**\n- fonctions du téléphone (caméra, GPS, hors connexion)\n- un service en lui-même (l'app **est** le produit)"
+        },
+        {
+          "type": "example",
+          "title": "Deux cas opposés",
+          "body": "❌ Léa vend 6 bougies. Ses clientes achètent 2 fois par an. Une app ? Personne ne la téléchargera : son site mobile suffit.\n\n✅ Rayan vend des programmes de musculation. Ses clients s'entraînent 4 fois par semaine et suivent leurs progrès. Une app a tout son sens."
+        },
+        {
+          "type": "tip",
+          "body": "Une alternative légère : la **PWA** (Progressive Web App), un site qui s'installe sur l'écran d'accueil comme une app, sans passer par les stores. Ses possibilités varient selon le téléphone : vérifie avant de miser dessus."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l01-e01",
+          "type": "scenario",
+          "context": "Inès vend des sacs en cuir, ses clients achètent en moyenne une fois par an. Elle veut dépenser 3 000 € pour une app « parce que ça fait pro ».",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Foncer, toutes les marques ont une app",
+            "Améliorer d'abord son site mobile, une app serait peu utilisée",
+            "Créer trois apps différentes pour tester",
+            "Fermer son site pour forcer les gens à prendre l'app"
+          ],
+          "answer": 1,
+          "explanation": "Achat **rare** = app rarement ouverte, vite supprimée. Son budget sera bien plus rentable dans son site et son marketing."
+        },
+        {
+          "id": "m12-l01-e02",
+          "type": "mcq",
+          "prompt": "Lequel de ces projets justifie le plus une app ?",
+          "choices": [
+            "Une boutique de meubles avec 1 achat tous les 5 ans",
+            "Un site vitrine de plombier",
+            "Un suivi d'habitudes quotidiennes avec rappels",
+            "Une page de présentation d'un livre"
+          ],
+          "answer": 2,
+          "explanation": "Usage **quotidien** + **rappels** (notifications) = le terrain idéal pour une app."
+        },
+        {
+          "id": "m12-l01-e03",
+          "type": "true_false",
+          "statement": "Les notifications push sont l'un des grands avantages d'une app par rapport à un site classique.",
+          "answer": true,
+          "explanation": "Elles permettent de faire revenir l'utilisateur au bon moment. Utilisées avec modération, sinon il désactive tout… ou désinstalle."
+        },
+        {
+          "id": "m12-l01-e04",
+          "type": "match",
+          "prompt": "Associe chaque besoin à la meilleure solution.",
+          "pairs": [
+            [
+              "Vendre 10 produits, achats rares",
+              "Un site e-commerce mobile"
+            ],
+            [
+              "Coaching sportif quotidien",
+              "Une app"
+            ],
+            [
+              "S'installer sur l'écran d'accueil sans store",
+              "Une PWA"
+            ],
+            [
+              "Présenter son activité",
+              "Un site vitrine"
+            ]
+          ],
+          "explanation": "La question n'est pas « app ou pas app », mais **quel outil** sert le mieux ton client."
+        },
+        {
+          "id": "m12-l01-e05",
+          "type": "fill_blank",
+          "prompt": "Une ___ est un site web qui peut s'installer sur l'écran d'accueil comme une app.",
+          "choices": [
+            "API",
+            "PWA",
+            "CNAME",
+            "SKU"
+          ],
+          "answer": 1,
+          "explanation": "La **PWA** (Progressive Web App) est souvent un bon compromis : moins chère, pas de validation par les stores."
+        },
+        {
+          "id": "m12-l01-e06",
+          "type": "calc",
+          "context": "Une app coûte **2 400 €** à créer (outil + temps). Chaque utilisateur actif te rapporte **4 €** de marge par an grâce aux achats répétés.",
+          "prompt": "Combien d'utilisateurs actifs pendant un an faut-il pour rembourser la création ?",
+          "answer": 600,
+          "tolerance": 0,
+          "unit": "utilisateurs",
+          "explanation": "2 400 ÷ 4 = **600 utilisateurs actifs**. Si ta clientèle fidèle est de 50 personnes, l'app n'est pas rentable."
+        },
+        {
+          "id": "m12-l01-e07",
+          "type": "true_false",
+          "statement": "Avoir une app garantit que les clients reviendront plus souvent.",
+          "answer": false,
+          "explanation": "Beaucoup d'apps sont téléchargées puis oubliées. Une app ne crée pas l'habitude : elle **sert** une habitude qui existe déjà."
+        },
+        {
+          "id": "m12-l01-e08",
+          "type": "mcq",
+          "prompt": "Quelle question poser en premier avant de créer une app ?",
+          "choices": [
+            "Quelle couleur pour l'icône ?",
+            "Combien coûte une pub TV ?",
+            "Quel nom donner à la version 2 ?",
+            "Mes clients l'utiliseraient-ils souvent, et pour faire quoi ?"
+          ],
+          "answer": 3,
+          "explanation": "**Fréquence et usage** décident de tout. Sans réponse claire, l'app finira dans un dossier « À trier » du téléphone."
+        },
+        {
+          "id": "m12-l01-e09",
+          "type": "scenario",
+          "context": "Rayan a 2 000 clients qui suivent son programme de musculation via des PDF et un groupe WhatsApp. Ils demandent un moyen de noter leurs séances.",
+          "prompt": "Est-ce le bon moment pour une app ?",
+          "choices": [
+            "Oui : usage fréquent, demande réelle et clients déjà là",
+            "Non, les apps ne marchent que pour les jeux",
+            "Non, il faut d'abord atteindre 1 million de clients",
+            "Oui, mais seulement s'il arrête de vendre ses programmes"
+          ],
+          "answer": 0,
+          "explanation": "Une **demande exprimée** par des clients existants, sur un usage régulier : c'est le meilleur signal qui soit."
+        }
+      ]
+    },
+    {
+      "id": "m12-l02",
+      "title": "Les outils no-code et IA",
+      "summary": "FlutterFlow, Bubble, Glide, Adalo, builders IA : qui fait quoi ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le panorama",
+          "body": "- **Glide** : une app à partir d'un tableur, idéale pour des outils internes ou simples\n- **Adalo** : apps mobiles visuelles, pensées pour les débutants\n- **Bubble** : apps web complexes avec beaucoup de logique\n- **FlutterFlow** : apps natives iOS/Android, code exportable, plus technique\n- **Builders IA** : tu décris l'app en langage naturel, l'IA génère écrans et code"
+        },
+        {
+          "type": "example",
+          "title": "Les builders IA en pratique",
+          "body": "Tu écris : « Une app de suivi de séances de sport, avec connexion, liste des exercices et graphique de progression. »\n\nEn quelques minutes, l'outil propose une première version. Super pour un **prototype**. Mais il faut ensuite vérifier, corriger et comprendre ce qui a été généré, surtout la sécurité des données."
+        },
+        {
+          "type": "warning",
+          "body": "Ces outils évoluent très vite : fonctionnalités, publication sur les stores, prix. Avant de choisir, vérifie sur le site officiel ce que l'outil permet **aujourd'hui**, et si tu peux récupérer tes données ou ton code en cas de départ."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque outil à son point fort.",
+          "pairs": [
+            [
+              "Glide",
+              "App simple construite à partir d'un tableur"
+            ],
+            [
+              "Bubble",
+              "Apps web avec beaucoup de logique"
+            ],
+            [
+              "FlutterFlow",
+              "Apps natives avec code exportable"
+            ],
+            [
+              "Builder IA",
+              "Générer une app en la décrivant en langage naturel"
+            ]
+          ],
+          "explanation": "Chaque outil a sa zone de confort. Choisis selon ton besoin, ton niveau et ton budget."
+        },
+        {
+          "id": "m12-l02-e02",
+          "type": "scenario",
+          "context": "Clara gère 3 vendeuses sur les marchés. Elle veut une petite app interne pour noter les ventes du jour, à partir du tableur qu'elle utilise déjà.",
+          "prompt": "Quel type d'outil est le plus simple pour elle ?",
+          "choices": [
+            "Un outil qui crée une app à partir d'un tableur, comme Glide",
+            "Une agence de développement natif",
+            "FlutterFlow avec une architecture complexe",
+            "Apprendre le Swift pendant un an"
+          ],
+          "answer": 0,
+          "explanation": "Ses données sont déjà dans un **tableur** et l'usage est interne : un outil de ce type la met en route en quelques heures."
+        },
+        {
+          "id": "m12-l02-e03",
+          "type": "true_false",
+          "statement": "Une app générée par l'IA peut être publiée telle quelle, sans rien vérifier.",
+          "answer": false,
+          "explanation": "L'IA fait vite, pas forcément juste. Teste chaque écran, vérifie qui peut voir quelles données, et corrige avant de publier."
+        },
+        {
+          "id": "m12-l02-e04",
+          "type": "mcq",
+          "prompt": "Quel critère est essentiel pour éviter d'être piégé par un outil no-code ?",
+          "choices": [
+            "La couleur de son logo",
+            "Le nombre d'abonnés de son compte Instagram",
+            "La possibilité d'exporter tes données (voire ton code)",
+            "Le fait qu'il soit à la mode cette semaine"
+          ],
+          "answer": 2,
+          "explanation": "Si tu ne peux rien récupérer, tu es **prisonnier** de l'outil. Données exportables = liberté de partir si besoin."
+        },
+        {
+          "id": "m12-l02-e05",
+          "type": "fill_blank",
+          "prompt": "FlutterFlow génère du code ___, que tu peux exporter et faire évoluer avec un développeur.",
+          "choices": [
+            "Flutter",
+            "WordPress",
+            "Excel",
+            "PDF"
+          ],
+          "answer": 0,
+          "explanation": "FlutterFlow s'appuie sur **Flutter**, un framework de Google pour créer des apps iOS et Android à partir d'un même code."
+        },
+        {
+          "id": "m12-l02-e06",
+          "type": "scenario",
+          "context": "Samir veut tester en 48 h si son idée d'app de covoiturage pour festivals intéresse des gens, avant d'investir.",
+          "prompt": "Quelle approche est la plus maligne ?",
+          "choices": [
+            "Développer l'app complète pendant 8 mois",
+            "Ne rien faire tant qu'il n'a pas d'investisseur",
+            "Embaucher 3 développeurs",
+            "Générer un prototype avec un builder IA et le montrer à de vrais festivaliers"
+          ],
+          "answer": 3,
+          "explanation": "Le but est de **valider l'idée** vite et pas cher. Un prototype imparfait mais montrable vaut mieux qu'une app parfaite que personne ne veut."
+        },
+        {
+          "id": "m12-l02-e07",
+          "type": "calc",
+          "context": "Outil A : **32 €/mois**. Outil B : **300 €/an** (prix fictifs).",
+          "prompt": "Combien économises-tu par an avec l'outil B ?",
+          "answer": 84,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "A : 32 × 12 = 384 €. B : 300 €. Économie : **84 €**. Mais ne paie l'annuel que quand tu es sûr de l'outil !"
+        },
+        {
+          "id": "m12-l02-e08",
+          "type": "true_false",
+          "statement": "Tous les outils no-code permettent de publier une app native sur l'App Store et Google Play.",
+          "answer": false,
+          "explanation": "Certains créent surtout des **apps web** ou des PWA. Si les stores sont ton objectif, vérifie ce point avant de commencer."
+        },
+        {
+          "id": "m12-l02-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le choix d'un outil.",
+          "items": [
+            "Lister les fonctions indispensables et les plateformes visées (web, stores)",
+            "Présélectionner 2 ou 3 outils compatibles (prix, limites, export)",
+            "Tester chacun avec une mini-version",
+            "Choisir l'outil et prendre l'abonnement"
+          ],
+          "explanation": "Besoin d'abord, outil ensuite. Et toujours un **test réel** avant de t'engager."
+        }
+      ]
+    },
+    {
+      "id": "m12-l03",
+      "title": "Écrans et parcours utilisateur",
+      "summary": "Dessine ton app sur papier avant de la construire.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le parcours utilisateur",
+          "body": "Le **parcours utilisateur** (user flow), c'est le chemin que suit une personne pour atteindre son objectif dans l'app.\n\nOn commence par **l'action principale** : « noter ma séance », « réserver un cours ». Puis on liste les écrans nécessaires pour y arriver, et seulement ceux-là."
+        },
+        {
+          "type": "example",
+          "title": "L'app de Rayan",
+          "body": "Action principale : noter une séance.\n- Écran 1 : connexion\n- Écran 2 : accueil avec la séance du jour\n- Écran 3 : liste des exercices, cases à cocher et poids\n- Écran 4 : bravo + progression\n\nIl dessine ça sur papier (le **wireframe**) en 20 minutes avant d'ouvrir un outil."
+        },
+        {
+          "type": "tip",
+          "body": "Vise un **MVP** (produit minimum viable) : la plus petite version qui rend vraiment service. Les badges, le mode sombre et le chat viendront plus tard, si les utilisateurs les demandent."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l03-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un wireframe ?",
+          "choices": [
+            "Un croquis simple des écrans, sans design final",
+            "Le câble qui relie le téléphone au chargeur",
+            "La version finale de l'app sur le store",
+            "Un type de base de données"
+          ],
+          "answer": 0,
+          "explanation": "Le **wireframe** est le plan de l'app : des rectangles et des flèches. Rapide à faire, rapide à corriger."
+        },
+        {
+          "id": "m12-l03-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le parcours « réserver un cours de yoga ».",
+          "items": [
+            "Ouvrir l'app",
+            "Voir le planning de la semaine",
+            "Choisir un cours",
+            "Confirmer la réservation",
+            "Recevoir la confirmation"
+          ],
+          "explanation": "Un bon parcours va **droit au but**. Chaque écran en plus, c'est un risque d'abandon."
+        },
+        {
+          "id": "m12-l03-e03",
+          "type": "fill_blank",
+          "prompt": "Le ___ est la plus petite version de ton app qui rend déjà un vrai service.",
+          "choices": [
+            "SEO",
+            "DNS",
+            "MVP",
+            "KPI"
+          ],
+          "answer": 2,
+          "explanation": "**MVP** = Minimum Viable Product. On lance petit, on écoute les utilisateurs, on améliore."
+        },
+        {
+          "id": "m12-l03-e04",
+          "type": "scenario",
+          "context": "Pour sa V1, Clémence a prévu 35 écrans : chat, classement, boutique, mode sombre, 4 langues… Elle n'a encore aucun utilisateur.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "En ajouter encore pour impressionner",
+            "Tout construire d'un coup puis lancer dans un an",
+            "Ne garder que les écrans de l'action principale et lancer vite",
+            "Abandonner l'idée"
+          ],
+          "answer": 2,
+          "explanation": "Sans utilisateurs, elle ne sait pas ce qui compte vraiment. Un **MVP** de quelques écrans lui donnera des retours concrets bien plus tôt."
+        },
+        {
+          "id": "m12-l03-e05",
+          "type": "true_false",
+          "statement": "Dessiner les écrans sur papier avant d'ouvrir un outil fait gagner du temps.",
+          "answer": true,
+          "explanation": "Modifier un croquis prend 10 secondes. Modifier une app déjà construite, des heures. Le papier est ton meilleur prototype."
+        },
+        {
+          "id": "m12-l03-e06",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "Parcours utilisateur",
+              "Chemin suivi pour atteindre un objectif"
+            ],
+            [
+              "Wireframe",
+              "Croquis des écrans"
+            ],
+            [
+              "Prototype",
+              "Maquette cliquable pour tester"
+            ],
+            [
+              "MVP",
+              "Première version minimale publiée"
+            ]
+          ],
+          "explanation": "Parcours → wireframe → prototype → MVP : la progression logique de la conception."
+        },
+        {
+          "id": "m12-l03-e07",
+          "type": "calc",
+          "context": "Dans ton test, **200 personnes** ouvrent l'écran d'inscription, **120** le valident, et **90** terminent leur première action.",
+          "prompt": "Quel pourcentage des personnes ayant ouvert l'inscription termine la première action ?",
+          "answer": 45,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "90 ÷ 200 × 100 = **45 %**. Le plus gros décrochage est à l'inscription (40 % partent) : c'est là qu'il faut simplifier."
+        },
+        {
+          "id": "m12-l03-e08",
+          "type": "mcq",
+          "prompt": "Comment tester ton parcours avant de construire l'app ?",
+          "choices": [
+            "Attendre les avis sur le store",
+            "Demander l'avis de ta mère uniquement",
+            "Faire tester une maquette cliquable à 5 personnes de ta cible",
+            "Lancer une pub à 1 000 €"
+          ],
+          "answer": 2,
+          "explanation": "Observer **5 vraies personnes** utiliser une maquette révèle déjà l'essentiel des problèmes. Et ça ne coûte presque rien."
+        },
+        {
+          "id": "m12-l03-e09",
+          "type": "true_false",
+          "statement": "Demander de créer un compte dès le premier écran, avant de montrer quoi que ce soit, peut faire fuir des utilisateurs.",
+          "answer": true,
+          "explanation": "Montrer d'abord la **valeur** de l'app, puis demander l'inscription, réduit souvent les abandons."
+        }
+      ]
+    },
+    {
+      "id": "m12-l04",
+      "title": "Données et comptes utilisateurs",
+      "summary": "Où vivent les infos de ton app, et qui a le droit de les voir.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La base de données",
+          "body": "Une **base de données**, c'est un grand tableur bien rangé. Chaque **table** stocke un type d'objet :\n- table **Utilisateurs** : nom, email\n- table **Séances** : date, durée, utilisateur\n- table **Exercices** : nom, catégorie\n\nLes tables sont **reliées** : une séance appartient à un utilisateur."
+        },
+        {
+          "type": "concept",
+          "title": "Comptes et permissions",
+          "body": "L'**authentification**, c'est vérifier qui se connecte (email + mot de passe, lien magique, connexion avec Google ou Apple…).\n\nLes **permissions** (ou règles de confidentialité) décident qui peut voir et modifier quoi. Règle d'or : chaque utilisateur ne voit que **ses** données."
+        },
+        {
+          "type": "warning",
+          "body": "Une erreur de permissions peut exposer les données de tous tes utilisateurs. Teste avec deux comptes différents : le compte A ne doit **jamais** voir les données du compte B. Et n'oublie pas le RGPD : collecte le minimum."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l04-e01",
+          "type": "mcq",
+          "prompt": "Dans une base de données, qu'est-ce qu'une « table » ?",
+          "choices": [
+            "Une copie de sauvegarde de l'app",
+            "Un ensemble de lignes qui décrivent un même type d'objet",
+            "Un écran de l'app",
+            "Un mot de passe"
+          ],
+          "answer": 1,
+          "explanation": "Une **table** = une liste d'éléments du même type (utilisateurs, commandes…), un peu comme un onglet de tableur."
+        },
+        {
+          "id": "m12-l04-e02",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "Table",
+              "Liste d'objets du même type"
+            ],
+            [
+              "Champ",
+              "Une information précise (ex. email)"
+            ],
+            [
+              "Relation",
+              "Lien entre deux tables"
+            ],
+            [
+              "Authentification",
+              "Vérifier l'identité de qui se connecte"
+            ]
+          ],
+          "explanation": "Ce vocabulaire est le même dans tous les outils no-code. Une fois compris, tu le retrouves partout."
+        },
+        {
+          "id": "m12-l04-e03",
+          "type": "true_false",
+          "statement": "Par défaut, chaque utilisateur doit pouvoir voir les données de tous les autres.",
+          "answer": false,
+          "explanation": "Au contraire : chaque utilisateur ne voit que **ses** données, sauf contenu volontairement public. C'est une question de sécurité et de RGPD."
+        },
+        {
+          "id": "m12-l04-e04",
+          "type": "scenario",
+          "context": "En testant son app avec un 2e compte, Nora découvre qu'elle voit les séances et le poids de son premier compte.",
+          "prompt": "Que doit-elle faire ?",
+          "choices": [
+            "Corriger les règles de permissions avant toute publication",
+            "Publier quand même, personne ne le remarquera",
+            "Supprimer l'écran de connexion",
+            "Demander aux utilisateurs de ne pas regarder"
+          ],
+          "answer": 0,
+          "explanation": "C'est une **fuite de données**. Il faut corriger les règles pour que chaque compte n'accède qu'à ses propres lignes, puis retester."
+        },
+        {
+          "id": "m12-l04-e05",
+          "type": "fill_blank",
+          "prompt": "Les règles de ___ définissent qui peut lire ou modifier chaque donnée.",
+          "choices": [
+            "typographie",
+            "permissions",
+            "couleurs",
+            "notifications"
+          ],
+          "answer": 1,
+          "explanation": "Les **permissions** (ou règles de confidentialité) sont le verrou de ta base de données. Configure-les dès le début."
+        },
+        {
+          "id": "m12-l04-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la conception de la base de données.",
+          "items": [
+            "Lister les objets de l'app (utilisateurs, séances…)",
+            "Créer une table par objet",
+            "Ajouter les champs de chaque table",
+            "Relier les tables entre elles",
+            "Définir les permissions"
+          ],
+          "explanation": "On part des objets réels, on structure, on relie… et on verrouille avec les permissions."
+        },
+        {
+          "id": "m12-l04-e07",
+          "type": "calc",
+          "context": "Ton outil inclut **10 000 lignes** de données dans ton offre (limite fictive). Chaque utilisateur crée environ **25 lignes** (séances, notes…).",
+          "prompt": "Combien d'utilisateurs peux-tu accueillir avant d'atteindre la limite ?",
+          "answer": 400,
+          "tolerance": 0,
+          "unit": "utilisateurs",
+          "explanation": "10 000 ÷ 25 = **400 utilisateurs**. Vérifie les limites de ton offre : elles déterminent quand tu devras payer plus."
+        },
+        {
+          "id": "m12-l04-e08",
+          "type": "mcq",
+          "prompt": "Quelle approche respecte le mieux le RGPD pour ton app de sport ?",
+          "choices": [
+            "Collecter le maximum d'infos, on ne sait jamais",
+            "Demander l'adresse postale et le numéro de sécurité sociale",
+            "Revendre les emails pour financer l'app",
+            "Ne collecter que les données utiles au service, et l'expliquer"
+          ],
+          "answer": 3,
+          "explanation": "Le **principe de minimisation** : ne collecte que ce dont tu as besoin, et dis-le clairement dans ta politique de confidentialité."
+        },
+        {
+          "id": "m12-l04-e09",
+          "type": "true_false",
+          "statement": "Proposer la connexion avec un compte Google ou Apple peut simplifier l'inscription.",
+          "answer": true,
+          "explanation": "Moins de champs à remplir, pas de mot de passe à inventer : l'inscription est plus rapide. Vérifie les règles des stores à ce sujet."
+        }
+      ]
+    },
+    {
+      "id": "m12-l05",
+      "title": "Connecter ton app à ta boutique",
+      "summary": "API, webhooks et outils d'automatisation : faire parler ton app et ta boutique.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "API et webhooks",
+          "body": "- **API** : une porte qui permet à ton app de **demander** des infos à ta boutique (« donne-moi les produits », « crée une commande »)\n- **Webhook** : la boutique **prévient** automatiquement ton app quand il se passe quelque chose (« nouvelle commande ! »)\n\nL'API, c'est toi qui appelles. Le webhook, c'est eux qui t'appellent."
+        },
+        {
+          "type": "example",
+          "title": "Sans coder, avec un automatiseur",
+          "body": "Les outils d'automatisation (type Zapier ou Make) relient des services entre eux :\n\n« Quand une commande est payée sur la boutique → ajoute le client dans la base de l'app → envoie-lui une notification de bienvenue. »\n\nTout se configure avec des blocs, sans code."
+        },
+        {
+          "type": "warning",
+          "body": "Une **clé API** est comme un mot de passe : ne la colle jamais dans un écran visible de l'app ou dans un message public. Donne-lui seulement les droits nécessaires (lecture seule si possible)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "API",
+              "Ton app demande des infos à un service"
+            ],
+            [
+              "Webhook",
+              "Un service prévient ton app d'un événement"
+            ],
+            [
+              "Clé API",
+              "Identifiant secret qui autorise l'accès"
+            ],
+            [
+              "Automatiseur",
+              "Outil qui relie des services sans code"
+            ]
+          ],
+          "explanation": "API = tu appelles. Webhook = on t'appelle. Les deux font circuler les données entre ta boutique et ton app."
+        },
+        {
+          "id": "m12-l05-e02",
+          "type": "mcq",
+          "prompt": "Tu veux que ton app soit prévenue à chaque nouvelle commande. Que configures-tu ?",
+          "choices": [
+            "Un enregistrement DNS",
+            "Un webhook « commande créée »",
+            "Un nouveau thème",
+            "Une méta-description"
+          ],
+          "answer": 1,
+          "explanation": "Le **webhook** envoie l'info automatiquement au moment où l'événement se produit. Pas besoin de vérifier toutes les 5 minutes."
+        },
+        {
+          "id": "m12-l05-e03",
+          "type": "true_false",
+          "statement": "Afficher ta clé API dans un écran de l'app n'est pas grave puisque c'est ton app.",
+          "answer": false,
+          "explanation": "Une clé visible peut être récupérée par n'importe qui et utilisée pour accéder à ta boutique. Garde-la **secrète**, côté serveur ou dans l'outil."
+        },
+        {
+          "id": "m12-l05-e04",
+          "type": "scenario",
+          "context": "Rayan vend ses programmes sur sa boutique en ligne. Chaque acheteur doit ensuite être ajouté à la main dans son app. Il y passe 1 h par jour.",
+          "prompt": "Quelle solution choisir ?",
+          "choices": [
+            "Embaucher quelqu'un pour la saisie",
+            "Arrêter de vendre en ligne",
+            "Demander aux clients de s'ajouter eux-mêmes dans la base",
+            "Une automatisation : commande payée → création du compte dans l'app"
+          ],
+          "answer": 3,
+          "explanation": "Une **automatisation** (webhook + automatiseur) fait ce travail en quelques secondes, sans erreur de saisie."
+        },
+        {
+          "id": "m12-l05-e05",
+          "type": "calc",
+          "context": "Rayan passe **1 h par jour**, **6 jours sur 7**, à saisir les nouveaux clients. Il valorise son temps à **25 €/h**. (On compte 52 semaines.)",
+          "prompt": "Combien ce travail lui coûte-t-il par an ?",
+          "answer": 7800,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "6 h/semaine × 52 = 312 h. 312 × 25 € = **7 800 €**. Un abonnement à un outil d'automatisation coûte bien moins que ça."
+        },
+        {
+          "id": "m12-l05-e06",
+          "type": "fill_blank",
+          "prompt": "Pour limiter les risques, donne à ta clé API les droits ___.",
+          "choices": [
+            "d'administrateur total",
+            "minimum nécessaires",
+            "de tout supprimer",
+            "illimités"
+          ],
+          "answer": 1,
+          "explanation": "Principe du **moindre privilège** : si ton app doit juste lire les produits, la clé n'a pas besoin de pouvoir les supprimer."
+        },
+        {
+          "id": "m12-l05-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'automatisation « nouvel acheteur → compte dans l'app ».",
+          "items": [
+            "Le client paie sur la boutique",
+            "La boutique déclenche un webhook",
+            "L'automatiseur reçoit les infos de la commande",
+            "Il crée l'utilisateur dans la base de l'app",
+            "Le client reçoit son accès"
+          ],
+          "explanation": "Un événement, un déclencheur, une action. C'est la logique de toute automatisation."
+        },
+        {
+          "id": "m12-l05-e08",
+          "type": "mcq",
+          "prompt": "Ton app doit afficher le catalogue de ta boutique à jour. Quelle méthode utiliser ?",
+          "choices": [
+            "Recopier les produits à la main chaque semaine",
+            "Faire des captures d'écran du site",
+            "Lire les produits via l'API de la boutique",
+            "Demander aux clients d'aller sur le site"
+          ],
+          "answer": 2,
+          "explanation": "Avec l'**API**, l'app récupère les produits directement depuis la boutique : prix et stock sont toujours à jour."
+        },
+        {
+          "id": "m12-l05-e09",
+          "type": "true_false",
+          "statement": "Avant de choisir ton outil d'app, il est utile de vérifier qu'il sait se connecter à ta plateforme e-commerce.",
+          "answer": true,
+          "explanation": "Connecteurs natifs, API, compatibilité avec un automatiseur : vérifie-le **avant** de construire, pas après."
+        }
+      ]
+    },
+    {
+      "id": "m12-l06",
+      "title": "Monétiser ton app",
+      "summary": "Abonnement, achat unique, achats intégrés, freemium : comment ton app rapporte.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les modèles",
+          "body": "- **Payante** : on paie pour télécharger. Rare aujourd'hui.\n- **Freemium** : gratuite, avec des fonctions premium payantes\n- **Abonnement** : mensuel ou annuel, pour un service continu\n- **Achat intégré** : débloquer un contenu ou une fonction\n- **Publicité** : rentable surtout avec beaucoup d'utilisateurs\n- **App compagnon** : gratuite, elle fait vendre ta boutique"
+        },
+        {
+          "type": "concept",
+          "title": "La commission des stores",
+          "body": "Quand on vend du **contenu numérique** dans une app (abonnement, fonction premium), l'App Store et Google Play prélèvent en général une **commission**, souvent de l'ordre de **15 à 30 %** selon les cas.\n\nPour des **produits physiques** (tes t-shirts), on utilise en principe ton propre paiement. Les règles évoluent selon les pays : vérifie-les."
+        },
+        {
+          "type": "tip",
+          "body": "L'abonnement **annuel** avec une réduction (ex. 2 mois offerts) améliore ta trésorerie et réduit les désabonnements. Propose les deux, mensuel et annuel."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l06-e01",
+          "type": "match",
+          "prompt": "Associe chaque modèle à son exemple.",
+          "pairs": [
+            [
+              "Freemium",
+              "Gratuite, avec des fonctions avancées payantes"
+            ],
+            [
+              "Abonnement",
+              "9,99 € par mois pour les programmes"
+            ],
+            [
+              "Achat intégré",
+              "4,99 € pour débloquer un pack d'exercices"
+            ],
+            [
+              "App compagnon",
+              "Gratuite, elle fait acheter sur ta boutique"
+            ]
+          ],
+          "explanation": "On peut **combiner** plusieurs modèles, mais commence par un seul, simple à comprendre."
+        },
+        {
+          "id": "m12-l06-e02",
+          "type": "calc",
+          "context": "Ton app compte **400 abonnés** à **5 €/mois**. Le store prélève une commission de **15 %** (taux supposé pour l'exercice).",
+          "prompt": "Combien touches-tu par mois après commission ?",
+          "answer": 1700,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "400 × 5 = 2 000 € bruts. Commission : 2 000 × 15 % = 300 €. Il te reste **1 700 €**, avant impôts et autres frais."
+        },
+        {
+          "id": "m12-l06-e03",
+          "type": "calc",
+          "context": "Abonnement mensuel : **8 €/mois**. Abonnement annuel : **72 €/an**.",
+          "prompt": "Quelle réduction en % l'annuel offre-t-il par rapport à 12 mois de mensuel ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "12 × 8 = 96 €. Économie : 96 − 72 = 24 €. 24 ÷ 96 × 100 = **25 %** de réduction. Un argument fort pour l'annuel."
+        },
+        {
+          "id": "m12-l06-e04",
+          "type": "true_false",
+          "statement": "Pour vendre des produits physiques dans ton app, tu dois forcément passer par l'achat intégré des stores.",
+          "answer": false,
+          "explanation": "En général, les **biens physiques** se paient avec ton propre système de paiement. L'achat intégré concerne surtout le contenu numérique. Vérifie les règles à jour."
+        },
+        {
+          "id": "m12-l06-e05",
+          "type": "scenario",
+          "context": "L'app de méditation de Jade a 300 utilisateurs. Elle hésite entre mettre des pubs ou proposer un abonnement premium à 6 €/mois.",
+          "prompt": "Quel modèle a le plus de sens pour elle ?",
+          "choices": [
+            "Des pubs vidéo entre chaque méditation",
+            "Rendre l'app payante à 50 €",
+            "Un freemium avec abonnement premium",
+            "Ne jamais rien faire payer"
+          ],
+          "answer": 2,
+          "explanation": "Avec **300 utilisateurs**, la pub rapporte très peu et casse le calme d'une app de méditation. Un premium à quelques convertis rapporte bien plus."
+        },
+        {
+          "id": "m12-l06-e06",
+          "type": "calc",
+          "context": "Tu as **2 000 utilisateurs gratuits**. **4 %** passent en premium à **6 €/mois**.",
+          "prompt": "Quel revenu mensuel brut le premium génère-t-il ?",
+          "answer": 480,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "2 000 × 4 % = 80 abonnés. 80 × 6 € = **480 €** bruts par mois, avant commission des stores."
+        },
+        {
+          "id": "m12-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Le modèle ___ propose une app gratuite avec des fonctions avancées payantes.",
+          "choices": [
+            "dropshipping",
+            "freemium",
+            "mutualisé",
+            "wholesale"
+          ],
+          "answer": 1,
+          "explanation": "**Freemium** = free + premium. Le gratuit attire, le premium rapporte."
+        },
+        {
+          "id": "m12-l06-e08",
+          "type": "mcq",
+          "prompt": "Quel indicateur surveiller de près avec un modèle par abonnement ?",
+          "choices": [
+            "Le nombre de couleurs de l'app",
+            "Le poids du logo",
+            "Le nombre de pages légales",
+            "Le taux de désabonnement (churn)"
+          ],
+          "answer": 3,
+          "explanation": "Le **churn**, c'est la part d'abonnés qui partent chaque mois. Si elle est trop haute, tu remplis un seau percé."
+        },
+        {
+          "id": "m12-l06-e09",
+          "type": "calc",
+          "context": "Tu as **500 abonnés** en début de mois. Ton taux de désabonnement mensuel est de **6 %**, et tu gagnes **20 nouveaux abonnés**.",
+          "prompt": "Combien d'abonnés as-tu en fin de mois ?",
+          "answer": 490,
+          "tolerance": 0,
+          "unit": "abonnés",
+          "explanation": "500 × 6 % = 30 départs. 500 − 30 + 20 = **490**. Tu recrutes, mais tu perds plus que tu ne gagnes : il faut travailler la fidélisation."
+        }
+      ]
+    },
+    {
+      "id": "m12-l07",
+      "title": "Publier sur l'App Store et Google Play",
+      "summary": "Comptes développeur, fiche store, validation : le parcours jusqu'à la publication.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les étapes",
+          "body": "1. Créer un **compte développeur** Apple et Google (des frais d'inscription s'appliquent, annuels côté Apple, ponctuels côté Google à ce jour)\n2. Générer le fichier de l'app depuis ton outil\n3. Préparer la **fiche store** : nom, icône, captures, description, politique de confidentialité\n4. Envoyer en **validation**\n5. Publier"
+        },
+        {
+          "type": "example",
+          "title": "La fiche store qui donne envie",
+          "body": "- **Nom** clair : « Rayan Fit – Suivi muscu »\n- **Icône** simple, lisible en petit\n- **Captures** qui montrent les vrais écrans et le bénéfice : « Note ta séance en 30 secondes »\n- **Description** : à quoi sert l'app, pour qui, ce qui est gratuit ou payant\n\nC'est le SEO des stores, l'**ASO**."
+        },
+        {
+          "type": "warning",
+          "body": "Les stores **vérifient** les apps et peuvent les refuser : bugs, app trop vide, données collectées non déclarées, paiements non conformes. Les règles (et parfois des étapes de test obligatoires) évoluent : lis les consignes officielles avant d'envoyer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l07-e01",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la publication d'une app.",
+          "items": [
+            "Créer un compte développeur",
+            "Générer le fichier de l'app",
+            "Préparer la fiche store",
+            "Envoyer en validation",
+            "Publier l'app"
+          ],
+          "explanation": "Pas de publication sans compte, pas de validation sans fiche complète. Prévois du temps pour les allers-retours."
+        },
+        {
+          "id": "m12-l07-e02",
+          "type": "true_false",
+          "statement": "Les stores peuvent refuser une app, par exemple si elle plante ou si elle ne déclare pas les données qu'elle collecte.",
+          "answer": true,
+          "explanation": "La **validation** existe justement pour ça. Un refus n'est pas la fin : tu corriges et tu renvoies."
+        },
+        {
+          "id": "m12-l07-e03",
+          "type": "mcq",
+          "prompt": "Que signifie ASO ?",
+          "choices": [
+            "L'optimisation de ta fiche pour être trouvé dans les stores",
+            "Le service après-vente d'Apple",
+            "Un format d'image pour les icônes",
+            "La commission prélevée par Google"
+          ],
+          "answer": 0,
+          "explanation": "**ASO** = App Store Optimization. Nom, description, captures et avis influencent ta visibilité dans les stores."
+        },
+        {
+          "id": "m12-l07-e04",
+          "type": "scenario",
+          "context": "L'app de Nora est refusée. Motif : la politique de confidentialité est absente alors que l'app collecte des emails.",
+          "prompt": "Que doit-elle faire ?",
+          "choices": [
+            "Supprimer la collecte d'email en cachette",
+            "Créer un nouveau compte développeur",
+            "Publier l'app ailleurs sans rien changer",
+            "Rédiger une politique de confidentialité, l'ajouter et renvoyer l'app"
+          ],
+          "answer": 3,
+          "explanation": "Les stores exigent une **politique de confidentialité** dès qu'on collecte des données. C'est aussi une obligation RGPD."
+        },
+        {
+          "id": "m12-l07-e05",
+          "type": "match",
+          "prompt": "Associe chaque élément de la fiche store à son rôle.",
+          "pairs": [
+            [
+              "Icône",
+              "Être reconnu d'un coup d'œil"
+            ],
+            [
+              "Captures d'écran",
+              "Montrer l'app et son bénéfice"
+            ],
+            [
+              "Description",
+              "Expliquer à quoi sert l'app et pour qui"
+            ],
+            [
+              "Politique de confidentialité",
+              "Dire quelles données sont collectées"
+            ]
+          ],
+          "explanation": "Une fiche complète et honnête aide à la **validation**… et au téléchargement."
+        },
+        {
+          "id": "m12-l07-e06",
+          "type": "calc",
+          "context": "Ta fiche store est vue **8 000 fois** ce mois-ci. **640** personnes installent l'app.",
+          "prompt": "Quel est le taux de conversion de ta fiche ?",
+          "answer": 8,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "640 ÷ 8 000 × 100 = **8 %**. De meilleures captures et une description plus claire peuvent faire monter ce chiffre."
+        },
+        {
+          "id": "m12-l07-e07",
+          "type": "fill_blank",
+          "prompt": "Pour publier sur l'App Store ou Google Play, il faut d'abord un compte ___.",
+          "choices": [
+            "Instagram",
+            "développeur",
+            "bancaire pro uniquement",
+            "Shopify"
+          ],
+          "answer": 1,
+          "explanation": "Le **compte développeur** te permet de soumettre tes apps. Les frais et conditions sont à vérifier sur les sites officiels d'Apple et Google."
+        },
+        {
+          "id": "m12-l07-e08",
+          "type": "true_false",
+          "statement": "Une fois l'app envoyée, elle apparaît toujours sur les stores dans la minute.",
+          "answer": false,
+          "explanation": "La **validation** prend du temps (de quelques heures à plusieurs jours selon les cas), et des tests préalables peuvent être exigés. Ne prévois pas ton lancement la veille !"
+        },
+        {
+          "id": "m12-l07-e09",
+          "type": "mcq",
+          "prompt": "Quelles captures d'écran mettre en avant sur ta fiche store ?",
+          "choices": [
+            "Des photos de ton bureau",
+            "Le logo seul, répété 5 fois",
+            "Des écrans d'une autre app plus jolie",
+            "Les vrais écrans de l'app avec le bénéfice écrit en une phrase"
+          ],
+          "answer": 3,
+          "explanation": "Les captures doivent montrer **ta vraie app** et ce qu'elle apporte. Montrer autre chose est trompeur et peut entraîner un refus."
+        }
+      ]
+    },
+    {
+      "id": "m12-l08",
+      "title": "Maintenance et mises à jour",
+      "summary": "Une app publiée n'est pas une app terminée. Elle vit, et il faut l'entretenir.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une app, ça s'entretient",
+          "body": "Après la publication, il faut :\n- **corriger les bugs** remontés\n- suivre les **nouvelles versions** d'iOS et d'Android\n- respecter les **nouvelles exigences** des stores (sinon l'app peut devenir invisible)\n- **améliorer** selon les retours et les avis\n- surveiller les **coûts** de l'outil quand le nombre d'utilisateurs grimpe"
+        },
+        {
+          "type": "example",
+          "title": "La routine de Rayan",
+          "body": "- Chaque semaine : lire les avis, répondre, noter les bugs\n- Chaque mois : une petite mise à jour (correctifs + 1 amélioration demandée)\n- À chaque nouvelle version d'iOS ou Android : tester l'app sur un téléphone à jour\n- Chaque trimestre : vérifier les mails des stores et de son outil no-code"
+        },
+        {
+          "type": "tip",
+          "body": "Suis quelques chiffres simples : **utilisateurs actifs**, **rétention** (qui revient après 7 et 30 jours), **plantages** et **note moyenne**. Ils te disent où mettre ton énergie."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m12-l08-e01",
+          "type": "true_false",
+          "statement": "Une fois publiée, une app peut rester des années sans aucune mise à jour sans risque.",
+          "answer": false,
+          "explanation": "Les systèmes et les règles des stores évoluent. Une app abandonnée peut **planter** sur les nouveaux téléphones ou devenir moins visible."
+        },
+        {
+          "id": "m12-l08-e02",
+          "type": "mcq",
+          "prompt": "Que mesure la rétention à 30 jours ?",
+          "choices": [
+            "Le nombre de téléchargements le premier jour",
+            "La durée de validation par les stores",
+            "La part des utilisateurs qui utilisent encore l'app 30 jours après l'installation",
+            "Le nombre d'écrans de l'app"
+          ],
+          "answer": 2,
+          "explanation": "La **rétention** montre si ton app devient une habitude. Beaucoup de téléchargements avec une rétention faible, c'est un seau percé."
+        },
+        {
+          "id": "m12-l08-e03",
+          "type": "calc",
+          "context": "En janvier, **1 200 personnes** ont installé ton app. **30 jours plus tard**, **180** l'utilisent encore.",
+          "prompt": "Quelle est ta rétention à 30 jours ?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "180 ÷ 1 200 × 100 = **15 %**. Pour progresser, regarde à quel moment les autres décrochent."
+        },
+        {
+          "id": "m12-l08-e04",
+          "type": "scenario",
+          "context": "Depuis une mise à jour d'Android, plusieurs avis 1 étoile disent : « L'app plante au démarrage ». Le reste du temps, Malik ne regarde jamais ses avis.",
+          "prompt": "Quelle est la meilleure réaction ?",
+          "choices": [
+            "Attendre que ça passe tout seul",
+            "Supprimer l'app des stores",
+            "Reproduire le bug sur un téléphone à jour, corriger, publier et répondre aux avis",
+            "Demander à ses amis de mettre des 5 étoiles"
+          ],
+          "answer": 2,
+          "explanation": "Corriger vite et **répondre** aux avis montre que l'app est suivie. Les faux avis, eux, sont interdits par les stores."
+        },
+        {
+          "id": "m12-l08-e05",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à ce qu'il te dit.",
+          "pairs": [
+            [
+              "Utilisateurs actifs",
+              "Combien de gens utilisent vraiment l'app"
+            ],
+            [
+              "Rétention",
+              "Si les gens reviennent dans le temps"
+            ],
+            [
+              "Taux de plantage",
+              "La stabilité technique de l'app"
+            ],
+            [
+              "Note moyenne",
+              "La satisfaction perçue sur le store"
+            ]
+          ],
+          "explanation": "Quatre chiffres, quatre questions. Pas besoin d'un tableau de bord géant pour piloter une petite app."
+        },
+        {
+          "id": "m12-l08-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un cycle de mise à jour.",
+          "items": [
+            "Collecter avis et bugs",
+            "Choisir les corrections et l'amélioration prioritaires",
+            "Faire les modifications dans l'outil",
+            "Tester sur iOS et Android",
+            "Publier la mise à jour"
+          ],
+          "explanation": "Écouter, prioriser, construire, **tester**, publier. Et on recommence le mois suivant."
+        },
+        {
+          "id": "m12-l08-e07",
+          "type": "fill_blank",
+          "prompt": "Avant de publier une mise à jour, il faut toujours la ___ sur de vrais téléphones.",
+          "choices": [
+            "tester",
+            "imprimer",
+            "compresser",
+            "renommer"
+          ],
+          "answer": 0,
+          "explanation": "Une mise à jour non testée peut casser ce qui marchait. Quelques minutes de **test** évitent une avalanche d'avis négatifs."
+        },
+        {
+          "id": "m12-l08-e08",
+          "type": "calc",
+          "context": "Ton outil no-code coûte **29 €/mois** jusqu'à 500 utilisateurs, puis **99 €/mois** au-delà (prix fictifs). Tu passes de 450 à 600 utilisateurs.",
+          "prompt": "De combien augmente ta facture annuelle ?",
+          "answer": 840,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "(99 − 29) × 12 = **840 €** de plus par an. Anticipe ces paliers dans ton modèle économique."
+        },
+        {
+          "id": "m12-l08-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi lire régulièrement les emails des stores et de ton outil no-code ?",
+          "choices": [
+            "Pour gagner des cadeaux",
+            "Pour obtenir des réductions sur l'abonnement",
+            "Ce n'est pas utile, tout se met à jour automatiquement",
+            "Parce qu'ils annoncent de nouvelles exigences ou changements à respecter"
+          ],
+          "answer": 3,
+          "explanation": "Les stores et les outils annoncent leurs **changements de règles** à l'avance. Les ignorer, c'est risquer une app retirée ou bloquée."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m12-g01",
+      "type": "builder",
+      "title": "Le MVP de Nora",
+      "intro": "Assemble le parcours de l'app de Nora, écran par écran. Objectif : réserver un cours en un minimum de taps.",
+      "afterLesson": 4,
+      "xp": 25,
+      "context": "Nora est prof de yoga. Ses élèves réservent 2 à 3 cours par semaine : une app a du sens ! **Action principale : réserver un cours.** Construis son MVP, rien de plus.",
+      "slots": [
+        {
+          "label": "Écran 1",
+          "options": [
+            "Un tutoriel de 8 pages à faire défiler",
+            "Connexion simple (email, Apple ou Google)",
+            "Le choix entre thème clair et sombre"
+          ],
+          "answer": 1,
+          "why": "Il faut savoir qui réserve : une connexion rapide suffit. Le tutoriel géant et le mode sombre, ce sera pour plus tard (ou jamais)."
+        },
+        {
+          "label": "Écran 2",
+          "options": [
+            "Le planning de la semaine avec les cours dispo",
+            "Un fil d'actu façon réseau social",
+            "Le classement des élèves les plus assidus"
+          ],
+          "answer": 0,
+          "why": "On va droit vers l'action principale : voir les cours et en choisir un. Le reste détourne de l'objectif."
+        },
+        {
+          "label": "Écran 3",
+          "options": [
+            "Un questionnaire santé de 12 champs à chaque fois",
+            "Un chat en direct avec Nora",
+            "La fiche du cours + un gros bouton « Réserver »"
+          ],
+          "answer": 2,
+          "why": "Horaire, niveau, places restantes, et un bouton bien visible. Chaque champ en trop, c'est un risque d'abandon."
+        },
+        {
+          "label": "Écran 4",
+          "options": [
+            "Confirmation + ajout au calendrier",
+            "Une pub plein écran pour une autre app",
+            "Retour à l'écran de connexion"
+          ],
+          "answer": 0,
+          "why": "On rassure (« c'est réservé ! ») et on aide à ne pas oublier. La boucle est bouclée en 4 écrans."
+        },
+        {
+          "label": "Côté données",
+          "options": [
+            "Tout le monde voit la liste de tous les inscrits",
+            "Chaque élève ne voit que ses réservations",
+            "Les réservations sont notées dans un tableur public"
+          ],
+          "answer": 1,
+          "why": "Règle d'or des permissions : chacun ne voit que **ses** données. Teste avec deux comptes : A ne doit jamais voir les réservations de B."
+        }
+      ]
+    },
+    {
+      "id": "m12-g02",
+      "type": "simulator",
+      "title": "Le freemium qui rapporte",
+      "intro": "Règle utilisateurs, passage au premium et prix pour que l'app de Rayan rapporte au moins 500 € net par mois.",
+      "afterLesson": 6,
+      "xp": 25,
+      "context": "L'app de muscu de Rayan est gratuite, avec un abonnement **premium mensuel**. Pour l'exemple, on suppose que le store prélève **30 %** sur chaque abonnement (le taux réel dépend des cas : vérifie-le).",
+      "variables": [
+        {
+          "id": "users",
+          "label": "Utilisateurs actifs",
+          "min": 500,
+          "max": 5000,
+          "step": 100,
+          "default": 1000,
+          "unit": ""
+        },
+        {
+          "id": "premium",
+          "label": "Passage au premium",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 2,
+          "unit": "%"
+        },
+        {
+          "id": "prix",
+          "label": "Prix de l'abonnement",
+          "min": 3,
+          "max": 12,
+          "step": 1,
+          "default": 5,
+          "unit": "€/mois"
+        }
+      ],
+      "formula": "users * premium / 100 * prix * 0.7",
+      "resultLabel": "Revenu net mensuel",
+      "resultUnit": "€",
+      "target": {
+        "min": 500,
+        "max": 100000
+      },
+      "successText": "Bien joué ! En freemium, seule une petite part paie, et le store garde sa commission. Il faut une vraie base d'utilisateurs ET un premium assez utile pour donner envie.",
+      "hint": "Avec 2 % de premium, 1 000 utilisateurs ne font que 20 abonnés. Combine les trois curseurs."
+    },
+    {
+      "id": "m12-g03",
+      "type": "speed_round",
+      "title": "Chrono : app ou pas app ?",
+      "intro": "Vrai ou faux ? Enchaîne les réponses pour réviser tout le module, de l'idée à la mise à jour.",
+      "afterLesson": 8,
+      "xp": 20,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "Une boutique de 6 bougies achetées 2 fois par an a forcément besoin d'une app.",
+          "answer": false
+        },
+        {
+          "text": "Les notifications push sont un vrai atout d'une app.",
+          "answer": true
+        },
+        {
+          "text": "Une PWA s'installe sur l'écran d'accueil sans passer par les stores.",
+          "answer": true
+        },
+        {
+          "text": "Avec un builder IA, plus besoin de vérifier la sécurité des données.",
+          "answer": false
+        },
+        {
+          "text": "Un MVP, c'est la plus petite version qui rend vraiment service.",
+          "answer": true
+        },
+        {
+          "text": "Le wireframe se dessine après la publication.",
+          "answer": false
+        },
+        {
+          "text": "Chaque utilisateur ne doit voir que ses propres données.",
+          "answer": true
+        },
+        {
+          "text": "Avec un webhook, c'est ton app qui interroge la boutique.",
+          "answer": false
+        },
+        {
+          "text": "Afficher une clé API dans un écran de l'app, c'est sans risque.",
+          "answer": false
+        },
+        {
+          "text": "Les stores prennent souvent une commission sur les abonnements vendus dans l'app.",
+          "answer": true
+        },
+        {
+          "text": "Les stores peuvent refuser une app trop vide ou pleine de bugs.",
+          "answer": true
+        },
+        {
+          "text": "Une fois publiée, une app n'a plus besoin de mises à jour.",
+          "answer": false
+        },
+        {
+          "text": "La rétention mesure qui revient dans l'app après 7 ou 30 jours.",
+          "answer": true
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m12-q01",
+        "type": "scenario",
+        "context": "Une fleuriste vend des bouquets 2 à 3 fois par an à chaque client. Elle veut une app.",
+        "prompt": "Quelle est la meilleure recommandation ?",
+        "choices": [
+          "Créer une app native tout de suite",
+          "Créer trois apps différentes",
+          "Arrêter son site",
+          "Soigner d'abord son site mobile, une app serait peu utilisée"
+        ],
+        "answer": 3,
+        "explanation": "Achats rares = app rarement ouverte. Un bon **site mobile** répond mieux à son besoin."
+      },
+      {
+        "id": "m12-q02",
+        "type": "match",
+        "prompt": "Associe chaque outil à son usage typique.",
+        "pairs": [
+          [
+            "Glide",
+            "App simple à partir d'un tableur"
+          ],
+          [
+            "FlutterFlow",
+            "App native avec code exportable"
+          ],
+          [
+            "Builder IA",
+            "Prototype généré à partir d'une description"
+          ]
+        ],
+        "explanation": "Chaque outil a sa zone de confort : choisis selon ton besoin et ton niveau."
+      },
+      {
+        "id": "m12-q03",
+        "type": "fill_blank",
+        "prompt": "Le ___ est la plus petite version de ton app qui rend déjà service.",
+        "choices": [
+          "MVP",
+          "CDN",
+          "SSL",
+          "TTL"
+        ],
+        "answer": 0,
+        "explanation": "On lance un **MVP**, on écoute les utilisateurs, on améliore."
+      },
+      {
+        "id": "m12-q04",
+        "type": "true_false",
+        "statement": "Dans une app bien configurée, chaque utilisateur ne voit que ses propres données.",
+        "answer": true,
+        "explanation": "C'est le rôle des **permissions**. À tester avec deux comptes avant toute publication."
+      },
+      {
+        "id": "m12-q05",
+        "type": "mcq",
+        "prompt": "Quelle est la différence entre une API et un webhook ?",
+        "choices": [
+          "Aucune, c'est la même chose",
+          "Avec l'API ton app demande, avec le webhook le service prévient ton app",
+          "L'API sert aux emails, le webhook aux images",
+          "Le webhook est payant, l'API gratuite"
+        ],
+        "answer": 1,
+        "explanation": "API = tu appelles. Webhook = on t'appelle quand un événement se produit."
+      },
+      {
+        "id": "m12-q06",
+        "type": "calc",
+        "context": "**250 abonnés** à **8 €/mois**. Commission du store supposée : **15 %**.",
+        "prompt": "Combien touches-tu par mois après commission ?",
+        "answer": 1700,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "250 × 8 = 2 000 €. Moins 15 % (300 €) = **1 700 €**."
+      },
+      {
+        "id": "m12-q07",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la création d'une app.",
+        "items": [
+          "Vérifier qu'une app est utile",
+          "Dessiner les écrans et le parcours",
+          "Construire le MVP avec un outil",
+          "Publier sur les stores",
+          "Mettre à jour selon les retours"
+        ],
+        "explanation": "Valider, concevoir, construire, publier, améliorer : la boucle complète."
+      },
+      {
+        "id": "m12-q08",
+        "type": "scenario",
+        "context": "Ton app est refusée par un store car elle collecte des emails sans politique de confidentialité.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu abandonnes",
+          "Tu ajoutes une politique de confidentialité et tu renvoies l'app",
+          "Tu changes juste l'icône",
+          "Tu crées un nouveau compte développeur"
+        ],
+        "answer": 1,
+        "explanation": "Une **politique de confidentialité** est exigée dès qu'on collecte des données. On corrige, on renvoie."
+      },
+      {
+        "id": "m12-q09",
+        "type": "calc",
+        "context": "**2 000 installations** en mars. **300** utilisateurs encore actifs 30 jours plus tard.",
+        "prompt": "Quelle est la rétention à 30 jours ?",
+        "answer": 15,
+        "tolerance": 0,
+        "unit": "%",
+        "explanation": "300 ÷ 2 000 × 100 = **15 %**."
+      },
+      {
+        "id": "m12-q10",
+        "type": "true_false",
+        "statement": "Une app publiée n'a plus besoin de mises à jour si elle fonctionne le jour du lancement.",
+        "answer": false,
+        "explanation": "Nouvelles versions d'iOS et Android, nouvelles règles des stores, bugs : une app doit être **entretenue**."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Appiculteur",
+    "description": "Tu sais faire naître une app sans coder, et surtout la faire vivre."
+  },
+  "toVerify": [
+    "Capacités actuelles de Glide, Adalo, Bubble et FlutterFlow (publication native sur les stores, export de code ou de données)",
+    "Fonctionnement et limites des builders d'apps par IA",
+    "Possibilités des PWA selon iOS et Android (installation, notifications)",
+    "Taux de commission de l'App Store et de Google Play (15 à 30 % selon les cas) et règles sur les paiements externes selon les pays",
+    "Règles des stores sur les biens physiques vs contenus numériques",
+    "Frais des comptes développeur Apple (annuels) et Google (ponctuels)",
+    "Étapes de test obligatoires avant publication sur Google Play pour les nouveaux comptes",
+    "Délais de validation des stores et exigences sur la politique de confidentialité et la connexion via Google/Apple",
+    "Tarifs et paliers des outils no-code (les prix cités sont fictifs, pour les calculs)"
+  ],
+  "lastReviewed": "2026-12"
+}

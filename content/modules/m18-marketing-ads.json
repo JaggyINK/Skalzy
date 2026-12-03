@@ -1,0 +1,1730 @@
+{
+  "id": "m18-marketing-ads",
+  "order": 18,
+  "parcours": "vendre",
+  "title": "Le marketing par la publicité",
+  "emoji": "🎯",
+  "description": "Meta, TikTok, Google… Lance tes premières pubs sans brûler ton budget : objectifs, ciblage, créas, métriques et décisions qui comptent.",
+  "objectives": [
+    "Savoir quand la pub est utile et choisir la bonne régie",
+    "Choisir un objectif de campagne et un ciblage adaptés",
+    "Concevoir une créa qui accroche et convainc",
+    "Calculer et interpréter CPM, CTR, CPC, taux de conversion, CPA et ROAS",
+    "Tester, couper et scaler avec méthode, sans tomber dans les erreurs de débutant"
+  ],
+  "lessons": [
+    {
+      "id": "m18-l01",
+      "title": "Pourquoi et quand faire de la pub",
+      "summary": "La pub est un accélérateur, pas une baguette magique.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un accélérateur",
+          "body": "La pub te permet de montrer ton produit à des milliers de personnes **dès aujourd'hui**, au lieu d'attendre que l'organique décolle. Mais elle **amplifie** ce qui existe : un bon produit avec un bon site se vendra plus vite ; une offre faible perdra de l'argent plus vite."
+        },
+        {
+          "type": "concept",
+          "title": "Les prérequis avant de payer",
+          "body": "- Un produit avec une **marge** suffisante pour payer la pub\n- Une boutique claire, rapide, rassurante\n- Le **suivi** installé (pixel, conversions) pour mesurer\n- Si possible, un premier signe d'intérêt : ventes organiques, retours positifs\n- Un budget de test que tu peux te permettre de **perdre**"
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de Sofia",
+          "body": "Sofia vend un sérum à 35 €. Produit + livraison + frais : 15 €. Il lui reste **20 €** par vente pour payer la pub et gagner sa vie. Si une vente lui coûte 25 € en pub, elle perd 5 € à chaque commande. Avant de lancer, elle connaît donc sa limite : **20 €**."
+        },
+        {
+          "type": "warning",
+          "body": "N'investis jamais en pub de l'argent dont tu as besoin pour vivre. Les premiers tests servent souvent à **apprendre**, pas à gagner."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l01-e01",
+          "type": "mcq",
+          "prompt": "Que fait la publicité à un business qui a une offre faible ?",
+          "choices": [
+            "Elle la transforme en succès",
+            "Elle n'a aucun effet",
+            "Elle lui fait perdre de l'argent plus vite",
+            "Elle améliore automatiquement le produit"
+          ],
+          "answer": 2,
+          "explanation": "La pub **amplifie** : elle accélère les bons comme les mauvais résultats. Une offre faible + de la pub = des pertes plus rapides."
+        },
+        {
+          "id": "m18-l01-e02",
+          "type": "calc",
+          "context": "Tu vends une lampe à **45 €**. Le produit, la livraison et les frais te coûtent **27 €**.",
+          "prompt": "Combien te reste-t-il par vente pour payer la pub (et gagner de l'argent) ?",
+          "answer": 18,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "45 − 27 = **18 €**. Si une vente te coûte plus de 18 € en pub, tu perds de l'argent."
+        },
+        {
+          "id": "m18-l01-e03",
+          "type": "true_false",
+          "statement": "Avant de lancer une pub, il est utile d'avoir installé le suivi des conversions sur ta boutique.",
+          "answer": true,
+          "explanation": "Sans suivi, tu ne sais pas quelle pub vend. Et la régie ne peut pas apprendre à trouver des acheteurs."
+        },
+        {
+          "id": "m18-l01-e04",
+          "type": "scenario",
+          "context": "Théo a créé sa boutique hier. Pas d'avis, pages produits avec 1 photo floue, pas de pixel. Il veut mettre 1 000 € en pub demain.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Lancer tout de suite, la pub réglera tout",
+            "Doubler le budget pour aller plus vite",
+            "Passer à 5 000 € pour être sûr",
+            "Soigner la boutique et le suivi d'abord, puis tester avec un petit budget"
+          ],
+          "answer": 3,
+          "explanation": "Envoyer du trafic payant sur une boutique peu rassurante et non traquée, c'est payer pour rien apprendre. On prépare d'abord, puis on teste petit."
+        },
+        {
+          "id": "m18-l01-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes avant ta première pub.",
+          "items": [
+            "Calculer ta marge par vente",
+            "Rendre ta boutique claire et rassurante",
+            "Installer le pixel et le suivi des achats",
+            "Préparer quelques créas",
+            "Lancer un test avec un petit budget"
+          ],
+          "explanation": "D'abord les chiffres, puis la boutique, le suivi, les créas, et enfin le test. Dans cet ordre, ton budget sert à apprendre."
+        },
+        {
+          "id": "m18-l01-e06",
+          "type": "fill_blank",
+          "prompt": "La pub ne crée pas un bon produit : elle ___ ce qui existe déjà.",
+          "choices": [
+            "remplace",
+            "amplifie",
+            "efface",
+            "garantit"
+          ],
+          "answer": 1,
+          "explanation": "La pub **amplifie** : elle met plus de monde devant ton offre. Si l'offre convainc, ça accélère ; sinon, ça coûte."
+        },
+        {
+          "id": "m18-l01-e07",
+          "type": "calc",
+          "context": "Sofia garde **20 €** par vente avant pub. Ses premières pubs lui coûtent **25 €** par vente.",
+          "prompt": "Combien perd-elle sur 10 ventes ?",
+          "answer": 50,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Par vente : 20 − 25 = −5 €. Sur 10 ventes : 10 × 5 = **50 €** de perte. Il faut faire baisser le coût par vente ou augmenter la marge."
+        },
+        {
+          "id": "m18-l01-e08",
+          "type": "true_false",
+          "statement": "Le budget de tes premiers tests doit être de l'argent que tu peux te permettre de perdre.",
+          "answer": true,
+          "explanation": "Les premiers tests sont souvent un apprentissage. Ne joue jamais l'argent du loyer !"
+        },
+        {
+          "id": "m18-l01-e09",
+          "type": "mcq",
+          "prompt": "Quel signe montre que ton produit est prêt pour la pub ?",
+          "choices": [
+            "Tes amis disent qu'il est « sympa »",
+            "Tu as déjà des ventes ou des retours positifs de vrais clients",
+            "Tu as un joli logo",
+            "Un concurrent fait de la pub"
+          ],
+          "answer": 1,
+          "explanation": "Des ventes organiques ou des retours de **vrais** clients prouvent qu'il y a une demande. La pub vient ensuite l'accélérer."
+        }
+      ]
+    },
+    {
+      "id": "m18-l02",
+      "title": "Les régies : le panorama",
+      "summary": "Meta, TikTok, Google, YouTube, Pinterest, Snapchat : qui fait quoi.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux grandes logiques",
+          "body": "- **Pub d'interruption** (Meta, TikTok, Snapchat) : tu apparais dans le fil de quelqu'un qui ne cherchait rien. Idéal pour **créer le désir**.\n- **Pub d'intention** (Google Search) : tu apparais quand quelqu'un **cherche** ton produit. Idéal pour capter une demande existante.\nYouTube et Pinterest, où l'on cherche aussi des idées, sont entre les deux."
+        },
+        {
+          "type": "concept",
+          "title": "Le tour des régies",
+          "body": "- **Meta** (Facebook, Instagram) : très large audience, outils matures\n- **TikTok** : vidéo courte, public souvent plus jeune, créas natives\n- **Google** : recherche, Shopping, et d'autres emplacements\n- **YouTube** : vidéo, du court au long\n- **Pinterest** : inspiration, projets (déco, mode, mariage…)\n- **Snapchat** : public jeune, format vertical"
+        },
+        {
+          "type": "example",
+          "title": "Choisir selon le produit",
+          "body": "Un gadget de cuisine original ? Pub d'interruption (TikTok, Meta) : il faut le **montrer** pour donner envie. Un « chargeur USB-C 65 W » ? Les gens le **cherchent** : Google est logique. Une robe de mariée bohème ? Pinterest, où l'on prépare son mariage."
+        },
+        {
+          "type": "tip",
+          "body": "Commence par **une seule régie**, celle où ta cible est la plus présente. Les publics et les outils évoluent : vérifie les chiffres d'audience récents avant de choisir."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque régie à sa force principale.",
+          "pairs": [
+            [
+              "Google Search",
+              "Toucher des gens qui cherchent déjà ton produit"
+            ],
+            [
+              "Pinterest",
+              "Toucher des gens qui préparent un projet"
+            ],
+            [
+              "TikTok",
+              "Vidéos courtes natives, découverte"
+            ],
+            [
+              "Meta",
+              "Audience très large sur Facebook et Instagram"
+            ]
+          ],
+          "explanation": "Chaque régie a son « moment » : chercher, s'inspirer, se divertir. Choisis celle qui colle à ton produit et ta cible."
+        },
+        {
+          "id": "m18-l02-e02",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'une pub « d'intention » ?",
+          "choices": [
+            "Une pub montrée à quelqu'un qui cherche activement ce produit",
+            "Une pub qui interrompt une vidéo de chat",
+            "Une pub sans image",
+            "Une pub gratuite"
+          ],
+          "answer": 0,
+          "explanation": "La pub d'intention répond à une **recherche** (ex. Google Search). La personne a déjà le besoin en tête."
+        },
+        {
+          "id": "m18-l02-e03",
+          "type": "scenario",
+          "context": "Tu vends une brosse lissante chauffante, très visuelle : avant/après spectaculaire en 20 secondes. Peu de gens connaissent ce produit.",
+          "prompt": "Quel type de régie tester en premier ?",
+          "choices": [
+            "Google Search, car tout le monde cherche ce produit",
+            "Aucune, la pub ne marche pas pour la beauté",
+            "Une régie vidéo comme TikTok ou Meta, pour montrer l'avant/après",
+            "Uniquement la radio"
+          ],
+          "answer": 2,
+          "explanation": "Peu de gens le cherchent, donc il faut **créer le désir** en le montrant. Les régies vidéo d'interruption sont faites pour ça."
+        },
+        {
+          "id": "m18-l02-e04",
+          "type": "true_false",
+          "statement": "Il est recommandé de lancer des pubs sur 5 régies en même temps dès le premier mois.",
+          "answer": false,
+          "explanation": "Avec un petit budget, tu le diluerais partout et n'apprendrais rien. Maîtrise une régie, puis élargis."
+        },
+        {
+          "id": "m18-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Sur Meta ou TikTok, on parle de pub d'___ : la personne ne cherchait rien.",
+          "choices": [
+            "interruption",
+            "intention",
+            "affiliation",
+            "inscription"
+          ],
+          "answer": 0,
+          "explanation": "Pub d'**interruption** : tu t'invites dans son fil. Ta créa doit donc accrocher très vite."
+        },
+        {
+          "id": "m18-l02-e06",
+          "type": "scenario",
+          "context": "Paul vend des pièces détachées pour aspirateurs (filtres, brosses). Ses clients tapent la référence exacte de leur modèle.",
+          "prompt": "Quelle régie est la plus logique pour lui ?",
+          "choices": [
+            "Snapchat, public jeune",
+            "Pinterest, inspiration déco",
+            "TikTok, pour faire le buzz",
+            "Google, où les clients cherchent la pièce précise"
+          ],
+          "answer": 3,
+          "explanation": "Ses clients ont un besoin précis et le **cherchent**. Google capte cette intention au bon moment."
+        },
+        {
+          "id": "m18-l02-e07",
+          "type": "match",
+          "prompt": "Associe chaque produit à une régie logique pour démarrer.",
+          "pairs": [
+            [
+              "Déco de mariage",
+              "Pinterest"
+            ],
+            [
+              "Chargeur USB-C précis",
+              "Google Search"
+            ],
+            [
+              "Gadget de cuisine surprenant",
+              "TikTok"
+            ]
+          ],
+          "explanation": "Inspiration → Pinterest. Recherche précise → Google. Effet « waouh » à montrer → TikTok (ou Meta). D'autres choix restent possibles : teste !"
+        },
+        {
+          "id": "m18-l02-e08",
+          "type": "true_false",
+          "statement": "YouTube permet de diffuser des pubs vidéo et peut aussi toucher des gens à travers leurs recherches de vidéos.",
+          "answer": true,
+          "explanation": "YouTube est à la fois une plateforme vidéo et un énorme moteur de recherche. Il se situe entre interruption et intention."
+        },
+        {
+          "id": "m18-l02-e09",
+          "type": "mcq",
+          "prompt": "Quel est le meilleur critère pour choisir ta première régie ?",
+          "choices": [
+            "La régie dont on parle le plus en ce moment",
+            "La régie la moins chère au clic, quoi qu'il arrive",
+            "La régie où ta cible passe du temps et où ton produit se montre bien",
+            "La régie préférée de ton cousin"
+          ],
+          "answer": 2,
+          "explanation": "Un clic pas cher ne sert à rien s'il vient des mauvaises personnes. Pars de ta **cible** et de ton **produit**."
+        }
+      ]
+    },
+    {
+      "id": "m18-l03",
+      "title": "Les objectifs de campagne",
+      "summary": "Dire à la régie ce que tu veux vraiment.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La régie optimise ce que tu lui demandes",
+          "body": "Quand tu crées une campagne, tu choisis un **objectif**. La régie va chercher les personnes les plus susceptibles de faire **cette action-là**. Demande des clics : tu auras des cliqueurs. Demande des achats : elle cherchera des acheteurs. Ce n'est pas le même public !"
+        },
+        {
+          "type": "concept",
+          "title": "Les grandes familles d'objectifs",
+          "body": "- **Notoriété** : être vu par un maximum de gens\n- **Trafic** : amener des visites sur ton site\n- **Interactions** : likes, commentaires, messages\n- **Prospects** : récolter des emails ou contacts\n- **Ventes** (conversions) : obtenir des achats\nLes noms exacts varient selon les régies et changent parfois."
+        },
+        {
+          "type": "example",
+          "title": "L'erreur de Nina",
+          "body": "Nina vend des sacs. Elle choisit « Trafic » car le clic est moins cher : 1 500 visites, **1 seule vente**. Elle relance avec l'objectif « Ventes » : clic plus cher, 600 visites… mais **12 ventes**. La régie a cherché des acheteurs, pas des curieux."
+        },
+        {
+          "type": "tip",
+          "body": "Pour une boutique, l'objectif **Ventes** est souvent le bon choix… à condition que ton suivi des achats fonctionne. Sinon, la régie optimise à l'aveugle."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l03-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi l'objectif de campagne est-il si important ?",
+          "choices": [
+            "Il change la couleur de la pub",
+            "Il fixe le prix de ton produit",
+            "La régie cherche les personnes qui feront l'action demandée",
+            "Il n'a aucun impact réel"
+          ],
+          "answer": 2,
+          "explanation": "La régie optimise pour **l'action** que tu choisis. Un mauvais objectif = le mauvais public."
+        },
+        {
+          "id": "m18-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque besoin à l'objectif adapté.",
+          "pairs": [
+            [
+              "Récolter des emails avec un guide gratuit",
+              "Prospects"
+            ],
+            [
+              "Obtenir des achats sur ta boutique",
+              "Ventes"
+            ],
+            [
+              "Faire connaître une nouvelle marque à grande échelle",
+              "Notoriété"
+            ],
+            [
+              "Recevoir des messages pour des devis",
+              "Interactions / messages"
+            ]
+          ],
+          "explanation": "Un objectif clair = une campagne qui cherche les bonnes personnes. Les noms exacts peuvent varier selon la régie."
+        },
+        {
+          "id": "m18-l03-e03",
+          "type": "calc",
+          "context": "Campagne « Trafic » : **1 500 visites**, **1 vente**. Campagne « Ventes » : **600 visites**, **12 ventes**.",
+          "prompt": "Quel est le taux de conversion de la campagne « Ventes » ?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "12 ÷ 600 × 100 = **2 %**, contre environ 0,07 % pour la campagne Trafic (1 ÷ 1 500). Moins de visites, mais des visiteurs bien plus acheteurs."
+        },
+        {
+          "id": "m18-l03-e04",
+          "type": "true_false",
+          "statement": "Choisir l'objectif « Trafic » est toujours la meilleure façon d'obtenir des ventes, car le clic coûte moins cher.",
+          "answer": false,
+          "explanation": "Le clic est souvent moins cher car la régie cherche des **cliqueurs**, pas des acheteurs. Ce qui compte, c'est le coût par vente."
+        },
+        {
+          "id": "m18-l03-e05",
+          "type": "scenario",
+          "context": "Tu vends des cours de guitare en ligne à 149 €. Les gens achètent rarement au premier contact. Tu veux d'abord leur offrir une leçon gratuite par email.",
+          "prompt": "Quel objectif choisir pour cette campagne ?",
+          "choices": [
+            "Prospects : récolter des inscriptions à la leçon gratuite",
+            "Notoriété pure",
+            "Interactions sur une photo",
+            "Aucun objectif"
+          ],
+          "answer": 0,
+          "explanation": "Ton but immédiat est d'obtenir des contacts. L'objectif **Prospects** cherche des personnes qui laissent leur email. La vente viendra ensuite par tes emails."
+        },
+        {
+          "id": "m18-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Si tu demandes des clics à la régie, elle te trouve des ___.",
+          "choices": [
+            "acheteurs",
+            "cliqueurs",
+            "abonnés",
+            "fournisseurs"
+          ],
+          "answer": 1,
+          "explanation": "La régie donne ce qu'on lui demande. Des **cliqueurs** ne sont pas forcément des acheteurs."
+        },
+        {
+          "id": "m18-l03-e07",
+          "type": "calc",
+          "context": "Campagne « Trafic » : **150 €** dépensés pour **1 vente**. Campagne « Ventes » : **240 €** pour **12 ventes**.",
+          "prompt": "Quel est le coût par vente de la campagne « Ventes » ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "240 ÷ 12 = **20 €** par vente, contre 150 € pour la campagne Trafic. Le clic plus cher était finalement bien plus rentable."
+        },
+        {
+          "id": "m18-l03-e08",
+          "type": "true_false",
+          "statement": "Pour qu'une campagne « Ventes » fonctionne bien, la régie doit recevoir l'information des achats réalisés sur ton site.",
+          "answer": true,
+          "explanation": "Sans données d'achat (pixel, suivi des conversions), la régie ne sait pas qui achète et ne peut pas s'améliorer."
+        },
+        {
+          "id": "m18-l03-e09",
+          "type": "mcq",
+          "prompt": "Les noms des objectifs de campagne…",
+          "choices": [
+            "sont identiques sur toutes les régies depuis toujours",
+            "peuvent varier selon les régies et changer avec le temps",
+            "sont fixés par la loi",
+            "n'existent que sur Google"
+          ],
+          "answer": 1,
+          "explanation": "Chaque régie a ses intitulés et les fait évoluer. Retiens les grandes familles (notoriété, trafic, prospects, ventes…) et vérifie dans l'outil."
+        }
+      ]
+    },
+    {
+      "id": "m18-l04",
+      "title": "Le ciblage",
+      "summary": "Large, intérêts, audiences similaires, retargeting.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "4 façons de cibler",
+          "body": "- **Large** : âge, pays, sexe éventuel… et c'est tout. La régie trouve elle-même les bons profils.\n- **Intérêts** : des personnes intéressées par « yoga », « randonnée »…\n- **Lookalike** (audience similaire) : des gens qui **ressemblent** à tes clients\n- **Retargeting** : des gens qui ont déjà interagi avec toi"
+        },
+        {
+          "type": "concept",
+          "title": "La tendance : laisser faire la machine",
+          "body": "Les régies s'appuient de plus en plus sur leurs **algorithmes** pour trouver les acheteurs, surtout avec l'objectif Ventes. Souvent, un ciblage **large** + une **créa** très claire fonctionne aussi bien qu'un ciblage très précis. C'est la créa qui « parle » à la bonne personne."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Hugo",
+          "body": "Hugo (sacs vélo) teste 3 audiences avec la même pub :\n- Intérêt « vélotaf » : CPA 28 €\n- Large (France, 25-55 ans) : CPA 24 €\n- Similaire à ses clients : CPA 22 €\nIl ne devine pas : il **teste** et garde ce qui marche."
+        },
+        {
+          "type": "warning",
+          "body": "Une audience trop petite (ex. « femmes de 34 ans, Lyon, fans de crochet et de surf ») limite la régie et fait souvent monter les coûts. Les options de ciblage disponibles changent aussi selon les régies et les règles de confidentialité."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l04-e01",
+          "type": "match",
+          "prompt": "Associe chaque ciblage à sa définition.",
+          "pairs": [
+            [
+              "Large",
+              "Peu de critères, la régie trouve les profils"
+            ],
+            [
+              "Intérêts",
+              "Personnes intéressées par un thème"
+            ],
+            [
+              "Lookalike",
+              "Personnes qui ressemblent à tes clients"
+            ],
+            [
+              "Retargeting",
+              "Personnes qui ont déjà interagi avec toi"
+            ]
+          ],
+          "explanation": "Quatre approches, du plus ouvert au plus « chaud ». On les teste et on garde ce qui marche."
+        },
+        {
+          "id": "m18-l04-e02",
+          "type": "mcq",
+          "prompt": "Sur quoi repose une audience lookalike (similaire) ?",
+          "choices": [
+            "Sur une liste source (tes clients) dont la régie cherche des profils proches",
+            "Sur les abonnés de ton concurrent",
+            "Sur des personnes choisies au hasard",
+            "Sur tes amis Facebook uniquement"
+          ],
+          "answer": 0,
+          "explanation": "Tu fournis une audience « source » (clients, acheteurs). La régie cherche des personnes qui leur **ressemblent**."
+        },
+        {
+          "id": "m18-l04-e03",
+          "type": "scenario",
+          "context": "Clara cible : femmes, 31-33 ans, Bordeaux, intéressées par le macramé ET la plongée. Audience estimée : quelques centaines de personnes. Ses coûts explosent.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Ajouter encore plus de critères",
+            "Augmenter le budget sur la même audience",
+            "Changer de produit",
+            "Élargir fortement l'audience et laisser la créa faire le tri"
+          ],
+          "answer": 3,
+          "explanation": "Une audience minuscule bride la régie et fait grimper les coûts. Un ciblage plus large, avec une créa claire, donne plus de marge à l'algorithme."
+        },
+        {
+          "id": "m18-l04-e04",
+          "type": "true_false",
+          "statement": "Aujourd'hui, un ciblage large avec une bonne créa peut fonctionner aussi bien, voire mieux, qu'un ciblage très précis.",
+          "answer": true,
+          "explanation": "Les algorithmes des régies sont devenus bons pour trouver les acheteurs. La créa « appelle » naturellement les bonnes personnes."
+        },
+        {
+          "id": "m18-l04-e05",
+          "type": "calc",
+          "context": "Audience A (intérêts) : **280 €** dépensés, **10 ventes**. Audience B (large) : **240 €**, **10 ventes**.",
+          "prompt": "De combien d'euros le CPA de B est-il plus bas que celui de A ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CPA A = 280 ÷ 10 = 28 €. CPA B = 240 ÷ 10 = 24 €. Différence : **4 €** par vente en faveur de B."
+        },
+        {
+          "id": "m18-l04-e06",
+          "type": "order",
+          "prompt": "Classe ces audiences de la plus froide à la plus chaude.",
+          "items": [
+            "Ciblage large : des inconnus",
+            "Personnes ayant vu 50 % de ta vidéo",
+            "Personnes ayant visité une fiche produit",
+            "Personnes ayant ajouté au panier"
+          ],
+          "explanation": "Plus l'audience a déjà interagi avec toi, plus elle est chaude. Le large est le plus froid, le panier abandonné le plus chaud."
+        },
+        {
+          "id": "m18-l04-e07",
+          "type": "fill_blank",
+          "prompt": "Une audience ___ cible les personnes qui ressemblent à tes clients existants.",
+          "choices": [
+            "large",
+            "aléatoire",
+            "géographique",
+            "lookalike"
+          ],
+          "answer": 3,
+          "explanation": "« Lookalike » veut dire « qui ressemble à ». On l'appelle aussi audience similaire."
+        },
+        {
+          "id": "m18-l04-e08",
+          "type": "scenario",
+          "context": "Hugo a 3 audiences avec la même pub : CPA 28 €, 24 € et 22 €. Son CPA maximum rentable est de 25 €.",
+          "prompt": "Que fait-il ?",
+          "choices": [
+            "Il garde les 3 audiences pareil",
+            "Il coupe l'audience à 28 € et garde les deux autres",
+            "Il coupe tout",
+            "Il double le budget de l'audience à 28 €"
+          ],
+          "answer": 1,
+          "explanation": "28 € dépasse sa limite de 25 € : il perd de l'argent sur cette audience. Les deux autres sont sous la limite : il les garde."
+        },
+        {
+          "id": "m18-l04-e09",
+          "type": "true_false",
+          "statement": "Les options de ciblage sont les mêmes sur toutes les régies et ne changent jamais.",
+          "answer": false,
+          "explanation": "Elles varient selon la régie et évoluent avec les règles de confidentialité. Vérifie toujours ce qui est disponible dans l'outil."
+        }
+      ]
+    },
+    {
+      "id": "m18-l05",
+      "title": "La créa : l'élément n°1",
+      "summary": "L'image ou la vidéo fait l'essentiel du travail.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La créa, c'est le nouveau ciblage",
+          "body": "La **créa** (image ou vidéo de ta pub) est souvent ce qui fait la plus grosse différence de résultats. Une créa forte peut diviser ton coût par vente ; une créa fade le fait exploser, même avec un ciblage parfait."
+        },
+        {
+          "type": "concept",
+          "title": "Les ingrédients d'une bonne créa",
+          "body": "- Un **hook** fort dans les premières secondes\n- Le **problème** du client, puis le produit comme **solution**\n- Une **démonstration** (le produit en action)\n- De la **preuve** : avis, avant/après, chiffres\n- Un **appel à l'action** clair\n- Un style **natif** : ça ressemble à un contenu de la plateforme, pas à un spot TV"
+        },
+        {
+          "type": "example",
+          "title": "UGC contre studio",
+          "body": "Sofia teste 2 vidéos pour son sérum. A : studio, musique classique, logo. B : une cliente filmée au téléphone dans sa salle de bain : « 3 semaines que je l'utilise, regardez ma peau. » B fait un CTR deux fois plus élevé. Le style **UGC** (contenu façon utilisateur) paraît plus authentique."
+        },
+        {
+          "type": "tip",
+          "body": "Teste plusieurs **angles** : le problème, le gain de temps, le prix, le cadeau idéal, l'avis client… Le même produit peut parler à des gens différents selon l'angle."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l05-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi dit-on que la créa est l'élément n°1 d'une pub ?",
+          "choices": [
+            "Parce qu'elle fixe le prix des clics à l'avance",
+            "Parce que c'est elle qui arrête le scroll et convainc",
+            "Parce qu'elle remplace le site",
+            "Parce que les régies l'exigent en noir et blanc"
+          ],
+          "answer": 1,
+          "explanation": "C'est ce que les gens **voient**. Si la créa n'accroche pas, rien ne se passe, quel que soit le ciblage."
+        },
+        {
+          "id": "m18-l05-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la structure d'une vidéo pub efficace.",
+          "items": [
+            "Hook : le problème en 2 secondes",
+            "Le produit apparaît comme solution",
+            "Démonstration en action",
+            "Preuve : avis ou avant/après",
+            "Appel à l'action : « Commande ici »"
+          ],
+          "explanation": "Accrocher, présenter, démontrer, prouver, inviter à agir. Une structure simple qui marche pour beaucoup de produits."
+        },
+        {
+          "id": "m18-l05-e03",
+          "type": "calc",
+          "context": "Créa A : **10 000 impressions**, **80 clics**. Créa B : **10 000 impressions**, **160 clics**.",
+          "prompt": "Quel est le CTR de la créa B ?",
+          "answer": 1.6,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explanation": "160 ÷ 10 000 × 100 = **1,6 %**, deux fois plus que la créa A (0,8 %). Même audience, même budget : seule la créa change."
+        },
+        {
+          "id": "m18-l05-e04",
+          "type": "true_false",
+          "statement": "Une vidéo filmée au téléphone, au style naturel, peut mieux fonctionner qu'un spot très produit en studio.",
+          "answer": true,
+          "explanation": "Le style **natif** ou UGC se fond dans le fil et paraît plus authentique. Ce n'est pas une règle absolue : teste les deux !"
+        },
+        {
+          "id": "m18-l05-e05",
+          "type": "match",
+          "prompt": "Associe chaque angle à son message (gourde isotherme).",
+          "pairs": [
+            [
+              "Problème",
+              "« Ton café est froid à 10 h ? »"
+            ],
+            [
+              "Économie",
+              "« Arrête d'acheter 3 bouteilles par jour »"
+            ],
+            [
+              "Cadeau",
+              "« L'idée cadeau qu'il utilisera tous les jours »"
+            ],
+            [
+              "Preuve sociale",
+              "« Plus de 2 000 avis clients »"
+            ]
+          ],
+          "explanation": "Un même produit, plusieurs angles. Chaque angle peut toucher un public différent : teste-les pour trouver le plus fort."
+        },
+        {
+          "id": "m18-l05-e06",
+          "type": "scenario",
+          "context": "Ta pub pour un sac à dos anti-vol montre juste le sac sur fond blanc, avec le texte « Nouveau modèle 2026 ». Le CTR est très bas.",
+          "prompt": "Quelle nouvelle créa tester ?",
+          "choices": [
+            "La même photo avec un fond gris",
+            "Le même visuel avec un logo plus gros",
+            "Une vidéo : quelqu'un tente d'ouvrir le sac dans le métro et n'y arrive pas",
+            "Arrêter la pub, le produit ne plaît pas"
+          ],
+          "answer": 2,
+          "explanation": "Elle montre le **problème** (le vol) et la **démonstration** de la solution. C'est bien plus parlant qu'un packshot avec « nouveau modèle »."
+        },
+        {
+          "id": "m18-l05-e07",
+          "type": "fill_blank",
+          "prompt": "Une vidéo qui ressemble à un contenu d'utilisateur, filmée simplement, s'appelle une vidéo ___.",
+          "choices": [
+            "UGC",
+            "CPM",
+            "SEO",
+            "ROAS"
+          ],
+          "answer": 0,
+          "explanation": "**UGC** = User Generated Content. Ce style authentique est très utilisé en pub sur les réseaux sociaux."
+        },
+        {
+          "id": "m18-l05-e08",
+          "type": "true_false",
+          "statement": "Avec un ciblage parfait, la qualité de la créa n'a presque pas d'importance.",
+          "answer": false,
+          "explanation": "C'est l'inverse : même face au public idéal, une créa fade sera ignorée. La créa reste le levier le plus puissant."
+        },
+        {
+          "id": "m18-l05-e09",
+          "type": "calc",
+          "context": "Créa A : **300 €** dépensés, **10 ventes**. Créa B : **300 €** dépensés, **20 ventes**.",
+          "prompt": "Quel est le CPA de la créa B ?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "300 ÷ 20 = **15 €** par vente, contre 30 € pour A. Une meilleure créa peut diviser ton coût par vente par deux."
+        }
+      ]
+    },
+    {
+      "id": "m18-l06",
+      "title": "Métriques de diffusion : CPM, CTR, CPC",
+      "summary": "Ce qui se passe entre l'affichage et le clic.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les trois premières métriques",
+          "body": "- **Impressions** : nombre de fois où ta pub a été affichée\n- **CPM** (coût pour mille) : ce que tu paies pour **1 000 impressions**. CPM = dépense ÷ impressions × 1 000\n- **CTR** (taux de clic) : la part des gens qui cliquent. CTR = clics ÷ impressions × 100\n- **CPC** (coût par clic) : CPC = dépense ÷ clics"
+        },
+        {
+          "type": "example",
+          "title": "Les chiffres de Nina",
+          "body": "Nina dépense **60 €**. Sa pub est affichée **12 000 fois** et reçoit **180 clics**.\n- CPM = 60 ÷ 12 000 × 1 000 = **5 €**\n- CTR = 180 ÷ 12 000 × 100 = **1,5 %**\n- CPC = 60 ÷ 180 ≈ **0,33 €**"
+        },
+        {
+          "type": "concept",
+          "title": "Ce qu'elles te disent",
+          "body": "- **CPM** élevé : audience très demandée, période chère (Black Friday, Noël…) ou pub jugée peu pertinente\n- **CTR** bas : la créa n'accroche pas, ou ne parle pas à ce public\n- **CPC** : dépend des deux. Un meilleur CTR fait baisser le CPC, à CPM égal"
+        },
+        {
+          "type": "warning",
+          "body": "Il n'existe pas de « bon CTR » universel : il varie selon la régie, le pays, le secteur et le format. Compare-toi surtout à **tes propres** pubs, et méfie-toi des chiffres de référence trop précis."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l06-e01",
+          "type": "calc",
+          "context": "Tu dépenses **50 €** et ta pub est affichée **10 000 fois**.",
+          "prompt": "Quel est ton CPM ?",
+          "answer": 5,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CPM = 50 ÷ 10 000 × 1 000 = **5 €** pour 1 000 impressions."
+        },
+        {
+          "id": "m18-l06-e02",
+          "type": "calc",
+          "context": "Ta pub a été affichée **20 000 fois** et a reçu **300 clics**.",
+          "prompt": "Quel est ton CTR ?",
+          "answer": 1.5,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explanation": "CTR = 300 ÷ 20 000 × 100 = **1,5 %**."
+        },
+        {
+          "id": "m18-l06-e03",
+          "type": "calc",
+          "context": "Pour ces **300 clics**, tu as dépensé **90 €**.",
+          "prompt": "Quel est ton CPC ?",
+          "answer": 0.3,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CPC = 90 ÷ 300 = **0,30 €** par clic."
+        },
+        {
+          "id": "m18-l06-e04",
+          "type": "match",
+          "prompt": "Associe chaque métrique à sa formule.",
+          "pairs": [
+            [
+              "CPM",
+              "Dépense ÷ impressions × 1 000"
+            ],
+            [
+              "CTR",
+              "Clics ÷ impressions × 100"
+            ],
+            [
+              "CPC",
+              "Dépense ÷ clics"
+            ]
+          ],
+          "explanation": "Trois formules à connaître par cœur. Elles décrivent tout ce qui se passe avant le clic."
+        },
+        {
+          "id": "m18-l06-e05",
+          "type": "scenario",
+          "context": "Ta pub a un CPM normal pour toi, mais un CTR de **0,3 %**, alors que tes autres pubs tournent autour de 1,2 %.",
+          "prompt": "Quel est le problème le plus probable ?",
+          "choices": [
+            "La page produit est trop lente",
+            "Le prix est trop bas",
+            "La créa n'accroche pas ce public",
+            "Le transporteur est en retard"
+          ],
+          "answer": 2,
+          "explanation": "Le CTR mesure l'envie de cliquer. Les gens voient la pub mais ne cliquent pas : c'est la **créa** (ou son message) qu'il faut revoir. La page, elle, n'intervient qu'après le clic."
+        },
+        {
+          "id": "m18-l06-e06",
+          "type": "true_false",
+          "statement": "À CPM égal, si ton CTR double, ton CPC est divisé par deux.",
+          "answer": true,
+          "explanation": "Pour le même prix d'affichage, tu obtiens deux fois plus de clics : chaque clic te coûte donc deux fois moins cher."
+        },
+        {
+          "id": "m18-l06-e07",
+          "type": "calc",
+          "context": "Ton CPM est de **6 €** et ton CTR de **1,5 %**.",
+          "prompt": "Quel est ton CPC ?",
+          "answer": 0.4,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Pour 1 000 impressions : 6 € et 1 000 × 1,5 % = 15 clics. CPC = 6 ÷ 15 = **0,40 €**."
+        },
+        {
+          "id": "m18-l06-e08",
+          "type": "fill_blank",
+          "prompt": "Le CPM, c'est le coût pour ___ impressions.",
+          "choices": [
+            "100",
+            "10",
+            "1 000",
+            "1 million"
+          ],
+          "answer": 2,
+          "explanation": "CPM = coût **pour mille**. Le « M » vient du latin *mille*."
+        },
+        {
+          "id": "m18-l06-e09",
+          "type": "mcq",
+          "prompt": "En novembre-décembre, ton CPM grimpe sans que tu changes rien. Quelle est l'explication la plus probable ?",
+          "choices": [
+            "Ta créa est devenue mauvaise du jour au lendemain",
+            "Ton site est en panne",
+            "La régie t'a pénalisé",
+            "Beaucoup d'annonceurs veulent diffuser en même temps (Black Friday, Noël)"
+          ],
+          "answer": 3,
+          "explanation": "La pub fonctionne aux enchères. Pendant les grosses périodes commerciales, la concurrence augmente et l'affichage coûte souvent plus cher."
+        }
+      ]
+    },
+    {
+      "id": "m18-l07",
+      "title": "Métriques de vente : conversion, CPA, ROAS",
+      "summary": "Les chiffres qui disent si tu gagnes de l'argent.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Après le clic",
+          "body": "- **Taux de conversion** : la part des visiteurs qui achètent. = ventes ÷ clics (ou visites) × 100\n- **CPA** (coût par acquisition) : ce que te coûte une vente. = dépense ÷ ventes\n- **ROAS** (retour sur dépense pub) : = chiffre d'affaires ÷ dépense pub"
+        },
+        {
+          "type": "example",
+          "title": "Les chiffres de Hugo",
+          "body": "Hugo dépense **250 €**, obtient **400 clics** et **10 ventes** à **79 €**.\n- Conversion = 10 ÷ 400 × 100 = **2,5 %**\n- CPA = 250 ÷ 10 = **25 €**\n- CA = 10 × 79 = 790 €, donc ROAS = 790 ÷ 250 = **3,16**"
+        },
+        {
+          "type": "concept",
+          "title": "Ton seuil de rentabilité",
+          "body": "Le ROAS ne suffit pas : tout dépend de ta **marge**. Le **CPA maximum** = ce qu'il te reste par vente avant pub. Le **ROAS de seuil** = prix de vente ÷ CPA maximum. Au-dessus, tu gagnes de l'argent ; en dessous, tu en perds."
+        },
+        {
+          "type": "warning",
+          "body": "Un ROAS de 3 peut être génial pour une marque à forte marge… et déficitaire pour un produit à faible marge. Ne compare pas ton ROAS à celui des autres : calcule **ton** seuil."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l07-e01",
+          "type": "calc",
+          "context": "Ta pub a amené **400 clics** sur ta boutique et **10 ventes**.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2.5,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explanation": "10 ÷ 400 × 100 = **2,5 %** des visiteurs ont acheté."
+        },
+        {
+          "id": "m18-l07-e02",
+          "type": "calc",
+          "context": "Tu as dépensé **250 €** et obtenu **10 ventes**.",
+          "prompt": "Quel est ton CPA ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CPA = 250 ÷ 10 = **25 €** par vente."
+        },
+        {
+          "id": "m18-l07-e03",
+          "type": "calc",
+          "context": "Tu as dépensé **200 €** en pub Meta. Résultat : **800 €** de ventes.",
+          "prompt": "Quel est ton ROAS ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "ROAS = ventes ÷ dépense pub = 800 ÷ 200 = **4**. Chaque euro investi a rapporté 4 € de chiffre d'affaires."
+        },
+        {
+          "id": "m18-l07-e04",
+          "type": "calc",
+          "context": "Tu vends un produit à **40 €**. Après produit, livraison et frais, il te reste **20 €** par vente avant pub.",
+          "prompt": "Quel est ton ROAS de seuil (le minimum pour ne pas perdre d'argent) ?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "CPA max = 20 €. ROAS de seuil = 40 ÷ 20 = **2**. Sous un ROAS de 2, chaque vente te fait perdre de l'argent."
+        },
+        {
+          "id": "m18-l07-e05",
+          "type": "match",
+          "prompt": "Associe chaque métrique à sa formule.",
+          "pairs": [
+            [
+              "Taux de conversion",
+              "Ventes ÷ visites (clics) × 100"
+            ],
+            [
+              "CPA",
+              "Dépense ÷ ventes"
+            ],
+            [
+              "ROAS",
+              "Chiffre d'affaires ÷ dépense pub"
+            ]
+          ],
+          "explanation": "Ces trois métriques te disent si ta pub est rentable. À connaître par cœur !"
+        },
+        {
+          "id": "m18-l07-e06",
+          "type": "scenario",
+          "context": "Marque A (bijoux, 75 % de marge) et marque B (électronique, 20 % de marge) ont toutes les deux un ROAS de **3**.",
+          "prompt": "Que peut-on dire ?",
+          "choices": [
+            "Les deux sont aussi rentables l'une que l'autre",
+            "B est plus rentable que A",
+            "A est probablement rentable, B probablement en perte",
+            "Le ROAS n'a aucun lien avec la rentabilité"
+          ],
+          "answer": 2,
+          "explanation": "Pour 100 € de pub, 300 € de ventes. A garde environ 225 € de marge : bénéfice. B garde environ 60 € : perte de 40 €. Même ROAS, résultat opposé !"
+        },
+        {
+          "id": "m18-l07-e07",
+          "type": "true_false",
+          "statement": "Un ROAS de 3 est toujours rentable, quel que soit le produit.",
+          "answer": false,
+          "explanation": "Tout dépend de ta marge. Calcule ton ROAS de seuil : prix de vente ÷ marge avant pub."
+        },
+        {
+          "id": "m18-l07-e08",
+          "type": "fill_blank",
+          "prompt": "Le CPA maximum, c'est ce qu'il te reste par vente ___.",
+          "choices": [
+            "après la pub",
+            "avant la pub",
+            "après les impôts sur l'année",
+            "sur ton compte perso"
+          ],
+          "answer": 1,
+          "explanation": "C'est ta marge **avant** la pub : le maximum que tu peux dépenser en pub pour une vente sans perdre d'argent."
+        },
+        {
+          "id": "m18-l07-e09",
+          "type": "calc",
+          "context": "Tu dépenses **300 €** de pub. Tu fais **15 ventes**, avec **22 €** de marge par vente avant pub.",
+          "prompt": "Quel est ton bénéfice après la pub ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Marge totale = 15 × 22 = 330 €. Bénéfice = 330 − 300 = **30 €**. C'est positif, mais serré : il reste à améliorer."
+        }
+      ]
+    },
+    {
+      "id": "m18-l08",
+      "title": "Budget, tests A/B et scaling",
+      "summary": "Tester proprement, puis augmenter sans tout casser.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le test A/B",
+          "body": "Un **test A/B** compare deux versions qui ne diffèrent que par **un seul élément** : la créa, le texte, l'audience… Si tu changes tout en même temps, tu ne sauras pas ce qui a fait la différence. Laisse aussi assez de temps et de budget pour que le résultat ait du sens."
+        },
+        {
+          "type": "concept",
+          "title": "Le budget de test",
+          "body": "Prévois un budget qui permet d'obtenir **quelques ventes** par variante. Un repère courant : laisser chaque variante dépenser au moins **1 à 2 fois ton CPA cible** avant de juger. Avec un CPA cible de 20 €, ça fait 20 à 40 € par variante."
+        },
+        {
+          "type": "concept",
+          "title": "Le scaling",
+          "body": "**Scaler**, c'est augmenter le budget de ce qui marche. Deux façons :\n- **Vertical** : augmenter progressivement le budget d'une campagne gagnante (ex. +20 % tous les quelques jours)\n- **Horizontal** : dupliquer vers de nouvelles audiences, créas ou pays\nTrop brutal, le scaling peut déstabiliser la diffusion."
+        },
+        {
+          "type": "example",
+          "title": "Le plan de Sofia",
+          "body": "Semaine 1 : 3 créas × 10 €/jour pendant 4 jours = 120 €. La créa B sort du lot (CPA 16 €, seuil 20 €). Semaine 2 : elle coupe A et C, passe B de 10 € à 12 €/jour, puis 14 €… en surveillant le CPA à chaque palier."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l08-e01",
+          "type": "mcq",
+          "prompt": "Dans un test A/B bien fait, combien d'éléments changent entre A et B ?",
+          "choices": [
+            "Un seul",
+            "Deux",
+            "Tous",
+            "Aucun"
+          ],
+          "answer": 0,
+          "explanation": "Un seul élément change, sinon impossible de savoir ce qui a fait la différence."
+        },
+        {
+          "id": "m18-l08-e02",
+          "type": "calc",
+          "context": "Tu testes **3 créas** à **10 € par jour** chacune pendant **4 jours**.",
+          "prompt": "Quel est ton budget de test total ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "3 × 10 € × 4 jours = **120 €**."
+        },
+        {
+          "id": "m18-l08-e03",
+          "type": "calc",
+          "context": "Ta campagne gagnante tourne à **50 € par jour**. Tu l'augmentes de **20 %**.",
+          "prompt": "Quel est le nouveau budget quotidien ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 × 1,20 = **60 €** par jour. Une hausse progressive limite les secousses dans la diffusion."
+        },
+        {
+          "id": "m18-l08-e04",
+          "type": "scenario",
+          "context": "Léo compare deux pubs. A : photo du produit, texte court, audience « yoga ». B : vidéo, texte long, audience large. B gagne.",
+          "prompt": "Que peut-il conclure ?",
+          "choices": [
+            "La vidéo est meilleure que la photo, c'est sûr",
+            "Le texte long est meilleur, c'est sûr",
+            "L'audience large est meilleure, c'est sûr",
+            "Pas grand-chose : trois éléments ont changé en même temps"
+          ],
+          "answer": 3,
+          "explanation": "Créa, texte et audience ont tous changé. Impossible de savoir lequel a fait gagner B. Il faut tester **un élément à la fois**."
+        },
+        {
+          "id": "m18-l08-e05",
+          "type": "match",
+          "prompt": "Associe chaque action au type de scaling.",
+          "pairs": [
+            [
+              "Passer de 30 € à 36 € par jour",
+              "Vertical"
+            ],
+            [
+              "Lancer la même pub en Belgique",
+              "Horizontal"
+            ],
+            [
+              "Tester la créa gagnante sur une nouvelle audience",
+              "Horizontal"
+            ]
+          ],
+          "explanation": "Vertical = plus de budget au même endroit. Horizontal = s'étendre vers de nouvelles audiences, créas ou pays."
+        },
+        {
+          "id": "m18-l08-e06",
+          "type": "true_false",
+          "statement": "Passer brutalement de 20 € à 500 € par jour sur une campagne gagnante est sans risque.",
+          "answer": false,
+          "explanation": "Une hausse brutale peut perturber la diffusion et faire grimper le CPA. Mieux vaut augmenter par paliers en surveillant les résultats."
+        },
+        {
+          "id": "m18-l08-e07",
+          "type": "calc",
+          "context": "Ton CPA cible est de **25 €**. Tu veux laisser chaque variante dépenser **2 fois** ce CPA avant de juger. Tu testes **4 variantes**.",
+          "prompt": "Quel budget minimum prévoir pour ce test ?",
+          "answer": 200,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "25 × 2 = 50 € par variante. 50 × 4 = **200 €** au total."
+        },
+        {
+          "id": "m18-l08-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une démarche de test et de scaling.",
+          "items": [
+            "Lancer plusieurs créas avec un petit budget",
+            "Laisser assez de temps et de budget pour juger",
+            "Couper les variantes au-dessus du CPA maximum",
+            "Augmenter progressivement le budget de la gagnante",
+            "Tester de nouvelles créas pour préparer la suite"
+          ],
+          "explanation": "Tester, attendre, trier, scaler, et continuer à tester : une créa gagnante finit toujours par s'user."
+        },
+        {
+          "id": "m18-l08-e09",
+          "type": "fill_blank",
+          "prompt": "Scaler, c'est augmenter le budget de ce qui ___.",
+          "choices": [
+            "coûte le plus",
+            "est le plus joli",
+            "est rentable",
+            "est le plus récent"
+          ],
+          "answer": 2,
+          "explanation": "On met plus d'argent uniquement sur ce qui a prouvé sa **rentabilité**. Scaler une campagne déficitaire, c'est perdre plus vite."
+        }
+      ]
+    },
+    {
+      "id": "m18-l09",
+      "title": "Lire les résultats et couper",
+      "summary": "Diagnostiquer, décider, ne pas s'acharner.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Lire l'entonnoir de haut en bas",
+          "body": "Quand une pub ne vend pas, remonte l'entonnoir :\n- **CPM** très élevé ? Audience ou période chère\n- **CTR** bas ? La créa n'accroche pas\n- Bon CTR mais **conversion** basse ? Le problème est sur ta page : prix, confiance, lenteur, décalage avec la pub\n- Tout est correct mais **CPA** trop haut ? Revois l'offre ou la marge"
+        },
+        {
+          "type": "concept",
+          "title": "Une règle pour couper",
+          "body": "Fixe tes règles **avant** de lancer, pour ne pas décider à l'émotion. Exemple : « Si une pub dépense 2 fois mon CPA max sans aucune vente, je la coupe. Si son CPA reste au-dessus du maximum après plusieurs ventes, je la coupe aussi. »"
+        },
+        {
+          "type": "example",
+          "title": "Le tableau de Nina",
+          "body": "CPA max : 20 €.\n- Pub A : 45 € dépensés, 0 vente → **coupée**\n- Pub B : 60 €, 4 ventes, CPA 15 € → **gardée**\n- Pub C : 80 €, 2 ventes, CPA 40 € → **coupée**\n- Pub D : 12 €, 0 vente → **trop tôt pour juger**"
+        },
+        {
+          "type": "warning",
+          "body": "Ne juge pas une pub après quelques heures. Les régies ont souvent besoin d'un peu de temps et de données pour bien diffuser. Mais ne t'acharne pas non plus des semaines sur une pub qui perd de l'argent."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l09-e01",
+          "type": "scenario",
+          "context": "Ta pub a un très bon CTR (bien au-dessus de tes autres pubs), beaucoup de clics… mais aucune vente sur 300 visites.",
+          "prompt": "Où se situe probablement le problème ?",
+          "choices": [
+            "Sur la page de destination : prix, confiance, lenteur ou décalage avec la pub",
+            "Dans la créa, qui n'accroche pas",
+            "Dans le CPM, trop bas",
+            "Nulle part, c'est normal"
+          ],
+          "answer": 0,
+          "explanation": "Les gens cliquent, donc la créa fonctionne. Ils n'achètent pas une fois sur le site : c'est là qu'il faut chercher."
+        },
+        {
+          "id": "m18-l09-e02",
+          "type": "calc",
+          "context": "Ta règle : couper une pub qui dépense **2 fois ton CPA max** sans vente. Ton CPA max est de **22 €**.",
+          "prompt": "À partir de combien d'euros dépensés sans vente coupes-tu ?",
+          "answer": 44,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "2 × 22 = **44 €**. Au-delà sans aucune vente, la pub a eu sa chance."
+        },
+        {
+          "id": "m18-l09-e03",
+          "type": "match",
+          "prompt": "Associe chaque symptôme à sa cause probable.",
+          "pairs": [
+            [
+              "CTR très bas",
+              "La créa n'accroche pas"
+            ],
+            [
+              "Bon CTR, aucune vente",
+              "La page produit ne convainc pas"
+            ],
+            [
+              "CPM qui grimpe fin novembre",
+              "Forte concurrence saisonnière"
+            ],
+            [
+              "CPA correct qui monte après des semaines",
+              "Créa usée, le public l'a trop vue"
+            ]
+          ],
+          "explanation": "Chaque métrique pointe vers une étape de l'entonnoir. C'est comme un diagnostic médical : on suit les symptômes."
+        },
+        {
+          "id": "m18-l09-e04",
+          "type": "calc",
+          "context": "Pub C : **80 €** dépensés, **2 ventes**. Ton CPA max est de **20 €**.",
+          "prompt": "Quel est le CPA de la pub C ?",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "80 ÷ 2 = **40 €**, soit le double de ton maximum. Chaque vente te fait perdre de l'argent : tu coupes."
+        },
+        {
+          "id": "m18-l09-e05",
+          "type": "true_false",
+          "statement": "Fixer ses règles de coupe avant de lancer la pub aide à ne pas décider sous le coup de l'émotion.",
+          "answer": true,
+          "explanation": "Face à des chiffres qui bougent, on a tendance à espérer « encore un jour ». Des règles écrites à l'avance gardent la tête froide."
+        },
+        {
+          "id": "m18-l09-e06",
+          "type": "scenario",
+          "context": "Tu as lancé ta pub il y a **3 heures**. Elle a dépensé 4 € et n'a fait aucune vente. Ton CPA max est de 25 €.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu la coupes immédiatement",
+            "Tu changes l'audience, la créa et le budget",
+            "Tu attends : elle n'a pas encore assez dépensé pour être jugée",
+            "Tu triples le budget pour forcer les ventes"
+          ],
+          "answer": 2,
+          "explanation": "4 €, c'est bien trop peu pour juger avec un CPA max de 25 €. Laisse-lui le temps et le budget prévus par tes règles."
+        },
+        {
+          "id": "m18-l09-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le diagnostic d'une pub qui ne vend pas.",
+          "items": [
+            "Regarder le CPM",
+            "Regarder le CTR",
+            "Regarder le taux de conversion",
+            "Comparer le CPA au CPA maximum"
+          ],
+          "explanation": "On suit le parcours du client : affichage, clic, achat, puis rentabilité. Le premier maillon faible est souvent le coupable."
+        },
+        {
+          "id": "m18-l09-e08",
+          "type": "calc",
+          "context": "Pub B : **60 €** dépensés, **4 ventes** à **35 €** chacune.",
+          "prompt": "Quel est le ROAS de la pub B ?",
+          "answer": 2.33,
+          "tolerance": 0.02,
+          "unit": "",
+          "explanation": "CA = 4 × 35 = 140 €. ROAS = 140 ÷ 60 ≈ **2,33**. Compare-le à ton ROAS de seuil pour savoir si elle est rentable."
+        },
+        {
+          "id": "m18-l09-e09",
+          "type": "mcq",
+          "prompt": "Ta meilleure pub voit son CPA monter doucement depuis 3 semaines et sa fréquence grimper. Que faire ?",
+          "choices": [
+            "Doubler le budget",
+            "Préparer de nouvelles créas : celle-ci s'use",
+            "Supprimer ta boutique",
+            "Ne rien changer, jamais"
+          ],
+          "answer": 1,
+          "explanation": "Quand le même public voit la pub encore et encore, elle s'**use** : moins de clics, CPA en hausse. Il faut renouveler les créas."
+        }
+      ]
+    },
+    {
+      "id": "m18-l10",
+      "title": "Les erreurs fréquentes des débutants",
+      "summary": "Apprendre des erreurs des autres, c'est moins cher.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le top des erreurs",
+          "body": "- Lancer **sans suivi** des conversions\n- Ne pas connaître son **CPA maximum**\n- Juger une pub **après quelques heures**\n- Modifier la campagne **tous les jours**\n- Tester **une seule créa**\n- Viser un public **minuscule**\n- Envoyer vers une **page qui ne rassure pas**"
+        },
+        {
+          "type": "concept",
+          "title": "Le bouton « Booster »",
+          "body": "Booster un post depuis l'appli est simple, mais offre souvent **moins de réglages** (objectif, ciblage, suivi) que le gestionnaire de publicités. Pour vendre, il vaut généralement mieux créer une vraie campagne avec un objectif clair."
+        },
+        {
+          "type": "example",
+          "title": "La semaine de Kevin",
+          "body": "Lundi : il lance 1 créa, sans pixel. Mardi : 0 vente, il change l'audience. Mercredi : il change le texte. Jeudi : il double le budget. Vendredi : il coupe tout. « La pub, ça marche pas ! » En réalité, il n'a laissé aucune chance au test… et n'a rien pu mesurer."
+        },
+        {
+          "type": "tip",
+          "body": "Tiens un **journal de tes pubs** : date, changement, résultat. Tu verras vite ce qui marche pour toi, et tu éviteras de refaire les mêmes erreurs."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m18-l10-e01",
+          "type": "mcq",
+          "prompt": "Laquelle de ces pratiques est une erreur de débutant ?",
+          "choices": [
+            "Tester plusieurs créas",
+            "Calculer son CPA maximum avant de lancer",
+            "Installer le suivi des achats",
+            "Modifier la campagne tous les jours"
+          ],
+          "answer": 3,
+          "explanation": "Changer sans arrêt empêche la régie de se stabiliser et toi de comprendre ce qui marche. Les trois autres sont de bonnes pratiques."
+        },
+        {
+          "id": "m18-l10-e02",
+          "type": "scenario",
+          "context": "Rappelle-toi la semaine de Kevin : 1 créa, pas de pixel, une modification par jour, puis tout coupé au bout de 5 jours.",
+          "prompt": "Quelle est son erreur de départ la plus grave ?",
+          "choices": [
+            "Ne pas avoir de suivi : il ne pouvait rien mesurer",
+            "Avoir choisi la mauvaise couleur de bouton",
+            "Avoir lancé un lundi",
+            "Avoir utilisé une vidéo"
+          ],
+          "answer": 0,
+          "explanation": "Sans pixel, ni Kevin ni la régie ne savent quelles pubs vendent. Toutes ses autres décisions ont été prises à l'aveugle."
+        },
+        {
+          "id": "m18-l10-e03",
+          "type": "true_false",
+          "statement": "Le bouton « Booster » offre généralement autant de réglages qu'une campagne créée dans le gestionnaire de publicités.",
+          "answer": false,
+          "explanation": "Le boost est plus simple mais souvent plus limité (objectif, ciblage, suivi). Pour vendre, une vraie campagne avec un objectif « Ventes » est généralement préférable."
+        },
+        {
+          "id": "m18-l10-e04",
+          "type": "match",
+          "prompt": "Associe chaque erreur à sa correction.",
+          "pairs": [
+            [
+              "Une seule créa testée",
+              "Tester plusieurs créas et angles"
+            ],
+            [
+              "Aucun suivi installé",
+              "Installer le pixel et tester un achat"
+            ],
+            [
+              "Jugement après 3 heures",
+              "Attendre assez de dépense et de données"
+            ],
+            [
+              "CPA maximum inconnu",
+              "Calculer sa marge avant de lancer"
+            ]
+          ],
+          "explanation": "Chaque erreur a une solution simple. Les appliquer dès le départ t'évite de brûler ton budget."
+        },
+        {
+          "id": "m18-l10-e05",
+          "type": "calc",
+          "context": "Kevin a dépensé **150 €** sans pixel ni règles. Il pense que la pub « ne marche pas ». Sa boutique a pourtant reçu **3 commandes** à **60 €** pendant la semaine.",
+          "prompt": "Si ces 3 commandes venaient de la pub, quel serait son ROAS ?",
+          "answer": 1.2,
+          "tolerance": 0.02,
+          "unit": "",
+          "explanation": "CA = 3 × 60 = 180 €. ROAS = 180 ÷ 150 = **1,2**. Sans suivi, il ne peut même pas savoir si ces ventes viennent de la pub !"
+        },
+        {
+          "id": "m18-l10-e06",
+          "type": "fill_blank",
+          "prompt": "Pour suivre tes décisions et leurs effets, tiens un ___ de tes pubs.",
+          "choices": [
+            "journal",
+            "secret",
+            "brouillon jeté",
+            "album photo"
+          ],
+          "answer": 0,
+          "explanation": "Un **journal** (date, changement, résultat) transforme chaque test en leçon. Tu progresses bien plus vite."
+        },
+        {
+          "id": "m18-l10-e07",
+          "type": "scenario",
+          "context": "Ta pub a un bon CTR et un CPC correct. Mais ta fiche produit n'a qu'une photo, aucun avis, et les frais de port apparaissent seulement au paiement.",
+          "prompt": "Quelle est la priorité ?",
+          "choices": [
+            "Augmenter le budget pub",
+            "Changer de régie",
+            "Tester une nouvelle audience",
+            "Améliorer la page : photos, avis, frais de port affichés clairement"
+          ],
+          "answer": 3,
+          "explanation": "La pub fait son travail (bon CTR). C'est la page qui fait fuir : manque de preuves et mauvaise surprise au paiement."
+        },
+        {
+          "id": "m18-l10-e08",
+          "type": "true_false",
+          "statement": "Une audience minuscule et ultra-précise est une erreur fréquente qui peut faire monter les coûts.",
+          "answer": true,
+          "explanation": "Trop de critères brident la régie. Commence plus large et laisse la créa attirer les bonnes personnes."
+        },
+        {
+          "id": "m18-l10-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un premier lancement « sans erreur ».",
+          "items": [
+            "Calculer son CPA maximum",
+            "Installer et tester le suivi",
+            "Préparer 3 à 5 créas différentes",
+            "Lancer avec l'objectif Ventes et une audience assez large",
+            "Attendre, puis appliquer ses règles de coupe"
+          ],
+          "explanation": "Chiffres, suivi, créas, lancement, patience et règles. C'est la recette pour apprendre vite sans gaspiller."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m18-q01",
+        "type": "true_false",
+        "statement": "La publicité amplifie ce qui existe : elle accélère une bonne offre, mais fait perdre de l'argent plus vite sur une offre faible.",
+        "answer": true,
+        "explanation": "La pub met plus de monde devant ton offre. Si elle ne convainc pas, tu paies juste pour l'apprendre plus vite."
+      },
+      {
+        "id": "m18-q02",
+        "type": "match",
+        "prompt": "Associe chaque produit à une régie logique pour démarrer.",
+        "pairs": [
+          [
+            "Pièce détachée recherchée par référence",
+            "Google Search"
+          ],
+          [
+            "Idées déco de mariage",
+            "Pinterest"
+          ],
+          [
+            "Gadget visuel avec effet « waouh »",
+            "TikTok"
+          ]
+        ],
+        "explanation": "Recherche précise → Google. Inspiration → Pinterest. Démonstration visuelle → TikTok ou Meta."
+      },
+      {
+        "id": "m18-q03",
+        "type": "mcq",
+        "prompt": "Tu veux des achats sur ta boutique. Quel objectif de campagne choisir en général ?",
+        "choices": [
+          "Notoriété",
+          "Trafic",
+          "Interactions",
+          "Ventes"
+        ],
+        "answer": 3,
+        "explanation": "La régie cherche les personnes qui feront l'action demandée. Pour des achats, l'objectif **Ventes** (avec un suivi fonctionnel)."
+      },
+      {
+        "id": "m18-q04",
+        "type": "calc",
+        "context": "Tu dépenses **75 €**. Ta pub est affichée **15 000 fois**.",
+        "prompt": "Quel est ton CPM ?",
+        "answer": 5,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "CPM = 75 ÷ 15 000 × 1 000 = **5 €**."
+      },
+      {
+        "id": "m18-q05",
+        "type": "calc",
+        "context": "Ces **15 000 impressions** ont donné **225 clics**.",
+        "prompt": "Quel est ton CTR ?",
+        "answer": 1.5,
+        "tolerance": 0.02,
+        "unit": "%",
+        "explanation": "225 ÷ 15 000 × 100 = **1,5 %**."
+      },
+      {
+        "id": "m18-q06",
+        "type": "calc",
+        "context": "Tu dépenses **360 €** et réalises **12 ventes** à **90 €**.",
+        "prompt": "Quel est ton ROAS ?",
+        "answer": 3,
+        "tolerance": 0.05,
+        "unit": "",
+        "explanation": "CA = 12 × 90 = 1 080 €. ROAS = 1 080 ÷ 360 = **3**. (Et ton CPA = 360 ÷ 12 = 30 €.)"
+      },
+      {
+        "id": "m18-q07",
+        "type": "calc",
+        "context": "Tu vends un produit à **60 €**. Il te reste **24 €** par vente avant pub.",
+        "prompt": "Quel est ton ROAS de seuil ?",
+        "answer": 2.5,
+        "tolerance": 0.05,
+        "unit": "",
+        "explanation": "ROAS de seuil = prix ÷ CPA max = 60 ÷ 24 = **2,5**. En dessous, tu perds de l'argent."
+      },
+      {
+        "id": "m18-q08",
+        "type": "scenario",
+        "context": "Tu compares deux pubs qui diffèrent par la créa ET l'audience. La pub B gagne nettement.",
+        "prompt": "Que peux-tu conclure ?",
+        "choices": [
+          "La créa B est meilleure, c'est certain",
+          "L'audience B est meilleure, c'est certain",
+          "Tu ne sais pas lequel des deux changements a fait la différence",
+          "Les tests A/B ne servent à rien"
+        ],
+        "answer": 2,
+        "explanation": "Deux éléments ont changé : impossible de savoir lequel a compté. Un test A/B propre ne change **qu'un** élément."
+      },
+      {
+        "id": "m18-q09",
+        "type": "scenario",
+        "context": "CPA max : 20 €. Pub X : 50 € dépensés, 0 vente. Pub Y : 90 €, 6 ventes. Pub Z : 8 €, 0 vente.",
+        "prompt": "Quelle décision est la plus logique ?",
+        "choices": [
+          "Couper X, garder Y, laisser Z tourner encore",
+          "Couper les trois",
+          "Garder X, couper Y et Z",
+          "Tout doubler"
+        ],
+        "answer": 0,
+        "explanation": "X a dépensé 2,5 fois le CPA max sans vente : on coupe. Y a un CPA de 15 € (90 ÷ 6) : on garde. Z n'a dépensé que 8 € : trop tôt pour juger."
+      },
+      {
+        "id": "m18-q10",
+        "type": "fill_blank",
+        "prompt": "Pour scaler sans tout déstabiliser, on augmente le budget ___.",
+        "choices": [
+          "d'un coup par 10",
+          "progressivement, par paliers",
+          "uniquement le dimanche",
+          "sans regarder le CPA"
+        ],
+        "answer": 1,
+        "explanation": "Une hausse **progressive** (par exemple +20 % tous les quelques jours) en surveillant le CPA limite les mauvaises surprises."
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "m18-g01",
+      "type": "spot_error",
+      "title": "Cette pub va brûler ton budget",
+      "intro": "Avant de mettre 10 €/jour sur cette pub, trouve les 3 erreurs qui risquent de faire exploser ton coût par vente.",
+      "afterLesson": 5,
+      "xp": 20,
+      "context": "Sofia lance sa première pub Meta pour son **sérum éclat à 35 €**. Sa cible : des femmes de 25 à 45 ans qui ont des taches et un teint terne. Voici la pub qu'elle s'apprête à publier.",
+      "mock": "ad",
+      "blocks": [
+        {
+          "id": "b1",
+          "role": "meta",
+          "text": "Éclat Labo · Sponsorisé"
+        },
+        {
+          "id": "b2",
+          "role": "text",
+          "text": "Bienvenue chez Éclat Labo ! Nous sommes une jeune marque passionnée, fondée avec beaucoup d'amour…"
+        },
+        {
+          "id": "b3",
+          "role": "image",
+          "text": "Le flacon seul sur fond blanc, logo géant, aucune main, aucun visage, aucune démonstration"
+        },
+        {
+          "id": "b4",
+          "role": "subtitle",
+          "text": "Le sérum parfait pour tout le monde, quel que soit ton problème."
+        },
+        {
+          "id": "b5",
+          "role": "review",
+          "text": "★★★★★ « Mes taches ont pâli en 3 semaines. » — Inès, cliente"
+        },
+        {
+          "id": "b6",
+          "role": "title",
+          "text": "Sérum éclat à la vitamine C · 35 €"
+        },
+        {
+          "id": "b7",
+          "role": "button",
+          "text": "Acheter"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "b2",
+          "why": "**Hook mou** : parler de soi dans la 1re ligne, personne ne s'arrête. Commence par le problème : « Tes taches ne partent pas ? »"
+        },
+        {
+          "blockId": "b3",
+          "why": "Packshot froid, façon spot TV : pas de **démonstration**, pas de style **natif**. Une cliente qui filme sa peau au téléphone accroche bien plus."
+        },
+        {
+          "blockId": "b4",
+          "why": "**Promesse floue** : « pour tout le monde », ça ne parle à personne. Vise un problème précis : taches, teint terne."
+        }
+      ]
+    },
+    {
+      "id": "m18-g02",
+      "type": "simulator",
+      "title": "Passe sous ton CPA max",
+      "intro": "Ta pub coûte 60 € par vente alors que ton CPA max est de 20 €. Joue sur l'entonnoir pour repasser sous la barre !",
+      "afterLesson": 7,
+      "xp": 30,
+      "context": "Sofia vend son sérum **35 €** ; produit + livraison + frais : **15 €**. Son **CPA maximum** est donc de **20 €**. Rappel : CPM = coût pour 1 000 impressions ; CTR = clics ÷ impressions × 100 ; conversion = ventes ÷ clics × 100 ; CPA = dépense ÷ ventes.",
+      "variables": [
+        {
+          "id": "cpm",
+          "label": "CPM (coût pour 1 000 impressions)",
+          "min": 6,
+          "max": 15,
+          "step": 1,
+          "default": 12,
+          "unit": "€"
+        },
+        {
+          "id": "ctr",
+          "label": "CTR (ta créa)",
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.1,
+          "default": 1,
+          "unit": "%"
+        },
+        {
+          "id": "conv",
+          "label": "Taux de conversion (ta page)",
+          "min": 1,
+          "max": 4,
+          "step": 0.1,
+          "default": 2,
+          "unit": "%"
+        }
+      ],
+      "formula": "cpm / (1000 * ctr / 100 * conv / 100)",
+      "resultLabel": "CPA",
+      "resultUnit": "€",
+      "target": {
+        "min": 0,
+        "max": 20
+      },
+      "successText": "Tu l'as ! Ton CPA dépend de toute la chaîne. Une créa qui accroche (CTR) et une page qui rassure (conversion) se **multiplient** : c'est là que tu as le plus de pouvoir.",
+      "hint": "Le CPM, tu le subis en partie (audience, période). Le CTR dépend de ta créa, la conversion de ta page : améliore les deux."
+    },
+    {
+      "id": "m18-g03",
+      "type": "swipe",
+      "title": "Couper ou garder ?",
+      "intro": "CPA max : 25 €. Ta règle : coupe si une pub dépense 2× le CPA max sans vente, ou si son CPA reste au-dessus du max après plusieurs ventes.",
+      "afterLesson": 9,
+      "xp": 20,
+      "leftLabel": "Je coupe ✂️",
+      "rightLabel": "Je garde ✅",
+      "cards": [
+        {
+          "text": "Pub A : 60 € dépensés, 0 vente",
+          "side": "left",
+          "why": "60 € > 2 × 25 € sans la moindre vente : ta règle dit de couper. Pas d'acharnement !"
+        },
+        {
+          "text": "Pub B : 80 € dépensés, 5 ventes",
+          "side": "right",
+          "why": "CPA = 80 ÷ 5 = **16 €**, sous ton max de 25 € : chaque vente te rapporte. On garde."
+        },
+        {
+          "text": "Pub C : 120 € dépensés, 3 ventes",
+          "side": "left",
+          "why": "CPA = 120 ÷ 3 = **40 €**, bien au-dessus de 25 € après plusieurs ventes : tu perds de l'argent à chaque commande."
+        },
+        {
+          "text": "Pub D : 45 € dépensés, 3 ventes",
+          "side": "right",
+          "why": "CPA = 45 ÷ 3 = **15 €**. Belle pub, garde-la à l'œil pour la scaler doucement."
+        },
+        {
+          "text": "Pub E : 150 € dépensés, 2 ventes",
+          "side": "left",
+          "why": "CPA = 150 ÷ 2 = **75 €**, trois fois ton maximum. On coupe sans regret."
+        },
+        {
+          "text": "Pub F : 90 € dépensés, 6 ventes",
+          "side": "right",
+          "why": "CPA = 90 ÷ 6 = **15 €**, sous le max de 25 €. Elle travaille pour toi."
+        },
+        {
+          "text": "Pub G : CTR superbe de 3 %, mais 70 € dépensés et 0 vente",
+          "side": "left",
+          "why": "Un beau CTR ne paie pas les factures : 70 € sans vente, c'est plus de 2 × ton CPA max. Coupe, et vérifie ta page."
+        },
+        {
+          "text": "Pub H : CTR modeste, 60 € dépensés, 4 ventes",
+          "side": "right",
+          "why": "CPA = 60 ÷ 4 = **15 €**. Le CTR n'est pas l'objectif : ce sont les ventes rentables qui comptent."
+        },
+        {
+          "text": "Pub I : ROAS de 1,2 après 8 ventes, ton ROAS de seuil est de 2",
+          "side": "left",
+          "why": "Sous ton **ROAS de seuil**, chaque vente te fait perdre de l'argent. Après 8 ventes, le verdict est clair."
+        },
+        {
+          "text": "Pub J : 40 € dépensés, 2 ventes",
+          "side": "right",
+          "why": "CPA = 40 ÷ 2 = **20 €**, sous ton max de 25 €. Rentable : on garde."
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "name": "Stratège de la pub",
+    "description": "Tu vises juste : bon objectif, bonne créa, et tu sais couper ce qui ne rapporte pas."
+  },
+  "toVerify": [
+    "Noms et liste actuels des objectifs de campagne sur Meta, TikTok, Google et les autres régies",
+    "Options de ciblage disponibles (intérêts, audiences similaires, ciblage large automatisé) et leurs évolutions liées à la confidentialité",
+    "Profils d'audience des régies (Meta, TikTok, Google, YouTube, Pinterest, Snapchat) : vérifier les chiffres récents avant d'affirmer quoi que ce soit",
+    "Repères de budget de test (1 à 2 fois le CPA cible par variante) et de scaling (+20 % par palier) : ce sont des pratiques courantes, pas des règles officielles",
+    "Existence et durée d'une phase d'apprentissage selon les régies",
+    "Différences actuelles entre le bouton « Booster » et une campagne créée dans le gestionnaire de publicités",
+    "Hausse saisonnière des CPM (Black Friday, Noël) : principe général, sans chiffre précis"
+  ],
+  "lastReviewed": "2026-12"
+}

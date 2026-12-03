@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+// Synchronise le contenu et la mascotte depuis la racine du dépôt vers l'app mobile.
+//
+// - content/curriculum.json + content/modules/*.json  ->  mobile/src/content/
+//   + génère mobile/src/content/index.ts (imports typés)
+// - assets/mascot/puffy-<theme>.png                   ->  mobile/assets/mascot/ (redimensionnées en 512²)
+// - assets/mascot/poses/puffy-<theme>-<pose>.png      ->  mobile/assets/mascot/poses/
+//   + génère mobile/src/mascot/poses.generated.ts
+//
+// - assets/modules/<module-id>.png                    ->  mobile/assets/modules/ (512²)
+//   + génère mobile/src/content/images.ts
+//
+// Usage : npm run sync-content (lancé automatiquement en postinstall, prestart et preios).
+// Les dossiers sources (content/, assets/) sont en lecture seule.
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const mobileRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = join(mobileRoot, "..");
+
+const THEMES = ["menthe", "indigo", "corail", "lime"];
+const POSES = ["bravo", "oups", "fete", "reflechit", "gonfle", "degonfle"];
+
+const HEADER = "// Fichier généré par scripts/sync-content.mjs : ne pas modifier à la main.\n";
+
+const MASCOT_SIZE = 512;
+
+/**
+ * Copie une image de la mascotte en la ramenant à 512² (les sources font 1024²) :
+ * sips sur macOS, sinon simple copie.
+ */
+function copyImage(src, dest) {
+  if (process.platform === "darwin") {
+    try {
+      execFileSync("sips", ["-Z", String(MASCOT_SIZE), src, "--out", dest], { stdio: "ignore" });
+      return;
+    } catch {
+      console.warn(`[sync-content] sips indisponible pour ${src} : copie sans redimensionnement.`);
+    }
+  }
+  copyFileSync(src, dest);
+}
+
+function resetDir(dir) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+}
+
+function syncContent() {
+  const srcContent = join(repoRoot, "content");
+  const srcModules = join(srcContent, "modules");
+  if (!existsSync(join(srcContent, "curriculum.json"))) {
+    console.warn("[sync-content] content/curriculum.json introuvable : contenu non synchronisé.");
+    return false;
+  }
+
+  const outDir = join(mobileRoot, "src/content");
+  const outModules = join(outDir, "modules");
+  resetDir(outModules);
+
+  copyFileSync(join(srcContent, "curriculum.json"), join(outDir, "curriculum.json"));
+
+  const curriculum = JSON.parse(readFileSync(join(srcContent, "curriculum.json"), "utf8"));
+  const expectedIds = new Set(curriculum.modules.map((m) => m.id));
+
+  const files = readdirSync(srcModules)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+
+  const entries = [];
+  for (const file of files) {
+    const id = file.replace(/\.json$/, "");
+    // Vérification minimale : le JSON doit être lisible et correspondre au programme.
+    const data = JSON.parse(readFileSync(join(srcModules, file), "utf8"));
+    if (data.id !== id) throw new Error(`[sync-content] ${file} : id "${data.id}" différent du nom de fichier`);
+    if (!expectedIds.has(id)) console.warn(`[sync-content] ${id} absent de curriculum.json (ignoré par l'app)`);
+    copyFileSync(join(srcModules, file), join(outModules, file));
+    entries.push({ id, order: data.order });
+  }
+  entries.sort((a, b) => a.order - b.order);
+
+  const lines = [
+    HEADER,
+    'import type { Curriculum, Module } from "../types/content";',
+    "",
+    "// require() plutôt qu'import : évite que TypeScript infère le type de 1,5 Mo de JSON.",
+    'export const curriculum = require("./curriculum.json") as Curriculum;',
+    "",
+    "export const modules: readonly Module[] = [",
+    ...entries.map(({ id }) => `  require("./modules/${id}.json") as Module,`),
+    "];",
+    "",
+  ];
+  writeFileSync(join(outDir, "index.ts"), lines.join("\n"));
+  console.log(`[sync-content] ${entries.length} modules synchronisés.`);
+  return true;
+}
+
+function syncMascot() {
+  const srcDir = join(repoRoot, "assets/mascot");
+  const outDir = join(mobileRoot, "assets/mascot");
+  const outPoses = join(outDir, "poses");
+  mkdirSync(outDir, { recursive: true });
+  resetDir(outPoses);
+
+  for (const theme of THEMES) {
+    const src = join(srcDir, `puffy-${theme}.png`);
+    if (existsSync(src)) copyImage(src, join(outDir, `puffy-${theme}.png`));
+    else if (!existsSync(join(outDir, `puffy-${theme}.png`))) {
+      throw new Error(`[sync-content] mascotte manquante : assets/mascot/puffy-${theme}.png`);
+    }
+  }
+
+  const found = [];
+  const srcPoses = join(srcDir, "poses");
+  for (const theme of THEMES) {
+    for (const pose of POSES) {
+      const name = `puffy-${theme}-${pose}.png`;
+      if (existsSync(join(srcPoses, name))) {
+        copyImage(join(srcPoses, name), join(outPoses, name));
+        found.push({ theme, pose, name });
+      }
+    }
+  }
+
+  const lines = [
+    HEADER,
+    "/** Poses disponibles, indexées par `<theme>-<pose>`. */",
+    "export const POSE_IMAGES: Partial<Record<string, number>> = {",
+    ...found.map(({ theme, pose, name }) => `  "${theme}-${pose}": require("../../assets/mascot/poses/${name}"),`),
+    "};",
+    "",
+  ];
+  mkdirSync(join(mobileRoot, "src/mascot"), { recursive: true });
+  writeFileSync(join(mobileRoot, "src/mascot/poses.generated.ts"), lines.join("\n"));
+  console.log(`[sync-content] mascotte : 4 thèmes, ${found.length} poses.`);
+}
+
+/** Illustrations 3D des modules : assets/modules/<module-id>.png (repli : emoji du module). */
+function syncModuleImages() {
+  const srcDir = join(repoRoot, "assets/modules");
+  const outDir = join(mobileRoot, "assets/modules");
+  resetDir(outDir);
+  const found = existsSync(srcDir)
+    ? readdirSync(srcDir)
+        .filter((f) => /^m\d{2}-[a-z0-9-]+\.png$/.test(f))
+        .sort()
+    : [];
+  for (const file of found) copyImage(join(srcDir, file), join(outDir, file));
+
+  const lines = [
+    HEADER,
+    "/** Illustrations disponibles, par id de module. Absent = repli sur l'emoji. */",
+    "export const MODULE_IMAGES: Partial<Record<string, number>> = {",
+    ...found.map((f) => `  "${f.replace(/\.png$/, "")}": require("../../assets/modules/${f}"),`),
+    "};",
+    "",
+  ];
+  writeFileSync(join(mobileRoot, "src/content/images.ts"), lines.join("\n"));
+  console.log(`[sync-content] illustrations de modules : ${found.length}.`);
+}
+
+syncContent();
+syncMascot();
+syncModuleImages();

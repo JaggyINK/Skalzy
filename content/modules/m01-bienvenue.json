@@ -1,0 +1,1151 @@
+{
+  "id": "m01-bienvenue",
+  "order": 1,
+  "parcours": "demarrer",
+  "title": "Bienvenue sur Skalzy",
+  "emoji": "👋",
+  "description": "Découvre le e-commerce, ses grands modèles et comment Skalzy va t'aider à passer de l'idée à ta première vente, 5 minutes par jour.",
+  "objectives": [
+    "Expliquer ce qu'est le e-commerce et ce qu'on peut vendre en ligne",
+    "Distinguer les 6 grands modèles : dropshipping, marque propre, print on demand, produits digitaux, services, affiliation",
+    "Comprendre comment fonctionne Skalzy : parcours, XP, séries et vies",
+    "Situer les grandes étapes d'un business en ligne, de l'idée à la première vente",
+    "Démêler les mythes de la réalité et te fixer un objectif réaliste"
+  ],
+  "lessons": [
+    {
+      "id": "m01-l01",
+      "title": "Le e-commerce, c'est quoi ?",
+      "summary": "Vendre en ligne, ce n'est pas que des colis : on fait le tour de ce qu'on peut vendre sur Internet.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Vendre sur Internet",
+          "body": "Le **e-commerce**, c'est vendre quelque chose en ligne : le client découvre, commande et paie sur Internet.\n\nOn peut vendre :\n- des **produits physiques** (bougies, coques, vêtements)\n- des **produits digitaux** (ebook, formation, template)\n- des **services** (montage vidéo, coaching)\n\nLe point commun : un client trouve ton offre en ligne et passe à l'action."
+        },
+        {
+          "type": "example",
+          "title": "Trois boutiques, trois façons de vendre",
+          "body": "- **Léa** vend des bougies parfumées à 24 € sur son site.\n- **Karim** vend un pack de 50 templates Canva à 19 € : zéro stock, zéro colis.\n- **Inès** propose du montage de vidéos TikTok à 40 € la vidéo.\n\nTous les trois font du business en ligne. Seul ce qu'ils livrent change."
+        },
+        {
+          "type": "concept",
+          "title": "Où se passe la vente ?",
+          "body": "Tu peux vendre :\n- sur **ton propre site** (tu contrôles tout, mais tu dois attirer les visiteurs)\n- sur une **marketplace** comme Amazon, Etsy ou Vinted (du trafic existant, mais des règles et des commissions)\n- sur les **réseaux sociaux** qui intègrent des boutiques\n\nBeaucoup commencent sur une marketplace, puis ouvrent leur site."
+        },
+        {
+          "type": "tip",
+          "body": "Pas besoin de tout comprendre aujourd'hui. Retiens juste : **un client, une offre, un paiement en ligne**. Le reste, on le construit leçon après leçon. 🧱"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l01-e01",
+          "type": "mcq",
+          "prompt": "Laquelle de ces activités est du e-commerce ?",
+          "choices": [
+            "Vendre un ebook de recettes sur ton site",
+            "Vendre des bijoux uniquement sur un marché le dimanche",
+            "Distribuer des flyers dans ta rue",
+            "Ouvrir une boutique physique sans site"
+          ],
+          "answer": 0,
+          "explanation": "Le e-commerce, c'est **vendre en ligne**. L'ebook est commandé et payé sur Internet. Le marché, les flyers ou une boutique sans site, c'est de la vente hors ligne."
+        },
+        {
+          "id": "m01-l01-e02",
+          "type": "true_false",
+          "statement": "Pour faire du e-commerce, il faut forcément envoyer des colis.",
+          "answer": false,
+          "explanation": "Faux ! Les **produits digitaux** (ebooks, templates, formations) et les **services** se vendent en ligne sans aucun colis."
+        },
+        {
+          "id": "m01-l01-e03",
+          "type": "match",
+          "prompt": "Associe chaque offre à sa catégorie.",
+          "pairs": [
+            [
+              "Bougie parfumée à 24 €",
+              "Produit physique"
+            ],
+            [
+              "Pack de templates Canva",
+              "Produit digital"
+            ],
+            [
+              "Montage de vidéos TikTok",
+              "Service"
+            ]
+          ],
+          "explanation": "La bougie s'expédie (**physique**), les templates se téléchargent (**digital**), le montage est un travail réalisé pour le client (**service**)."
+        },
+        {
+          "id": "m01-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Sur une ___, tu profites du trafic déjà présent, mais tu paies des commissions et tu suis ses règles.",
+          "choices": [
+            "marketplace",
+            "boutique physique",
+            "carte de visite"
+          ],
+          "answer": 0,
+          "explanation": "Amazon, Etsy ou Vinted sont des **marketplaces** : des millions de visiteurs viennent déjà, en échange de commissions et de règles à respecter."
+        },
+        {
+          "id": "m01-l01-e05",
+          "type": "scenario",
+          "context": "Sarah crée des illustrations de prénoms personnalisées. Elle hésite entre ouvrir son propre site ou commencer sur Etsy. Elle n'a aucune audience pour l'instant.",
+          "prompt": "Quel est le principal avantage d'Etsy pour elle au démarrage ?",
+          "choices": [
+            "Elle n'aura aucune commission à payer",
+            "Elle contrôlera totalement le design de sa boutique",
+            "Des acheteurs cherchent déjà ce type de produit sur la plateforme",
+            "Elle n'aura plus besoin de bonnes photos"
+          ],
+          "answer": 2,
+          "explanation": "Sans audience, le gros atout d'une marketplace, c'est son **trafic existant**. En échange, Sarah paiera des frais et suivra les règles d'Etsy."
+        },
+        {
+          "id": "m01-l01-e06",
+          "type": "calc",
+          "context": "Karim vend son pack de templates Canva à **19 €**. Ce mois-ci, il en a vendu **12**.",
+          "prompt": "Combien a-t-il encaissé au total (avant frais) ?",
+          "answer": 228,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "12 ventes × 19 € = **228 €**. C'est son chiffre d'affaires du mois, avant les frais de paiement et autres coûts."
+        },
+        {
+          "id": "m01-l01-e07",
+          "type": "true_false",
+          "statement": "Avoir son propre site, c'est contrôler son image, mais il faut attirer soi-même les visiteurs.",
+          "answer": true,
+          "explanation": "Vrai. Ton site t'appartient, mais personne n'y vient par magie : il faudra du contenu, du référencement ou de la pub pour faire venir du monde."
+        },
+        {
+          "id": "m01-l01-e08",
+          "type": "mcq",
+          "prompt": "Quel trio résume le mieux une vente en ligne ?",
+          "choices": [
+            "Un local, un stock, une caisse",
+            "Un logo, un nom de domaine, une carte de visite",
+            "Un diplôme, un associé, un bureau",
+            "Un client, une offre, un paiement en ligne"
+          ],
+          "answer": 3,
+          "explanation": "À la base de toute vente en ligne : **un client** qui trouve **une offre** et passe à l'action avec **un paiement en ligne**. Le logo et le reste viennent ensuite."
+        },
+        {
+          "id": "m01-l01-e09",
+          "type": "scenario",
+          "context": "Tom, 22 ans, adore le montage vidéo. Il n'a pas d'argent pour acheter du stock mais il a un bon ordinateur.",
+          "prompt": "Quel type d'offre peut-il lancer le plus vite ?",
+          "choices": [
+            "Un service de montage vidéo vendu en ligne",
+            "Une marque de sneakers avec 500 paires en stock",
+            "Une boutique physique en centre-ville",
+            "Un entrepôt de colis pour d'autres marques"
+          ],
+          "answer": 0,
+          "explanation": "Un **service** demande surtout du temps et une compétence. Tom a déjà les deux : pas de stock à financer, il peut trouver ses premiers clients rapidement."
+        }
+      ]
+    },
+    {
+      "id": "m01-l02",
+      "title": "Les 6 grands modèles",
+      "summary": "Dropshipping, marque propre, print on demand, digital, services, affiliation : qui fait quoi ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les modèles avec produit physique",
+          "body": "- **Dropshipping** : tu vends, un fournisseur expédie directement au client. Pas de stock, mais peu de contrôle.\n- **Marque propre** : ton produit, ton logo, souvent ton stock. Plus d'investissement, plus de valeur.\n- **Print on demand** : un prestataire imprime ton design (t-shirt, mug) seulement quand quelqu'un commande."
+        },
+        {
+          "type": "concept",
+          "title": "Les modèles sans colis",
+          "body": "- **Produits digitaux** : ebook, formation, template. Créés une fois, vendus à l'infini.\n- **Services** : tu vends ton temps et ta compétence (design, montage, coaching).\n- **Affiliation** : tu recommandes le produit d'un autre et touches une **commission** sur chaque vente via ton lien."
+        },
+        {
+          "type": "example",
+          "title": "Un même thème, six modèles",
+          "body": "Thème : **le yoga**.\n- Dropshipping : tapis expédié par un fournisseur\n- Marque propre : « Zenya », tes tapis en liège\n- Print on demand : t-shirts « Namasté mais pas avant mon café »\n- Digital : programme PDF de 30 jours\n- Service : cours en visio\n- Affiliation : lien vers une appli de méditation"
+        },
+        {
+          "type": "warning",
+          "body": "Aucun modèle n'est « le meilleur ». Chacun a son compromis entre **budget**, **temps**, **contrôle** et **marge**. On les compare en détail plus tard dans le parcours."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque modèle à sa définition.",
+          "pairs": [
+            [
+              "Dropshipping",
+              "Le fournisseur expédie directement au client"
+            ],
+            [
+              "Print on demand",
+              "Le produit est imprimé seulement après la commande"
+            ],
+            [
+              "Affiliation",
+              "Tu touches une commission sur les ventes d'un autre"
+            ],
+            [
+              "Marque propre",
+              "Ton produit, ton logo, souvent ton stock"
+            ]
+          ],
+          "explanation": "Ces quatre modèles se ressemblent de loin. La différence clé : **qui fabrique, qui stocke, qui expédie** et ce que tu possèdes vraiment."
+        },
+        {
+          "id": "m01-l02-e02",
+          "type": "mcq",
+          "prompt": "Quel modèle te permet de gagner de l'argent sans créer ni stocker aucun produit toi-même ?",
+          "choices": [
+            "Marque propre",
+            "Produits digitaux",
+            "Affiliation",
+            "Print on demand"
+          ],
+          "answer": 2,
+          "explanation": "En **affiliation**, le produit appartient à quelqu'un d'autre : tu recommandes, il vend et expédie. Les produits digitaux et le print on demand demandent quand même de créer quelque chose."
+        },
+        {
+          "id": "m01-l02-e03",
+          "type": "calc",
+          "context": "Nina recommande une liseuse à **120 €** avec son lien d'affiliation. Sa commission est de **5 %**. Ce mois-ci, **8 personnes** achètent via son lien.",
+          "prompt": "Combien de commission touche-t-elle au total ?",
+          "answer": 48,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Commission par vente : 120 × 5 % = 6 €. Pour 8 ventes : 6 × 8 = **48 €**. En affiliation, il faut souvent beaucoup de ventes pour un revenu significatif."
+        },
+        {
+          "id": "m01-l02-e04",
+          "type": "scenario",
+          "context": "Maël a des idées de dessins drôles sur les chats. Il veut les vendre sur des t-shirts, mais n'a que 100 € et ne veut pas de cartons de t-shirts chez lui.",
+          "prompt": "Quel modèle lui convient le mieux pour tester ?",
+          "choices": [
+            "Commander 200 t-shirts imprimés d'avance",
+            "Une boutique physique",
+            "Le print on demand",
+            "L'affiliation sur des croquettes"
+          ],
+          "answer": 2,
+          "explanation": "Avec le **print on demand**, chaque t-shirt est imprimé après la commande. Maël teste ses dessins sans stock ni gros budget de départ."
+        },
+        {
+          "id": "m01-l02-e05",
+          "type": "true_false",
+          "statement": "Un produit digital se crée une fois et peut être vendu de nombreuses fois sans coût de fabrication supplémentaire.",
+          "answer": true,
+          "explanation": "Vrai. Un ebook ou un template n'a pas de coût de fabrication par vente. Il reste quand même des coûts : plateforme, frais de paiement, pub."
+        },
+        {
+          "id": "m01-l02-e06",
+          "type": "fill_blank",
+          "prompt": "En dropshipping, c'est le ___ qui expédie la commande directement au client.",
+          "choices": [
+            "client lui-même",
+            "fournisseur",
+            "transporteur de ton choix, depuis ton stock"
+          ],
+          "answer": 1,
+          "explanation": "En dropshipping, tu ne touches jamais le produit : le **fournisseur** l'expédie. Avantage : pas de stock. Inconvénient : tu maîtrises moins les délais et la qualité."
+        },
+        {
+          "id": "m01-l02-e07",
+          "type": "scenario",
+          "context": "Julie veut créer des tapis de yoga en liège avec son logo, d'une qualité supérieure à ce qu'on trouve. Elle est prête à investir et à attendre.",
+          "prompt": "Quel modèle correspond à son projet ?",
+          "choices": [
+            "Affiliation",
+            "Dropshipping de tapis génériques",
+            "Marque propre",
+            "Service de coaching"
+          ],
+          "answer": 2,
+          "explanation": "Produit amélioré, son logo, ses choix de qualité : c'est une **marque propre**. Plus d'investissement, mais elle construit quelque chose qui lui appartient."
+        },
+        {
+          "id": "m01-l02-e08",
+          "type": "mcq",
+          "prompt": "Quel est le principal inconvénient du dropshipping ?",
+          "choices": [
+            "Il faut un énorme stock dès le départ",
+            "Tu contrôles peu les délais et la qualité de livraison",
+            "C'est interdit en France",
+            "On ne peut vendre qu'en boutique physique"
+          ],
+          "answer": 1,
+          "explanation": "Le dropshipping est légal et sans stock, mais le produit passe par un fournisseur : **délais et qualité** dépendent de lui, et c'est toi que le client tient responsable."
+        },
+        {
+          "id": "m01-l02-e09",
+          "type": "calc",
+          "context": "Lucas vend un service de création de miniatures YouTube à **25 €** l'unité. Il veut gagner **500 €** ce mois-ci avec ce service.",
+          "prompt": "Combien de miniatures doit-il vendre ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "500 ÷ 25 = **20 miniatures**. Pour un service, ton revenu dépend directement du temps que tu y passes : c'est sa limite principale."
+        },
+        {
+          "id": "m01-l02-e10",
+          "type": "true_false",
+          "statement": "Il existe un modèle de business en ligne qui est le meilleur pour tout le monde.",
+          "answer": false,
+          "explanation": "Faux. Chaque modèle est un compromis entre **budget, temps, contrôle et marge**. Le bon choix dépend de toi, de tes moyens et de tes compétences."
+        }
+      ]
+    },
+    {
+      "id": "m01-l03",
+      "title": "Comment marche Skalzy",
+      "summary": "Parcours, leçons, XP, séries et vies : le mode d'emploi de ton entraînement quotidien.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Parcours → modules → leçons",
+          "body": "Skalzy est rangé en **5 parcours** : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation.\n\nChaque parcours contient des **modules**, chaque module des **leçons** de 3 à 5 minutes, et chaque leçon des **exercices**. À la fin d'un module : un quiz et un badge. 🏅"
+        },
+        {
+          "type": "concept",
+          "title": "XP, séries et vies",
+          "body": "- **XP** : tu en gagnes à chaque leçon terminée. Ils font monter ton niveau.\n- **Série** : le nombre de jours d'affilée où tu as appris. Un jour sauté et elle repart de zéro.\n- **Vies** : une erreur peut te coûter une vie. Plus de vies ? Une pause s'impose (ou on révise !)."
+        },
+        {
+          "type": "tip",
+          "body": "Le secret, c'est la **régularité**. 5 minutes chaque jour valent mieux qu'1 heure une fois par mois. Ta série est là pour te le rappeler. 🔥"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l03-e01",
+          "type": "order",
+          "prompt": "Range ces éléments du plus grand au plus petit.",
+          "items": [
+            "Parcours",
+            "Module",
+            "Leçon",
+            "Exercice"
+          ],
+          "explanation": "Un **parcours** contient des **modules**, qui contiennent des **leçons**, qui contiennent des **exercices**. Comme des poupées russes. 🪆"
+        },
+        {
+          "id": "m01-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque élément de jeu à son rôle.",
+          "pairs": [
+            [
+              "XP",
+              "Points gagnés en terminant des leçons"
+            ],
+            [
+              "Série",
+              "Nombre de jours d'apprentissage d'affilée"
+            ],
+            [
+              "Vies",
+              "Limitent le nombre d'erreurs possibles"
+            ],
+            [
+              "Badge",
+              "Récompense de fin de module"
+            ]
+          ],
+          "explanation": "Chaque mécanique a un but : les **XP** mesurent tes progrès, la **série** ta régularité, les **vies** ta concentration, le **badge** ta maîtrise d'un module."
+        },
+        {
+          "id": "m01-l03-e03",
+          "type": "true_false",
+          "statement": "Si tu sautes un jour d'apprentissage, ta série repart de zéro.",
+          "answer": true,
+          "explanation": "Vrai. La série compte les jours **consécutifs**. C'est justement ce qui la rend motivante : elle récompense la régularité."
+        },
+        {
+          "id": "m01-l03-e04",
+          "type": "calc",
+          "context": "Chaque leçon de ce module rapporte **10 XP**. Le module compte **6 leçons**.",
+          "prompt": "Combien d'XP gagnes-tu en terminant toutes les leçons du module ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "XP",
+          "explanation": "6 leçons × 10 XP = **60 XP**. Ajoute le quiz final et le badge, et tu as fini ton premier module. 🎉"
+        },
+        {
+          "id": "m01-l03-e05",
+          "type": "mcq",
+          "prompt": "Lequel de ces parcours n'existe pas dans Skalzy ?",
+          "choices": [
+            "Trouver son business",
+            "Vendre",
+            "IA & automatisation",
+            "Devenir millionnaire en 7 jours"
+          ],
+          "answer": 3,
+          "explanation": "Les 5 parcours sont : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation. Le millionnaire en 7 jours, on n'y croit pas (et toi non plus, on espère 😄)."
+        },
+        {
+          "id": "m01-l03-e06",
+          "type": "scenario",
+          "context": "Amine a 1 heure de libre le dimanche. Il hésite : tout faire le dimanche, ou 5 minutes chaque jour de la semaine.",
+          "prompt": "Quelle option l'aidera le plus à retenir ce qu'il apprend ?",
+          "choices": [
+            "1 heure le dimanche, tout d'un coup",
+            "Seulement quand il a de la motivation",
+            "Rien pendant un mois, puis tout en un week-end",
+            "5 minutes par jour, tous les jours"
+          ],
+          "answer": 3,
+          "explanation": "Revoir un peu **chaque jour** aide la mémoire bien mieux qu'une grosse session isolée. C'est tout le principe des leçons courtes et de la série."
+        },
+        {
+          "id": "m01-l03-e07",
+          "type": "fill_blank",
+          "prompt": "À la fin de chaque module, un ___ vérifie tes acquis et te permet de gagner un badge.",
+          "choices": [
+            "quiz final",
+            "examen oral",
+            "devoir à rendre",
+            "entretien vidéo"
+          ],
+          "answer": 0,
+          "explanation": "Le **quiz final** reprend tout le module en 10 questions. Réussi, il te donne le badge du module."
+        },
+        {
+          "id": "m01-l03-e08",
+          "type": "calc",
+          "context": "Inès a une série de **12 jours**. Elle continue d'apprendre chaque jour pendant encore **3 semaines** sans en rater un seul.",
+          "prompt": "Quelle sera la longueur de sa série ?",
+          "answer": 33,
+          "tolerance": 0,
+          "unit": "jours",
+          "explanation": "3 semaines = 21 jours. 12 + 21 = **33 jours** d'affilée. Une belle flamme ! 🔥"
+        },
+        {
+          "id": "m01-l03-e09",
+          "type": "true_false",
+          "statement": "Une leçon Skalzy dure en général 3 à 5 minutes.",
+          "answer": true,
+          "explanation": "Vrai. Les leçons sont courtes exprès : une notion à la fois, faciles à caser dans le bus ou à la pause."
+        }
+      ]
+    },
+    {
+      "id": "m01-l04",
+      "title": "De l'idée à la première vente",
+      "summary": "Les grandes étapes d'un business en ligne, dans le bon ordre.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le parcours type",
+          "body": "1. **Trouver une idée** et une niche\n2. **Valider** qu'il y a une vraie demande\n3. **Trouver le produit** (fabriquer, sourcer, créer)\n4. **Construire** la boutique ou la page de vente\n5. **Attirer** des visiteurs (contenu, pub)\n6. **Vendre**, puis **analyser** et améliorer\n\nC'est exactement l'ordre des parcours Skalzy."
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses bougies",
+          "body": "Léa remarque que ses amies adorent ses bougies maison (**idée**). Elle demande à 30 personnes si elles en achèteraient à 24 € : 11 disent oui (**validation**). Elle commande cire et parfums (**produit**), crée une boutique simple (**construire**), poste sur TikTok (**attirer**). 3 semaines plus tard : **première vente**. 🎉"
+        },
+        {
+          "type": "warning",
+          "body": "Erreur classique : passer 3 mois sur le logo et le site **avant** d'avoir vérifié que quelqu'un veut acheter. Valide d'abord, peaufine ensuite."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l04-e01",
+          "type": "order",
+          "prompt": "Remets les étapes d'un lancement dans l'ordre.",
+          "items": [
+            "Trouver une idée et une niche",
+            "Valider qu'il y a une demande",
+            "Trouver ou créer le produit",
+            "Construire la boutique",
+            "Attirer des visiteurs",
+            "Analyser et améliorer"
+          ],
+          "explanation": "On part de l'idée, on vérifie la demande **avant** d'investir, puis on construit, on attire, et on améliore grâce aux résultats."
+        },
+        {
+          "id": "m01-l04-e02",
+          "type": "scenario",
+          "context": "Hugo a une idée de gourde connectée. Il veut d'abord payer 1 500 € à une agence pour créer un logo et un site parfait, puis voir si les gens aiment.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Bonne idée, un beau site garantit les ventes",
+            "Valider d'abord la demande à petit prix, avant de dépenser 1 500 €",
+            "Commander 1 000 gourdes en même temps pour gagner du temps",
+            "Abandonner, les gourdes ne se vendent pas en ligne"
+          ],
+          "answer": 1,
+          "explanation": "Avant d'investir gros, Hugo doit **vérifier que des gens veulent acheter** : sondage, précommandes, page simple. S'il n'y a pas de demande, le beau site ne servira à rien."
+        },
+        {
+          "id": "m01-l04-e03",
+          "type": "true_false",
+          "statement": "Il faut avoir un site parfait avant de chercher à savoir si ton produit intéresse quelqu'un.",
+          "answer": false,
+          "explanation": "Faux. On **valide d'abord** la demande, avec le moins de moyens possible. Le site parfait vient après, quand tu sais que ça vaut le coup."
+        },
+        {
+          "id": "m01-l04-e04",
+          "type": "calc",
+          "context": "Léa a interrogé **30 personnes**. **11** disent qu'elles achèteraient sa bougie à 24 €.",
+          "prompt": "Quel est le pourcentage de personnes intéressées ? (arrondi à l'unité)",
+          "answer": 37,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "11 ÷ 30 = 0,366… soit environ **37 %**. Encourageant, mais attention : dire « oui » n'est pas acheter. Une précommande est un test plus fiable."
+        },
+        {
+          "id": "m01-l04-e05",
+          "type": "match",
+          "prompt": "Associe chaque action à son étape.",
+          "pairs": [
+            [
+              "Demander à 30 personnes si elles achèteraient",
+              "Valider"
+            ],
+            [
+              "Poster des vidéos TikTok du produit",
+              "Attirer"
+            ],
+            [
+              "Créer la page produit",
+              "Construire"
+            ],
+            [
+              "Regarder pourquoi les visiteurs n'achètent pas",
+              "Analyser"
+            ]
+          ],
+          "explanation": "Chaque action a sa place. Les mélanger (par exemple faire de la pub avant d'avoir une page qui convertit) coûte du temps et de l'argent."
+        },
+        {
+          "id": "m01-l04-e06",
+          "type": "mcq",
+          "prompt": "Quel signal valide le mieux une idée de produit ?",
+          "choices": [
+            "Ta famille trouve l'idée géniale",
+            "Tu as trouvé un joli nom de marque",
+            "Des inconnus paient une précommande",
+            "Un influenceur a liké ton post"
+          ],
+          "answer": 2,
+          "explanation": "Le meilleur signal, c'est **quelqu'un qui sort sa carte bancaire**, surtout un inconnu. La famille est gentille, mais rarement objective. ❤️"
+        },
+        {
+          "id": "m01-l04-e07",
+          "type": "fill_blank",
+          "prompt": "Après la première vente, l'étape suivante est d'___ les résultats pour améliorer l'offre.",
+          "choices": [
+            "ignorer",
+            "cacher",
+            "supprimer",
+            "analyser"
+          ],
+          "answer": 3,
+          "explanation": "On **analyse** : d'où viennent les clients ? qu'est-ce qui bloque les autres ? Un business en ligne s'améliore en boucle."
+        },
+        {
+          "id": "m01-l04-e08",
+          "type": "scenario",
+          "context": "Sofia a une jolie boutique en ligne depuis 2 mois. Elle a eu 15 visiteurs au total, et 0 vente. Elle pense changer les couleurs du site.",
+          "prompt": "Quel est probablement son vrai problème ?",
+          "choices": [
+            "Le manque de visiteurs : elle doit attirer du monde",
+            "Les couleurs du site",
+            "Son logo est trop petit",
+            "Elle a trop de produits"
+          ],
+          "answer": 0,
+          "explanation": "Avec **15 visiteurs en 2 mois**, impossible de juger le site. Le blocage, c'est l'étape « attirer » : contenu, réseaux sociaux ou petite pub de test."
+        },
+        {
+          "id": "m01-l04-e09",
+          "type": "true_false",
+          "statement": "Les parcours Skalzy suivent globalement l'ordre d'un vrai lancement de business en ligne.",
+          "answer": true,
+          "explanation": "Vrai. Démarrer → Trouver son business → Construire → Vendre → IA & automatisation : tu apprends chaque étape au moment où tu en as besoin."
+        }
+      ]
+    },
+    {
+      "id": "m01-l05",
+      "title": "Mythes et réalité",
+      "summary": "Argent facile, revenus passifs, succès en une semaine : on remet les pendules à l'heure.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les mythes qui circulent",
+          "body": "Sur les réseaux, tu verras :\n- « 10 000 € en 30 jours sans rien faire »\n- « Le dropshipping, c'est de l'argent facile »\n- « Un revenu 100 % passif dès le premier mois »\n\nCes contenus servent souvent à **vendre une formation**. Ils montrent le chiffre d'affaires, rarement les dépenses ni les échecs."
+        },
+        {
+          "type": "concept",
+          "title": "La réalité",
+          "body": "- La plupart des premiers projets **ne marchent pas** du premier coup. C'est normal : on apprend en testant.\n- Il faut en général **plusieurs mois** de travail régulier avant des revenus stables.\n- Le **chiffre d'affaires n'est pas le bénéfice** : pub, produits et frais passent avant toi."
+        },
+        {
+          "type": "example",
+          "title": "La capture d'écran trompeuse",
+          "body": "Un influenceur poste « **8 000 € de ventes ce mois-ci !** ». Ce qu'il ne montre pas : 3 500 € de pub, 2 500 € de produits et livraison, 600 € de frais divers. Il lui reste **1 400 €** avant impôts. Bien, mais très loin du rêve affiché."
+        },
+        {
+          "type": "tip",
+          "body": "Un échec n'est pas une fin : c'est une **donnée**. Chaque test raté t'apprend ce qui ne marche pas, et te rapproche de ce qui marche. 💪"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l05-e01",
+          "type": "calc",
+          "context": "Un influenceur affiche **8 000 €** de ventes. Il a dépensé **3 500 €** en pub, **2 500 €** en produits et livraison, et **600 €** de frais divers.",
+          "prompt": "Combien lui reste-t-il réellement avant impôts ?",
+          "answer": 1400,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "8 000 − 3 500 − 2 500 − 600 = **1 400 €**. Le chiffre d'affaires impressionne, mais c'est ce qui reste après les dépenses qui compte."
+        },
+        {
+          "id": "m01-l05-e02",
+          "type": "true_false",
+          "statement": "Le chiffre d'affaires, c'est l'argent qui te reste une fois toutes les dépenses payées.",
+          "answer": false,
+          "explanation": "Faux. Le **chiffre d'affaires** est le total des ventes. Ce qui reste après les dépenses, c'est le **bénéfice**. Ne les confonds jamais !"
+        },
+        {
+          "id": "m01-l05-e03",
+          "type": "mcq",
+          "prompt": "Pourquoi tant de vidéos promettent « de l'argent facile en ligne » ?",
+          "choices": [
+            "Parce que c'est vrai pour tout le monde",
+            "Souvent pour vendre une formation ou un programme",
+            "Parce que la loi les oblige à le dire",
+            "Pour décourager les débutants"
+          ],
+          "answer": 1,
+          "explanation": "Le rêve fait vendre. Beaucoup de ces contenus servent à **vendre une formation**. Regarde toujours ce qui n'est pas montré : dépenses, temps passé, échecs."
+        },
+        {
+          "id": "m01-l05-e04",
+          "type": "scenario",
+          "context": "Après 6 semaines, la première boutique de Yanis n'a fait que 2 ventes. Il pense qu'il n'est « pas fait pour ça » et veut tout arrêter.",
+          "prompt": "Quelle réaction est la plus utile ?",
+          "choices": [
+            "Tout arrêter, c'est un signe",
+            "Acheter une formation à 2 000 € sans réfléchir",
+            "Analyser ce qui a bloqué et tester une nouvelle version",
+            "Doubler son budget pub sans rien changer"
+          ],
+          "answer": 2,
+          "explanation": "Un premier projet qui marche peu, c'est fréquent. Yanis doit **comprendre pourquoi** (trafic ? prix ? produit ?) et tester une version améliorée."
+        },
+        {
+          "id": "m01-l05-e05",
+          "type": "match",
+          "prompt": "Associe chaque mythe à la réalité correspondante.",
+          "pairs": [
+            [
+              "« Argent facile »",
+              "Ça demande du travail et des tests"
+            ],
+            [
+              "« Résultats en une semaine »",
+              "Il faut souvent plusieurs mois"
+            ],
+            [
+              "« 8 000 € de CA = 8 000 € gagnés »",
+              "Il faut retirer toutes les dépenses"
+            ],
+            [
+              "« Si ça rate, c'est fini »",
+              "Un échec t'apprend ce qu'il faut changer"
+            ]
+          ],
+          "explanation": "Connaître la réalité, ce n'est pas se décourager : c'est se préparer. Tu sais à quoi t'attendre, donc tu tiens plus longtemps."
+        },
+        {
+          "id": "m01-l05-e06",
+          "type": "fill_blank",
+          "prompt": "Un test qui échoue n'est pas une fin, c'est une ___ qui t'aide à t'améliorer.",
+          "choices": [
+            "honte",
+            "donnée",
+            "punition"
+          ],
+          "answer": 1,
+          "explanation": "Chaque test raté est une **donnée** : il te dit ce qui ne marche pas. Les entrepreneurs qui réussissent sont souvent ceux qui ont testé le plus."
+        },
+        {
+          "id": "m01-l05-e07",
+          "type": "true_false",
+          "statement": "Un business en ligne peut devenir rentable, mais il demande en général plusieurs mois de travail régulier.",
+          "answer": true,
+          "explanation": "Vrai. C'est possible, mais rarement immédiat. Il faut du temps pour trouver le bon produit, le bon message et les bons canaux."
+        },
+        {
+          "id": "m01-l05-e08",
+          "type": "calc",
+          "context": "Camille vend **50 coques** de téléphone à **20 €**. Chaque coque lui coûte **6 €** (produit + livraison). Elle a dépensé **450 €** en pub.",
+          "prompt": "Quel est son bénéfice ?",
+          "answer": 250,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Ventes : 50 × 20 = 1 000 €. Coûts produits : 50 × 6 = 300 €. Bénéfice : 1 000 − 300 − 450 = **250 €**. Le CA est 4 fois plus gros que ce qui reste !"
+        },
+        {
+          "id": "m01-l05-e09",
+          "type": "scenario",
+          "context": "Une pub te promet : « Mon système 100 % automatique t'apporte 5 000 €/mois sans travailler. Plus que 3 places à 997 € ! »",
+          "prompt": "Quel est le meilleur réflexe ?",
+          "choices": [
+            "Se méfier : promesse irréaliste et urgence artificielle",
+            "Payer vite avant qu'il n'y ait plus de places",
+            "Payer, puis demander des preuves après",
+            "Prêter sa carte à un ami pour qu'il teste"
+          ],
+          "answer": 0,
+          "explanation": "« Sans travailler », « 100 % automatique », « plus que 3 places » : ce sont des **signaux d'alerte** classiques. Aucun business sérieux ne garantit des revenus sans effort."
+        }
+      ]
+    },
+    {
+      "id": "m01-l06",
+      "title": "Ton objectif et ton rythme",
+      "summary": "Fixe un objectif clair et un rythme que tu peux tenir, même les semaines chargées.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un objectif SMART",
+          "body": "Un bon objectif est **SMART** :\n- **S**pécifique : quoi exactement ?\n- **M**esurable : un chiffre\n- **A**tteignable : à ta portée, mais motivant\n- **R**éaliste et pertinent : utile à ton projet\n- **T**emporel : une date\n\n« Réussir en ligne » ❌\n« Faire ma première vente d'ici le 31 mars » ✅"
+        },
+        {
+          "type": "example",
+          "title": "Le plan de Mélissa",
+          "body": "Mélissa est étudiante. Son objectif : **lancer une boutique de bijoux et faire 10 ventes d'ici 4 mois**.\n\nSon rythme : **10 minutes de Skalzy** chaque matin dans le métro, et **3 heures** le dimanche pour avancer concrètement. Pas énorme, mais tenable chaque semaine."
+        },
+        {
+          "type": "tip",
+          "body": "Choisis un rythme que tu pourrais tenir **même pendant une semaine chargée**. Mieux vaut 5 minutes tous les jours que 2 heures puis plus rien pendant 3 semaines."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m01-l06-e01",
+          "type": "mcq",
+          "prompt": "Lequel de ces objectifs est le plus SMART ?",
+          "choices": [
+            "Devenir riche grâce à Internet",
+            "Lancer un truc un jour",
+            "Faire mes 5 premières ventes de bougies d'ici le 30 juin",
+            "Être le meilleur e-commerçant de France"
+          ],
+          "answer": 2,
+          "explanation": "« **5 ventes**, de **bougies**, d'ici le **30 juin** » : c'est précis, mesurable, réaliste et daté. Les autres sont des rêves, pas des objectifs."
+        },
+        {
+          "id": "m01-l06-e02",
+          "type": "match",
+          "prompt": "Associe chaque lettre de SMART à sa signification.",
+          "pairs": [
+            [
+              "S",
+              "Spécifique"
+            ],
+            [
+              "M",
+              "Mesurable"
+            ],
+            [
+              "A",
+              "Atteignable"
+            ],
+            [
+              "T",
+              "Temporel (avec une date)"
+            ]
+          ],
+          "explanation": "SMART t'oblige à transformer un vague souhait en **objectif concret**, que tu peux suivre et atteindre."
+        },
+        {
+          "id": "m01-l06-e03",
+          "type": "calc",
+          "context": "Tu fais **10 minutes** de Skalzy chaque jour, 7 jours sur 7, pendant **4 semaines**.",
+          "prompt": "Combien de minutes d'apprentissage au total ?",
+          "answer": 280,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "4 semaines = 28 jours. 28 × 10 = **280 minutes**, soit plus de 4 h 30. Les petites sessions s'additionnent vite !"
+        },
+        {
+          "id": "m01-l06-e04",
+          "type": "scenario",
+          "context": "Théo travaille à plein temps et rentre tard. Il veut se donner un rythme d'apprentissage.",
+          "prompt": "Quel rythme a le plus de chances de tenir ?",
+          "choices": [
+            "3 heures chaque soir en semaine",
+            "Tout apprendre pendant ses 2 semaines de vacances",
+            "10 minutes par jour + une session plus longue le week-end",
+            "Attendre d'avoir plus de temps l'an prochain"
+          ],
+          "answer": 2,
+          "explanation": "Un rythme **réaliste** pour sa vie : un peu chaque jour pour garder le fil, et du temps plus long le week-end pour avancer concrètement."
+        },
+        {
+          "id": "m01-l06-e05",
+          "type": "true_false",
+          "statement": "« Faire ma première vente » est un objectif complet, même sans date.",
+          "answer": false,
+          "explanation": "Faux. Sans date, l'objectif traîne indéfiniment. « Faire ma première vente **d'ici le 31 mars** » crée une échéance qui pousse à agir."
+        },
+        {
+          "id": "m01-l06-e06",
+          "type": "fill_blank",
+          "prompt": "Un objectif ___ contient un chiffre qui permet de savoir s'il est atteint.",
+          "choices": [
+            "mesurable",
+            "secret",
+            "ambitieux"
+          ],
+          "answer": 0,
+          "explanation": "**Mesurable** = un chiffre. « 10 ventes » se vérifie ; « avoir du succès » non. Sans mesure, impossible de savoir si tu progresses."
+        },
+        {
+          "id": "m01-l06-e07",
+          "type": "calc",
+          "context": "Mélissa veut faire **10 ventes** en **4 mois**. Elle en a fait **4** au bout de 2 mois.",
+          "prompt": "Combien de ventes par mois doit-elle faire sur les 2 mois restants ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "Il lui reste 10 − 4 = 6 ventes en 2 mois, donc **3 ventes par mois**. Découper l'objectif rend chaque mois concret."
+        },
+        {
+          "id": "m01-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la méthode pour te fixer un objectif.",
+          "items": [
+            "Écrire ce que tu veux accomplir",
+            "Le rendre précis et chiffré",
+            "Fixer une date limite",
+            "Choisir un rythme hebdomadaire tenable",
+            "Faire le point régulièrement et ajuster"
+          ],
+          "explanation": "On part d'une envie, on la rend **précise et datée**, on prévoit le **temps** pour y arriver, puis on **ajuste** en chemin."
+        },
+        {
+          "id": "m01-l06-e09",
+          "type": "mcq",
+          "prompt": "Tu as raté ton objectif du mois. Quelle est la meilleure réaction ?",
+          "choices": [
+            "Abandonner le projet",
+            "Comprendre pourquoi et ajuster l'objectif ou le rythme",
+            "Ne plus jamais se fixer d'objectif",
+            "Doubler l'objectif du mois suivant sans rien changer"
+          ],
+          "answer": 1,
+          "explanation": "Un objectif raté, c'est une info : était-il trop ambitieux ? le rythme intenable ? On **ajuste** et on repart. C'est ça, l'esprit entrepreneur."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m01-g01",
+      "type": "swipe",
+      "title": "Colis ou pas colis ?",
+      "intro": "Pour chaque business, un colis part-il chez le client ? Glisse à gauche s'il y a un colis, à droite s'il n'y a rien à expédier.",
+      "afterLesson": 2,
+      "xp": 15,
+      "leftLabel": "📦 Un colis part",
+      "rightLabel": "✨ Zéro colis",
+      "cards": [
+        {
+          "text": "Léa vend ses bougies parfumées à 24 € sur son site",
+          "side": "left",
+          "why": "Produit physique : chaque bougie vendue doit être emballée et expédiée."
+        },
+        {
+          "text": "Karim vend un pack de 50 templates Canva à 19 €",
+          "side": "right",
+          "why": "Produit digital : le client télécharge ses fichiers. Créé une fois, vendu à l'infini."
+        },
+        {
+          "text": "Inès monte des vidéos TikTok à 40 € la vidéo",
+          "side": "right",
+          "why": "Service : elle vend son temps et sa compétence. Elle livre un fichier, pas un carton."
+        },
+        {
+          "text": "Des t-shirts « Namasté mais pas avant mon café » imprimés à la commande",
+          "side": "left",
+          "why": "Print on demand : un prestataire imprime et expédie. Pas de stock chez toi, mais un colis part bien."
+        },
+        {
+          "text": "Un tapis de yoga expédié directement par un fournisseur",
+          "side": "left",
+          "why": "Dropshipping : tu ne touches pas le produit, mais le fournisseur envoie bien un colis au client."
+        },
+        {
+          "text": "Un lien vers une appli de méditation qui te rapporte une commission",
+          "side": "right",
+          "why": "Affiliation : tu recommandes le produit d'un autre et touches une commission. Rien à expédier."
+        },
+        {
+          "text": "« Zenya », ta propre marque de tapis en liège",
+          "side": "left",
+          "why": "Marque propre : ton produit, ton logo, souvent ton stock… et tes colis à envoyer."
+        },
+        {
+          "text": "Un programme PDF de yoga sur 30 jours",
+          "side": "right",
+          "why": "Produit digital : un fichier à télécharger, zéro stock et zéro frais de port."
+        },
+        {
+          "text": "Des cours de yoga en visio",
+          "side": "right",
+          "why": "Service : tu vends ton temps en direct. Aucun produit ne voyage."
+        }
+      ]
+    },
+    {
+      "id": "m01-g02",
+      "type": "simulator",
+      "title": "Le vrai bénéfice de tes bougies",
+      "intro": "Les captures d'écran montrent le chiffre d'affaires. Toi, vise le vrai bénéfice : au moins 300 € dans ta poche ce mois-ci.",
+      "afterLesson": 5,
+      "xp": 20,
+      "context": "Tu vends des bougies. Chacune te coûte **9 €** (cire, parfum, emballage, envoi). En moyenne, il te faut **15 € de pub** pour décrocher une vente. Avec 1 000 € de pub à 20 € la bougie, ton CA dépasse 1 300 €… mais regarde ton bénéfice.",
+      "variables": [
+        {
+          "id": "prix",
+          "label": "Prix d'une bougie",
+          "min": 15,
+          "max": 40,
+          "step": 1,
+          "default": 20,
+          "unit": "€"
+        },
+        {
+          "id": "pub",
+          "label": "Budget pub du mois",
+          "min": 100,
+          "max": 1500,
+          "step": 100,
+          "default": 1000,
+          "unit": "€"
+        }
+      ],
+      "formula": "pub / 15 * (prix - 9) - pub",
+      "resultLabel": "Bénéfice du mois",
+      "resultUnit": "€",
+      "target": {
+        "min": 300,
+        "max": 100000
+      },
+      "successText": "Bravo ! Une bougie doit d'abord couvrir produit + pub (9 + 15 = 24 €). En dessous, plus de pub = plus de ventes… et plus de pertes. Le CA impressionne, le bénéfice paie.",
+      "hint": "À 20 €, chaque vente te coûte 24 €. Monter la pub ne fait que creuser le trou : commence par le prix."
+    },
+    {
+      "id": "m01-g03",
+      "type": "builder",
+      "title": "Fabrique ton objectif SMART",
+      "intro": "Assemble un objectif qui donne envie ET que tu tiendras vraiment. Une pièce par case !",
+      "afterLesson": 6,
+      "xp": 20,
+      "context": "Tu veux lancer ta boutique de bijoux faits main. Tu es étudiant·e et ton temps est compté. Construis ton objectif pièce par pièce.",
+      "slots": [
+        {
+          "label": "Quoi, exactement ?",
+          "options": [
+            "Réussir dans le e-commerce",
+            "Faire mes premières ventes de bijoux en ligne",
+            "Devenir riche grâce à une boutique"
+          ],
+          "answer": 1,
+          "why": "**Spécifique** : on sait précisément de quoi on parle. « Réussir » ou « devenir riche », c'est flou : impossible de savoir quand tu y es."
+        },
+        {
+          "label": "Combien ?",
+          "options": [
+            "Le plus de ventes possible",
+            "1 000 ventes",
+            "10 ventes"
+          ],
+          "answer": 2,
+          "why": "**Mesurable et atteignable** : 10 ventes, c'est un vrai chiffre, motivant pour un premier projet. 1 000 d'emblée risque surtout de te décourager."
+        },
+        {
+          "label": "Pour quand ?",
+          "options": [
+            "D'ici 4 mois",
+            "Un jour, quand je serai prêt·e",
+            "D'ici la fin de la semaine"
+          ],
+          "answer": 0,
+          "why": "**Temporel** : une date précise et réaliste. Sans échéance, on repousse toujours ; une semaine, c'est trop court pour trouver, construire et vendre."
+        },
+        {
+          "label": "À quel rythme ?",
+          "options": [
+            "8 h par jour pendant une semaine, puis on verra",
+            "Quand j'ai un moment de libre",
+            "10 min de Skalzy par jour + 3 h le dimanche"
+          ],
+          "answer": 2,
+          "why": "Un rythme **régulier et tenable**, même pendant une semaine chargée. Le sprint de 8 h/jour s'essouffle vite, et « quand j'ai le temps »… n'arrive jamais."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m01-q01",
+        "type": "mcq",
+        "prompt": "Quel modèle consiste à toucher une commission en recommandant le produit d'un autre ?",
+        "choices": [
+          "Dropshipping",
+          "Print on demand",
+          "Marque propre",
+          "Affiliation"
+        ],
+        "answer": 3,
+        "explanation": "En **affiliation**, tu partages un lien et touches une commission sur chaque vente qu'il génère. Pas de produit à créer ni à expédier."
+      },
+      {
+        "id": "m01-q02",
+        "type": "true_false",
+        "statement": "Un service (montage vidéo, coaching…) peut se vendre en ligne : c'est aussi du business en ligne.",
+        "answer": true,
+        "explanation": "Vrai. Le client trouve ton offre en ligne et paie en ligne : c'est du business en ligne, même sans produit physique."
+      },
+      {
+        "id": "m01-q03",
+        "type": "match",
+        "prompt": "Associe chaque projet au bon modèle.",
+        "pairs": [
+          [
+            "T-shirts imprimés seulement après commande",
+            "Print on demand"
+          ],
+          [
+            "Programme PDF de 30 jours",
+            "Produit digital"
+          ],
+          [
+            "Tapis de yoga en liège avec ton logo",
+            "Marque propre"
+          ],
+          [
+            "Fournisseur qui expédie à ta place",
+            "Dropshipping"
+          ]
+        ],
+        "explanation": "Le modèle dépend de **qui fabrique, stocke et expédie**, et de ce que tu possèdes vraiment."
+      },
+      {
+        "id": "m01-q04",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le lancement de Léa et ses bougies.",
+        "items": [
+          "Ses amies adorent ses bougies maison",
+          "Elle demande à 30 personnes : 11 disent oui",
+          "Elle commande cire et parfums",
+          "Elle crée une boutique simple",
+          "Elle poste ses bougies sur TikTok",
+          "Première vente !"
+        ],
+        "explanation": "Idée → **validation** → produit → boutique → visiteurs → vente. Léa vérifie la demande **avant** d'acheter et de construire : c'est l'ordre qui limite les risques."
+      },
+      {
+        "id": "m01-q05",
+        "type": "calc",
+        "context": "Une boutique affiche **5 000 €** de ventes. Dépenses : **1 800 €** de pub, **1 500 €** de produits et livraison, **300 €** d'abonnements et frais.",
+        "prompt": "Quel est le bénéfice ?",
+        "answer": 1400,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "5 000 − 1 800 − 1 500 − 300 = **1 400 €**. Le chiffre d'affaires n'est jamais ce que tu gagnes vraiment."
+      },
+      {
+        "id": "m01-q06",
+        "type": "scenario",
+        "context": "Lina a une idée de sac de sport. Elle veut commander 800 sacs avant même d'avoir demandé l'avis de quelqu'un.",
+        "prompt": "Quel est le risque principal ?",
+        "choices": [
+          "Aucun, plus on commande, plus on vend",
+          "Se retrouver avec un stock invendu si personne n'en veut",
+          "Que les sacs soient trop légers",
+          "Que son site soit trop beau"
+        ],
+        "answer": 1,
+        "explanation": "Sans validation, Lina parie sur une demande qu'elle n'a pas vérifiée. Si personne n'achète, elle garde **800 sacs et une grosse perte**."
+      },
+      {
+        "id": "m01-q07",
+        "type": "fill_blank",
+        "prompt": "La ___ compte le nombre de jours d'affilée où tu as appris sur Skalzy.",
+        "choices": [
+          "note",
+          "vie",
+          "ligue",
+          "série"
+        ],
+        "answer": 3,
+        "explanation": "La **série** récompense la régularité. Un jour sauté et elle repart de zéro : de quoi te motiver à revenir chaque jour. 🔥"
+      },
+      {
+        "id": "m01-q08",
+        "type": "mcq",
+        "prompt": "Quel objectif respecte le mieux la méthode SMART ?",
+        "choices": [
+          "Faire 3 ventes de mes illustrations d'ici le 15 mai",
+          "Gagner beaucoup d'argent bientôt",
+          "Être connue sur Internet",
+          "Essayer le e-commerce un de ces jours"
+        ],
+        "answer": 0,
+        "explanation": "**3 ventes**, d'**illustrations**, d'ici le **15 mai** : spécifique, mesurable, atteignable, et daté."
+      },
+      {
+        "id": "m01-q09",
+        "type": "true_false",
+        "statement": "La plupart des gens réussissent leur tout premier projet en ligne dès le premier mois.",
+        "answer": false,
+        "explanation": "Faux. Les premiers essais marchent rarement tout de suite. On apprend en testant, et il faut souvent plusieurs mois avant des résultats stables."
+      },
+      {
+        "id": "m01-q10",
+        "type": "calc",
+        "context": "Tu révises **5 minutes** par jour, tous les jours, pendant **30 jours**.",
+        "prompt": "Combien d'heures d'apprentissage au total ?",
+        "answer": 2.5,
+        "tolerance": 0.05,
+        "unit": "h",
+        "explanation": "30 × 5 = 150 minutes, soit **2,5 heures** (2 h 30). Sans jamais y passer plus de 5 minutes d'un coup !"
+      }
+    ]
+  },
+  "badge": {
+    "name": "Premier pas de géant",
+    "description": "Tu connais les modèles du business en ligne et tu as ton objectif. L'aventure commence !"
+  },
+  "toVerify": [
+    "Mécaniques de l'app (XP par leçon, perte d'une vie par erreur, remise à zéro de la série, quiz requis pour le badge) à aligner avec le comportement réel de Skalzy",
+    "Liste des 5 parcours et nombre de leçons par module à garder cohérente avec curriculum.json",
+    "Exemples de marketplaces (Amazon, Etsy, Vinted) et boutiques intégrées aux réseaux sociaux : vérifier que les exemples sont toujours pertinents",
+    "Taux de commission d'affiliation cités en exemple (5 %) : ordre de grandeur indicatif, variable selon les programmes"
+  ],
+  "lastReviewed": "2026-12"
+}

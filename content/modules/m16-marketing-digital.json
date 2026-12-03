@@ -1,0 +1,1604 @@
+{
+  "id": "m16-marketing-digital",
+  "order": 16,
+  "parcours": "vendre",
+  "title": "Le marketing digital",
+  "emoji": "💻",
+  "description": "SEO, Google Ads, réseaux sociaux, emails, influence… Fais le tour des canaux pour attirer des clients, et apprends à mesurer ce qui marche.",
+  "objectives": [
+    "Distinguer les grands canaux digitaux et savoir lequel choisir selon ton projet",
+    "Comprendre les bases du SEO, du SEA, de l'emailing, de l'influence et de l'affiliation",
+    "Expliquer le principe du retargeting et ses limites",
+    "Suivre tes résultats avec des liens UTM, un pixel et des conversions",
+    "Calculer les indicateurs clés : taux de conversion, CTR, CPC, CPA, ROAS"
+  ],
+  "lessons": [
+    {
+      "id": "m16-l01",
+      "title": "Les canaux digitaux : le panorama",
+      "summary": "Tour d'horizon des façons d'attirer des clients en ligne.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un canal = une route vers ta boutique",
+          "body": "Un **canal d'acquisition**, c'est le chemin par lequel un client arrive chez toi. Les principaux :\n- **SEO** : Google, sans payer le clic\n- **SEA** : annonces payantes sur Google\n- **Réseaux sociaux** : organique ou pub\n- **Email** : ta liste de contacts\n- **Influence** et **affiliation** : d'autres parlent de toi\n- **Retargeting** : on relance ceux qui sont déjà venus"
+        },
+        {
+          "type": "concept",
+          "title": "Payant, gratuit, possédé",
+          "body": "On range souvent les canaux en 3 familles :\n- **Payé** (paid) : tu achètes de la visibilité (pub Meta, Google Ads)\n- **Gagné** (earned) : on parle de toi sans que tu paies (bouche-à-oreille, presse, partages)\n- **Possédé** (owned) : tu contrôles le canal (ton site, ta liste email)\nLe payant va vite mais s'arrête quand tu coupes le budget. Le possédé est plus lent mais t'appartient."
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses bougies",
+          "body": "Léa vend des bougies parfumées à 24 €. Elle démarre avec TikTok en organique (gratuit, mais du temps), récolte des emails avec un code -10 %, puis teste 10 € par jour en pub Meta. Trois canaux, trois rôles : se faire connaître, garder le contact, accélérer."
+        },
+        {
+          "type": "tip",
+          "body": "Au début, ne cours pas après tous les canaux. Choisis-en **1 ou 2**, maîtrise-les, mesure, puis ajoute-en un autre. Mieux vaut un canal bien tenu que six à moitié."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l01-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un canal d'acquisition ?",
+          "choices": [
+            "Le logiciel qui gère ta boutique",
+            "Le moyen de paiement utilisé par le client",
+            "Le transporteur qui livre tes colis",
+            "Le chemin par lequel un client découvre et arrive chez toi"
+          ],
+          "answer": 3,
+          "explanation": "Un canal d'acquisition, c'est la **source** de tes visiteurs et clients : Google, Instagram, un email, un influenceur…"
+        },
+        {
+          "id": "m16-l01-e02",
+          "type": "match",
+          "prompt": "Associe chaque canal à sa famille.",
+          "pairs": [
+            [
+              "Pub Google Ads",
+              "Payé"
+            ],
+            [
+              "Article de presse spontané",
+              "Gagné"
+            ],
+            [
+              "Ta newsletter",
+              "Possédé"
+            ],
+            [
+              "Client qui recommande à une amie",
+              "Gagné"
+            ]
+          ],
+          "explanation": "Payé = tu achètes la visibilité. Gagné = on parle de toi gratuitement. Possédé = tu contrôles le canal (site, liste email)."
+        },
+        {
+          "id": "m16-l01-e03",
+          "type": "true_false",
+          "statement": "Le trafic payant continue d'arriver plusieurs mois après que tu as coupé ton budget pub.",
+          "answer": false,
+          "explanation": "Le payant s'arrête presque aussitôt que tu coupes le budget. C'est rapide, mais pas durable. Le SEO ou une liste email, eux, continuent de travailler pour toi."
+        },
+        {
+          "id": "m16-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Ta liste email et ton site sont des canaux ___ : tu les contrôles.",
+          "choices": [
+            "payés",
+            "possédés",
+            "gagnés",
+            "loués"
+          ],
+          "answer": 1,
+          "explanation": "Ce sont des canaux **possédés** : aucun algorithme ne peut te les retirer du jour au lendemain."
+        },
+        {
+          "id": "m16-l01-e05",
+          "type": "scenario",
+          "context": "Karim lance une boutique de gourdes isothermes. Il a 300 € de budget et 5 h par semaine. Il hésite à ouvrir en même temps TikTok, Instagram, Pinterest, un blog, Google Ads et une newsletter.",
+          "prompt": "Quel conseil lui donnes-tu ?",
+          "choices": [
+            "Commencer par 1 ou 2 canaux adaptés, mesurer, puis élargir",
+            "Tout ouvrir d'un coup pour multiplier les chances",
+            "Mettre tout le budget sur Google Ads sans rien mesurer",
+            "Attendre d'avoir 5 000 € avant de commencer"
+          ],
+          "answer": 0,
+          "explanation": "Avec peu de temps et d'argent, se disperser = tout faire à moitié. Un ou deux canaux bien suivis donnent des résultats lisibles et des leçons utiles."
+        },
+        {
+          "id": "m16-l01-e06",
+          "type": "mcq",
+          "prompt": "Quel canal relance les personnes qui ont déjà visité ton site ?",
+          "choices": [
+            "Le SEO",
+            "L'affiliation",
+            "Les relations presse",
+            "Le retargeting"
+          ],
+          "answer": 3,
+          "explanation": "Le **retargeting** (ou reciblage) montre des pubs aux gens qui sont déjà venus chez toi. Ils te connaissent déjà : ils sont plus faciles à convaincre."
+        },
+        {
+          "id": "m16-l01-e07",
+          "type": "calc",
+          "context": "En janvier, ta boutique a reçu **2 000 visiteurs** : 900 via Instagram, 600 via Google (SEO), 300 via tes emails et 200 via la pub.",
+          "prompt": "Quelle part (en %) de ton trafic vient de Google SEO ?",
+          "answer": 30,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "600 ÷ 2 000 = 0,30, soit **30 %**. Connaître la part de chaque canal t'aide à savoir où mettre ton énergie."
+        },
+        {
+          "id": "m16-l01-e08",
+          "type": "match",
+          "prompt": "Associe chaque canal à sa description.",
+          "pairs": [
+            [
+              "SEO",
+              "Apparaître gratuitement dans les résultats Google"
+            ],
+            [
+              "SEA",
+              "Payer pour apparaître dans les résultats Google"
+            ],
+            [
+              "Affiliation",
+              "Des partenaires touchent une commission sur les ventes"
+            ],
+            [
+              "Emailing",
+              "Écrire directement à tes abonnés"
+            ]
+          ],
+          "explanation": "SEO = référencement naturel (gratuit au clic), SEA = annonces payantes, affiliation = commission à la vente, emailing = message direct à ta liste."
+        },
+        {
+          "id": "m16-l01-e09",
+          "type": "true_false",
+          "statement": "Un canal « gratuit » comme le SEO ou TikTok organique ne coûte rien du tout.",
+          "answer": false,
+          "explanation": "Il ne coûte pas de budget pub, mais il coûte du **temps** (et le temps, c'est de l'argent). Créer du contenu régulier demande un vrai effort."
+        }
+      ]
+    },
+    {
+      "id": "m16-l02",
+      "title": "Le SEO : se faire trouver sur Google",
+      "summary": "Le référencement naturel, ou comment apparaître sans payer le clic.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "SEO = Search Engine Optimization",
+          "body": "Le **SEO**, c'est l'art de faire remonter tes pages dans les résultats **naturels** de Google (pas les annonces). Le clic ne te coûte rien. Mais c'est lent : il faut souvent **plusieurs mois** avant de voir du trafic sérieux."
+        },
+        {
+          "type": "concept",
+          "title": "Les 3 piliers",
+          "body": "- **Technique** : un site rapide, lisible sur mobile, que Google peut explorer\n- **Contenu** : des pages qui répondent vraiment à ce que les gens cherchent (le bon **mot-clé**)\n- **Popularité** : des liens d'autres sites vers le tien (les **backlinks**), qui agissent comme des votes de confiance"
+        },
+        {
+          "type": "example",
+          "title": "La fiche produit qui ranke",
+          "body": "Inès vend des tapis de yoga en liège. Au lieu du titre « Tapis Zen 01 », elle écrit « Tapis de yoga en liège naturel antidérapant ». Elle ajoute une description utile, des photos nommées clairement et une FAQ. Résultat : sa page répond à ce que les gens tapent vraiment dans Google."
+        },
+        {
+          "type": "warning",
+          "body": "Méfie-toi des promesses du type « 1re page Google en 7 jours ». Personne ne contrôle l'algorithme de Google. Et les techniques douteuses (acheter des liens en masse, bourrer de mots-clés) peuvent te pénaliser."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l02-e01",
+          "type": "mcq",
+          "prompt": "Que désigne le SEO ?",
+          "choices": [
+            "Les annonces payantes en haut de Google",
+            "L'optimisation pour apparaître dans les résultats naturels",
+            "Les publicités sur les réseaux sociaux",
+            "L'envoi d'emails automatiques"
+          ],
+          "answer": 1,
+          "explanation": "SEO = **référencement naturel**. Tu ne paies pas le clic, tu travailles ton site pour que Google le juge pertinent."
+        },
+        {
+          "id": "m16-l02-e02",
+          "type": "match",
+          "prompt": "Associe chaque action au pilier SEO concerné.",
+          "pairs": [
+            [
+              "Accélérer le chargement des pages",
+              "Technique"
+            ],
+            [
+              "Écrire un guide « comment choisir sa gourde »",
+              "Contenu"
+            ],
+            [
+              "Obtenir un lien depuis un blog connu",
+              "Popularité"
+            ]
+          ],
+          "explanation": "Technique = le site fonctionne bien. Contenu = tu réponds aux recherches. Popularité = d'autres sites te recommandent par des liens."
+        },
+        {
+          "id": "m16-l02-e03",
+          "type": "true_false",
+          "statement": "Le SEO demande en général plusieurs mois avant de donner des résultats importants.",
+          "answer": true,
+          "explanation": "Oui, le SEO est un marathon. En échange, le trafic obtenu peut durer longtemps, même quand tu ne publies plus rien de nouveau."
+        },
+        {
+          "id": "m16-l02-e04",
+          "type": "fill_blank",
+          "prompt": "Un lien d'un autre site vers le tien s'appelle un ___.",
+          "choices": [
+            "backlink",
+            "pixel",
+            "hashtag",
+            "cookie"
+          ],
+          "answer": 0,
+          "explanation": "Un **backlink**, c'est un lien entrant. Google le voit un peu comme une recommandation, surtout s'il vient d'un site sérieux de ta thématique."
+        },
+        {
+          "id": "m16-l02-e05",
+          "type": "scenario",
+          "context": "Tu vends des théières en fonte. Ta fiche produit s'appelle « Modèle TX-45 » et n'a qu'une ligne de description.",
+          "prompt": "Quelle amélioration SEO est la plus utile ?",
+          "choices": [
+            "Répéter « théière » 40 fois dans le texte",
+            "Ajouter plus d'émojis dans le titre",
+            "Changer la couleur du bouton « Ajouter au panier »",
+            "Un titre clair avec les mots que les gens tapent et une vraie description"
+          ],
+          "answer": 3,
+          "explanation": "Google doit comprendre de quoi parle la page. « Théière en fonte japonaise 1,2 L » + une description utile, c'est bien mieux qu'un nom de code. Répéter un mot à l'excès, en revanche, nuit."
+        },
+        {
+          "id": "m16-l02-e06",
+          "type": "calc",
+          "context": "Ton blog attire **2 000 visiteurs** par mois depuis Google. **1,5 %** d'entre eux achètent.",
+          "prompt": "Combien de ventes par mois ce trafic SEO génère-t-il ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "2 000 × 1,5 % = 2 000 × 0,015 = **30 ventes**, sans payer un seul clic."
+        },
+        {
+          "id": "m16-l02-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la démarche pour optimiser une page.",
+          "items": [
+            "Trouver le mot-clé que tes clients tapent",
+            "Écrire un titre et un contenu qui y répondent",
+            "Vérifier que la page est rapide et lisible sur mobile",
+            "Suivre la position et le trafic de la page dans le temps"
+          ],
+          "explanation": "D'abord comprendre la recherche, puis y répondre, puis soigner la technique, et enfin mesurer pour ajuster."
+        },
+        {
+          "id": "m16-l02-e08",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage du SEO par rapport à la pub ?",
+          "choices": [
+            "Il donne des résultats immédiats",
+            "Il ne demande aucun effort",
+            "Il garantit la première place sur Google",
+            "Le trafic peut durer sans payer chaque clic"
+          ],
+          "answer": 3,
+          "explanation": "Une page bien positionnée peut t'amener des visiteurs pendant des mois ou des années, sans coût par clic. Mais rien n'est garanti et ça demande du travail."
+        },
+        {
+          "id": "m16-l02-e09",
+          "type": "true_false",
+          "statement": "Acheter des centaines de liens sur des sites douteux est une bonne astuce pour monter vite.",
+          "answer": false,
+          "explanation": "Google sait repérer les liens artificiels et peut pénaliser ton site. Mieux vaut peu de liens, mais venant de sites sérieux et liés à ton sujet."
+        }
+      ]
+    },
+    {
+      "id": "m16-l03",
+      "title": "Le SEA : les annonces Google",
+      "summary": "Payer pour apparaître quand on cherche ton produit.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "SEA = la pub sur les moteurs de recherche",
+          "body": "Le **SEA** (Search Engine Advertising), c'est payer pour apparaître dans Google quand quelqu'un tape un mot-clé. Avec **Google Ads**, tu paies en général **au clic** (CPC). Gros avantage : la personne cherche déjà ce que tu vends. L'**intention** est forte."
+        },
+        {
+          "type": "concept",
+          "title": "Une enchère, pas un prix fixe",
+          "body": "Chaque recherche déclenche une **enchère**. Google ne prend pas juste le plus offrant : il tient compte de ton enchère **et** de la qualité de ton annonce (pertinence, page d'arrivée). Une annonce très pertinente peut payer moins cher qu'un concurrent qui enchérit plus haut."
+        },
+        {
+          "type": "example",
+          "title": "Les chiffres de Hugo",
+          "body": "Hugo vend des sacs à dos vélo à 79 €. Sur « sac à dos vélo étanche », son annonce est vue 10 000 fois, cliquée 400 fois (CTR 4 %), pour 240 € (CPC 0,60 €). 8 ventes : coût par vente = 240 ÷ 8 = **30 €**."
+        },
+        {
+          "type": "tip",
+          "body": "Commence par des mots-clés **précis** (« sac à dos vélo étanche ») plutôt que larges (« sac »). Moins de volume, mais des gens bien plus proches de l'achat."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l03-e01",
+          "type": "mcq",
+          "prompt": "Quelle est la grande force du SEA ?",
+          "choices": [
+            "C'est gratuit",
+            "Les gens cherchent déjà activement ce que tu vends",
+            "Ça marche sans site internet",
+            "Ça remplace le besoin d'avoir un bon produit"
+          ],
+          "answer": 1,
+          "explanation": "En SEA, tu réponds à une **recherche**. La personne a déjà le besoin en tête : l'intention d'achat est forte."
+        },
+        {
+          "id": "m16-l03-e02",
+          "type": "calc",
+          "context": "Ton annonce Google a été affichée **12 000 fois** et a reçu **360 clics**.",
+          "prompt": "Quel est ton taux de clic (CTR) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "CTR = clics ÷ impressions × 100 = 360 ÷ 12 000 × 100 = **3 %**."
+        },
+        {
+          "id": "m16-l03-e03",
+          "type": "calc",
+          "context": "Tu as payé **300 €** pour **500 clics** sur Google Ads.",
+          "prompt": "Quel est ton coût par clic (CPC) moyen ?",
+          "answer": 0.6,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CPC = dépense ÷ clics = 300 ÷ 500 = **0,60 €** par clic."
+        },
+        {
+          "id": "m16-l03-e04",
+          "type": "calc",
+          "context": "Toujours ces **500 clics** à **300 €**. Ils ont donné **10 ventes**.",
+          "prompt": "Quel est ton coût par acquisition (CPA) ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CPA = dépense ÷ ventes = 300 ÷ 10 = **30 €** pour obtenir une vente."
+        },
+        {
+          "id": "m16-l03-e05",
+          "type": "true_false",
+          "statement": "Sur Google Ads, l'annonceur qui enchérit le plus gagne toujours la première place.",
+          "answer": false,
+          "explanation": "Google combine l'enchère **et** la qualité de l'annonce et de la page. Une annonce très pertinente peut passer devant une enchère plus haute."
+        },
+        {
+          "id": "m16-l03-e06",
+          "type": "scenario",
+          "context": "Chloé vend des coques de téléphone personnalisées. Elle hésite entre deux mots-clés pour sa première campagne : « coque » ou « coque iPhone personnalisée photo ».",
+          "prompt": "Lequel choisir pour commencer ?",
+          "choices": [
+            "« coque iPhone personnalisée photo », plus précis et proche de l'achat",
+            "« coque », car il a plus de recherches",
+            "Les deux à budget illimité",
+            "Aucun, le SEA ne marche pas pour les accessoires"
+          ],
+          "answer": 0,
+          "explanation": "« Coque » attire plein de curieux (coque de bateau ?). Le mot-clé précis cible des gens qui veulent exactement ce que Chloé vend : moins de clics gaspillés."
+        },
+        {
+          "id": "m16-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Sur Google Ads, on paie le plus souvent ___ : seulement quand quelqu'un clique.",
+          "choices": [
+            "à la vente",
+            "au clic",
+            "au mois",
+            "à l'abonné"
+          ],
+          "answer": 1,
+          "explanation": "Le modèle classique du Search, c'est le **coût par clic** (CPC). L'affichage seul ne te coûte rien."
+        },
+        {
+          "id": "m16-l03-e08",
+          "type": "match",
+          "prompt": "Associe chaque sigle à sa définition.",
+          "pairs": [
+            [
+              "SEA",
+              "Pub sur les moteurs de recherche"
+            ],
+            [
+              "CPC",
+              "Coût par clic"
+            ],
+            [
+              "CTR",
+              "Taux de clic"
+            ],
+            [
+              "CPA",
+              "Coût par acquisition (vente)"
+            ]
+          ],
+          "explanation": "Ces sigles reviendront partout dans ton parcours marketing. Garde-les en tête !"
+        },
+        {
+          "id": "m16-l03-e09",
+          "type": "mcq",
+          "prompt": "Ton annonce a beaucoup de clics mais aucune vente. Que vérifies-tu en premier ?",
+          "choices": [
+            "Le nombre d'abonnés Instagram",
+            "Le logo de la boutique",
+            "La page d'arrivée : correspond-elle à l'annonce et donne-t-elle envie d'acheter ?",
+            "La police d'écriture du footer"
+          ],
+          "answer": 2,
+          "explanation": "Les gens cliquent, donc l'annonce attire. Le problème est après le clic : page lente, produit différent, prix surprise… C'est là qu'on regarde d'abord."
+        }
+      ]
+    },
+    {
+      "id": "m16-l04",
+      "title": "Les réseaux sociaux",
+      "summary": "Chaque réseau a son public et ses codes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pas un réseau, des réseaux",
+          "body": "Chaque plateforme a son ambiance :\n- **TikTok** : vidéos courtes, découverte, tendances\n- **Instagram** : visuel, Reels, Stories, communauté\n- **Pinterest** : inspiration, on prépare un achat ou un projet\n- **Facebook** : groupes, public souvent plus âgé\n- **LinkedIn** : pro, B2B\n- **YouTube** : vidéos longues et Shorts, très lié à la recherche"
+        },
+        {
+          "type": "concept",
+          "title": "Organique ou payant",
+          "body": "Sur chaque réseau, tu peux publier **gratuitement** (organique) ou **payer** pour diffuser (pub). L'organique construit ta marque et ta communauté. La pub accélère et cible précisément. Les deux se complètent."
+        },
+        {
+          "type": "example",
+          "title": "Bon réseau, bon produit",
+          "body": "Des bijoux faits main ? Instagram et Pinterest, très visuels. Un gadget de cuisine surprenant ? TikTok, où l'effet « waouh » se partage. Un logiciel pour comptables ? LinkedIn. Le bon réseau, c'est celui où **ton client** passe du temps."
+        },
+        {
+          "type": "tip",
+          "body": "Les publics et les fonctionnalités des réseaux évoluent vite. Avant de choisir, regarde où sont tes **concurrents** et où ton client idéal passe vraiment son temps."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l04-e01",
+          "type": "match",
+          "prompt": "Associe chaque réseau à son usage principal.",
+          "pairs": [
+            [
+              "Pinterest",
+              "Chercher de l'inspiration pour un projet"
+            ],
+            [
+              "LinkedIn",
+              "Réseau professionnel, B2B"
+            ],
+            [
+              "TikTok",
+              "Découvrir des vidéos courtes et des tendances"
+            ],
+            [
+              "YouTube",
+              "Regarder des vidéos, souvent après une recherche"
+            ]
+          ],
+          "explanation": "Chaque réseau a un « état d'esprit ». Adapter ton contenu à cet état d'esprit, c'est la moitié du travail."
+        },
+        {
+          "id": "m16-l04-e02",
+          "type": "scenario",
+          "context": "Sami vend un logiciel de facturation pour artisans et indépendants. Il veut choisir un premier réseau social.",
+          "prompt": "Lequel est le plus logique pour démarrer ?",
+          "choices": [
+            "Pinterest, pour l'inspiration déco",
+            "LinkedIn, où les pros parlent de leur activité",
+            "Snapchat, pour toucher les ados",
+            "Aucun, les réseaux ne servent qu'aux marques de mode"
+          ],
+          "answer": 1,
+          "explanation": "Sa cible, ce sont des professionnels. LinkedIn est le réseau où ils parlent boulot. Les artisans sont aussi sur Facebook ou Instagram : ça vaut le coup de tester ensuite."
+        },
+        {
+          "id": "m16-l04-e03",
+          "type": "true_false",
+          "statement": "Un même message peut être décliné sur plusieurs réseaux, à condition d’adapter le format et le ton.",
+          "answer": true,
+          "explanation": "Bonne pratique ! Une idée peut servir partout, mais une vidéo TikTok, une épingle Pinterest et un post LinkedIn ne se présentent pas pareil."
+        },
+        {
+          "id": "m16-l04-e04",
+          "type": "mcq",
+          "prompt": "Quelle est la différence entre organique et payant sur un réseau social ?",
+          "choices": [
+            "L'organique est publié gratuitement, le payant est diffusé contre un budget pub",
+            "L'organique est réservé aux produits bio",
+            "Le payant est toujours plus efficace que l'organique",
+            "Il n'y a aucune différence"
+          ],
+          "answer": 0,
+          "explanation": "Organique = tes publications gratuites. Payant = tu paies la plateforme pour diffuser à un public ciblé. Aucun des deux n'est « toujours » meilleur."
+        },
+        {
+          "id": "m16-l04-e05",
+          "type": "calc",
+          "context": "Ta vidéo TikTok a été vue **8 000 fois**. **240 personnes** ont cliqué sur le lien de ton profil.",
+          "prompt": "Quel est le taux de clic (clics ÷ vues) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "240 ÷ 8 000 × 100 = **3 %**. C'est un taux de clic : il te dit si ta vidéo donne envie d'en savoir plus."
+        },
+        {
+          "id": "m16-l04-e06",
+          "type": "fill_blank",
+          "prompt": "Le bon réseau, c'est celui où ton ___ passe du temps.",
+          "choices": [
+            "concurrent",
+            "client idéal",
+            "fournisseur",
+            "comptable"
+          ],
+          "answer": 1,
+          "explanation": "Le réseau « à la mode » ne sert à rien si ton **client idéal** n'y est pas. Pars toujours de ta cible."
+        },
+        {
+          "id": "m16-l04-e07",
+          "type": "scenario",
+          "context": "Maëlle vend des kits de broderie modernes. Elle remarque que ses épingles Pinterest amènent des visiteurs pendant des mois, alors que ses stories Instagram disparaissent en 24 h.",
+          "prompt": "Que peut-elle en conclure ?",
+          "choices": [
+            "Les stories Instagram sont inutiles, il faut les arrêter",
+            "Elle doit supprimer ses anciennes épingles",
+            "Pinterest ne fonctionne que pour la cuisine",
+            "Pinterest marche comme un moteur de recherche : ses contenus vivent plus longtemps"
+          ],
+          "answer": 3,
+          "explanation": "Pinterest est souvent utilisé comme un moteur d'idées : une épingle peut être trouvée longtemps après. Les stories restent utiles pour la proximité avec la communauté."
+        },
+        {
+          "id": "m16-l04-e08",
+          "type": "true_false",
+          "statement": "Les publics et les fonctionnalités des réseaux sociaux évoluent régulièrement.",
+          "answer": true,
+          "explanation": "Formats, algorithmes, âge des utilisateurs : tout bouge. Vérifie régulièrement où se trouve ta cible et ce qui marche."
+        },
+        {
+          "id": "m16-l04-e09",
+          "type": "mcq",
+          "prompt": "Pour une marque de bijoux faits main, quel duo de réseaux semble le plus naturel ?",
+          "choices": [
+            "LinkedIn et X",
+            "Instagram et Pinterest",
+            "Uniquement YouTube en vidéos longues",
+            "Aucun réseau, seulement la presse"
+          ],
+          "answer": 1,
+          "explanation": "Les bijoux sont un produit très **visuel**. Instagram et Pinterest sont faits pour les belles images et l'inspiration."
+        }
+      ]
+    },
+    {
+      "id": "m16-l05",
+      "title": "L'emailing et ses automatisations",
+      "summary": "Ta liste email, le canal qui t'appartient.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le canal que personne ne peut te prendre",
+          "body": "Un algorithme peut réduire ta portée du jour au lendemain. Ta **liste email**, elle, t'appartient. Tu y envoies :\n- des **campagnes** : newsletter, promo, nouveauté\n- des **automatisations** (ou flows) : des emails envoyés tout seuls après une action du client"
+        },
+        {
+          "type": "concept",
+          "title": "Les automatisations essentielles",
+          "body": "- **Bienvenue** : après l'inscription, présente ta marque (et le code promis)\n- **Panier abandonné** : relance ceux qui n'ont pas fini leur commande\n- **Post-achat** : merci, conseils d'utilisation, demande d'avis\n- **Relance** : réveille les clients qui n'ont pas acheté depuis longtemps\nTu les crées une fois, elles tournent ensuite toutes seules."
+        },
+        {
+          "type": "example",
+          "title": "Le flow de Léa",
+          "body": "200 paniers abandonnés par mois. Léa active 2 emails de relance : un après quelques heures, un le lendemain. 8 % des paniers sont récupérés, soit 16 commandes. À 45 € de panier moyen : **720 €** de plus par mois, sans rien faire de plus."
+        },
+        {
+          "type": "warning",
+          "body": "En France et en Europe, pour envoyer des emails marketing à des particuliers, il faut en général leur **accord** (case non pré-cochée) et un lien de **désinscription** dans chaque email. Pas d'achat de fichiers d'emails ! Vérifie les règles CNIL à jour."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l05-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi dit-on que l'email est un canal « possédé » ?",
+          "choices": [
+            "Parce qu'il est gratuit pour toujours",
+            "Parce que tous les emails arrivent toujours en boîte principale",
+            "Parce qu'aucun algorithme ne décide qui voit ton message",
+            "Parce que tu possèdes les boîtes mail de tes clients"
+          ],
+          "answer": 2,
+          "explanation": "Ta liste ne dépend pas d'un réseau social. Si Instagram change ses règles, tu peux toujours écrire à tes abonnés. (La délivrabilité reste à soigner, cela dit.)"
+        },
+        {
+          "id": "m16-l05-e02",
+          "type": "match",
+          "prompt": "Associe chaque automatisation à son déclencheur.",
+          "pairs": [
+            [
+              "Email de bienvenue",
+              "Inscription à la newsletter"
+            ],
+            [
+              "Panier abandonné",
+              "Produit ajouté au panier, sans commande"
+            ],
+            [
+              "Demande d'avis",
+              "Quelques jours après la livraison"
+            ],
+            [
+              "Email de relance",
+              "Aucun achat depuis plusieurs mois"
+            ]
+          ],
+          "explanation": "Une automatisation = un déclencheur + un message adapté au bon moment. C'est ce qui la rend si efficace."
+        },
+        {
+          "id": "m16-l05-e03",
+          "type": "calc",
+          "context": "Tu envoies une newsletter à **4 000 abonnés**. **35 %** l'ouvrent.",
+          "prompt": "Combien de personnes ont ouvert ton email ?",
+          "answer": 1400,
+          "tolerance": 0,
+          "unit": "personnes",
+          "explanation": "4 000 × 0,35 = **1 400 ouvertures**. Attention : les taux d'ouverture sont devenus moins fiables avec certaines protections de la vie privée. Regarde aussi les clics et les ventes."
+        },
+        {
+          "id": "m16-l05-e04",
+          "type": "calc",
+          "context": "Ton flow « panier abandonné » touche **200 paniers** par mois et en récupère **8 %**. Le panier moyen est de **45 €**.",
+          "prompt": "Combien de chiffre d'affaires ce flow rapporte-t-il par mois ?",
+          "answer": 720,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "200 × 8 % = 16 commandes. 16 × 45 € = **720 €** par mois. Créé une fois, il travaille tout seul."
+        },
+        {
+          "id": "m16-l05-e05",
+          "type": "true_false",
+          "statement": "En France, tu peux acheter un fichier de 10 000 emails et leur envoyer ta promo sans leur accord.",
+          "answer": false,
+          "explanation": "Pour les particuliers, il faut en principe leur consentement préalable. Un fichier acheté, c'est risqué légalement et désastreux pour ta délivrabilité."
+        },
+        {
+          "id": "m16-l05-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le parcours type d'un nouvel abonné.",
+          "items": [
+            "Il s'inscrit via un pop-up avec -10 %",
+            "Il reçoit l'email de bienvenue avec son code",
+            "Il ajoute un produit au panier mais part",
+            "Il reçoit la relance panier abandonné",
+            "Il commande puis reçoit un email de remerciement"
+          ],
+          "explanation": "Chaque étape déclenche un email adapté. Bien construit, ce parcours accompagne le client de la découverte à l'achat."
+        },
+        {
+          "id": "m16-l05-e07",
+          "type": "scenario",
+          "context": "Tom a 1 500 abonnés mais n'a pas envoyé un seul email depuis 8 mois. Il veut annoncer ses soldes demain par un gros email promo.",
+          "prompt": "Quel est le risque principal ?",
+          "choices": [
+            "Aucun, ses abonnés l'attendent avec impatience",
+            "Il risque de vendre trop vite son stock",
+            "L'email arrivera forcément en avance",
+            "Beaucoup l'ont oublié : peu d'ouvertures, des désinscriptions, voire des signalements spam"
+          ],
+          "answer": 3,
+          "explanation": "Une liste qu'on n'entretient pas « refroidit ». Mieux vaut écrire régulièrement, avec de la valeur, pas seulement quand on a une promo."
+        },
+        {
+          "id": "m16-l05-e08",
+          "type": "fill_blank",
+          "prompt": "Chaque email marketing doit contenir un lien de ___.",
+          "choices": [
+            "parrainage",
+            "désinscription",
+            "paiement",
+            "téléchargement"
+          ],
+          "answer": 1,
+          "explanation": "Le lien de **désinscription** est obligatoire. Et c'est sain : mieux vaut une petite liste engagée qu'une grosse liste qui s'ennuie."
+        },
+        {
+          "id": "m16-l05-e09",
+          "type": "calc",
+          "context": "Ta campagne email part à **5 000 abonnés**. **150** cliquent sur un lien.",
+          "prompt": "Quel est le taux de clic de ta campagne (en % des destinataires) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "150 ÷ 5 000 × 100 = **3 %**. Le taux de clic est souvent plus parlant que le taux d'ouverture, car il mesure une vraie action."
+        }
+      ]
+    },
+    {
+      "id": "m16-l06",
+      "title": "Le marketing d'influence",
+      "summary": "Faire parler de toi par des créateurs que ta cible écoute.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Emprunter la confiance d'un autre",
+          "body": "Un **influenceur** (ou créateur de contenu) a une audience qui lui fait confiance. Quand il présente ton produit, une partie de cette confiance rejaillit sur toi. On distingue souvent les **nano** et **micro-influenceurs** (petites communautés très engagées) et les **macro** (grosse audience, plus cher)."
+        },
+        {
+          "type": "concept",
+          "title": "Les façons de collaborer",
+          "body": "- **Envoi de produit** offert, sans obligation de publier\n- **Collaboration payée** : un tarif fixe pour un contenu\n- **Commission** : un code promo ou un lien, et un % sur chaque vente\n- **Contenu UGC** : tu paies un créateur pour une vidéo que **tu** publies dans tes pubs"
+        },
+        {
+          "type": "example",
+          "title": "Petit compte, gros effet",
+          "body": "Nora vend du thé matcha. Elle paie 400 € une créatrice yoga de 15 000 abonnés très engagés. Son code « ZEN15 » génère 25 ventes à 55 €, soit 1 375 € de CA. Coût par vente : 400 ÷ 25 = **16 €**."
+        },
+        {
+          "type": "warning",
+          "body": "En France, la loi encadre l'influence : une collaboration commerciale doit être **clairement signalée** (mention de type « publicité » ou « collaboration commerciale »). Certains produits sont interdits ou très encadrés. Vérifie les règles en vigueur et prévois un contrat écrit."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l06-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi le marketing d'influence peut-il bien marcher ?",
+          "choices": [
+            "Parce que l'audience fait confiance au créateur qui recommande",
+            "Parce que c'est toujours gratuit",
+            "Parce que les ventes sont garanties",
+            "Parce que les abonnés sont obligés d'acheter"
+          ],
+          "answer": 0,
+          "explanation": "La force de l'influence, c'est la **confiance**. Mais rien n'est garanti : ça dépend du créateur, de son audience et de ton produit."
+        },
+        {
+          "id": "m16-l06-e02",
+          "type": "calc",
+          "context": "Tu paies **400 €** une influenceuse. Son code promo génère **25 ventes**.",
+          "prompt": "Quel est ton coût par vente ?",
+          "answer": 16,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "400 ÷ 25 = **16 €** par vente. Compare-le à ta marge par produit pour savoir si c'est rentable."
+        },
+        {
+          "id": "m16-l06-e03",
+          "type": "calc",
+          "context": "Toujours **25 ventes** à **55 €** chacune, pour **400 €** payés à l'influenceuse.",
+          "prompt": "Quel est le ROAS de cette collaboration (CA ÷ dépense) ? Arrondis au centième.",
+          "answer": 3.44,
+          "tolerance": 0.02,
+          "unit": "",
+          "explanation": "CA = 25 × 55 = 1 375 €. ROAS = 1 375 ÷ 400 ≈ **3,44**. Chaque euro investi a ramené environ 3,44 € de ventes."
+        },
+        {
+          "id": "m16-l06-e04",
+          "type": "scenario",
+          "context": "Deux créatrices te proposent un post. A : 200 000 abonnés, 0,5 % des abonnés réagissent, 2 500 €. B : 12 000 abonnés, 6 % réagissent, 300 €. Leur audience correspond à ta cible.",
+          "prompt": "Pour un premier test avec un petit budget, laquelle est la plus logique ?",
+          "choices": [
+            "A, car le nombre d'abonnés est tout ce qui compte",
+            "B, audience engagée et coût faible pour tester",
+            "Aucune, l'influence ne marche jamais",
+            "A, mais en payant 10 fois plus cher pour être sûr"
+          ],
+          "answer": 1,
+          "explanation": "B touche environ 720 personnes engagées pour 300 €, A environ 1 000 pour 2 500 €. Pour tester, un petit compte engagé coûte moins cher par interaction et limite le risque."
+        },
+        {
+          "id": "m16-l06-e05",
+          "type": "true_false",
+          "statement": "En France, une collaboration commerciale avec un influenceur peut rester discrète, sans aucune mention.",
+          "answer": false,
+          "explanation": "La loi impose de signaler clairement le caractère commercial du contenu. C'est aussi une question de confiance avec l'audience."
+        },
+        {
+          "id": "m16-l06-e06",
+          "type": "match",
+          "prompt": "Associe chaque type de collaboration à sa description.",
+          "pairs": [
+            [
+              "Envoi de produit",
+              "Tu offres le produit, sans obligation de publier"
+            ],
+            [
+              "Collaboration payée",
+              "Tarif fixe pour un contenu défini"
+            ],
+            [
+              "Commission",
+              "Un pourcentage sur chaque vente générée"
+            ],
+            [
+              "UGC",
+              "Une vidéo créée pour que tu la publies toi-même"
+            ]
+          ],
+          "explanation": "Chaque formule a ses avantages : la commission limite ton risque, le tarif fixe garantit le contenu, l'UGC te donne des créas pour tes pubs."
+        },
+        {
+          "id": "m16-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Pour suivre les ventes d'un influenceur, on lui donne souvent un ___ unique.",
+          "choices": [
+            "mot de passe",
+            "code promo",
+            "numéro SIRET",
+            "QR code de paiement"
+          ],
+          "answer": 1,
+          "explanation": "Un **code promo** dédié (ou un lien traqué) te permet de compter les ventes qu'il a générées."
+        },
+        {
+          "id": "m16-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une collaboration bien menée.",
+          "items": [
+            "Repérer des créateurs dont l'audience ressemble à ta cible",
+            "Vérifier leur engagement et la qualité de leurs contenus",
+            "Se mettre d'accord par écrit (tarif, contenu, mention pub)",
+            "Leur donner un code promo ou un lien de suivi",
+            "Mesurer les ventes et décider de continuer ou non"
+          ],
+          "explanation": "Cible, vérification, contrat, suivi, mesure. Sans ces étapes, tu paies à l'aveugle."
+        },
+        {
+          "id": "m16-l06-e09",
+          "type": "mcq",
+          "prompt": "Quel signal doit te mettre en alerte chez un influenceur ?",
+          "choices": [
+            "Il répond aux commentaires de ses abonnés",
+            "Il publie régulièrement",
+            "Il a beaucoup d'abonnés mais presque aucun commentaire ni like",
+            "Il parle déjà de produits proches du tien"
+          ],
+          "answer": 2,
+          "explanation": "Beaucoup d'abonnés mais très peu de réactions peut cacher de faux abonnés ou une audience désintéressée. Regarde l'engagement, pas seulement le compteur."
+        }
+      ]
+    },
+    {
+      "id": "m16-l07",
+      "title": "L'affiliation",
+      "summary": "Des partenaires vendent pour toi, tu les paies à la vente.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Payer seulement au résultat",
+          "body": "En **affiliation**, des partenaires (blogueurs, sites comparateurs, créateurs) mettent un **lien traqué** vers ton produit. Quand quelqu'un achète via ce lien, l'affilié touche une **commission** (souvent un % de la vente). Pas de vente = pas de paiement."
+        },
+        {
+          "type": "concept",
+          "title": "Comment ça marche techniquement",
+          "body": "Chaque affilié a un lien unique. Un outil (une appli de ta boutique ou une plateforme d'affiliation) enregistre qui a envoyé le client et pendant combien de temps : c'est la **durée de cookie** ou fenêtre d'attribution. Si le client achète dans ce délai, la vente est créditée à l'affilié."
+        },
+        {
+          "type": "example",
+          "title": "Le blog vélo",
+          "body": "Hugo propose 15 % de commission sur ses sacs à 79 €. Un blog vélo écrit « Les 5 meilleurs sacs pour vélotaf » avec son lien. 20 ventes ce mois-ci : 20 × 79 × 15 % = **237 €** de commissions, pour 1 580 € de ventes."
+        },
+        {
+          "type": "tip",
+          "body": "Avant de fixer ta commission, calcule ta **marge**. Si tu gagnes 20 € par sac, offrir 25 € de commission te fait perdre de l'argent à chaque vente !"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l07-e01",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage de l'affiliation pour toi ?",
+          "choices": [
+            "Tu paies chaque partenaire même sans vente",
+            "Les affiliés gèrent tes livraisons",
+            "Tu n'as plus besoin de site",
+            "Tu ne paies que quand une vente est réalisée"
+          ],
+          "answer": 3,
+          "explanation": "C'est du marketing **à la performance** : tu rémunères un résultat, pas une promesse."
+        },
+        {
+          "id": "m16-l07-e02",
+          "type": "calc",
+          "context": "Tu offres **15 %** de commission. Un client achète via un affilié un produit à **60 €**.",
+          "prompt": "Combien touche l'affilié ?",
+          "answer": 9,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "60 × 15 % = 60 × 0,15 = **9 €** de commission."
+        },
+        {
+          "id": "m16-l07-e03",
+          "type": "calc",
+          "context": "Un affilié génère **20 ventes** d'un sac à **79 €**, avec **15 %** de commission.",
+          "prompt": "Combien lui verses-tu au total ?",
+          "answer": 237,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "20 × 79 = 1 580 € de ventes. 1 580 × 0,15 = **237 €** de commissions."
+        },
+        {
+          "id": "m16-l07-e04",
+          "type": "scenario",
+          "context": "Ton sac se vend 50 €. Après coût du produit, livraison et frais, il te reste **12 €** de marge. Un affilié réclame **30 %** de commission.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "J'accepte, c'est une vente de plus",
+            "Je refuse ou je négocie : 30 % de 50 €, c'est 15 €, plus que ma marge",
+            "J'accepte et j'augmente le prix de 1 €",
+            "J'accepte, la commission n'a pas d'impact sur ma marge"
+          ],
+          "answer": 1,
+          "explanation": "30 % × 50 € = 15 €, alors qu'il ne te reste que 12 €. Tu perdrais 3 € par vente. Une commission doit toujours rester sous ta marge."
+        },
+        {
+          "id": "m16-l07-e05",
+          "type": "fill_blank",
+          "prompt": "Chaque affilié reçoit un lien ___ qui permet de savoir qui a envoyé le client.",
+          "choices": [
+            "traqué",
+            "raccourci",
+            "secret",
+            "sponsorisé"
+          ],
+          "answer": 0,
+          "explanation": "Le lien **traqué** contient l'identifiant de l'affilié. Sans lui, impossible de lui attribuer la vente."
+        },
+        {
+          "id": "m16-l07-e06",
+          "type": "true_false",
+          "statement": "La durée du cookie d'affiliation détermine combien de temps après le clic une vente peut encore être attribuée à l'affilié.",
+          "answer": true,
+          "explanation": "Exactement. Si la fenêtre est de 30 jours et que le client achète au 10e jour, la vente revient à l'affilié."
+        },
+        {
+          "id": "m16-l07-e07",
+          "type": "match",
+          "prompt": "Associe chaque type d'affilié à ce qu'il fait.",
+          "pairs": [
+            [
+              "Blog thématique",
+              "Écrit des comparatifs avec tes liens"
+            ],
+            [
+              "Site de codes promo",
+              "Liste des réductions pour ta boutique"
+            ],
+            [
+              "Créateur de contenu",
+              "Montre le produit et partage son lien"
+            ],
+            [
+              "Client ambassadeur",
+              "Recommande ta marque à ses proches"
+            ]
+          ],
+          "explanation": "L'affiliation prend plein de formes. Les blogs et créateurs amènent souvent de nouveaux clients ; les sites de codes promo captent plutôt des gens déjà décidés."
+        },
+        {
+          "id": "m16-l07-e08",
+          "type": "scenario",
+          "context": "Tu remarques qu'un site de codes promo touche des commissions sur beaucoup de tes ventes. En creusant, ces clients avaient déjà leur panier rempli : ils cherchaient juste un code avant de payer.",
+          "prompt": "Qu'en penses-tu ?",
+          "choices": [
+            "C'est parfait, ce site t'apporte de nouveaux clients",
+            "Ce site récupère surtout des ventes qui auraient eu lieu sans lui",
+            "Il faut doubler sa commission",
+            "C'est impossible techniquement"
+          ],
+          "answer": 1,
+          "explanation": "Ces clients étaient déjà convaincus. Tu paies une commission sur des ventes que tu aurais faites quand même. Vérifie que tes affiliés apportent du **vrai** nouveau trafic."
+        },
+        {
+          "id": "m16-l07-e09",
+          "type": "true_false",
+          "statement": "La commission d'affiliation doit être fixée sans regarder ta marge, juste en copiant les concurrents.",
+          "answer": false,
+          "explanation": "Les concurrents n'ont pas tes coûts. Calcule d'abord ta marge par vente, puis fixe une commission qui reste rentable pour toi."
+        }
+      ]
+    },
+    {
+      "id": "m16-l08",
+      "title": "Le retargeting",
+      "summary": "Relancer ceux qui sont venus sans acheter.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La plupart des visiteurs repartent",
+          "body": "Sur une boutique en ligne, la grande majorité des visiteurs part **sans acheter**. Le **retargeting** (reciblage) consiste à leur remontrer ta marque, par une pub ou un email, pour les faire revenir. Ils te connaissent déjà : ils sont plus « chauds » qu'un inconnu."
+        },
+        {
+          "type": "concept",
+          "title": "Comment ça marche",
+          "body": "Un outil de suivi (le **pixel** d'une régie pub, par exemple) note les visites, si le visiteur l'accepte. Tu peux ensuite créer des **audiences** : « a vu une fiche produit », « a ajouté au panier sans acheter »… et leur montrer une pub adaptée."
+        },
+        {
+          "type": "example",
+          "title": "Le rappel bien dosé",
+          "body": "Inès cible les personnes qui ont ajouté un tapis au panier ces 7 derniers jours. Sa pub montre le tapis + des avis clients + « livraison offerte ». Pas besoin de crier : juste rappeler et rassurer."
+        },
+        {
+          "type": "warning",
+          "body": "Le retargeting dépend du **consentement** aux cookies et des règles des navigateurs et téléphones, qui se durcissent. Les audiences peuvent donc être plus petites que prévu. Et trop de répétitions agacent : limite la fréquence."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l08-e01",
+          "type": "mcq",
+          "prompt": "Qui cible une campagne de retargeting ?",
+          "choices": [
+            "Des personnes qui n'ont jamais entendu parler de toi",
+            "Uniquement les clients qui ont déjà acheté 10 fois",
+            "Uniquement tes concurrents",
+            "Des personnes qui ont déjà interagi avec ta marque"
+          ],
+          "answer": 3,
+          "explanation": "Le retargeting vise les gens qui sont déjà venus : visite du site, ajout au panier, vidéo regardée… Ils sont plus proches de l'achat."
+        },
+        {
+          "id": "m16-l08-e02",
+          "type": "calc",
+          "context": "Ta boutique reçoit **5 000 visiteurs** par mois et réalise **100 ventes**.",
+          "prompt": "Quel pourcentage des visiteurs repart sans acheter ?",
+          "answer": 98,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "Taux de conversion = 100 ÷ 5 000 = 2 %. Donc **98 %** repartent sans acheter. Voilà pourquoi le retargeting existe !"
+        },
+        {
+          "id": "m16-l08-e03",
+          "type": "order",
+          "prompt": "Classe ces audiences de la plus froide à la plus chaude.",
+          "items": [
+            "N'a jamais entendu parler de ta marque",
+            "A vu une de tes vidéos",
+            "A visité une fiche produit",
+            "A ajouté au panier sans acheter"
+          ],
+          "explanation": "Plus quelqu'un a avancé vers l'achat, plus il est « chaud ». Les paniers abandonnés sont souvent l'audience la plus rentable à relancer."
+        },
+        {
+          "id": "m16-l08-e04",
+          "type": "fill_blank",
+          "prompt": "Le ___ d'une régie publicitaire enregistre les visites sur ton site pour créer des audiences.",
+          "choices": [
+            "pixel",
+            "backlink",
+            "hashtag",
+            "SIRET"
+          ],
+          "answer": 0,
+          "explanation": "Le **pixel** (ou balise) est un petit code sur ton site qui transmet les visites et les actions à la régie, avec l'accord du visiteur."
+        },
+        {
+          "id": "m16-l08-e05",
+          "type": "scenario",
+          "context": "Paul a vu ta pub de baskets 15 fois en 3 jours. Il commente : « Stop, j'ai compris ! »",
+          "prompt": "Quel réglage corriger en priorité ?",
+          "choices": [
+            "Augmenter le budget pour qu'il la voie encore plus",
+            "Limiter la fréquence et la durée du retargeting",
+            "Changer de produit",
+            "Supprimer ton site"
+          ],
+          "answer": 1,
+          "explanation": "Trop de répétitions agacent et abîment ta marque. Limite la fréquence, varie les créas, et arrête de cibler après un certain temps."
+        },
+        {
+          "id": "m16-l08-e06",
+          "type": "true_false",
+          "statement": "Avec les règles de consentement aux cookies, tous tes visiteurs entrent forcément dans tes audiences de retargeting.",
+          "answer": false,
+          "explanation": "Ceux qui refusent le suivi n'y entrent pas, et certains navigateurs ou téléphones limitent aussi le suivi. Tes audiences sont donc souvent plus petites que ton trafic."
+        },
+        {
+          "id": "m16-l08-e07",
+          "type": "match",
+          "prompt": "Associe chaque audience au message le plus adapté.",
+          "pairs": [
+            [
+              "A vu une fiche produit",
+              "Rappel du produit + avis clients"
+            ],
+            [
+              "A abandonné son panier",
+              "« Ton panier t'attend » + réassurance livraison"
+            ],
+            [
+              "A acheté il y a 1 mois",
+              "Produit complémentaire"
+            ]
+          ],
+          "explanation": "Le message suit l'étape : rappeler, rassurer, puis proposer la suite. Un client récent n'a pas besoin qu'on lui revende le même produit."
+        },
+        {
+          "id": "m16-l08-e08",
+          "type": "calc",
+          "context": "Ta campagne de retargeting a coûté **150 €** et généré **12 ventes** à **50 €** chacune.",
+          "prompt": "Quel est le ROAS de cette campagne ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "CA = 12 × 50 = 600 €. ROAS = 600 ÷ 150 = **4**. Le retargeting a souvent un bon ROAS… car il touche des gens déjà intéressés."
+        },
+        {
+          "id": "m16-l08-e09",
+          "type": "true_false",
+          "statement": "Une campagne qui ne fait que du retargeting finit par manquer de monde à cibler si personne de nouveau ne visite ton site.",
+          "answer": true,
+          "explanation": "Le retargeting recycle ton trafic existant. Sans nouvelles visites (pub de découverte, SEO, réseaux), ton audience se vide. Il faut nourrir le haut de l'entonnoir."
+        }
+      ]
+    },
+    {
+      "id": "m16-l09",
+      "title": "Attribution et tracking",
+      "summary": "Savoir quel canal t'a vraiment amené tes ventes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi tracker ?",
+          "body": "Sans mesure, tu ne sais pas quel canal te rapporte. Trois outils de base :\n- **Liens UTM** : des étiquettes ajoutées à l'URL pour savoir d'où vient le clic\n- **Pixel / balise** : un code qui suit les actions sur ton site\n- **Conversions** : les actions importantes que tu comptes (achat, inscription…)"
+        },
+        {
+          "type": "example",
+          "title": "Un lien UTM",
+          "body": "monsite.fr/bougies?**utm_source**=instagram&**utm_medium**=bio&**utm_campaign**=noel\n- source : d'où ça vient (instagram)\n- medium : le type de canal (bio, email, cpc)\n- campaign : le nom de l'opération (noel)\nTon outil d'analyse range ensuite les visites par source."
+        },
+        {
+          "type": "concept",
+          "title": "L'attribution",
+          "body": "Un client voit une pub TikTok, lit un email, puis tape ton nom dans Google et achète. Qui mérite la vente ? C'est la question de l'**attribution**. Le modèle « **dernier clic** » donne tout au dernier canal. D'autres modèles répartissent le mérite. Aucun n'est parfait."
+        },
+        {
+          "type": "warning",
+          "body": "Chaque plateforme a tendance à s'attribuer la vente. Si Meta, Google et TikTok déclarent chacun 50 ventes alors que ta boutique en a fait 80, c'est normal : ils comptent en double. Ta **boutique** reste la source de vérité pour le total."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m16-l09-e01",
+          "type": "match",
+          "prompt": "Associe chaque paramètre UTM à son rôle.",
+          "pairs": [
+            [
+              "utm_source",
+              "D'où vient le visiteur (instagram, newsletter…)"
+            ],
+            [
+              "utm_medium",
+              "Le type de canal (email, cpc, bio…)"
+            ],
+            [
+              "utm_campaign",
+              "Le nom de l'opération (soldes-hiver…)"
+            ]
+          ],
+          "explanation": "Source = qui envoie. Medium = par quel type de canal. Campaign = dans quel cadre. Avec ça, tu sais précisément d'où viennent tes ventes."
+        },
+        {
+          "id": "m16-l09-e02",
+          "type": "fill_blank",
+          "prompt": "Dans le lien « ?utm_source=newsletter&utm_campaign=noel », la source est ___.",
+          "choices": [
+            "noel",
+            "utm",
+            "newsletter",
+            "monsite.fr"
+          ],
+          "answer": 2,
+          "explanation": "La valeur après « utm_source= » est **newsletter**. « noel » est le nom de la campagne."
+        },
+        {
+          "id": "m16-l09-e03",
+          "type": "mcq",
+          "prompt": "Quel modèle d'attribution donne tout le mérite de la vente au dernier canal cliqué ?",
+          "choices": [
+            "Premier clic",
+            "Dernier clic",
+            "Linéaire",
+            "Au hasard"
+          ],
+          "answer": 1,
+          "explanation": "Le **dernier clic** est simple, mais il oublie les canaux qui ont fait découvrir la marque au début du parcours."
+        },
+        {
+          "id": "m16-l09-e04",
+          "type": "scenario",
+          "context": "Ce mois-ci, Meta Ads annonce 50 ventes, Google Ads 40 et ton outil email 30. Ta boutique a enregistré 80 commandes au total.",
+          "prompt": "Comment l'expliquer ?",
+          "choices": [
+            "Ta boutique a un bug : il y a forcément 120 ventes",
+            "Les plateformes se créditent parfois les mêmes ventes : elles comptent en double",
+            "Il faut couper Google Ads",
+            "Les 40 ventes manquantes ont été remboursées"
+          ],
+          "answer": 1,
+          "explanation": "Un client peut avoir touché plusieurs canaux : chaque plateforme se l'attribue. Le total réel, c'est ta boutique : 80."
+        },
+        {
+          "id": "m16-l09-e05",
+          "type": "calc",
+          "context": "Ta campagne « soldes » a amené **1 250 visites** (repérées grâce aux UTM) et **25 commandes**.",
+          "prompt": "Quel est le taux de conversion de cette campagne ?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "25 ÷ 1 250 × 100 = **2 %**. Grâce aux UTM, tu peux calculer ce taux canal par canal."
+        },
+        {
+          "id": "m16-l09-e06",
+          "type": "true_false",
+          "statement": "Le pixel d'une régie sert à remonter les actions des visiteurs (achat, ajout au panier) vers la plateforme pub.",
+          "answer": true,
+          "explanation": "Oui. C'est grâce à lui que la régie sait quelles pubs génèrent des achats, et peut optimiser ses diffusions (avec l'accord du visiteur)."
+        },
+        {
+          "id": "m16-l09-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la mise en place d'un suivi propre.",
+          "items": [
+            "Définir les conversions importantes (achat, inscription)",
+            "Installer les pixels et l'outil d'analyse",
+            "Ajouter des UTM sur tous tes liens partagés",
+            "Faire un achat test pour vérifier que tout remonte",
+            "Comparer chaque mois les canaux avec les ventes réelles"
+          ],
+          "explanation": "On décide quoi mesurer, on installe, on étiquette, on **teste** (étape souvent oubliée !), puis on analyse régulièrement."
+        },
+        {
+          "id": "m16-l09-e08",
+          "type": "calc",
+          "context": "Selon tes UTM, la newsletter « Noël » a généré **18 commandes** à **40 €** en moyenne. Créer et envoyer l'email t'a coûté **60 €** (outil + visuel).",
+          "prompt": "Quel chiffre d'affaires a généré la newsletter ?",
+          "answer": 720,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "18 × 40 = **720 €** de CA pour 60 € de coût. Sans UTM, tu n'aurais pas pu relier ces ventes à cet email."
+        },
+        {
+          "id": "m16-l09-e09",
+          "type": "scenario",
+          "context": "Tu partages le même lien de ta boutique, sans UTM, dans ta bio Instagram, ta newsletter et une vidéo YouTube. À la fin du mois, ton outil d'analyse montre beaucoup de visites en « direct » ou mal classées.",
+          "prompt": "Que faire le mois prochain ?",
+          "choices": [
+            "Rien, c'est normal",
+            "Supprimer ta newsletter",
+            "Créer un lien UTM différent pour chaque canal",
+            "Arrêter de partager des liens"
+          ],
+          "answer": 2,
+          "explanation": "Avec un lien étiqueté par canal (source=instagram, source=newsletter, source=youtube), tu sauras enfin lequel t'amène des visiteurs et des ventes."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m16-q01",
+        "type": "match",
+        "prompt": "Associe chaque canal à sa famille.",
+        "pairs": [
+          [
+            "Pub TikTok",
+            "Payé"
+          ],
+          [
+            "Liste email",
+            "Possédé"
+          ],
+          [
+            "Bouche-à-oreille",
+            "Gagné"
+          ]
+        ],
+        "explanation": "Payé = tu achètes la visibilité. Possédé = tu contrôles le canal. Gagné = on parle de toi spontanément."
+      },
+      {
+        "id": "m16-q02",
+        "type": "mcq",
+        "prompt": "Quelle affirmation sur le SEO est juste ?",
+        "choices": [
+          "Il garantit la première place en une semaine",
+          "Il ne dépend que du nombre de mots-clés répétés",
+          "Il consiste à acheter des annonces Google",
+          "C'est lent, mais le trafic peut durer sans payer le clic"
+        ],
+        "answer": 3,
+        "explanation": "Le SEO demande du temps (souvent plusieurs mois), mais une page bien placée peut amener des visiteurs longtemps, sans coût par clic."
+      },
+      {
+        "id": "m16-q03",
+        "type": "calc",
+        "context": "Ta campagne Google Ads : **800 €** dépensés, **1 600 clics**, **32 ventes**.",
+        "prompt": "Quel est ton CPA ?",
+        "answer": 25,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "CPA = 800 ÷ 32 = **25 €** par vente. (Le CPC, lui, est de 800 ÷ 1 600 = 0,50 €.)"
+      },
+      {
+        "id": "m16-q04",
+        "type": "calc",
+        "context": "Toujours **1 600 clics** et **32 ventes**.",
+        "prompt": "Quel est le taux de conversion ?",
+        "answer": 2,
+        "tolerance": 0.05,
+        "unit": "%",
+        "explanation": "32 ÷ 1 600 × 100 = **2 %** des visiteurs ont acheté."
+      },
+      {
+        "id": "m16-q05",
+        "type": "true_false",
+        "statement": "Un email de relance de panier abandonné est un exemple d'automatisation.",
+        "answer": true,
+        "explanation": "Il part tout seul quand un client laisse un panier sans commander. Tu le configures une fois, il tourne ensuite en continu."
+      },
+      {
+        "id": "m16-q06",
+        "type": "scenario",
+        "context": "Une micro-influenceuse de 10 000 abonnés très engagés propose un post à 250 €. Ton produit se vend 40 € et te laisse 15 € de marge.",
+        "prompt": "Combien de ventes faut-il au minimum pour rembourser les 250 € avec ta marge ?",
+        "choices": [
+          "7 ventes",
+          "13 ventes",
+          "17 ventes",
+          "25 ventes"
+        ],
+        "answer": 2,
+        "explanation": "250 ÷ 15 ≈ 16,7. Il faut donc **17 ventes** pour couvrir la collaboration. En dessous, tu perds de l'argent (sauf si ces clients rachètent plus tard)."
+      },
+      {
+        "id": "m16-q07",
+        "type": "fill_blank",
+        "prompt": "En affiliation, tu paies une ___ uniquement quand une vente a lieu.",
+        "choices": [
+          "amende",
+          "commission",
+          "caution",
+          "taxe"
+        ],
+        "answer": 1,
+        "explanation": "La **commission** est versée à l'affilié pour chaque vente qu'il génère. Pas de vente, pas de paiement."
+      },
+      {
+        "id": "m16-q08",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le fonctionnement du retargeting.",
+        "items": [
+          "Une visiteuse accepte les cookies et regarde une fiche produit",
+          "Le pixel enregistre sa visite",
+          "Elle entre dans ton audience « a vu un produit »",
+          "Elle voit ta pub de rappel sur un réseau social",
+          "Elle revient sur ton site et commande"
+        ],
+        "explanation": "Le pixel note la visite (si elle accepte le suivi), la régie la range dans une audience, puis ta pub la fait revenir. Sans consentement, pas de retargeting."
+      },
+      {
+        "id": "m16-q09",
+        "type": "mcq",
+        "prompt": "À quoi sert un lien UTM ?",
+        "choices": [
+          "À accélérer le chargement de ton site",
+          "À protéger ton site contre les pirates",
+          "À identifier d'où viennent les visiteurs dans ton outil d'analyse",
+          "À raccourcir l'adresse de ta boutique"
+        ],
+        "answer": 2,
+        "explanation": "Les UTM sont des étiquettes ajoutées à l'URL (source, medium, campaign) pour savoir précisément quel canal t'a amené chaque visite."
+      },
+      {
+        "id": "m16-q10",
+        "type": "scenario",
+        "context": "Les rapports de Meta, Google et TikTok additionnés donnent 150 ventes. Ta boutique n'en compte que 95.",
+        "prompt": "Quel chiffre retiens-tu pour ton total de ventes ?",
+        "choices": [
+          "150, car les plateformes sont plus précises",
+          "Aucun, c'est impossible à savoir",
+          "La moyenne : 122",
+          "95, ta boutique est la source de vérité"
+        ],
+        "answer": 3,
+        "explanation": "Les plateformes peuvent compter la même vente plusieurs fois. Ton total réel, c'est ce que ta boutique a encaissé : **95**."
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "m16-g01",
+      "type": "swipe",
+      "title": "SEO ou SEA ?",
+      "intro": "Naturel ou payant ? Glisse chaque carte du bon côté : SEO à gauche, SEA à droite. Google te regarde. 👀",
+      "afterLesson": 3,
+      "xp": 15,
+      "leftLabel": "SEO (naturel)",
+      "rightLabel": "SEA (annonces)",
+      "cards": [
+        {
+          "text": "Le clic ne te coûte rien",
+          "side": "left",
+          "why": "En **SEO**, tu apparais dans les résultats naturels : personne ne te facture le clic. Tu paies en temps et en contenu."
+        },
+        {
+          "text": "Tu paies en général à chaque clic",
+          "side": "right",
+          "why": "Avec Google Ads (**SEA**), on paie le plus souvent au clic : c'est le CPC."
+        },
+        {
+          "text": "Il faut souvent plusieurs mois avant de voir un trafic sérieux",
+          "side": "left",
+          "why": "Le **SEO** est lent : Google doit découvrir, comprendre et faire confiance à tes pages."
+        },
+        {
+          "text": "Une enchère décide si ton annonce apparaît, et où",
+          "side": "right",
+          "why": "En **SEA**, chaque recherche déclenche une enchère qui tient compte de ton enchère et de la qualité de l'annonce."
+        },
+        {
+          "text": "Des liens d'autres sites vers le tien boostent ta page",
+          "side": "left",
+          "why": "Les **backlinks** sont un pilier du **SEO** : ils agissent comme des votes de confiance."
+        },
+        {
+          "text": "Le trafic s'arrête dès que tu coupes le budget",
+          "side": "right",
+          "why": "Le **SEA** est payant : plus de budget, plus d'annonce. Le SEO, lui, continue de travailler."
+        },
+        {
+          "text": "Une fiche titrée avec les mots que les gens tapent vraiment",
+          "side": "left",
+          "why": "Choisir le bon **mot-clé** pour ton contenu, c'est la base du **SEO** (pilier contenu)."
+        },
+        {
+          "text": "Une annonce très pertinente peut payer moins cher qu'un concurrent",
+          "side": "right",
+          "why": "En **SEA**, Google ne prend pas juste le plus offrant : la qualité de l'annonce et de la page compte aussi."
+        },
+        {
+          "text": "Un site rapide, lisible sur mobile et facile à explorer",
+          "side": "left",
+          "why": "C'est le pilier **technique** du **SEO** : Google doit pouvoir lire ton site sans peine."
+        },
+        {
+          "text": "Ton annonce peut s'afficher dès que ta campagne est lancée",
+          "side": "right",
+          "why": "Le **SEA** est rapide : pas besoin d'attendre des mois, tu paies pour être visible tout de suite."
+        }
+      ]
+    },
+    {
+      "id": "m16-g02",
+      "type": "simulator",
+      "title": "Le flow qui rapporte",
+      "intro": "Règle ton flow de relance de panier abandonné : combien d'emails, et quelle remise ? Objectif : au moins 350 € de marge récupérée par mois.",
+      "afterLesson": 5,
+      "xp": 25,
+      "context": "Ta boutique de thé : **300 paniers abandonnés** par mois, panier moyen **40 €**, marge **16 €** par commande avant remise. Dans ce scénario, chaque email de relance récupère environ **2 %** des paniers, et chaque % de remise offert en ajoute **0,4 point**.",
+      "variables": [
+        {
+          "id": "emails",
+          "label": "Emails de relance",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 1,
+          "unit": ""
+        },
+        {
+          "id": "remise",
+          "label": "Remise offerte",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 30,
+          "unit": "%"
+        }
+      ],
+      "formula": "300 * (2 * emails + 0.4 * remise) / 100 * (16 - 40 * remise / 100)",
+      "resultLabel": "Marge récupérée par mois",
+      "resultUnit": "€",
+      "target": {
+        "min": 350,
+        "max": 100000
+      },
+      "successText": "Bravo ! Un flow complet rapporte plus. Et une remise trop généreuse récupère des paniers… en mangeant ta marge. Récupérer plus ≠ gagner plus.",
+      "hint": "Avec 30 % de remise, il te reste 4 € par commande. Ajoute des emails, puis cherche une remise modérée."
+    },
+    {
+      "id": "m16-g03",
+      "type": "spot_error",
+      "title": "Le post qui fâche",
+      "intro": "Nora a payé une créatrice yoga pour parler de son matcha. Le post est prêt… mais il cache 2 erreurs. Repère-les avant publication !",
+      "afterLesson": 6,
+      "xp": 20,
+      "context": "Nora vend du thé matcha. Elle paie **400 €** à @yoga.avec.lea (15 000 abonnés très engagés) pour un post, avec le code **ZEN15** pour suivre les ventes. Voici le brouillon envoyé par la créatrice.",
+      "mock": "post",
+      "blocks": [
+        {
+          "id": "b1",
+          "role": "meta",
+          "text": "@yoga.avec.lea · 15 k abonnés"
+        },
+        {
+          "id": "b2",
+          "role": "image",
+          "text": "Léa assise sur son tapis au lever du soleil, un bol de matcha mousseux à côté d'elle"
+        },
+        {
+          "id": "b3",
+          "role": "text",
+          "text": "Mon rituel du matin depuis 3 semaines : un matcha avant le yoga. Plus doux que mon café, et je l'adore."
+        },
+        {
+          "id": "b4",
+          "role": "text",
+          "text": "Ce matcha guérit l'anxiété et fait fondre les kilos, c'est prouvé !"
+        },
+        {
+          "id": "b5",
+          "role": "text",
+          "text": "Code ZEN15 = -15 % sur ta première commande, lien en bio 🍵"
+        },
+        {
+          "id": "b6",
+          "role": "meta",
+          "text": "#matcha #yoga #routinedumatin #zen"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "b4",
+          "why": "Promesse santé non prouvée et trompeuse. Certains produits et allégations sont très encadrés : ça peut coûter cher à Nora **et** à la créatrice."
+        },
+        {
+          "blockId": "b6",
+          "why": "Aucune mention de la collaboration ! En France, un contenu payé doit être **clairement signalé** (« publicité » ou « collaboration commerciale »)."
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "name": "Couteau suisse du digital",
+    "description": "Tu connais tous les canaux et tu sais mesurer lequel te rapporte vraiment."
+  },
+  "toVerify": [
+    "Délai typique d'obtention de résultats en SEO (« plusieurs mois ») et pratiques sanctionnées par Google",
+    "Fonctionnement des enchères Google Ads (prise en compte de la qualité de l'annonce et de la page) et modèle de paiement au clic",
+    "Usages et publics des réseaux sociaux (TikTok, Instagram, Pinterest, Facebook, LinkedIn, YouTube)",
+    "Règles CNIL/RGPD sur l'email marketing B2C : consentement préalable et lien de désinscription",
+    "Fiabilité du taux d'ouverture des emails (protections de la vie privée des messageries)",
+    "Loi française encadrant l'influence commerciale (mention obligatoire « publicité » / « collaboration commerciale », produits interdits)",
+    "Règles de consentement aux cookies et limites du suivi selon navigateurs et systèmes mobiles (impact sur le retargeting)",
+    "Modèles d'attribution disponibles dans les outils d'analyse et les régies (dernier clic, basé sur les données…)"
+  ],
+  "lastReviewed": "2026-12"
+}

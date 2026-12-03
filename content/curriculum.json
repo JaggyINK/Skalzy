@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "language": "fr",
+  "parcours": [
+    { "id": "demarrer", "title": "Démarrer", "emoji": "🧭", "order": 1 },
+    { "id": "trouver", "title": "Trouver son business", "emoji": "🔍", "order": 2 },
+    { "id": "construire", "title": "Construire", "emoji": "🏗️", "order": 3 },
+    { "id": "vendre", "title": "Vendre", "emoji": "📣", "order": 4 },
+    { "id": "ia", "title": "IA & automatisation", "emoji": "🤖", "order": 5 }
+  ],
+  "modules": [
+    {
+      "id": "m01-bienvenue", "order": 1, "parcours": "demarrer", "title": "Bienvenue sur Skalzy", "emoji": "👋",
+      "lessons": 6,
+      "topics": ["Ce qu'est le e-commerce aujourd'hui et ses modèles (dropshipping, marque propre, print on demand, produits digitaux, services, affiliation)", "Comment fonctionne Skalzy (parcours, XP, séries, vies)", "Le parcours type d'un business en ligne de l'idée à la première vente", "Mythes et réalité : argent facile, temps nécessaire, taux d'échec", "Fixer son objectif et son rythme d'apprentissage"]
+    },
+    {
+      "id": "m02-prerequis", "order": 2, "parcours": "demarrer", "title": "Les pré-requis", "emoji": "✅",
+      "lessons": 8,
+      "topics": ["État d'esprit entrepreneur : tester, itérer, accepter l'échec", "Temps à y consacrer et organisation", "Compétences de base utiles (rédaction, chiffres, outils)", "Choisir un statut juridique en France (micro-entreprise, SASU, EURL) : principes", "Obligations : SIRET, TVA (franchise en base), CGV, mentions légales, RGPD", "Ouvrir un compte bancaire pro", "Comptabilité de base : chiffre d'affaires vs bénéfice", "Matériel minimum (ordinateur, smartphone, connexion)"]
+    },
+    {
+      "id": "m03-budget", "order": 3, "parcours": "demarrer", "title": "Le budget de départ", "emoji": "💶",
+      "lessons": 8,
+      "topics": ["Les postes de dépenses d'un lancement (site, abonnements, stock, pub, contenu)", "Lancer avec un petit budget vs un budget confortable", "Coût d'acquisition client (CAC) et panier moyen", "Marge brute, marge nette et seuil de rentabilité", "Calculer son prix de vente (coefficient, frais cachés : livraison, commissions, retours)", "Budget pub de test : combien et combien de temps", "Trésorerie : éviter la rupture de cash", "Construire un tableau de suivi simple"]
+    },
+    {
+      "id": "m04-outils-indispensables", "order": 4, "parcours": "demarrer", "title": "Les outils indispensables", "emoji": "🧰",
+      "lessons": 8,
+      "topics": ["Plateformes de boutique (Shopify, WooCommerce, Wix, etc.) : panorama", "Outils de design (Canva, Figma, CapCut)", "Outils d'analyse (Google Analytics, pixels publicitaires)", "Outils d'emailing et SMS (Klaviyo, Brevo, etc.)", "Outils de productivité (Notion, Google Workspace, Trello)", "Outils IA généralistes (ChatGPT, Claude, Gemini)", "Outils de recherche produit et de veille", "Construire sa stack d'outils selon son budget"]
+    },
+    {
+      "id": "m05-choisir-sa-niche", "order": 5, "parcours": "trouver", "title": "Choisir sa niche", "emoji": "🎯",
+      "lessons": 9,
+      "topics": ["Qu'est-ce qu'une niche et pourquoi se spécialiser", "Les critères d'une bonne niche (passion, problème, pouvoir d'achat, taille, concurrence)", "Niches evergreen vs tendances", "Trouver des idées : ses passions, ses problèmes, les communautés", "Valider la demande avec Google Trends et les réseaux sociaux", "Analyser la concurrence dans une niche", "Sous-niches et micro-niches", "Les niches à éviter (réglementées, saturées, à forts retours)", "Méthode de scoring pour choisir entre plusieurs niches"]
+    },
+    {
+      "id": "m06-probleme-solution", "order": 6, "parcours": "trouver", "title": "Problème / solution", "emoji": "💡",
+      "lessons": 8,
+      "topics": ["Vendre une solution, pas un produit", "Identifier un vrai problème (douleur, fréquence, urgence)", "Écouter le marché : avis clients, forums, commentaires", "Formuler une proposition de valeur", "Bénéfices vs caractéristiques", "Le produit minimum viable (MVP)", "Tester une idée avant d'investir (pré-vente, landing page, sondage)", "Product-market fit : reconnaître les signaux"]
+    },
+    {
+      "id": "m07-analyse-de-marche", "order": 7, "parcours": "trouver", "title": "Analyse de marché", "emoji": "📊",
+      "lessons": 9,
+      "topics": ["Pourquoi analyser son marché", "Taille de marché : TAM, SAM, SOM", "Sources de données gratuites", "Analyse concurrentielle : identifier ses concurrents directs et indirects", "Espionner les pubs concurrentes (bibliothèques publicitaires Meta et TikTok)", "Analyse SWOT", "Analyse de prix et positionnement", "Tendances et saisonnalité", "Synthèse : la fiche marché d'une page"]
+    },
+    {
+      "id": "m08-persona", "order": 8, "parcours": "trouver", "title": "Le persona visé", "emoji": "🧑‍🤝‍🧑",
+      "lessons": 8,
+      "topics": ["Qu'est-ce qu'un persona et à quoi il sert", "Données démographiques vs psychographiques", "Douleurs, désirs, objections, déclencheurs d'achat", "Où trouver les infos (interviews, avis, sondages, réseaux)", "Le parcours d'achat du client", "Construire une fiche persona", "Plusieurs personas : prioriser", "Utiliser le persona dans le marketing (messages, ciblage, ton)"]
+    },
+    {
+      "id": "m09-sourcing", "order": 9, "parcours": "trouver", "title": "Le sourcing", "emoji": "📦",
+      "lessons": 10,
+      "topics": ["Les modèles d'approvisionnement (dropshipping, grossiste, fabrication, print on demand, local)", "Trouver des fournisseurs (Alibaba, 1688, salons, fournisseurs européens)", "Évaluer et vérifier un fournisseur", "Demander et tester des échantillons", "Négocier prix, MOQ et délais", "Marque blanche et private label", "Logistique : stockage, préparation, 3PL", "Délais et frais de livraison, douane et TVA à l'import", "Normes et conformité (CE, sécurité produit)", "Gérer les retours et la qualité"]
+    },
+    {
+      "id": "m10-site-no-code", "order": 10, "parcours": "construire", "title": "Créer un site no-code", "emoji": "🖥️",
+      "lessons": 10,
+      "topics": ["Qu'est-ce que le no-code et ses limites", "Choisir sa plateforme (Shopify, Wix, Webflow, WordPress/WooCommerce, Framer)", "Structure d'un site e-commerce (accueil, collection, fiche produit, panier, checkout)", "Choisir et personnaliser un thème", "La fiche produit qui convertit", "Photos et visuels produit", "Les pages indispensables (à propos, contact, FAQ, CGV, mentions légales)", "Optimisation mobile", "Bases du SEO pour un site e-commerce", "Taux de conversion et optimisation (CRO)"]
+    },
+    {
+      "id": "m11-hebergement", "order": 11, "parcours": "construire", "title": "Héberger son site", "emoji": "🌐",
+      "lessons": 8,
+      "topics": ["Hébergement, nom de domaine, DNS : les bases", "Choisir et acheter un nom de domaine", "Plateformes hébergées (SaaS) vs auto-hébergement", "Types d'hébergement (mutualisé, VPS, cloud)", "Relier un domaine à sa boutique", "Certificat SSL et HTTPS", "Emails professionnels avec son domaine", "Vitesse, sauvegardes et sécurité"]
+    },
+    {
+      "id": "m12-app-no-code", "order": 12, "parcours": "construire", "title": "Créer une app no-code", "emoji": "📱",
+      "lessons": 8,
+      "topics": ["Pourquoi une app (et quand c'est inutile)", "Panorama des outils no-code et IA d'app (FlutterFlow, Bubble, Glide, Adalo, builders IA)", "Concevoir son app : écrans et parcours utilisateur", "Bases de données et comptes utilisateurs", "Connecter son app à sa boutique", "Monétiser une app (abonnement, achat intégré)", "Publier sur l'App Store et Google Play", "Maintenance et mises à jour"]
+    },
+    {
+      "id": "m13-paiements", "order": 13, "parcours": "construire", "title": "Mettre en place les paiements", "emoji": "💳",
+      "lessons": 8,
+      "topics": ["Comment fonctionne un paiement en ligne", "Les solutions (Stripe, PayPal, Shopify Payments, etc.)", "Les frais de transaction", "Moyens de paiement à proposer (carte, wallets, paiement en plusieurs fois)", "Sécurité : 3D Secure, DSP2, PCI-DSS (notions)", "Fraude et litiges (chargebacks)", "Remboursements et politique de retour", "Factures et TVA sur les ventes"]
+    },
+    {
+      "id": "m14-gestion-boutique", "order": 14, "parcours": "construire", "title": "Gérer sa boutique e-commerce", "emoji": "🏪",
+      "lessons": 9,
+      "topics": ["Le cycle d'une commande", "Gestion des stocks", "Expédition et suivi de colis", "Service client (canaux, délais, modèles de réponse)", "Avis clients et preuve sociale", "Fidélisation (email, programme de fidélité)", "Les indicateurs clés (KPI) d'une boutique", "Augmenter le panier moyen (upsell, cross-sell, bundles)", "Organiser son temps et automatiser les tâches répétitives"]
+    },
+    {
+      "id": "m15-bases-marketing", "order": 15, "parcours": "vendre", "title": "Les bases du marketing", "emoji": "📚",
+      "lessons": 8,
+      "topics": ["Qu'est-ce que le marketing", "Le marketing mix (4P)", "Positionnement et différenciation", "La marque : nom, identité, promesse", "Le tunnel de vente (AIDA, TOFU/MOFU/BOFU)", "Copywriting de base", "Psychologie d'achat (preuve sociale, rareté, réciprocité)", "Mesurer ses résultats"]
+    },
+    {
+      "id": "m16-marketing-digital", "order": 16, "parcours": "vendre", "title": "Le marketing digital", "emoji": "💻",
+      "lessons": 9,
+      "topics": ["Les canaux digitaux : panorama", "SEO (référencement naturel)", "SEA (Google Ads)", "Réseaux sociaux", "Emailing et automatisations email", "Marketing d'influence", "Affiliation", "Retargeting", "Attribution et tracking (UTM, pixels, conversions)"]
+    },
+    {
+      "id": "m17-marketing-organique", "order": 17, "parcours": "vendre", "title": "Le marketing organique", "emoji": "🌱",
+      "lessons": 9,
+      "topics": ["Organique vs payant", "Stratégie de contenu et piliers de contenu", "Formats qui marchent (vidéo courte, carrousel, live)", "Les hooks : capter l'attention en 3 secondes", "Fonctionnement des algorithmes (principes)", "Calendrier éditorial et régularité", "Créer une communauté", "SEO et blog", "Recycler et décliner son contenu sur plusieurs plateformes"]
+    },
+    {
+      "id": "m18-marketing-ads", "order": 18, "parcours": "vendre", "title": "Le marketing par la publicité", "emoji": "🎯",
+      "lessons": 9,
+      "topics": ["Pourquoi et quand faire de la pub", "Les régies (Meta, TikTok, Google, YouTube, Pinterest, Snapchat) : panorama", "Objectifs de campagne", "Ciblage : large, intérêts, lookalike, retargeting", "La créa : l'élément n°1 d'une pub", "Les métriques (CPM, CTR, CPC, CPA, ROAS, taux de conversion)", "Budget, tests A/B et scaling", "Lire les résultats et couper ce qui ne marche pas", "Erreurs fréquentes des débutants"]
+    },
+    {
+      "id": "m19-tiktok", "order": 19, "parcours": "vendre", "title": "TikTok", "emoji": "🎵",
+      "lessons": 10,
+      "topics": ["Comprendre TikTok et son algorithme (principes)", "Créer et optimiser son compte (perso vs pro)", "Créer des vidéos qui marchent (hooks, formats, tendances, sons)", "Montage avec CapCut", "Stratégie de publication et analyse des statistiques", "TikTok Shop : principe et fonctionnement", "Collaborer avec des créateurs et affiliés", "TikTok Ads Manager : créer une campagne", "Spark Ads et créas natives", "Lives et vente en direct"]
+    },
+    {
+      "id": "m20-meta-ads", "order": 20, "parcours": "vendre", "title": "Meta Ads (Facebook & Instagram)", "emoji": "📘",
+      "lessons": 10,
+      "topics": ["L'écosystème Meta : Business Manager / portefeuille business, compte pub, page, compte Instagram", "Le pixel Meta et l'API de conversions", "Structure d'une campagne : campagne, ensemble de publicités, publicité", "Objectifs et optimisation", "Ciblage et audiences (large, personnalisées, similaires)", "Campagnes automatisées (Advantage+)", "Créas : formats image, vidéo, carrousel, UGC", "Lire le gestionnaire de publicités et les métriques", "Tester et scaler", "Règles publicitaires et éviter les restrictions de compte"]
+    },
+    {
+      "id": "m21-youtube", "order": 21, "parcours": "vendre", "title": "YouTube", "emoji": "▶️",
+      "lessons": 9,
+      "topics": ["Pourquoi YouTube pour un business", "Créer et optimiser sa chaîne", "Vidéos longues vs Shorts", "Trouver des idées et des mots-clés", "Titres et miniatures", "Rétention et structure d'une vidéo", "SEO YouTube", "Monétisation (partenariat, affiliation, produits)", "YouTube Ads (notions)"]
+    },
+    {
+      "id": "m22-personal-branding", "order": 22, "parcours": "vendre", "title": "Le personal branding", "emoji": "⭐",
+      "lessons": 8,
+      "topics": ["Qu'est-ce que le personal branding et pourquoi ça vend", "Définir son positionnement et son message", "Raconter son histoire (storytelling)", "Choisir ses plateformes", "Identité visuelle personnelle", "Créer du contenu d'expertise", "Construire la confiance et l'autorité", "Monétiser son audience"]
+    },
+    {
+      "id": "m23-outils-ia", "order": 23, "parcours": "ia", "title": "Maîtriser les outils IA", "emoji": "🧠",
+      "lessons": 10,
+      "topics": ["Comment fonctionnent les IA génératives (simplement)", "Les grands assistants IA et leurs points forts", "L'art du prompt : rôle, contexte, tâche, format", "Techniques avancées (exemples, étapes, itérations)", "IA pour écrire (fiches produits, emails, scripts)", "IA pour l'image", "IA pour la vidéo et la voix", "IA pour l'analyse de données et la recherche", "Limites : hallucinations, droits d'auteur, données personnelles", "Construire sa boîte à outils IA"]
+    },
+    {
+      "id": "m24-contenu-anime-ugc-ia", "order": 24, "parcours": "ia", "title": "Contenu animé & UGC IA", "emoji": "🎬",
+      "lessons": 9,
+      "topics": ["Qu'est-ce que l'UGC et pourquoi ça convertit", "UGC humain vs UGC IA", "Écrire un script UGC (hook, problème, démo, preuve, appel à l'action)", "Avatars IA et voix off IA", "Générer des vidéos produit avec l'IA", "Animation de texte et motion design simple", "Montage et sous-titres", "Transparence, règles des plateformes et droit à l'image", "Tester ses créas en publicité"]
+    },
+    {
+      "id": "m25-agents-ia", "order": 25, "parcours": "ia", "title": "Les agents IA", "emoji": "🤖",
+      "lessons": 8,
+      "topics": ["Qu'est-ce qu'un agent IA (vs un chatbot)", "Ce qu'un agent peut faire pour un e-commerçant", "Les outils pour créer des agents (no-code et assistants avec outils)", "Agent de service client", "Agent de recherche et veille", "Agent de création de contenu", "Donner des instructions et des outils à un agent", "Superviser, sécuriser et évaluer un agent"]
+    },
+    {
+      "id": "m26-automatisation", "order": 26, "parcours": "ia", "title": "L'automatisation", "emoji": "⚙️",
+      "lessons": 9,
+      "topics": ["Pourquoi automatiser", "Déclencheurs, actions, scénarios : la logique", "Les outils (Zapier, Make, n8n)", "Automatiser les commandes et notifications", "Automatiser l'emailing (flows de bienvenue, panier abandonné, post-achat)", "Automatiser les réseaux sociaux (programmation)", "Automatiser le reporting", "Combiner automatisation et IA", "Bonnes pratiques et erreurs à éviter"]
+    }
+  ]
+}

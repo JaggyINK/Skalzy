@@ -1,0 +1,1643 @@
+{
+  "id": "m03-budget",
+  "order": 3,
+  "parcours": "demarrer",
+  "title": "Le budget de départ",
+  "emoji": "💶",
+  "description": "Combien prévoir, où va l'argent, comment fixer tes prix et garder du cash : les chiffres clés pour lancer sans te ruiner.",
+  "objectives": [
+    "Lister et estimer les dépenses d'un lancement",
+    "Calculer un panier moyen, un coût d'acquisition client (CAC), une marge brute et une marge nette",
+    "Trouver ton seuil de rentabilité",
+    "Fixer un prix de vente qui intègre les frais cachés",
+    "Prévoir un budget de pub de test et protéger ta trésorerie",
+    "Construire un tableau de suivi simple"
+  ],
+  "lessons": [
+    {
+      "id": "m03-l01",
+      "title": "Où va l'argent ?",
+      "summary": "Les grands postes de dépenses d'un lancement, pour ne rien oublier.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 5 grands postes",
+          "body": "- **Site** : nom de domaine, abonnement à une plateforme de boutique, éventuel thème ou appli\n- **Abonnements** : outils de design, email, IA…\n- **Stock / produits** : achats, échantillons, emballages\n- **Pub** : tests sur les réseaux sociaux\n- **Contenu** : photos, vidéos, accessoires, éventuels créateurs"
+        },
+        {
+          "type": "concept",
+          "title": "Ponctuel ou récurrent ?",
+          "body": "- **Ponctuel** : payé une fois (trépied, échantillons, logo)\n- **Récurrent** : revient chaque mois ou chaque année (abonnements, nom de domaine)\n\nLes dépenses récurrentes sont traîtresses : 10 € par-ci, 15 € par-là… et tu paies **chaque mois**, même sans vente."
+        },
+        {
+          "type": "example",
+          "title": "Le budget de Léa (bougies)",
+          "body": "Pour 3 mois de lancement, Léa prévoit environ :\n- abonnement boutique : 30 €/mois → 90 €\n- nom de domaine : 12 €/an\n- matières premières et emballages : 400 €\n- pub de test : 300 €\n- accessoires photo : 50 €\n\nTotal : **852 €**. Elle sait exactement où va chaque euro."
+        },
+        {
+          "type": "tip",
+          "body": "Les prix des plateformes et des outils changent souvent, et il existe parfois des offres d'essai. Vérifie toujours les **tarifs à jour** sur leur site avant de bâtir ton budget."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l01-e01",
+          "type": "calc",
+          "context": "Léa prévoit pour 3 mois : abonnement boutique **30 €/mois**, nom de domaine **12 €**, matières premières **400 €**, pub **300 €**, accessoires photo **50 €**.",
+          "prompt": "Quel est son budget total ?",
+          "answer": 852,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Abonnement : 30 × 3 = 90 €. Total : 90 + 12 + 400 + 300 + 50 = **852 €**. N'oublie pas de multiplier les abonnements par le nombre de mois !"
+        },
+        {
+          "id": "m03-l01-e02",
+          "type": "match",
+          "prompt": "Associe chaque dépense à son poste.",
+          "pairs": [
+            [
+              "Nom de domaine",
+              "Site"
+            ],
+            [
+              "Outil de création de visuels",
+              "Abonnements"
+            ],
+            [
+              "100 bougies à fabriquer",
+              "Stock"
+            ],
+            [
+              "Campagne TikTok de test",
+              "Pub"
+            ],
+            [
+              "Trépied et fond photo",
+              "Contenu"
+            ]
+          ],
+          "explanation": "Ranger chaque dépense dans un poste t'aide à voir **où part l'argent** et à repérer les postes qui dérapent."
+        },
+        {
+          "id": "m03-l01-e03",
+          "type": "true_false",
+          "statement": "Un abonnement à 15 € par mois coûte 180 € sur un an.",
+          "answer": true,
+          "explanation": "Vrai : 15 × 12 = 180 €. Les petits abonnements mensuels paraissent indolores, mais sur un an ils pèsent lourd."
+        },
+        {
+          "id": "m03-l01-e04",
+          "type": "calc",
+          "context": "Tes abonnements mensuels : boutique **29 €**, outil email **15 €**, outil de design **12 €**.",
+          "prompt": "Combien te coûtent-ils sur une année ?",
+          "answer": 672,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Par mois : 29 + 15 + 12 = 56 €. Sur un an : 56 × 12 = **672 €**. À rentabiliser, que tu vendes ou non !"
+        },
+        {
+          "id": "m03-l01-e05",
+          "type": "mcq",
+          "prompt": "Laquelle de ces dépenses est récurrente ?",
+          "choices": [
+            "Un trépied photo",
+            "Un lot d'échantillons",
+            "L'abonnement mensuel à ta plateforme de boutique",
+            "La création d'un logo"
+          ],
+          "answer": 2,
+          "explanation": "L'**abonnement** revient chaque mois. Le trépied, les échantillons et le logo sont payés une fois : ce sont des dépenses ponctuelles."
+        },
+        {
+          "id": "m03-l01-e06",
+          "type": "scenario",
+          "context": "Jade a pris 7 abonnements « parce que ça peut servir » : 3 outils de design, 2 outils email, 1 outil vidéo, 1 outil d'analyse. Elle n'a pas encore de produit.",
+          "prompt": "Que devrait-elle faire ?",
+          "choices": [
+            "En ajouter d'autres pour être prête",
+            "Garder seulement les outils utiles maintenant et résilier le reste",
+            "Tout garder, c'est un investissement",
+            "Arrêter son projet"
+          ],
+          "answer": 1,
+          "explanation": "Avant d'avoir un produit, la plupart de ces outils ne servent à rien. Jade doit **résilier le superflu** : chaque euro économisé ira dans les tests qui comptent."
+        },
+        {
+          "id": "m03-l01-e07",
+          "type": "fill_blank",
+          "prompt": "Les dépenses ___ reviennent chaque mois, même quand tu ne vends rien.",
+          "choices": [
+            "ponctuelles",
+            "exceptionnelles",
+            "récurrentes"
+          ],
+          "answer": 2,
+          "explanation": "Les dépenses **récurrentes** tombent chaque mois. Garde-les au minimum tant que les ventes ne sont pas régulières."
+        },
+        {
+          "id": "m03-l01-e08",
+          "type": "true_false",
+          "statement": "Les tarifs des plateformes de boutique en ligne sont fixes et ne changent jamais.",
+          "answer": false,
+          "explanation": "Faux. Les plateformes ajustent leurs formules et leurs prix. Vérifie toujours la **page tarifs à jour** avant de faire ton budget."
+        },
+        {
+          "id": "m03-l01-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la méthode pour construire ton budget de lancement.",
+          "items": [
+            "Lister toutes les dépenses prévues",
+            "Les classer par poste",
+            "Séparer ponctuel et récurrent",
+            "Calculer le total sur la période",
+            "Ajouter une marge de sécurité"
+          ],
+          "explanation": "Lister, classer, distinguer ponctuel et récurrent, totaliser, puis prévoir une **marge de sécurité** pour les imprévus (il y en a toujours)."
+        }
+      ]
+    },
+    {
+      "id": "m03-l02",
+      "title": "Petit budget ou budget confortable",
+      "summary": "300 € ou 3 000 € : comment adapter ton lancement à tes moyens.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Petit budget : la débrouille maligne",
+          "body": "Avec **quelques centaines d'euros** :\n- modèles sans stock (print on demand, digital, services, dropshipping)\n- contenu organique (TikTok, Instagram) plutôt que beaucoup de pub\n- outils gratuits ou essais\n- tu y mets plus de **temps** que d'argent\n\nC'est plus lent, mais tu risques peu."
+        },
+        {
+          "type": "concept",
+          "title": "Budget confortable : aller plus vite",
+          "body": "Avec **quelques milliers d'euros** :\n- petit stock de ta marque\n- plusieurs tests de pub en parallèle\n- photos et vidéos plus travaillées, éventuellement des créateurs de contenu\n\nTu apprends plus vite… et tu peux aussi **perdre plus vite**. Plus de budget ne remplace pas une bonne offre."
+        },
+        {
+          "type": "example",
+          "title": "Deux lancements de t-shirts",
+          "body": "- **Ali (300 €)** : print on demand, 5 designs, vidéos TikTok faites au smartphone, 60 € de pub de test.\n- **Clémence (3 000 €)** : 150 t-shirts brodés en stock, shooting photo, 900 € de pub.\n\nSi les designs ne plaisent pas, Ali perd peu. Clémence, elle, garde un stock à écouler."
+        },
+        {
+          "type": "warning",
+          "body": "N'investis **jamais** de l'argent dont tu as besoin pour vivre (loyer, courses) ou que tu as emprunté sans plan. Un lancement doit pouvoir rater sans te mettre en difficulté."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l02-e01",
+          "type": "scenario",
+          "context": "Mehdi a **250 €** d'économies et beaucoup de temps libre. Il veut vendre des affiches illustrées.",
+          "prompt": "Quelle stratégie est la plus adaptée ?",
+          "choices": [
+            "Commander 300 affiches imprimées d'avance",
+            "Emprunter 5 000 € pour aller plus vite",
+            "Dépenser les 250 € en pub dès le premier jour",
+            "Print on demand + contenu organique sur les réseaux"
+          ],
+          "answer": 3,
+          "explanation": "Petit budget + beaucoup de temps = **modèle sans stock** et **contenu organique**. Mehdi teste ses illustrations sans risquer ses économies."
+        },
+        {
+          "id": "m03-l02-e02",
+          "type": "calc",
+          "context": "Ali a **300 €** de budget. Il décide d'en consacrer **20 %** à la pub de test.",
+          "prompt": "Combien met-il en pub ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "300 × 20 % = **60 €**. Petit budget pub, mais suffisant pour un premier signal, complété par du contenu organique gratuit."
+        },
+        {
+          "id": "m03-l02-e03",
+          "type": "true_false",
+          "statement": "Un gros budget garantit le succès d'un lancement.",
+          "answer": false,
+          "explanation": "Faux. Avec une offre qui ne plaît pas, un gros budget fait juste **perdre plus vite**. Le budget accélère, il ne remplace pas une bonne offre."
+        },
+        {
+          "id": "m03-l02-e04",
+          "type": "calc",
+          "context": "Clémence commande **150 t-shirts** brodés à **11 €** pièce. Au bout de 3 mois, elle en a vendu **40**.",
+          "prompt": "Quelle valeur de stock (au prix d'achat) lui reste-t-il sur les bras ?",
+          "answer": 1210,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Il reste 150 − 40 = 110 t-shirts. 110 × 11 = **1 210 €** immobilisés. C'est le risque du stock : de l'argent bloqué tant que ça ne se vend pas."
+        },
+        {
+          "id": "m03-l02-e05",
+          "type": "match",
+          "prompt": "Associe chaque approche à ce qu'elle implique.",
+          "pairs": [
+            [
+              "Contenu organique fait au smartphone",
+              "Presque gratuit, mais prend du temps"
+            ],
+            [
+              "Stock de 150 produits de marque",
+              "Grosse avance d'argent, risque d'invendus"
+            ],
+            [
+              "Plusieurs tests de pub en parallèle",
+              "Budget confortable pour apprendre vite"
+            ],
+            [
+              "Print on demand",
+              "Pas de stock : idéal avec un petit budget"
+            ]
+          ],
+          "explanation": "Petit budget : on compense avec du **temps** et des modèles sans stock. Budget confortable : on achète de la **vitesse** (stock, pub, contenu pro)."
+        },
+        {
+          "id": "m03-l02-e06",
+          "type": "mcq",
+          "prompt": "Quel argent ne faut-il jamais investir dans un lancement ?",
+          "choices": [
+            "L'argent du loyer et des courses",
+            "Une partie de ses économies disponibles",
+            "Les gains d'une première vente",
+            "Un petit budget prévu pour tester"
+          ],
+          "answer": 0,
+          "explanation": "Un lancement peut rater. L'argent **nécessaire pour vivre** ne doit jamais être mis en jeu."
+        },
+        {
+          "id": "m03-l02-e07",
+          "type": "fill_blank",
+          "prompt": "Avec un petit budget, tu compenses le manque d'argent par du ___.",
+          "choices": [
+            "stock",
+            "crédit",
+            "temps"
+          ],
+          "answer": 2,
+          "explanation": "Créer du contenu, prospecter, tester à la main : c'est gratuit mais ça prend du **temps**. C'est la monnaie des petits budgets."
+        },
+        {
+          "id": "m03-l02-e08",
+          "type": "scenario",
+          "context": "Laura a **3 000 €**. Elle veut tout dépenser d'un coup : 2 000 € de stock et 1 000 € de pub la première semaine, sans aucun test.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Parfait, plus c'est rapide, mieux c'est",
+            "Tout mettre en stock et zéro en pub",
+            "Tester d'abord avec une petite partie du budget, puis investir selon les résultats",
+            "Attendre d'avoir 30 000 €"
+          ],
+          "answer": 2,
+          "explanation": "Même avec un bon budget, on **teste petit d'abord**. Si ça marche, Laura réinvestit en connaissant ses chiffres. Sinon, elle a encore de quoi rebondir."
+        },
+        {
+          "id": "m03-l02-e09",
+          "type": "true_false",
+          "statement": "On peut lancer un business en ligne avec quelques centaines d'euros, à condition d'y consacrer du temps.",
+          "answer": true,
+          "explanation": "Vrai. Avec un modèle sans stock, des outils gratuits et du contenu organique, quelques centaines d'euros suffisent pour tester une idée."
+        }
+      ]
+    },
+    {
+      "id": "m03-l03",
+      "title": "Panier moyen et coût d'acquisition",
+      "summary": "Combien rapporte une commande, et combien te coûte un client ?",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le panier moyen",
+          "body": "Le **panier moyen** = montant moyen d'une commande.\n\n**Panier moyen = CA ÷ nombre de commandes**\n\nExemple : 3 600 € de CA pour 120 commandes → 3 600 ÷ 120 = **30 €**.\n\nPlus il est haut, plus chaque client te rapporte. Astuce : packs, produits complémentaires, livraison offerte dès un certain montant."
+        },
+        {
+          "type": "concept",
+          "title": "Le CAC",
+          "body": "Le **coût d'acquisition client (CAC)** = ce que tu dépenses en marketing pour obtenir un client.\n\n**CAC = dépenses marketing ÷ nombre de nouveaux clients**\n\nExemple : 600 € de pub pour 40 nouveaux clients → **CAC de 15 €**."
+        },
+        {
+          "type": "warning",
+          "body": "La règle d'or : ton CAC doit rester **inférieur à ce que te rapporte un client** (ta marge). Si un client te coûte 25 € à attirer et te laisse 18 € de marge, tu perds 7 € à chaque vente. Vendre plus = perdre plus. 😬"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l03-e01",
+          "type": "calc",
+          "context": "Ce mois-ci, ta boutique a fait **3 600 €** de CA avec **120 commandes**.",
+          "prompt": "Quel est ton panier moyen ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Panier moyen = CA ÷ commandes = 3 600 ÷ 120 = **30 €**."
+        },
+        {
+          "id": "m03-l03-e02",
+          "type": "calc",
+          "context": "Tu as dépensé **600 €** en pub et obtenu **40 nouveaux clients**.",
+          "prompt": "Quel est ton CAC ?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CAC = dépenses marketing ÷ nouveaux clients = 600 ÷ 40 = **15 €** par client."
+        },
+        {
+          "id": "m03-l03-e03",
+          "type": "calc",
+          "context": "Chaque commande te laisse **18 €** de marge (avant pub). Ton CAC est de **25 €**.",
+          "prompt": "Combien gagnes-tu (ou perds-tu) par nouveau client ? (un nombre négatif = une perte)",
+          "answer": -7,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "18 − 25 = **−7 €**. Tu perds 7 € à chaque nouveau client. Il faut baisser le CAC, augmenter la marge ou le panier moyen (ou que le client rachète)."
+        },
+        {
+          "id": "m03-l03-e04",
+          "type": "true_false",
+          "statement": "Si ton CAC est supérieur à ta marge par commande, plus tu vends, plus tu perds d'argent.",
+          "answer": true,
+          "explanation": "Vrai, tant que les clients n'achètent qu'une fois. Chaque vente creuse la perte. Augmenter la pub ne fait qu'aggraver le problème."
+        },
+        {
+          "id": "m03-l03-e05",
+          "type": "mcq",
+          "prompt": "Quelle action augmente le panier moyen ?",
+          "choices": [
+            "Réduire le nombre de photos",
+            "Supprimer la moitié de tes produits",
+            "Augmenter les frais de livraison sur toutes les commandes",
+            "Proposer un pack « 3 bougies pour 60 € » au lieu de 24 € l'unité"
+          ],
+          "answer": 3,
+          "explanation": "Le **pack** pousse à acheter plusieurs produits d'un coup : la commande moyenne grimpe. Le client, lui, profite d'un prix unitaire plus bas."
+        },
+        {
+          "id": "m03-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Panier moyen = chiffre d'affaires ÷ nombre de ___.",
+          "choices": [
+            "commandes",
+            "visiteurs",
+            "produits en stock",
+            "abonnés"
+          ],
+          "answer": 0,
+          "explanation": "On divise par le nombre de **commandes**. Diviser par les visiteurs donnerait autre chose (le CA par visiteur)."
+        },
+        {
+          "id": "m03-l03-e07",
+          "type": "scenario",
+          "context": "Kenza vend des coques à **19 €**. Son panier moyen est de 19 €. Elle ajoute « 2e coque à −50 % » et une protection d'écran à 9 € proposée au panier.",
+          "prompt": "Quel indicateur cherche-t-elle surtout à améliorer ?",
+          "choices": [
+            "Le CAC",
+            "Le panier moyen",
+            "Le nombre d'abonnés",
+            "Le taux de retour"
+          ],
+          "answer": 1,
+          "explanation": "Offre sur la 2e coque, produit complémentaire au panier : ce sont des leviers classiques pour **augmenter le panier moyen**."
+        },
+        {
+          "id": "m03-l03-e08",
+          "type": "calc",
+          "context": "Ta marge par commande est de **22 €**. Tu veux garder au moins **8 €** de bénéfice par nouveau client.",
+          "prompt": "Quel CAC maximum peux-tu te permettre ?",
+          "answer": 14,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "22 − 8 = **14 €**. Au-delà de 14 € pour attirer un client, tu passes sous ton objectif de bénéfice."
+        },
+        {
+          "id": "m03-l03-e09",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à sa formule.",
+          "pairs": [
+            [
+              "Panier moyen",
+              "CA ÷ nombre de commandes"
+            ],
+            [
+              "CAC",
+              "Dépenses marketing ÷ nouveaux clients"
+            ],
+            [
+              "Bénéfice par client",
+              "Marge par commande − CAC"
+            ]
+          ],
+          "explanation": "Ces trois formules te disent si ton marketing est **rentable**. Tu les utiliseras à chaque campagne."
+        }
+      ]
+    },
+    {
+      "id": "m03-l04",
+      "title": "Marge brute et marge nette",
+      "summary": "Ce que te rapporte un produit… et ce qu'il reste vraiment à la fin.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La marge brute",
+          "body": "**Marge brute = prix de vente − coût du produit** (achat ou fabrication, livraison du fournisseur incluse).\n\nExemple : tu vends 30 €, le produit te coûte 9 € → marge brute de **21 €**.\n\nEn % du prix de vente : 21 ÷ 30 = **70 %**. (Les comptables appellent ce % le **taux de marque**.)"
+        },
+        {
+          "type": "concept",
+          "title": "La marge nette",
+          "body": "La **marge nette** = ce qu'il reste après **toutes** les dépenses : pub, livraison client, frais de paiement, abonnements, retours…\n\nC'est le vrai bénéfice. Une belle marge brute peut fondre comme neige au soleil une fois la pub payée. ☀️"
+        },
+        {
+          "type": "example",
+          "title": "Les 100 ventes de Sam",
+          "body": "Sam vend **100 sacs à 30 €** → CA 3 000 €.\n- Coût des sacs : 100 × 9 = 900 € → **marge brute 2 100 €** (70 %)\n- Pub : 1 200 €\n- Livraison et frais : 300 €\n\n**Marge nette : 600 €**, soit 20 % du CA. 70 % au départ, 20 % à l'arrivée."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l04-e01",
+          "type": "calc",
+          "context": "Tu vends un sac **30 €**. Il te coûte **9 €** (achat + livraison du fournisseur).",
+          "prompt": "Quelle est ta marge brute par sac ?",
+          "answer": 21,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "30 − 9 = **21 €** de marge brute par sac. Il reste encore à payer la pub, l'expédition au client, les frais…"
+        },
+        {
+          "id": "m03-l04-e02",
+          "type": "calc",
+          "context": "Prix de vente : **30 €**. Marge brute : **21 €**.",
+          "prompt": "Quelle est la marge brute en % du prix de vente ?",
+          "answer": 70,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "21 ÷ 30 = 0,70 soit **70 %**. Sur chaque euro encaissé, 70 centimes restent après le coût du produit."
+        },
+        {
+          "id": "m03-l04-e03",
+          "type": "calc",
+          "context": "100 sacs vendus **30 €**. Coût par sac : **9 €**. Pub : **1 200 €**. Livraison et frais : **300 €**.",
+          "prompt": "Quelle est la marge nette ?",
+          "answer": 600,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CA : 3 000 €. Marge brute : 3 000 − 900 = 2 100 €. Marge nette : 2 100 − 1 200 − 300 = **600 €**."
+        },
+        {
+          "id": "m03-l04-e04",
+          "type": "true_false",
+          "statement": "Une marge brute de 70 % signifie que tu gagnes 70 % de ton chiffre d'affaires.",
+          "answer": false,
+          "explanation": "Faux. La marge brute ne retire que le coût du produit. Après pub, livraison et frais, la **marge nette** est souvent bien plus faible."
+        },
+        {
+          "id": "m03-l04-e05",
+          "type": "match",
+          "prompt": "Associe chaque notion à sa définition.",
+          "pairs": [
+            [
+              "Marge brute",
+              "Prix de vente − coût du produit"
+            ],
+            [
+              "Marge nette",
+              "Ce qui reste après toutes les dépenses"
+            ],
+            [
+              "Taux de marque",
+              "Marge en % du prix de vente"
+            ]
+          ],
+          "explanation": "Brute = juste le produit. Nette = tout compris. Le taux de marque exprime la marge en pourcentage du prix de vente."
+        },
+        {
+          "id": "m03-l04-e06",
+          "type": "scenario",
+          "context": "Deux produits. **A** : vendu 15 €, coûte 10 €. **B** : vendu 40 €, coûte 16 €. Pour les deux, tu dépenses environ 8 € de pub par vente.",
+          "prompt": "Lequel est rentable après la pub ?",
+          "choices": [
+            "A seulement",
+            "B seulement",
+            "Les deux",
+            "Aucun des deux"
+          ],
+          "answer": 1,
+          "explanation": "A : 15 − 10 − 8 = **−3 €** (perte). B : 40 − 16 − 8 = **+16 €**. Une petite marge brute ne laisse aucune place pour payer la pub."
+        },
+        {
+          "id": "m03-l04-e07",
+          "type": "fill_blank",
+          "prompt": "La marge ___ est le vrai bénéfice, après toutes les dépenses.",
+          "choices": [
+            "brute",
+            "nette",
+            "théorique"
+          ],
+          "answer": 1,
+          "explanation": "La marge **nette** inclut tout : produit, pub, livraison, frais, abonnements. C'est elle qui finit dans ta poche (avant cotisations et impôts)."
+        },
+        {
+          "id": "m03-l04-e08",
+          "type": "mcq",
+          "prompt": "Pourquoi viser une marge brute confortable quand on fait de la pub ?",
+          "choices": [
+            "Ça n'a aucune importance",
+            "Parce que la loi impose un minimum de 50 %",
+            "Pour payer moins de TVA",
+            "Pour avoir de quoi payer la pub et les frais et garder un bénéfice"
+          ],
+          "answer": 3,
+          "explanation": "La pub, la livraison et les frais se paient **sur la marge brute**. Si elle est trop mince, il ne reste rien, voire une perte."
+        },
+        {
+          "id": "m03-l04-e09",
+          "type": "calc",
+          "context": "CA du mois : **5 000 €**. Marge nette : **750 €**.",
+          "prompt": "Quelle est la marge nette en % du CA ?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "750 ÷ 5 000 = 0,15 soit **15 %**. Sur 100 € vendus, il te reste 15 € après toutes les dépenses."
+        }
+      ]
+    },
+    {
+      "id": "m03-l05",
+      "title": "Le seuil de rentabilité",
+      "summary": "Combien de ventes faut-il pour arrêter de perdre de l'argent ?",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Charges fixes et variables",
+          "body": "- **Charges fixes** : identiques chaque mois, qu'importe les ventes (abonnements, outils, comptable…)\n- **Charges variables** : augmentent avec chaque vente (produit, emballage, livraison, frais de paiement)\n\nChaque vente rapporte une **marge** (prix − charges variables) qui sert d'abord à rembourser les charges fixes."
+        },
+        {
+          "type": "concept",
+          "title": "La formule",
+          "body": "**Seuil de rentabilité (en ventes) = charges fixes ÷ marge par vente**\n\nExemple : 450 € de charges fixes par mois, 15 € de marge par vente → 450 ÷ 15 = **30 ventes**.\n\nEn dessous de 30 ventes : tu perds de l'argent. Au-dessus : chaque vente est du bénéfice. 🎯"
+        },
+        {
+          "type": "tip",
+          "body": "Si le résultat tombe à virgule, **arrondis toujours au-dessus** : 33,3 ventes, ça veut dire 34 ventes. On ne vend pas un tiers de bougie !"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l05-e01",
+          "type": "calc",
+          "context": "Tes charges fixes : **450 €** par mois. Chaque vente te laisse **15 €** de marge (après charges variables).",
+          "prompt": "Combien de ventes par mois pour atteindre le seuil de rentabilité ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "450 ÷ 15 = **30 ventes**. À partir de la 31e, chaque vente te rapporte 15 € de bénéfice."
+        },
+        {
+          "id": "m03-l05-e02",
+          "type": "match",
+          "prompt": "Associe chaque élément à la bonne notion.",
+          "pairs": [
+            [
+              "Abonnement mensuel à la boutique",
+              "Charge fixe"
+            ],
+            [
+              "Coût d'achat du produit vendu",
+              "Charge variable"
+            ],
+            [
+              "Prix de vente − charges variables",
+              "Marge par vente"
+            ],
+            [
+              "Charges fixes ÷ marge par vente",
+              "Seuil de rentabilité"
+            ]
+          ],
+          "explanation": "Fixe = même montant chaque mois. Variable = augmente avec chaque vente. La marge par vente rembourse les charges fixes : c'est la base du seuil."
+        },
+        {
+          "id": "m03-l05-e03",
+          "type": "calc",
+          "context": "Tu vends un produit **40 €**. Charges variables par vente : **25 €**. Charges fixes : **600 €** par mois.",
+          "prompt": "Combien de ventes par mois pour être rentable ?",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "Marge par vente : 40 − 25 = 15 €. Seuil : 600 ÷ 15 = **40 ventes** par mois."
+        },
+        {
+          "id": "m03-l05-e04",
+          "type": "calc",
+          "context": "Charges fixes : **1 000 €** par mois. Marge par vente : **12 €**.",
+          "prompt": "Combien de ventes minimum pour couvrir tes charges fixes ?",
+          "answer": 84,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "1 000 ÷ 12 = 83,33… On arrondit **au-dessus** : **84 ventes**. Avec 83, il manquerait encore 4 €."
+        },
+        {
+          "id": "m03-l05-e05",
+          "type": "true_false",
+          "statement": "Baisser ses charges fixes fait baisser le nombre de ventes nécessaires pour être rentable.",
+          "answer": true,
+          "explanation": "Vrai. Moins de charges fixes à couvrir = moins de ventes nécessaires. Résilier un abonnement inutile, c'est rapprocher son seuil."
+        },
+        {
+          "id": "m03-l05-e06",
+          "type": "scenario",
+          "context": "Hana a 500 € de charges fixes par mois et 10 € de marge par vente. Son seuil est de 50 ventes, mais elle n'en fait que 30.",
+          "prompt": "Quelle action rapproche le plus directement son seuil ?",
+          "choices": [
+            "Augmenter sa marge par vente (prix, coûts) et réduire ses charges fixes",
+            "Ajouter 3 nouveaux abonnements à des outils",
+            "Baisser ses prix de 30 % sans rien changer d'autre",
+            "Ne rien changer et attendre"
+          ],
+          "answer": 0,
+          "explanation": "Le seuil dépend de deux leviers : **charges fixes** (à réduire) et **marge par vente** (à augmenter). Baisser les prix sans autre changement réduit la marge et éloigne le seuil."
+        },
+        {
+          "id": "m03-l05-e07",
+          "type": "fill_blank",
+          "prompt": "Seuil de rentabilité = charges fixes ÷ ___.",
+          "choices": [
+            "chiffre d'affaires",
+            "marge par vente",
+            "nombre de visiteurs",
+            "prix d'achat"
+          ],
+          "answer": 1,
+          "explanation": "On divise les charges fixes par la **marge par vente** : chaque vente « rembourse » un morceau des charges fixes."
+        },
+        {
+          "id": "m03-l05-e08",
+          "type": "calc",
+          "context": "Seuil de rentabilité : **30 ventes**. Ce mois-ci, tu en fais **45**. Marge par vente : **15 €**.",
+          "prompt": "Quel est ton bénéfice du mois ?",
+          "answer": 225,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Les 30 premières ventes couvrent les charges fixes. Les 15 suivantes sont du bénéfice : 15 × 15 = **225 €**."
+        },
+        {
+          "id": "m03-l05-e09",
+          "type": "mcq",
+          "prompt": "Que se passe-t-il si tu vends moins que ton seuil de rentabilité ?",
+          "choices": [
+            "Tu fais quand même un bénéfice",
+            "Tu es exactement à l'équilibre",
+            "Tu perds de l'argent ce mois-là",
+            "Tes charges fixes disparaissent"
+          ],
+          "answer": 2,
+          "explanation": "Sous le seuil, tes marges ne suffisent pas à couvrir les charges fixes : tu es **en perte**. Le seuil est la ligne à franchir chaque mois."
+        }
+      ]
+    },
+    {
+      "id": "m03-l06",
+      "title": "Fixer son prix de vente",
+      "summary": "Le coefficient multiplicateur, et pourquoi « coût × 2 » ne suffit souvent pas.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le coefficient multiplicateur",
+          "body": "**Coefficient = prix de vente ÷ coût du produit**\n\nUn produit qui coûte 10 € vendu 30 € → coefficient de **3**.\n\nPour fixer un prix : **coût × coefficient**. En e-commerce avec de la pub, beaucoup visent un coefficient d'au moins **2,5 à 3**, car il faut payer pub, livraison et frais. Ce n'est qu'un repère : vérifie toujours avec un vrai calcul."
+        },
+        {
+          "type": "example",
+          "title": "Le piège du « coût × 2 »",
+          "body": "Une lampe coûte **14 €**. Vendue 28 € (coefficient 2).\nPar vente :\n- livraison au client : 5 €\n- frais de paiement : environ 1 €\n- pub : 10 €\n\n28 − 14 − 5 − 1 − 10 = **−2 €**. Elle perd de l'argent à chaque vente ! À 42 € (coefficient 3), il reste **12 €**."
+        },
+        {
+          "type": "tip",
+          "body": "Regarde aussi les prix des concurrents et ce que ton client est **prêt à payer**. Le bon prix couvre tes coûts ET reste crédible pour le client."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l06-e01",
+          "type": "calc",
+          "context": "Un produit te coûte **10 €**. Tu appliques un coefficient de **3**.",
+          "prompt": "Quel est ton prix de vente ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "10 × 3 = **30 €**. Simple et rapide, mais vérifie ensuite que ce prix couvre bien tous tes frais."
+        },
+        {
+          "id": "m03-l06-e02",
+          "type": "calc",
+          "context": "Tu vends un produit **45 €**. Il te coûte **15 €**.",
+          "prompt": "Quel est ton coefficient multiplicateur ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "Coefficient = prix de vente ÷ coût = 45 ÷ 15 = **3**."
+        },
+        {
+          "id": "m03-l06-e03",
+          "type": "calc",
+          "context": "Une lampe coûte **14 €** et se vend **28 €**. Par vente : livraison **5 €**, frais de paiement **1 €**, pub **10 €**.",
+          "prompt": "Combien gagnes-tu (ou perds-tu) par vente ?",
+          "answer": -2,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "28 − 14 − 5 − 1 − 10 = **−2 €**. Un coefficient de 2 ne suffit pas quand il faut payer la pub et la livraison."
+        },
+        {
+          "id": "m03-l06-e04",
+          "type": "true_false",
+          "statement": "Un coefficient de 2 suffit toujours en e-commerce, quels que soient les frais.",
+          "answer": false,
+          "explanation": "Faux. Avec la pub, la livraison et les frais, un coefficient de 2 laisse souvent une marge nulle ou négative. Fais toujours le calcul complet."
+        },
+        {
+          "id": "m03-l06-e05",
+          "type": "scenario",
+          "context": "Inès vend un bracelet. Coût : 6 €. Les concurrents le vendent entre 22 et 28 €. Elle hésite entre 12 €, 24 € et 60 €.",
+          "prompt": "Quel prix semble le plus cohérent ?",
+          "choices": [
+            "12 €, pour être la moins chère du marché",
+            "6 €, pour vendre à prix coûtant",
+            "60 €, pour paraître luxe",
+            "24 €, coefficient 4 et dans la fourchette du marché"
+          ],
+          "answer": 3,
+          "explanation": "**24 €** donne un coefficient de 4 (de quoi payer pub et frais) tout en restant crédible face aux concurrents. À 12 €, la marge ne couvrirait sans doute pas la pub."
+        },
+        {
+          "id": "m03-l06-e06",
+          "type": "fill_blank",
+          "prompt": "Coefficient multiplicateur = prix de vente ÷ ___.",
+          "choices": [
+            "coût du produit",
+            "marge nette",
+            "frais de pub",
+            "panier moyen"
+          ],
+          "answer": 0,
+          "explanation": "On divise le prix de vente par le **coût du produit**. Un coefficient de 3 = tu vends 3 fois ce que le produit te coûte."
+        },
+        {
+          "id": "m03-l06-e07",
+          "type": "calc",
+          "context": "Un produit coûte **12 €**. Tu veux un coefficient de **2,5**.",
+          "prompt": "Quel est ton prix de vente ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "12 × 2,5 = **30 €**. Ensuite, retire livraison, frais et pub pour vérifier qu'il reste un bénéfice."
+        },
+        {
+          "id": "m03-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la méthode pour fixer un prix.",
+          "items": [
+            "Calculer le coût du produit",
+            "Ajouter les frais par vente (livraison, paiement, pub estimée)",
+            "Fixer un prix qui laisse un bénéfice",
+            "Comparer avec les prix des concurrents",
+            "Ajuster si besoin et tester"
+          ],
+          "explanation": "On part des **coûts**, on vérifie la **rentabilité**, puis on confronte au **marché**. Et on teste : le bon prix se valide avec de vraies ventes."
+        },
+        {
+          "id": "m03-l06-e09",
+          "type": "mcq",
+          "prompt": "Une lampe coûte 14 € et tu as 16 € de frais par vente (livraison, paiement, pub). Quel est le prix minimum pour ne pas perdre d'argent ?",
+          "choices": [
+            "16 €",
+            "28 €",
+            "30 €",
+            "42 €"
+          ],
+          "answer": 2,
+          "explanation": "14 + 16 = **30 €** : c'est le prix d'équilibre, sans aucun bénéfice. Pour gagner de l'argent, il faut vendre au-dessus."
+        }
+      ]
+    },
+    {
+      "id": "m03-l07",
+      "title": "Les frais cachés",
+      "summary": "Livraison, commissions, retours : ces petits coûts qui mangent ta marge.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les suspects habituels",
+          "body": "- **Livraison** : surtout si tu l'offres au client\n- **Frais de paiement** : en général un petit % de chaque vente, parfois plus quelques centimes\n- **Commissions de marketplace** : un % du prix sur chaque vente (et parfois des frais de mise en ligne)\n- **Retours et remboursements** : produit renvoyé, frais de retour, produit parfois invendable\n- **Emballages**, casse, colis perdus"
+        },
+        {
+          "type": "example",
+          "title": "Une vente à 50 €, vraiment ?",
+          "body": "Imaginons des frais de paiement de **2 % + 0,25 €** (taux fictif) :\n50 × 2 % + 0,25 = **1,25 €**.\n\nAjoute la livraison offerte (5,50 €) et l'emballage (0,80 €) : **7,55 €** partis avant même de compter le produit et la pub."
+        },
+        {
+          "type": "warning",
+          "body": "Les taux de commission et de frais varient selon les plateformes, les pays et les formules, et ils changent. Va lire la **grille tarifaire officielle** de chaque plateforme avant de fixer tes prix."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l07-e01",
+          "type": "calc",
+          "context": "Frais de paiement (taux fictif) : **2 % + 0,25 €** par transaction. Une cliente commande pour **50 €**.",
+          "prompt": "Combien te coûtent les frais de paiement sur cette commande ?",
+          "answer": 1.25,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "50 × 2 % = 1 €, plus 0,25 € = **1,25 €**. Sur des centaines de commandes, ça fait vite une somme."
+        },
+        {
+          "id": "m03-l07-e02",
+          "type": "calc",
+          "context": "Tu vends sur une marketplace qui prend (dans cet exemple) **15 %** de commission. Ton produit est vendu **40 €**.",
+          "prompt": "Combien de commission paies-tu par vente ?",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "40 × 15 % = **6 €** par vente. À intégrer dans ton prix, sinon c'est ta marge qui trinque."
+        },
+        {
+          "id": "m03-l07-e03",
+          "type": "calc",
+          "context": "Sur **200 commandes**, **10 %** sont retournées. Chaque retour te coûte **6 €** de frais de renvoi.",
+          "prompt": "Combien te coûtent les frais de retour au total ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "10 % de 200 = 20 retours. 20 × 6 = **120 €**. Sans compter les produits abîmés qui ne pourront pas être revendus."
+        },
+        {
+          "id": "m03-l07-e04",
+          "type": "match",
+          "prompt": "Associe chaque frais caché à sa cause.",
+          "pairs": [
+            [
+              "Commission",
+              "Vendre via une marketplace"
+            ],
+            [
+              "Frais de paiement",
+              "Encaisser une carte bancaire en ligne"
+            ],
+            [
+              "Frais de retour",
+              "Un client renvoie le produit"
+            ],
+            [
+              "Livraison offerte",
+              "Tu paies l'envoi à la place du client"
+            ]
+          ],
+          "explanation": "Chacun de ces frais est logique… mais facile à oublier. Liste-les tous avant de fixer ton prix."
+        },
+        {
+          "id": "m03-l07-e05",
+          "type": "true_false",
+          "statement": "Quand tu offres la livraison, elle ne coûte rien à personne.",
+          "answer": false,
+          "explanation": "Faux. Quelqu'un paie toujours le transporteur : **toi**. La livraison « offerte » doit être intégrée dans ton prix ou ta marge."
+        },
+        {
+          "id": "m03-l07-e06",
+          "type": "scenario",
+          "context": "Lou vend des pulls. Elle a beaucoup de retours car les clients se trompent de taille. Chaque retour lui coûte de l'argent.",
+          "prompt": "Quelle action réduit le plus ce frais caché ?",
+          "choices": [
+            "Supprimer le droit de rétractation de ses CGV",
+            "Ajouter un guide des tailles précis avec les mesures et des photos portées",
+            "Augmenter le prix de 50 %",
+            "Arrêter de vendre des pulls"
+          ],
+          "answer": 1,
+          "explanation": "Un **guide des tailles clair** réduit les erreurs, donc les retours. Supprimer le droit de rétractation est interdit en vente à distance aux particuliers."
+        },
+        {
+          "id": "m03-l07-e07",
+          "type": "calc",
+          "context": "Vente à **50 €**. Frais de paiement **1,25 €**, livraison offerte **5,50 €**, emballage **0,80 €**.",
+          "prompt": "Quel est le total des frais sur cette vente (hors produit et pub) ?",
+          "answer": 7.55,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "1,25 + 5,50 + 0,80 = **7,55 €**. Plus de 15 % du prix part dans ces « petits » frais."
+        },
+        {
+          "id": "m03-l07-e08",
+          "type": "fill_blank",
+          "prompt": "Avant de fixer tes prix, lis la ___ officielle de chaque plateforme.",
+          "choices": [
+            "grille tarifaire",
+            "page d'accueil",
+            "biographie du fondateur"
+          ],
+          "answer": 0,
+          "explanation": "La **grille tarifaire** officielle détaille commissions et frais à jour. Les chiffres vus sur les réseaux sont souvent anciens."
+        },
+        {
+          "id": "m03-l07-e09",
+          "type": "mcq",
+          "prompt": "Quel frais est le plus souvent oublié par les débutants ?",
+          "choices": [
+            "Le prix d'achat du produit",
+            "Le prix de vente",
+            "Le loyer de leur appartement",
+            "Le coût des retours et remboursements"
+          ],
+          "answer": 3,
+          "explanation": "Les **retours** arrivent après la vente, donc on les oublie. Pourtant, dans certaines catégories (mode notamment), ils peuvent peser lourd."
+        }
+      ]
+    },
+    {
+      "id": "m03-l08",
+      "title": "Le budget pub de test",
+      "summary": "Combien mettre en pub pour tester, et pendant combien de temps.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un test, pas un pari",
+          "body": "Un budget de test sert à **obtenir des données**, pas à devenir riche en 3 jours.\n\nRepères souvent utilisés par les débutants :\n- un budget **que tu acceptes de perdre**\n- quelques jours à **1 à 2 semaines** par test, pour laisser l'algorithme apprendre\n- un **budget quotidien stable**, sans tout changer chaque jour"
+        },
+        {
+          "type": "concept",
+          "title": "Ton CAC maximum",
+          "body": "Avant de lancer, calcule ton **CAC maximum** : la marge par vente avant pub.\n\nSi un produit te laisse **20 €** avant pub, tu ne peux pas payer plus de 20 € pour une vente sans perdre d'argent.\n\nAprès le test : **CAC réel = dépense ÷ ventes**. Tu compares, et tu décides."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Noé",
+          "body": "Noé teste **3 visuels** pour son tapis de souris à 15 €/jour chacun, pendant 7 jours.\nBudget : 3 × 15 × 7 = **315 €**.\n\nRésultat : le visuel B fait 9 ventes pour 105 € (CAC ≈ 11,67 €), sous son CAC max de 20 €. Il coupe A et C, et garde B. ✅"
+        },
+        {
+          "type": "warning",
+          "body": "Les budgets minimums, les formats et les règles des plateformes publicitaires évoluent souvent. Vérifie dans l'outil de pub au moment de lancer : on verra tout ça en détail dans le parcours Vendre."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l08-e01",
+          "type": "calc",
+          "context": "Tu testes **3 visuels** avec **15 €/jour** chacun, pendant **7 jours**.",
+          "prompt": "Quel est le budget total du test ?",
+          "answer": 315,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "3 × 15 × 7 = **315 €**. Calcule toujours le total avant de lancer : 15 €/jour, ça a l'air petit, mais ça s'additionne."
+        },
+        {
+          "id": "m03-l08-e02",
+          "type": "calc",
+          "context": "Tu as dépensé **200 €** en pub et obtenu **5 ventes**.",
+          "prompt": "Quel est ton CAC réel ?",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "200 ÷ 5 = **40 €** par vente. Compare-le à ta marge avant pub pour savoir si le test est rentable."
+        },
+        {
+          "id": "m03-l08-e03",
+          "type": "scenario",
+          "context": "Ton produit te laisse **20 €** de marge avant pub. Après une semaine de test, ton CAC réel est de **40 €**.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tripler le budget immédiatement",
+            "Ne pas augmenter le budget : revoir le visuel, l'offre ou le prix, puis retester",
+            "Continuer exactement pareil pendant 6 mois",
+            "Conclure que la pub ne marche jamais"
+          ],
+          "answer": 1,
+          "explanation": "CAC de 40 € pour 20 € de marge = **−20 € par vente**. Augmenter le budget creuserait la perte. On améliore un élément, puis on reteste."
+        },
+        {
+          "id": "m03-l08-e04",
+          "type": "true_false",
+          "statement": "Un budget de test doit être de l'argent que tu acceptes de perdre.",
+          "answer": true,
+          "explanation": "Vrai. Un test peut ne rien vendre. C'est normal : tu achètes de l'**information**. Ne mets jamais en test de l'argent dont tu as besoin."
+        },
+        {
+          "id": "m03-l08-e05",
+          "type": "mcq",
+          "prompt": "Pourquoi éviter de modifier ta campagne tous les jours pendant un test ?",
+          "choices": [
+            "C'est interdit par les plateformes",
+            "Les résultats d'un seul jour sont peu fiables : il faut laisser tourner le test",
+            "Pour dépenser plus vite",
+            "Ça n'a aucune importance"
+          ],
+          "answer": 1,
+          "explanation": "Sur un jour, le hasard pèse lourd. Laisser tourner **plusieurs jours** donne des données plus fiables, et laisse l'algorithme apprendre."
+        },
+        {
+          "id": "m03-l08-e06",
+          "type": "fill_blank",
+          "prompt": "Ton CAC maximum, c'est ta ___ par vente avant la pub.",
+          "choices": [
+            "TVA",
+            "commission",
+            "marge",
+            "livraison"
+          ],
+          "answer": 2,
+          "explanation": "Si une vente te laisse 20 € de **marge** avant pub, payer plus de 20 € pour l'obtenir te fait perdre de l'argent."
+        },
+        {
+          "id": "m03-l08-e07",
+          "type": "calc",
+          "context": "Le visuel B a coûté **105 €** et généré **9 ventes**.",
+          "prompt": "Quel est son CAC ? (arrondi au centime)",
+          "answer": 11.67,
+          "tolerance": 0.05,
+          "unit": "€",
+          "explanation": "105 ÷ 9 ≈ **11,67 €**. Sous le CAC max de 20 € : chaque vente laisse environ 8 € de bénéfice. Ce visuel mérite d'être gardé."
+        },
+        {
+          "id": "m03-l08-e08",
+          "type": "order",
+          "prompt": "Remets les étapes d'un test pub dans l'ordre.",
+          "items": [
+            "Calculer ton CAC maximum",
+            "Fixer le budget total et la durée",
+            "Lancer plusieurs visuels avec un budget stable",
+            "Comparer le CAC réel au CAC maximum",
+            "Couper ce qui ne marche pas, garder le meilleur"
+          ],
+          "explanation": "On connaît sa limite **avant** de dépenser, on teste proprement, puis on décide avec les chiffres, pas au feeling."
+        },
+        {
+          "id": "m03-l08-e09",
+          "type": "calc",
+          "context": "Tu veux tester pendant **10 jours** avec **20 €/jour**. Ton budget de départ total est de **800 €**.",
+          "prompt": "Quel pourcentage de ton budget part dans ce test ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "10 × 20 = 200 €. 200 ÷ 800 = **25 %**. Il te reste 75 % pour le produit, les outils et un éventuel 2e test."
+        }
+      ]
+    },
+    {
+      "id": "m03-l09",
+      "title": "La trésorerie",
+      "summary": "Être rentable sur le papier ne suffit pas : il faut du cash sur le compte.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "C'est quoi la trésorerie ?",
+          "body": "La **trésorerie**, c'est l'argent **réellement disponible** sur ton compte aujourd'hui.\n\nProblème : en e-commerce, tu paies souvent **avant** d'encaisser. Le stock et la pub sont réglés tout de suite, alors que l'argent des ventes peut arriver avec un délai (versements de la plateforme, marketplaces, paiement en plusieurs fois)."
+        },
+        {
+          "type": "example",
+          "title": "Rentable… et à sec",
+          "body": "Tom a **1 200 €**. Il commande **800 €** de stock et lance **250 €** de pub. Il lui reste **150 €**.\n\nLes ventes arrivent : 1 500 € ! Mais la plateforme lui verse l'argent quelques jours plus tard. Entre-temps, son fournisseur réclame une nouvelle commande… et il n'a que 150 €. 😰"
+        },
+        {
+          "type": "tip",
+          "body": "Garde une **réserve de sécurité** : par exemple l'équivalent de 2 à 3 mois de charges fixes. Et ne réinvestis jamais 100 % de ton cash d'un coup."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l09-e01",
+          "type": "calc",
+          "context": "Tom a **1 200 €** sur son compte. Il paie **800 €** de stock et **250 €** de pub.",
+          "prompt": "Combien lui reste-t-il avant que les ventes n'arrivent ?",
+          "answer": 150,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "1 200 − 800 − 250 = **150 €**. Très peu de marge de manœuvre en cas d'imprévu ou de retard de versement."
+        },
+        {
+          "id": "m03-l09-e02",
+          "type": "true_false",
+          "statement": "Une boutique rentable ne peut pas manquer de trésorerie.",
+          "answer": false,
+          "explanation": "Faux. On peut être rentable sur le papier et **à sec** sur le compte, si on paie avant d'encaisser. C'est une cause fréquente de difficultés."
+        },
+        {
+          "id": "m03-l09-e03",
+          "type": "calc",
+          "context": "Tes charges fixes sont de **220 €** par mois. Tu veux une réserve de sécurité de **3 mois**.",
+          "prompt": "Quel montant dois-tu garder de côté ?",
+          "answer": 660,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "220 × 3 = **660 €**. Cette réserve te permet de tenir même si les ventes ralentissent ou si un versement est en retard."
+        },
+        {
+          "id": "m03-l09-e04",
+          "type": "fill_blank",
+          "prompt": "La trésorerie, c'est l'argent réellement ___ sur ton compte.",
+          "choices": [
+            "promis",
+            "prévu l'an prochain",
+            "disponible"
+          ],
+          "answer": 2,
+          "explanation": "La trésorerie, c'est le cash **disponible maintenant**, pas les ventes futures ni l'argent en attente de versement."
+        },
+        {
+          "id": "m03-l09-e05",
+          "type": "scenario",
+          "context": "Une vidéo de Zélie fait le buzz : 300 commandes en 2 jours ! Elle doit racheter du stock tout de suite, mais la plateforme ne lui versera l'argent que dans quelques jours.",
+          "prompt": "Quel est le risque principal ?",
+          "choices": [
+            "Manquer de cash pour payer le fournisseur avant d'encaisser",
+            "Aucun, elle est riche maintenant",
+            "Avoir trop de bons avis",
+            "Que la vidéo ait trop de vues"
+          ],
+          "answer": 0,
+          "explanation": "Même le succès peut créer un **trou de trésorerie** : il faut payer le stock avant d'avoir reçu l'argent des ventes. D'où l'intérêt d'une réserve."
+        },
+        {
+          "id": "m03-l09-e06",
+          "type": "calc",
+          "context": "Début du mois : **900 €** sur le compte. Tu encaisses **1 400 €** de ventes. Tu paies **700 €** de stock, **450 €** de pub et **120 €** d'abonnements.",
+          "prompt": "Combien as-tu en fin de mois ?",
+          "answer": 1030,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "900 + 1 400 − 700 − 450 − 120 = **1 030 €**. Suivre ces entrées et sorties chaque mois, c'est un plan de trésorerie."
+        },
+        {
+          "id": "m03-l09-e07",
+          "type": "mcq",
+          "prompt": "Quelle habitude protège le mieux ta trésorerie ?",
+          "choices": [
+            "Réinvestir 100 % de chaque euro dès qu'il arrive",
+            "Garder une réserve et prévoir les dépenses des semaines à venir",
+            "Commander le maximum de stock pour avoir des prix plus bas",
+            "Ne jamais regarder son compte"
+          ],
+          "answer": 1,
+          "explanation": "Une **réserve** + une **prévision** des dépenses à venir : tu vois les trous arriver avant de tomber dedans."
+        },
+        {
+          "id": "m03-l09-e08",
+          "type": "match",
+          "prompt": "Associe chaque situation à son effet sur la trésorerie.",
+          "pairs": [
+            [
+              "Payer une grosse commande de stock",
+              "Le cash baisse tout de suite"
+            ],
+            [
+              "Vente encaissée avec délai de versement",
+              "Le cash arrive plus tard"
+            ],
+            [
+              "Réserve de 3 mois de charges",
+              "Coussin de sécurité"
+            ]
+          ],
+          "explanation": "La trésorerie, c'est une question de **timing** : quand l'argent sort, quand il rentre, et combien de coussin tu gardes."
+        },
+        {
+          "id": "m03-l09-e09",
+          "type": "true_false",
+          "statement": "Les délais de versement des plateformes de vente peuvent varier : il faut les vérifier pour planifier sa trésorerie.",
+          "answer": true,
+          "explanation": "Vrai. Chaque plateforme a ses propres délais et conditions de versement, qui peuvent changer. Vérifie-les dans ton espace vendeur."
+        }
+      ]
+    },
+    {
+      "id": "m03-l10",
+      "title": "Ton tableau de suivi",
+      "summary": "Un tableur simple pour piloter ton business au lieu de deviner.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les colonnes essentielles",
+          "body": "Une ligne par semaine (ou par mois), avec :\n- **Visiteurs**\n- **Commandes**\n- **CA**\n- **Coût des produits**\n- **Pub**\n- **Autres frais**\n- **Bénéfice** = CA − toutes les dépenses\n\nAjoute 3 indicateurs calculés : **panier moyen**, **CAC**, **taux de conversion** (commandes ÷ visiteurs)."
+        },
+        {
+          "type": "example",
+          "title": "La semaine 3 de Léa",
+          "body": "- Visiteurs : 1 500\n- Commandes : 30 → conversion **2 %**\n- CA : 900 € → panier moyen **30 €**\n- Produits : 270 € · Pub : 360 € · Frais : 90 €\n- **Bénéfice : 180 €**\n\nEn un coup d'œil, Léa voit que la pub est son plus gros poste. Prochaine étape : la rendre plus efficace."
+        },
+        {
+          "type": "tip",
+          "body": "Remplis ton tableau **chaque semaine, à heure fixe** (le dimanche soir par exemple). 15 minutes suffisent, et tu repères les problèmes avant qu'ils grossissent."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m03-l10-e01",
+          "type": "calc",
+          "context": "Cette semaine : **1 500 visiteurs** et **30 commandes**.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "30 ÷ 1 500 = 0,02 soit **2 %**. Sur 100 visiteurs, 2 passent commande."
+        },
+        {
+          "id": "m03-l10-e02",
+          "type": "calc",
+          "context": "Semaine 3 de Léa : CA **900 €**, produits **270 €**, pub **360 €**, frais **90 €**.",
+          "prompt": "Quel est son bénéfice de la semaine ?",
+          "answer": 180,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "900 − 270 − 360 − 90 = **180 €**. La pub (360 €) est le plus gros poste : c'est là qu'il y a le plus à gagner."
+        },
+        {
+          "id": "m03-l10-e03",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à son calcul dans le tableau.",
+          "pairs": [
+            [
+              "Taux de conversion",
+              "Commandes ÷ visiteurs"
+            ],
+            [
+              "Panier moyen",
+              "CA ÷ commandes"
+            ],
+            [
+              "CAC",
+              "Pub ÷ nouveaux clients"
+            ],
+            [
+              "Bénéfice",
+              "CA − toutes les dépenses"
+            ]
+          ],
+          "explanation": "Avec ces 4 formules, ton tableur calcule tout seul les indicateurs clés à chaque nouvelle ligne."
+        },
+        {
+          "id": "m03-l10-e04",
+          "type": "order",
+          "prompt": "Remets dans l'ordre ta routine de suivi hebdomadaire.",
+          "items": [
+            "Relever les visiteurs et les commandes",
+            "Noter le CA et toutes les dépenses",
+            "Calculer bénéfice, panier moyen, CAC et conversion",
+            "Comparer avec la semaine précédente",
+            "Choisir une action d'amélioration"
+          ],
+          "explanation": "Collecter, calculer, comparer, agir. Un tableau qu'on remplit sans en tirer d'action ne sert à rien !"
+        },
+        {
+          "id": "m03-l10-e05",
+          "type": "scenario",
+          "context": "Le tableau de Malo montre : visiteurs en hausse (+40 %), commandes stables, conversion en baisse.",
+          "prompt": "Où chercher le problème en priorité ?",
+          "choices": [
+            "Il n'y a aucun problème",
+            "Dans ses abonnements",
+            "Sur la boutique : page produit, prix, ou visiteurs moins ciblés",
+            "Dans le nom de domaine"
+          ],
+          "answer": 2,
+          "explanation": "Plus de visiteurs mais pas plus de commandes : soit les nouveaux visiteurs sont **moins ciblés**, soit la **page** ou le prix freine l'achat. Le tableau a pointé la piste."
+        },
+        {
+          "id": "m03-l10-e06",
+          "type": "true_false",
+          "statement": "Remplir son tableau de suivi une fois par an suffit pour piloter un petit e-commerce.",
+          "answer": false,
+          "explanation": "Faux. Une fois par an, c'est trop tard pour réagir. Un suivi **hebdomadaire** ou mensuel permet de corriger vite."
+        },
+        {
+          "id": "m03-l10-e07",
+          "type": "fill_blank",
+          "prompt": "Pour un suivi régulier, ajoute une nouvelle ___ dans ton tableau chaque semaine.",
+          "choices": [
+            "ligne",
+            "police",
+            "couleur"
+          ],
+          "answer": 0,
+          "explanation": "Une **ligne** par semaine : tu vois l'évolution d'un coup d'œil, et tu peux comparer facilement d'une semaine à l'autre."
+        },
+        {
+          "id": "m03-l10-e08",
+          "type": "calc",
+          "context": "Semaine 4 : CA **1 260 €** pour **42 commandes**.",
+          "prompt": "Quel est le panier moyen ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "1 260 ÷ 42 = **30 €**. Le panier moyen reste stable : la hausse du CA vient du nombre de commandes."
+        },
+        {
+          "id": "m03-l10-e09",
+          "type": "mcq",
+          "prompt": "Quel outil suffit pour démarrer ton tableau de suivi ?",
+          "choices": [
+            "Un logiciel comptable professionnel à plusieurs centaines d'euros",
+            "Un tableur gratuit comme Google Sheets",
+            "Un cahier qu'on ne relit jamais",
+            "Sa mémoire"
+          ],
+          "answer": 1,
+          "explanation": "Un **tableur gratuit** calcule tout pour toi et s'utilise sur ordi comme sur mobile. Tu passeras à des outils plus poussés quand le business grandira."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m03-g01",
+      "type": "swipe",
+      "title": "Fixe ou variable ?",
+      "intro": "Cette dépense tombe chaque mois quoi qu'il arrive, ou grimpe avec chaque vente ? Trie-les vite !",
+      "afterLesson": 5,
+      "xp": 15,
+      "leftLabel": "🔒 Charge fixe",
+      "rightLabel": "📈 Charge variable",
+      "cards": [
+        {
+          "text": "L'abonnement mensuel à ta plateforme de boutique",
+          "side": "left",
+          "why": "Tu le paies chaque mois, que tu vendes 0 ou 100 produits."
+        },
+        {
+          "text": "La boîte et le papier de soie de chaque colis",
+          "side": "right",
+          "why": "Un emballage par commande : plus tu vends, plus tu en achètes."
+        },
+        {
+          "text": "La livraison offerte à tes clients",
+          "side": "right",
+          "why": "Chaque commande expédiée te coûte des frais de port : ça augmente avec les ventes."
+        },
+        {
+          "text": "Ton outil d'emailing payé chaque mois",
+          "side": "left",
+          "why": "Même prix chaque mois, quelles que soient tes ventes. Une charge fixe."
+        },
+        {
+          "text": "Les frais de paiement prélevés sur chaque vente",
+          "side": "right",
+          "why": "Un petit % de chaque encaissement : pas de vente, pas de frais."
+        },
+        {
+          "text": "Le comptable payé au forfait mensuel",
+          "side": "left",
+          "why": "Un forfait identique chaque mois, indépendant du nombre de commandes."
+        },
+        {
+          "text": "Le prix d'achat de chaque produit chez ton fournisseur",
+          "side": "right",
+          "why": "Le coût du produit est LA charge variable par excellence : une vente = un produit à payer."
+        },
+        {
+          "text": "La commission de la marketplace sur chaque vente",
+          "side": "right",
+          "why": "Un % du prix prélevé à chaque vente : elle grimpe avec ton chiffre d'affaires."
+        },
+        {
+          "text": "Ton nom de domaine renouvelé chaque année",
+          "side": "left",
+          "why": "Même montant chaque année, que tu vendes ou non. Pense à le lisser sur 12 mois."
+        }
+      ]
+    },
+    {
+      "id": "m03-g02",
+      "type": "simulator",
+      "title": "Fais fondre ton seuil",
+      "intro": "Aujourd'hui, il te faut 57 ventes par mois juste pour ne rien perdre. Fais descendre ton seuil de rentabilité à 25 ventes maximum.",
+      "afterLesson": 6,
+      "xp": 25,
+      "context": "Tu vends une lampe **28 €**. Chaque vente te coûte **20 €** de charges variables (produit 14 €, livraison 5 €, frais ~1 €). Tes charges fixes : **450 €/mois**. Tu peux revoir ton prix, négocier tes coûts (fournisseur, emballage) ou alléger tes abonnements.",
+      "variables": [
+        {
+          "id": "prix",
+          "label": "Prix de vente",
+          "min": 21,
+          "max": 50,
+          "step": 1,
+          "default": 28,
+          "unit": "€"
+        },
+        {
+          "id": "cout_var",
+          "label": "Coût variable par vente",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "default": 20,
+          "unit": "€"
+        },
+        {
+          "id": "fixes",
+          "label": "Charges fixes du mois",
+          "min": 150,
+          "max": 600,
+          "step": 50,
+          "default": 450,
+          "unit": "€"
+        }
+      ],
+      "formula": "fixes / (prix - cout_var)",
+      "resultLabel": "Ventes pour être rentable",
+      "resultUnit": "ventes",
+      "target": {
+        "min": 1,
+        "max": 25
+      },
+      "successText": "Seuil = charges fixes ÷ marge par vente. Deux leviers : **élargir la marge** (prix ↑, coûts ↓) ou **alléger tes charges fixes**. Et arrondis toujours au-dessus !",
+      "hint": "Avec 8 € de marge par vente, il en faut 57. Creuse l'écart entre prix et coût variable, ou fais le ménage dans tes fixes."
+    },
+    {
+      "id": "m03-g03",
+      "type": "builder",
+      "title": "Monte ton budget de lancement",
+      "intro": "Tu as 1 000 € pour lancer ta marque de carnets. Choisis la bonne pièce pour chaque poste : ni radin, ni flambeur.",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Tu lances des carnets personnalisés en **print on demand**. Ton budget : **1 000 €** d'économies, qui ne servent ni au loyer ni aux courses. Objectif : tenir 3 mois et récolter des données.",
+      "slots": [
+        {
+          "label": "La boutique (3 mois)",
+          "options": [
+            "Un site sur mesure par une agence, environ 3 000 €",
+            "Un abonnement de base à une plateforme, environ 30 €/mois",
+            "Pas de site : des virements par message privé"
+          ],
+          "answer": 1,
+          "why": "Une plateforme hébergée suffit largement pour tester : environ 90 € sur 3 mois. Le site d'agence explose ton budget, et les virements en MP ne rassurent personne."
+        },
+        {
+          "label": "Le stock",
+          "options": [
+            "500 carnets commandés d'avance pour baisser le prix unitaire",
+            "Tout le reste du budget en stock, pour ne jamais être en rupture",
+            "0 € de stock : quelques échantillons pour tes photos"
+          ],
+          "answer": 2,
+          "why": "En print on demand, le produit est fabriqué à la commande. Quelques échantillons pour vérifier la qualité et shooter tes photos, et c'est tout."
+        },
+        {
+          "label": "La pub de test",
+          "options": [
+            "Environ 300 € : 2 visuels à budget stable pendant 7 à 10 jours",
+            "50 € sur une seule journée, puis on juge",
+            "800 € dès le premier jour sur une seule pub"
+          ],
+          "answer": 0,
+          "why": "Un test, c'est un budget que tu acceptes de perdre, réparti sur plusieurs jours pour laisser l'algorithme apprendre. 1 jour, c'est trop court ; 800 € d'un coup, trop risqué."
+        },
+        {
+          "label": "La réserve de sécurité",
+          "options": [
+            "0 € : chaque euro doit travailler",
+            "Environ 300 € mis de côté",
+            "Un crédit à la consommation, au cas où"
+          ],
+          "answer": 1,
+          "why": "Une réserve te protège des imprévus et des délais de versement. Tout investir d'un coup ou s'endetter sans plan, c'est jouer avec ta trésorerie."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m03-q01",
+        "type": "calc",
+        "context": "Ta boutique a fait **4 500 €** de CA avec **150 commandes**.",
+        "prompt": "Quel est ton panier moyen ?",
+        "answer": 30,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "4 500 ÷ 150 = **30 €** par commande."
+      },
+      {
+        "id": "m03-q02",
+        "type": "calc",
+        "context": "Tu as dépensé **750 €** en pub pour **50 nouveaux clients**.",
+        "prompt": "Quel est ton CAC ?",
+        "answer": 15,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "750 ÷ 50 = **15 €** par client. Compare-le à ta marge par commande pour savoir si c'est rentable."
+      },
+      {
+        "id": "m03-q03",
+        "type": "match",
+        "prompt": "Associe chaque notion à sa définition.",
+        "pairs": [
+          [
+            "Marge brute",
+            "Prix de vente − coût du produit"
+          ],
+          [
+            "Marge nette",
+            "Ce qui reste après toutes les dépenses"
+          ],
+          [
+            "Seuil de rentabilité",
+            "Ventes nécessaires pour couvrir les charges fixes"
+          ],
+          [
+            "Trésorerie",
+            "Argent réellement disponible sur le compte"
+          ]
+        ],
+        "explanation": "Ces quatre notions sont les bases de la santé financière de ton business."
+      },
+      {
+        "id": "m03-q04",
+        "type": "calc",
+        "context": "Charges fixes : **720 €** par mois. Marge par vente : **18 €**.",
+        "prompt": "Combien de ventes par mois pour atteindre le seuil de rentabilité ?",
+        "answer": 40,
+        "tolerance": 0,
+        "unit": "ventes",
+        "explanation": "720 ÷ 18 = **40 ventes**. Au-delà, chaque vente rapporte 18 € de bénéfice."
+      },
+      {
+        "id": "m03-q05",
+        "type": "scenario",
+        "context": "Un produit coûte **12 €**. Frais par vente : livraison 5 €, paiement 1 €, pub 9 €. Tu hésites entre 24 €, 27 € et 36 €.",
+        "prompt": "Quel prix laisse un vrai bénéfice ?",
+        "choices": [
+          "24 €",
+          "27 €",
+          "36 €",
+          "Aucun des trois"
+        ],
+        "answer": 2,
+        "explanation": "Coût total : 12 + 5 + 1 + 9 = 27 €. À 24 € tu perds 3 €, à 27 € tu es à zéro. À **36 €**, il reste 9 € de bénéfice par vente."
+      },
+      {
+        "id": "m03-q06",
+        "type": "true_false",
+        "statement": "Une boutique rentable peut quand même se retrouver à court de trésorerie.",
+        "answer": true,
+        "explanation": "Vrai. Si tu paies stock et pub avant d'encaisser les ventes, ton compte peut être vide alors que tu es rentable sur le papier."
+      },
+      {
+        "id": "m03-q07",
+        "type": "calc",
+        "context": "Un produit coûte **15 €**. Tu appliques un coefficient de **2,8**.",
+        "prompt": "Quel est ton prix de vente ?",
+        "answer": 42,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "15 × 2,8 = **42 €**. Vérifie ensuite que ce prix couvre livraison, frais et pub."
+      },
+      {
+        "id": "m03-q08",
+        "type": "fill_blank",
+        "prompt": "Pendant un test pub, si ton CAC réel dépasse ta marge par vente, tu ___ de l'argent à chaque vente.",
+        "choices": [
+          "perds",
+          "gagnes",
+          "doubles"
+        ],
+        "answer": 0,
+        "explanation": "CAC > marge = tu **perds** de l'argent sur chaque client. Il faut améliorer l'offre ou la pub avant d'augmenter le budget."
+      },
+      {
+        "id": "m03-q09",
+        "type": "mcq",
+        "prompt": "Tu vends un produit **40 €** sur une marketplace qui prend **15 %** (exemple) et tu offres la livraison (**5 €**). Combien ces deux frais te coûtent-ils par vente ?",
+        "choices": [
+          "5 €",
+          "6 €",
+          "11 €",
+          "20 €"
+        ],
+        "answer": 2,
+        "explanation": "Commission : 40 × 15 % = 6 €. Plus 5 € de livraison = **11 €** par vente, avant même le produit et la pub."
+      },
+      {
+        "id": "m03-q10",
+        "type": "calc",
+        "context": "Cette semaine : **2 000 visiteurs**, **50 commandes**.",
+        "prompt": "Quel est ton taux de conversion ?",
+        "answer": 2.5,
+        "tolerance": 0.01,
+        "unit": "%",
+        "explanation": "50 ÷ 2 000 = 0,025 soit **2,5 %**. À noter dans ton tableau de suivi pour comparer d'une semaine à l'autre."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Gardien du cash",
+    "description": "Marges, CAC, seuil de rentabilité, trésorerie : tes euros n'ont plus de secret pour toi."
+  },
+  "toVerify": [
+    "Tarifs des plateformes de boutique, noms de domaine et outils cités comme ordres de grandeur (abonnement ~30 €/mois, domaine ~12 €/an)",
+    "Frais de paiement (2 % + 0,25 €) et commission marketplace (15 %) présentés comme fictifs : vérifier qu'ils restent des ordres de grandeur crédibles",
+    "Repère de coefficient multiplicateur 2,5 à 3 en e-commerce avec publicité : repère indicatif",
+    "Repères de test pub (quelques jours à 1-2 semaines, budget quotidien stable) et budgets minimums des plateformes publicitaires",
+    "Délais de versement des plateformes et marketplaces",
+    "Droit de rétractation (mentionné dans m03-l07-e06) : vérifier sur service-public.fr"
+  ],
+  "lastReviewed": "2026-12"
+}

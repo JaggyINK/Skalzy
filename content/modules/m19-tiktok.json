@@ -1,0 +1,1950 @@
+{
+  "id": "m19-tiktok",
+  "order": 19,
+  "parcours": "vendre",
+  "title": "TikTok",
+  "emoji": "🎵",
+  "description": "Hooks qui stoppent le scroll, TikTok Shop, pubs et lives : transforme le fil Pour toi en machine à ventes.",
+  "objectives": [
+    "Comprendre les principes de l'algorithme et du fil Pour toi",
+    "Configurer un compte et un profil qui convertissent",
+    "Écrire des hooks et choisir des formats qui retiennent l'attention",
+    "Monter une vidéo efficace avec CapCut ou un équivalent",
+    "Lire ses statistiques et décider quoi améliorer",
+    "Comprendre TikTok Shop, l'affiliation et la vente en live",
+    "Lancer une campagne TikTok Ads et calculer CPM, CTR, CPA et ROAS"
+  ],
+  "lessons": [
+    {
+      "id": "m19-l01",
+      "title": "Comment pense l'algorithme",
+      "summary": "TikTok te montre des vidéos selon tes intérêts, pas selon tes abonnements : une chance énorme pour démarrer.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un réseau d'intérêts",
+          "body": "Sur TikTok, le fil **Pour toi** te montre des vidéos selon ce que tu regardes, pas seulement selon les comptes que tu suis.\n\nConséquence géniale : un compte à **0 abonné** peut faire des milliers de vues si sa vidéo plaît. C'est la vidéo qui est jugée, pas la taille du compte."
+        },
+        {
+          "type": "concept",
+          "title": "Le test en petit comité",
+          "body": "En principe, ça marche comme ça :\n- ta vidéo est d'abord montrée à un **petit groupe test**\n- TikTok observe les réactions : regardée jusqu'au bout, revue, partagée, enregistrée, commentée\n- si les signaux sont bons, elle part vers un public plus large\n\nLa recette exacte est secrète et évolue tout le temps. Retiens le principe, pas les « hacks »."
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses bougies",
+          "body": "Léa vend des bougies artisanales. Ses 3 premières vidéos : ~300 vues chacune, presque personne ne va au bout.\n\nVidéo n°4 : « Je verse 2 kg de cire dans un bocal de confiture 🫙 ». **70 %** des gens regardent jusqu'à la fin, plein d'enregistrements. Résultat : **48 000 vues**… avec toujours 40 abonnés au compteur."
+        },
+        {
+          "type": "tip",
+          "body": "Chaque vidéo repart presque de zéro. Un flop n'est pas une condamnation : c'est un test. Analyse, ajuste, republie."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l01-e01",
+          "type": "mcq",
+          "prompt": "Sur quoi repose surtout le fil « Pour toi » ?",
+          "choices": [
+            "L'ordre chronologique des publications",
+            "Les intérêts déduits de ce que tu regardes",
+            "Le budget pub dépensé par le créateur",
+            "Le nombre d'abonnés du créateur"
+          ],
+          "answer": 1,
+          "explanation": "Le fil **Pour toi** est construit à partir de ton comportement de visionnage. C'est pour ça qu'un petit compte peut percer si sa vidéo retient l'attention."
+        },
+        {
+          "id": "m19-l01-e02",
+          "type": "true_false",
+          "statement": "Un compte tout neuf ne peut pas faire de vues tant qu'il n'a pas d'abonnés.",
+          "answer": false,
+          "explanation": "Faux ! La vidéo est testée sur un petit groupe, abonnés ou pas. Si elle retient l'attention, elle peut être diffusée bien au-delà."
+        },
+        {
+          "id": "m19-l01-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le parcours typique d'une vidéo.",
+          "items": [
+            "Tu publies ta vidéo",
+            "Elle est montrée à un petit groupe test",
+            "TikTok mesure les réactions (visionnage, partages…)",
+            "Si les signaux sont bons, elle est poussée plus largement"
+          ],
+          "explanation": "Publication → petit test → mesure des signaux → diffusion élargie (ou essoufflement). C'est le principe général, même si les détails changent."
+        },
+        {
+          "id": "m19-l01-e04",
+          "type": "match",
+          "prompt": "Associe chaque signal à ce qu'il raconte.",
+          "pairs": [
+            [
+              "Visionnage complet",
+              "La vidéo tient l'attention jusqu'au bout"
+            ],
+            [
+              "Revisionnage",
+              "On a eu envie de la revoir"
+            ],
+            [
+              "Partage",
+              "On veut la montrer à quelqu'un"
+            ],
+            [
+              "Enregistrement",
+              "On veut la garder pour plus tard"
+            ]
+          ],
+          "explanation": "Chaque signal dit quelque chose de différent. Ensemble, ils indiquent si ta vidéo mérite d'être montrée à plus de monde."
+        },
+        {
+          "id": "m19-l01-e05",
+          "type": "calc",
+          "context": "Ta vidéo de 20 secondes a été vue **2 000 fois**. **700** personnes l'ont regardée jusqu'au bout.",
+          "prompt": "Quel est ton taux de visionnage complet (en %) ?",
+          "answer": 35,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "Taux de visionnage complet = 700 ÷ 2 000 × 100 = **35 %**. Plus de 1 personne sur 3 va au bout : plutôt encourageant."
+        },
+        {
+          "id": "m19-l01-e06",
+          "type": "scenario",
+          "context": "Vidéo A : **10 000 vues**, 15 % de visionnage complet, 3 partages.\nVidéo B : **2 000 vues**, 60 % de visionnage complet, 80 partages, 120 enregistrements.",
+          "prompt": "Quel format as-tu intérêt à refaire en priorité ?",
+          "choices": [
+            "B, parce qu'elle retient et fait réagir",
+            "A, car les partages ne comptent pas",
+            "A, parce qu'elle a fait plus de vues",
+            "Aucune, il faut d'abord plus d'abonnés"
+          ],
+          "answer": 0,
+          "explanation": "B retient l'attention et déclenche partages et enregistrements : des signaux forts. Elle a juste eu moins de chance au départ. C'est ce format qu'il faut retravailler."
+        },
+        {
+          "id": "m19-l01-e07",
+          "type": "fill_blank",
+          "prompt": "Sur TikTok, chaque vidéo est d'abord testée sur un ___ groupe de spectateurs.",
+          "choices": [
+            "très grand",
+            "seul et unique",
+            "payant",
+            "petit"
+          ],
+          "answer": 3,
+          "explanation": "Un **petit** groupe test sert de baromètre. Si ça accroche, la diffusion s'élargit."
+        },
+        {
+          "id": "m19-l01-e08",
+          "type": "mcq",
+          "prompt": "Pourquoi TikTok est-il intéressant pour un débutant en e-commerce ?",
+          "choices": [
+            "Il n'y a pas besoin de créer de contenu",
+            "Les publicités y sont gratuites",
+            "On peut toucher du monde sans audience existante",
+            "Les ventes sont garanties dès la 1re vidéo"
+          ],
+          "answer": 2,
+          "explanation": "La portée organique est possible même sans abonnés. Rien n'est garanti, mais la barrière à l'entrée est basse : il faut surtout de bonnes vidéos."
+        },
+        {
+          "id": "m19-l01-e09",
+          "type": "true_false",
+          "statement": "Les règles exactes de l'algorithme sont publiques et fixes : il suffit de les apprendre une fois.",
+          "answer": false,
+          "explanation": "La recette précise n'est pas publique et évolue souvent. Méfie-toi des « astuces secrètes » : vise plutôt ce qui ne change pas, des vidéos qui retiennent l'attention."
+        },
+        {
+          "id": "m19-l01-e10",
+          "type": "calc",
+          "context": "Ta vidéo : **50 000 vues**, 2 000 likes, 300 commentaires et 200 partages. On calcule ici l'engagement = (likes + commentaires + partages) ÷ vues.",
+          "prompt": "Quel est le taux d'engagement (en %) ?",
+          "answer": 5,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explanation": "(2 000 + 300 + 200) ÷ 50 000 = 2 500 ÷ 50 000 = **5 %**. Attention : chaque outil a sa propre formule, compare toujours avec la même."
+        }
+      ]
+    },
+    {
+      "id": "m19-l02",
+      "title": "Un compte qui donne envie",
+      "summary": "Compte perso ou pro, nom, bio, lien : configure un profil qui transforme les curieux en clients.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Perso ou pro ?",
+          "body": "TikTok propose en général un compte **personnel** et un compte **professionnel** (pour les marques).\n\nLe compte pro donne accès à des outils business (statistiques, pub, boutique selon les pays). En contrepartie, le choix de musiques est souvent limité aux sons **libres de droits pour un usage commercial**.\n\nLes options changent : vérifie dans les paramètres au moment de créer."
+        },
+        {
+          "type": "concept",
+          "title": "Un profil compris en 3 secondes",
+          "body": "Quand quelqu'un arrive sur ton profil, il doit piger tout de suite :\n- **Photo** : ton logo ou ton visage, bien lisible\n- **Nom** : avec un mot-clé (« Léa | Bougies naturelles »)\n- **Bio** : pour qui + ta promesse + un appel à l'action\n- **Lien** vers ta boutique, quand la fonction est disponible pour ton compte"
+        },
+        {
+          "type": "example",
+          "title": "Bio avant / après",
+          "body": "Avant : « Passionnée 🌸 Vis tes rêves ✨ »\n\nAprès : « Bougies 100 % cire de soja, coulées à Lyon 🕯️ Odeurs qui tiennent 50 h. 👇 Ta bougie ici »\n\nLa 2e dit quoi, pour qui, pourquoi, et où cliquer."
+        },
+        {
+          "type": "warning",
+          "body": "N'achète jamais de faux abonnés. Ils ne regardent pas tes vidéos, plombent tes statistiques et peuvent te faire sanctionner. Un compte = une niche claire."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel est l'inconvénient fréquent d'un compte pro pour une marque ?",
+          "choices": [
+            "Il ne peut pas publier de vidéos",
+            "Le choix de musiques est souvent plus limité",
+            "Il ne peut pas faire de publicité",
+            "Il n'a aucune statistique"
+          ],
+          "answer": 1,
+          "explanation": "Les comptes pro accèdent en général à une bibliothèque de sons autorisés pour un usage commercial, plus restreinte. En échange, ils ont les outils business."
+        },
+        {
+          "id": "m19-l02-e02",
+          "type": "true_false",
+          "statement": "Une marque peut utiliser n'importe quel son à la mode sans jamais se soucier des droits.",
+          "answer": false,
+          "explanation": "Faux. Un usage commercial demande des droits adaptés. Une vidéo de marque avec un son non autorisé peut être rendue muette ou retirée."
+        },
+        {
+          "id": "m19-l02-e03",
+          "type": "fill_blank",
+          "prompt": "Une bonne bio dit pour qui tu crées, ce que tu promets, et finit par un ___.",
+          "choices": [
+            "appel à l'action",
+            "hashtag au hasard",
+            "emoji mystère",
+            "numéro de SIRET"
+          ],
+          "answer": 0,
+          "explanation": "L'**appel à l'action** (« 👇 Ta bougie ici ») dit au visiteur quoi faire ensuite. Sans ça, il repart scroller."
+        },
+        {
+          "id": "m19-l02-e04",
+          "type": "scenario",
+          "context": "Tom vend des accessoires pour vélo de ville : sacoches, antivols, lumières. Il hésite sur son nom de profil.",
+          "prompt": "Quel nom est le plus efficace ?",
+          "choices": [
+            "tom_officiel_2026",
+            "Le Meilleur Compte Vélo du Monde",
+            "Tom 🚲✨",
+            "Tom | Accessoires vélo urbain"
+          ],
+          "answer": 3,
+          "explanation": "Un prénom + un mot-clé clair : on comprend tout de suite ce qu'il vend, et le nom peut aider à être trouvé via la recherche."
+        },
+        {
+          "id": "m19-l02-e05",
+          "type": "match",
+          "prompt": "Associe chaque élément du profil à son rôle.",
+          "pairs": [
+            [
+              "Photo de profil",
+              "Être reconnu au premier coup d'œil"
+            ],
+            [
+              "Nom avec mot-clé",
+              "Dire ce que tu fais et être trouvé"
+            ],
+            [
+              "Bio",
+              "Promesse + appel à l'action"
+            ],
+            [
+              "Lien",
+              "Envoyer vers la boutique"
+            ]
+          ],
+          "explanation": "Chaque élément a un job. Ensemble, ils transforment un visiteur curieux en client potentiel."
+        },
+        {
+          "id": "m19-l02-e06",
+          "type": "order",
+          "prompt": "Dans quel ordre lancer ton compte ?",
+          "items": [
+            "Choisir une niche claire",
+            "Créer le compte et choisir perso ou pro",
+            "Soigner le profil : photo, nom avec mot-clé, bio avec appel à l'action",
+            "Publier tes premières vidéos"
+          ],
+          "explanation": "La niche d'abord : elle guide le nom, la bio et les vidéos. On publie une fois que la vitrine est prête."
+        },
+        {
+          "id": "m19-l02-e07",
+          "type": "scenario",
+          "context": "Un site te propose **10 000 abonnés pour 30 €**. Ton compte en a 150 et tu trouves que ça fait « petit ».",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "J'achète puis je les supprime plus tard",
+            "J'achète, ça rassurera les clients",
+            "Je refuse : ces faux abonnés ne regardent pas et faussent mes stats",
+            "J'achète mais seulement 2 000 abonnés"
+          ],
+          "answer": 2,
+          "explanation": "Les faux abonnés ne regardent pas tes vidéos : tes taux d'engagement s'écroulent et tu risques une sanction. 150 vrais fans valent mieux que 10 000 robots."
+        },
+        {
+          "id": "m19-l02-e08",
+          "type": "calc",
+          "context": "Ce mois-ci, ton profil a été visité **1 200 fois**. Le lien de ta bio a reçu **84 clics**.",
+          "prompt": "Quel pourcentage des visiteurs a cliqué sur le lien ?",
+          "answer": 7,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explanation": "84 ÷ 1 200 × 100 = **7 %**. Si ce chiffre est bas, retravaille ta bio et ton appel à l'action."
+        },
+        {
+          "id": "m19-l02-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi rester sur une seule niche au début ?",
+          "choices": [
+            "Parce que les vidéos courtes l'exigent",
+            "Parce que l'algo comprend mieux à qui te montrer",
+            "Parce que TikTok interdit de changer de sujet",
+            "Parce que ça réduit le nombre de vidéos à faire"
+          ],
+          "answer": 1,
+          "explanation": "Des vidéos cohérentes attirent des spectateurs aux intérêts similaires. L'algo apprend vite qui est ton public, et les visiteurs savent pourquoi te suivre."
+        }
+      ]
+    },
+    {
+      "id": "m19-l03",
+      "title": "Le hook : 3 secondes pour séduire",
+      "summary": "Les premières secondes décident de tout. Apprends à écrire des accroches qui stoppent le scroll.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le hook, c'est quoi ?",
+          "body": "Le **hook**, c'est l'accroche du début : en gros les **1 à 3 premières secondes**. Il combine :\n- une **image** qui intrigue\n- un **texte à l'écran**\n- une **première phrase** percutante\n\nSi le hook rate, personne ne voit le reste. Même si ton produit est génial."
+        },
+        {
+          "type": "concept",
+          "title": "5 hooks qui marchent",
+          "body": "- **Résultat d'abord** : montrer l'avant/après dès la 1re seconde\n- **Question** : « Pourquoi ta bougie coule de travers ? »\n- **Contre-intuitif** : « Arrête de laver tes pinceaux comme ça »\n- **Curiosité** : « J'ai testé la gourde la moins chère d'Internet »\n- **Preuve sociale** : « Le produit qui a fait 3 000 commandes cet été »"
+        },
+        {
+          "type": "example",
+          "title": "Gourde isotherme",
+          "body": "❌ « Bonjour à tous ! Aujourd'hui je vais vous présenter notre nouvelle gourde… »\n\n✅ Plan serré sur des glaçons qui tintent + texte : « Laissée 24 h dans une voiture en plein soleil 🥵 »\n\nLe 2e hook crée une question dans la tête : « Alors, il reste des glaçons ? ». On reste pour la réponse."
+        },
+        {
+          "type": "tip",
+          "body": "Garde la même vidéo et teste **3 hooks différents**. C'est souvent le moyen le plus rapide de multiplier tes vues sans refaire tout le tournage."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l03-e01",
+          "type": "mcq",
+          "prompt": "Quel hook a le plus de chances de stopper le scroll pour une brosse anti-poils d'animaux ?",
+          "choices": [
+            "Un canapé couvert de poils nettoyé en un seul passage",
+            "« N'oubliez pas de vous abonner »",
+            "« Bienvenue sur notre compte ! »",
+            "« Découvrez notre gamme d'accessoires »"
+          ],
+          "answer": 0,
+          "explanation": "Le résultat visuel immédiat (le fameux « résultat d'abord ») crée l'effet waouh. Les autres options ne donnent aucune raison de rester."
+        },
+        {
+          "id": "m19-l03-e02",
+          "type": "true_false",
+          "statement": "Commencer par se présenter longuement est un bon hook, car ça crée de la confiance.",
+          "answer": false,
+          "explanation": "La confiance vient après. Dans les 3 premières secondes, il faut donner une raison de rester, sinon le spectateur est déjà parti."
+        },
+        {
+          "id": "m19-l03-e03",
+          "type": "match",
+          "prompt": "Associe chaque hook à son type.",
+          "pairs": [
+            [
+              "« Pourquoi tes plantes jaunissent ? »",
+              "Question"
+            ],
+            [
+              "« Arrête de ranger tes pulls comme ça »",
+              "Contre-intuitif"
+            ],
+            [
+              "Avant/après d'une basket nettoyée",
+              "Résultat d'abord"
+            ],
+            [
+              "« Le produit qui a fait 3 000 commandes »",
+              "Preuve sociale"
+            ]
+          ],
+          "explanation": "Connaître les types de hooks t'aide à varier et à tester. Garde une liste et pioche dedans à chaque tournage."
+        },
+        {
+          "id": "m19-l03-e04",
+          "type": "fill_blank",
+          "prompt": "Un hook efficace combine une image qui intrigue, un ___ à l'écran et une première phrase forte.",
+          "choices": [
+            "code promo",
+            "QR code",
+            "logo géant",
+            "texte"
+          ],
+          "answer": 3,
+          "explanation": "Le **texte à l'écran** accroche même ceux qui regardent sans le son, et confirme la promesse de l'image."
+        },
+        {
+          "id": "m19-l03-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une structure classique de vidéo produit.",
+          "items": [
+            "Hook (1 à 3 s)",
+            "Le problème",
+            "La démo / la solution",
+            "La preuve (résultat, avis)",
+            "L'appel à l'action"
+          ],
+          "explanation": "Accrocher → faire ressentir le problème → montrer la solution → prouver → dire quoi faire. Simple et efficace."
+        },
+        {
+          "id": "m19-l03-e06",
+          "type": "calc",
+          "context": "Ta vidéo a été lancée **10 000 fois**. Seules **4 500** personnes étaient encore là après 3 secondes.",
+          "prompt": "Quel pourcentage des spectateurs ton hook a-t-il retenu ?",
+          "answer": 45,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "4 500 ÷ 10 000 × 100 = **45 %**. Plus de la moitié est partie avant 3 s : le hook est le premier truc à améliorer."
+        },
+        {
+          "id": "m19-l03-e07",
+          "type": "scenario",
+          "context": "Tu testes 3 hooks sur la même vidéo de tapis de yoga :\n- A : 30 % encore là à 3 s\n- B : 52 % encore là à 3 s\n- C : 38 % encore là à 3 s\nLe reste de la vidéo est identique.",
+          "prompt": "Que fais-tu ensuite ?",
+          "choices": [
+            "Je garde A car c'était ma première idée",
+            "Je mixe A, B et C dans une même intro de 9 s",
+            "Je garde B et je teste de nouveaux hooks dans son style",
+            "Je supprime les trois, le produit ne plaît pas"
+          ],
+          "answer": 2,
+          "explanation": "B retient nettement mieux. Garde ce gagnant et décline-le : c'est comme ça qu'on progresse, test après test."
+        },
+        {
+          "id": "m19-l03-e08",
+          "type": "calc",
+          "context": "Ta vidéo dure **15 secondes**. Les stats indiquent une durée moyenne de visionnage de **6 secondes**.",
+          "prompt": "Quel pourcentage de la vidéo est regardé en moyenne ?",
+          "answer": 40,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "6 ÷ 15 × 100 = **40 %**. En moyenne, les gens décrochent avant la moitié : le hook ou le rythme du début sont à revoir."
+        },
+        {
+          "id": "m19-l03-e09",
+          "type": "scenario",
+          "context": "Tu vends un correcteur de posture. Ton hook actuel : « Salut, aujourd'hui petite vidéo sur notre correcteur ». 22 % de rétention à 3 s.",
+          "prompt": "Quel nouveau hook tester en premier ?",
+          "choices": [
+            "« Abonne-toi avant de regarder »",
+            "Plan de profil dos voûté → dos droit + « 7 h de bureau, zéro mal de dos »",
+            "« Salut tout le monde, j'espère que vous allez bien »",
+            "Logo animé de la marque pendant 3 s"
+          ],
+          "answer": 1,
+          "explanation": "Avant/après visuel + promesse concrète qui parle à une douleur réelle. Les autres options retardent encore le moment intéressant."
+        }
+      ]
+    },
+    {
+      "id": "m19-l04",
+      "title": "Formats, tendances et sons",
+      "summary": "Démo, coulisses, avant/après, tendances : choisis le bon format et utilise les sons intelligemment.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les formats qui vendent",
+          "body": "Quelques formats qui marchent bien pour un produit :\n- **Démo** : le produit en action\n- **Avant/après** : la transformation\n- **Coulisses** : fabrication, préparation des colis\n- **Tuto** : « 3 façons d'utiliser… »\n- **Réponse à un commentaire** : tu réponds en vidéo à une question\n- **Témoignage / UGC** : un client parle du produit"
+        },
+        {
+          "type": "concept",
+          "title": "Tendances et sons",
+          "body": "Une **tendance** (un format, un son, une blague qui circule) peut donner un coup de pouce, à condition qu'elle colle à ta niche.\n\nCôté **sons** : un son qui monte peut aider, mais pour une marque, vérifie qu'il est autorisé pour un usage commercial. Et ajoute toujours du texte à l'écran : une partie des gens regarde sans le son."
+        },
+        {
+          "type": "example",
+          "title": "Les coulisses de Sami",
+          "body": "Sami vend des carnets en cuir. Ses vidéos de démo font ~1 000 vues.\n\nIl filme « Je prépare ta commande » : découpe, gravure du prénom, papier kraft, ruban. Bruits ASMR, zéro blabla. Ses vidéos coulisses tournent autour de **15 000 vues** et les commentaires demandent : « Je peux en commander un avec mon prénom ? »"
+        },
+        {
+          "type": "warning",
+          "body": "Forcer une tendance qui n'a rien à voir avec ton produit attire des vues… mais pas des acheteurs. Mieux vaut 5 000 vues de vrais intéressés que 100 000 curieux de passage."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l04-e01",
+          "type": "match",
+          "prompt": "Associe chaque format à son exemple.",
+          "pairs": [
+            [
+              "Démo",
+              "On voit le mixeur broyer des glaçons"
+            ],
+            [
+              "Avant/après",
+              "Une terrasse sale puis nettoyée au karcher"
+            ],
+            [
+              "Coulisses",
+              "On emballe une commande en ASMR"
+            ],
+            [
+              "Réponse à un commentaire",
+              "« Est-ce que ça passe au lave-vaisselle ? » Réponse en vidéo"
+            ]
+          ],
+          "explanation": "Chaque format a sa force. Les varier te permet de trouver ce qui parle le mieux à ton audience."
+        },
+        {
+          "id": "m19-l04-e02",
+          "type": "scenario",
+          "context": "Tu vends un **spray anti-buée** pour lunettes. Tu veux un format qui prouve que ça marche.",
+          "prompt": "Quel format choisis-tu ?",
+          "choices": [
+            "Avant/après : lunettes embuées au-dessus d'une casserole, avec et sans spray",
+            "Une danse tendance avec le flacon à la main",
+            "Une photo fixe du produit avec de la musique",
+            "Coulisses de l'entrepôt"
+          ],
+          "answer": 0,
+          "explanation": "L'avant/après montre la preuve en 2 secondes. Pour un produit qui « résout un problème », c'est souvent le format roi."
+        },
+        {
+          "id": "m19-l04-e03",
+          "type": "true_false",
+          "statement": "Suivre toutes les tendances, même hors sujet, est la meilleure façon de vendre plus.",
+          "answer": false,
+          "explanation": "Une tendance hors sujet attire des curieux qui n'achèteront pas, et brouille ce que l'algo comprend de ton public. Choisis celles qui collent à ta niche."
+        },
+        {
+          "id": "m19-l04-e04",
+          "type": "fill_blank",
+          "prompt": "Pour une marque, avant d'utiliser un son, on vérifie qu'il est autorisé pour un usage ___.",
+          "choices": [
+            "nocturne",
+            "privé",
+            "scolaire",
+            "commercial"
+          ],
+          "answer": 3,
+          "explanation": "Une vidéo de marque est un usage **commercial**. Les sons doivent être autorisés pour ça, sinon la vidéo peut être rendue muette ou retirée."
+        },
+        {
+          "id": "m19-l04-e05",
+          "type": "mcq",
+          "prompt": "Pourquoi ajouter du texte à l'écran même avec un bon son ?",
+          "choices": [
+            "Parce que le texte remplace le hook",
+            "Parce que ça rend la vidéo plus longue",
+            "Parce qu'une partie des gens regarde sans le son",
+            "Parce que TikTok interdit les vidéos sans texte"
+          ],
+          "answer": 2,
+          "explanation": "Dans les transports, au bureau… beaucoup regardent en muet. Le texte garantit que ton message passe quand même."
+        },
+        {
+          "id": "m19-l04-e06",
+          "type": "calc",
+          "context": "Sur un mois, tes vidéos **coulisses** ont fait : 12 000, 8 000 et 16 000 vues.",
+          "prompt": "Quelle est leur moyenne de vues ?",
+          "answer": 12000,
+          "tolerance": 1,
+          "unit": "vues",
+          "explanation": "(12 000 + 8 000 + 16 000) ÷ 3 = 36 000 ÷ 3 = **12 000 vues**. Compare des moyennes par format, pas une seule vidéo chanceuse."
+        },
+        {
+          "id": "m19-l04-e07",
+          "type": "scenario",
+          "context": "Moyennes sur 1 mois :\n- Démos : 2 500 vues, 4 ventes en tout\n- Coulisses : 12 000 vues, 9 ventes\n- Tendances humour : 40 000 vues, 1 vente",
+          "prompt": "Sur quel format mises-tu en priorité pour vendre ?",
+          "choices": [
+            "J'arrête TikTok, les chiffres sont trop bas",
+            "Coulisses, bon équilibre entre vues et ventes",
+            "Tendances humour, elles font le plus de vues",
+            "Démos, elles sont plus sérieuses"
+          ],
+          "answer": 1,
+          "explanation": "Ton but, c'est de vendre. Les coulisses génèrent le plus de ventes. L'humour fait des vues mais attire un public qui n'achète pas."
+        },
+        {
+          "id": "m19-l04-e08",
+          "type": "order",
+          "prompt": "Comment adapter intelligemment une tendance ?",
+          "items": [
+            "Repérer une tendance qui revient souvent dans ton fil",
+            "Vérifier qu'elle colle à ta niche et que le son est utilisable par ton compte",
+            "L'adapter avec ton produit au centre",
+            "Publier vite, tant qu'elle est encore chaude"
+          ],
+          "explanation": "On repère, on filtre, on vérifie les droits, on adapte… et on publie vite, car les tendances passent vite."
+        },
+        {
+          "id": "m19-l04-e09",
+          "type": "mcq",
+          "prompt": "Quel format est le plus adapté pour rassurer un client qui hésite ?",
+          "choices": [
+            "Un témoignage d'un vrai client qui utilise le produit",
+            "Un logo animé",
+            "Une vidéo de 3 secondes sans texte",
+            "Une tendance de danse"
+          ],
+          "answer": 0,
+          "explanation": "Le témoignage (ou UGC) apporte une **preuve sociale** : quelqu'un comme moi l'a acheté et en est content."
+        }
+      ]
+    },
+    {
+      "id": "m19-l05",
+      "title": "Monter ses vidéos avec CapCut",
+      "summary": "Format vertical, coupes, sous-titres, rythme : les bases du montage pour des vidéos qui retiennent.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 4 réflexes de montage",
+          "body": "Avec **CapCut** (l'appli de montage très utilisée pour TikTok) ou un équivalent :\n- **Format vertical 9:16**, plein écran\n- **Coupe les blancs** et les hésitations (les « jump cuts »)\n- **Sous-titres** : souvent générables automatiquement, mais relis-les !\n- **Texte du hook** à l'écran dès la 1re seconde"
+        },
+        {
+          "type": "concept",
+          "title": "Le rythme",
+          "body": "Sur TikTok, ça bouge. En général, un nouveau plan, un zoom ou un texte toutes les **1 à 3 secondes** aide à garder l'attention.\n\nCommence court (15–30 s). Tu allongeras quand tu sauras retenir les gens. La musique de fond reste **discrète** si tu parles."
+        },
+        {
+          "type": "example",
+          "title": "Un montage en 15 minutes",
+          "body": "Inès vend des bijoux. Sa routine :\n1. Elle importe 2 min de rushs\n2. Elle garde les 5 meilleurs moments\n3. Elle coupe tous les blancs → 22 s\n4. Elle ajoute le texte du hook + les sous-titres auto (corrigés)\n5. Musique basse, export en haute qualité\n\nRésultat : une vidéo propre, sans studio ni logiciel cher."
+        },
+        {
+          "type": "tip",
+          "body": "Les fonctions gratuites et payantes de CapCut évoluent, et sa disponibilité peut varier selon les pays. Les principes du montage, eux, valent pour n'importe quelle appli."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l05-e01",
+          "type": "mcq",
+          "prompt": "Quel format d'image utiliser pour une vidéo TikTok ?",
+          "choices": [
+            "4:3 (ancienne télé)",
+            "16:9 (horizontal)",
+            "1:1 (carré)",
+            "9:16 (vertical)"
+          ],
+          "answer": 3,
+          "explanation": "Le **9:16** vertical remplit tout l'écran du téléphone. Une vidéo horizontale laisse des bandes noires et paraît moins native."
+        },
+        {
+          "id": "m19-l05-e02",
+          "type": "fill_blank",
+          "prompt": "Couper les blancs et les hésitations pour enchaîner les phrases, c'est faire des ___.",
+          "choices": [
+            "travellings",
+            "fondus enchaînés",
+            "jump cuts",
+            "ralentis"
+          ],
+          "answer": 2,
+          "explanation": "Les **jump cuts** suppriment les temps morts. Résultat : un rythme dynamique qui garde le spectateur."
+        },
+        {
+          "id": "m19-l05-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un montage efficace.",
+          "items": [
+            "Importer tes rushs",
+            "Sélectionner les meilleurs moments",
+            "Couper les blancs",
+            "Ajouter le texte du hook et les sous-titres",
+            "Régler la musique et exporter"
+          ],
+          "explanation": "On trie, on resserre, on habille, puis on finalise. L'habillage vient après la coupe, sinon tu refais tout."
+        },
+        {
+          "id": "m19-l05-e04",
+          "type": "true_false",
+          "statement": "Les sous-titres automatiques sont toujours parfaits : pas besoin de les relire.",
+          "answer": false,
+          "explanation": "Les sous-titres auto font des erreurs (noms de marque, mots rares). Une faute sur le nom de ton produit, ça ne fait pas pro : relis toujours."
+        },
+        {
+          "id": "m19-l05-e05",
+          "type": "match",
+          "prompt": "Associe chaque outil de montage à son usage.",
+          "pairs": [
+            [
+              "Découpe",
+              "Supprimer un passage inutile"
+            ],
+            [
+              "Sous-titres",
+              "Rendre la vidéo compréhensible sans le son"
+            ],
+            [
+              "Zoom",
+              "Relancer l'attention sur un détail"
+            ],
+            [
+              "Vitesse",
+              "Accélérer un geste trop long"
+            ]
+          ],
+          "explanation": "Chaque outil sert le même but : garder l'attention et rendre le message clair."
+        },
+        {
+          "id": "m19-l05-e06",
+          "type": "calc",
+          "context": "Tu as filmé **60 secondes** de rushs. Une fois les blancs coupés, tu as retiré **40 %** de la durée.",
+          "prompt": "Combien de secondes dure ta vidéo finale ?",
+          "answer": 36,
+          "tolerance": 0,
+          "unit": "s",
+          "explanation": "60 × 40 % = 24 s retirées. 60 − 24 = **36 secondes**. Moins de temps mort, plus de rétention."
+        },
+        {
+          "id": "m19-l05-e07",
+          "type": "calc",
+          "context": "Ta vidéo est en 9:16 et fait **1 080 pixels** de large.",
+          "prompt": "Combien de pixels doit-elle faire en hauteur ?",
+          "answer": 1920,
+          "tolerance": 0,
+          "unit": "px",
+          "explanation": "Hauteur = 1 080 × 16 ÷ 9 = **1 920 px**. Le classique 1080 × 1920, le format vertical standard."
+        },
+        {
+          "id": "m19-l05-e08",
+          "type": "scenario",
+          "context": "Ta vidéo de 45 s commence par **8 secondes** de logo animé et de musique avant que tu parles. Rétention à 3 s : 18 %.",
+          "prompt": "Quelle modification fais-tu en premier ?",
+          "choices": [
+            "J'ajoute un filtre plus joli",
+            "Je supprime l'intro et je commence directement par le hook",
+            "Je rallonge le logo pour qu'on retienne la marque",
+            "Je change juste la musique"
+          ],
+          "answer": 1,
+          "explanation": "8 s sans rien d'intéressant, c'est une éternité sur TikTok. Le hook doit arriver dès la 1re seconde ; le logo peut apparaître en petit ou à la fin."
+        },
+        {
+          "id": "m19-l05-e09",
+          "type": "mcq",
+          "prompt": "Tu parles face caméra avec une musique de fond. Comment régler la musique ?",
+          "choices": [
+            "Basse et discrète, pour que ta voix reste claire",
+            "Coupée toutes les 2 secondes",
+            "Au même volume que ta voix",
+            "Plus fort que ta voix pour l'ambiance"
+          ],
+          "answer": 0,
+          "explanation": "Si on ne comprend pas ce que tu dis, ton message est perdu. La musique soutient, elle ne couvre pas."
+        }
+      ]
+    },
+    {
+      "id": "m19-l06",
+      "title": "Publier et lire ses stats",
+      "summary": "Rythme de publication, statistiques clés et décisions : transforme tes chiffres en prochaines vidéos.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La régularité avant tout",
+          "body": "Mieux vaut **3 vidéos par semaine pendant 3 mois** que 20 vidéos la 1re semaine puis plus rien.\n\nChoisis un rythme que tu peux **tenir**. Pour l'heure de publication, regarde quand ton audience est active dans tes statistiques, et teste. Il n'y a pas d'heure magique universelle."
+        },
+        {
+          "type": "concept",
+          "title": "Les stats qui comptent",
+          "body": "- **Durée moyenne de visionnage** et **% de visionnage complet** : ta vidéo retient-elle ?\n- **Rétention à 3 s** : ton hook marche-t-il ?\n- **Sources de trafic** : Pour toi, profil, recherche…\n- **Partages, enregistrements** : ça donne envie de réagir ?\n- **Abonnés gagnés, clics** : ça mène quelque part ?"
+        },
+        {
+          "type": "example",
+          "title": "Lire, puis décider",
+          "body": "Vidéo de Karim (coque de téléphone) : 70 % des gens partent avant 3 s, mais ceux qui restent regardent jusqu'au bout.\n\nDiagnostic : le **fond** est bon, le **hook** est faible. Karim garde la même vidéo et tourne juste un nouveau début. Il ne jette pas tout !"
+        },
+        {
+          "type": "tip",
+          "body": "Une vidéo qui a bien marché ? Refais-la ! Nouveau hook, autre angle, même idée. Les meilleurs créateurs recyclent leurs succès sans honte."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l06-e01",
+          "type": "match",
+          "prompt": "Associe chaque statistique à la question à laquelle elle répond.",
+          "pairs": [
+            [
+              "Rétention à 3 s",
+              "Mon hook accroche-t-il ?"
+            ],
+            [
+              "% de visionnage complet",
+              "Ma vidéo tient-elle jusqu'au bout ?"
+            ],
+            [
+              "Sources de trafic",
+              "D'où viennent mes spectateurs ?"
+            ],
+            [
+              "Clics sur le lien",
+              "Est-ce que ça mène à ma boutique ?"
+            ]
+          ],
+          "explanation": "Une stat = une question. Savoir laquelle regarder t'évite de te noyer dans les chiffres."
+        },
+        {
+          "id": "m19-l06-e02",
+          "type": "true_false",
+          "statement": "Il existe une heure de publication magique qui marche pour tous les comptes.",
+          "answer": false,
+          "explanation": "Chaque audience a ses habitudes. Regarde quand la tienne est active dans tes stats, et teste plusieurs créneaux."
+        },
+        {
+          "id": "m19-l06-e03",
+          "type": "scenario",
+          "context": "Tu as l'énergie pour environ **4 vidéos par semaine**. Un ami te conseille d'en faire 3 par jour « pour percer ».",
+          "prompt": "Quelle stratégie adoptes-tu ?",
+          "choices": [
+            "Je publie seulement quand j'ai de l'inspiration",
+            "3 par jour, quitte à arrêter dans 2 semaines",
+            "1 vidéo par mois, mais parfaite",
+            "Un rythme tenable de 3–4 par semaine, sur la durée"
+          ],
+          "answer": 3,
+          "explanation": "La régularité sur des mois bat le sprint qui s'arrête. Plus tu publies longtemps, plus tu apprends ce qui marche."
+        },
+        {
+          "id": "m19-l06-e04",
+          "type": "calc",
+          "context": "Ta vidéo dure **30 s**. Durée moyenne de visionnage : **9 s**.",
+          "prompt": "Quel pourcentage de la vidéo est regardé en moyenne ?",
+          "answer": 30,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "9 ÷ 30 × 100 = **30 %**. Pour progresser : hook plus fort, coupes plus serrées, ou vidéo plus courte."
+        },
+        {
+          "id": "m19-l06-e05",
+          "type": "calc",
+          "context": "Une vidéo a fait **25 000 vues** et t'a rapporté **150 nouveaux abonnés**.",
+          "prompt": "Combien d'abonnés gagnés pour 1 000 vues ?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "unit": "abonnés",
+          "explanation": "150 ÷ 25 000 × 1 000 = **6 abonnés pour 1 000 vues**. Pratique pour comparer des vidéos de tailles différentes."
+        },
+        {
+          "id": "m19-l06-e06",
+          "type": "scenario",
+          "context": "Vidéo d'un sac à dos : rétention à 3 s **25 %** (faible), mais parmi ceux qui restent, **75 %** vont au bout.",
+          "prompt": "Quel est le diagnostic ?",
+          "choices": [
+            "Le produit ne plaît à personne",
+            "La vidéo est trop courte",
+            "Le hook est faible, mais le reste de la vidéo est bon",
+            "Tout est à jeter"
+          ],
+          "answer": 2,
+          "explanation": "Ceux qui passent le début restent jusqu'au bout : le contenu tient. Change le hook et republie, tu peux gagner beaucoup."
+        },
+        {
+          "id": "m19-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Quand une vidéo marche bien, une bonne pratique est de la ___ avec un nouveau hook ou un autre angle.",
+          "choices": [
+            "supprimer",
+            "refaire",
+            "cacher",
+            "rendre privée"
+          ],
+          "answer": 1,
+          "explanation": "**Refaire** une idée gagnante avec un nouvel angle est une stratégie classique : tu sais déjà que le sujet intéresse."
+        },
+        {
+          "id": "m19-l06-e08",
+          "type": "order",
+          "prompt": "Mets dans l'ordre la boucle d'amélioration.",
+          "items": [
+            "Publier une vidéo",
+            "Attendre quelques jours que les stats se stabilisent",
+            "Lire rétention, visionnage complet et partages",
+            "Identifier le point faible (hook, rythme, fin)",
+            "Corriger et republier une nouvelle version"
+          ],
+          "explanation": "Publier → mesurer → diagnostiquer → corriger. Cette boucle, répétée chaque semaine, fait toute la différence."
+        },
+        {
+          "id": "m19-l06-e09",
+          "type": "mcq",
+          "prompt": "Tes vues viennent surtout de la **recherche**. Que peux-tu en déduire ?",
+          "choices": [
+            "Les gens tapent des mots-clés qui mènent à ta vidéo",
+            "Personne ne voit ta vidéo dans Pour toi, c'est fichu",
+            "Tu dois supprimer les sous-titres",
+            "Ta vidéo est cassée"
+          ],
+          "answer": 0,
+          "explanation": "TikTok sert aussi de moteur de recherche. Des mots-clés clairs dans ton texte, ta légende et tes sous-titres peuvent t'aider à être trouvé."
+        },
+        {
+          "id": "m19-l06-e10",
+          "type": "calc",
+          "context": "Ce mois-ci : 4 vidéos ont fait 3 000, 5 000, 9 000 et 23 000 vues.",
+          "prompt": "Quelle est la moyenne de vues par vidéo ?",
+          "answer": 10000,
+          "tolerance": 1,
+          "unit": "vues",
+          "explanation": "(3 000 + 5 000 + 9 000 + 23 000) ÷ 4 = 40 000 ÷ 4 = **10 000**. Note qu'une seule vidéo tire la moyenne vers le haut : regarde aussi le détail."
+        }
+      ]
+    },
+    {
+      "id": "m19-l07",
+      "title": "TikTok Shop : vendre sans quitter l'appli",
+      "summary": "Comprends comment fonctionne une boutique intégrée à TikTok, ce qu'elle coûte et ce qu'elle exige.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le principe",
+          "body": "**TikTok Shop** permet de vendre directement dans l'appli : le client voit le produit dans une vidéo ou un live, touche le lien produit et paie **sans quitter TikTok**.\n\nMoins d'étapes = moins de clients perdus en route. Le service est disponible dans certains pays seulement (dont plusieurs en Europe) : vérifie pour le tien."
+        },
+        {
+          "type": "concept",
+          "title": "Comment on vend dessus",
+          "body": "En général, trois vitrines :\n- **Vidéos** avec un lien produit attaché\n- **Lives** avec produits épinglés\n- **Vitrine / onglet boutique** sur ton profil\n\nEt des **affiliés** (créateurs) peuvent promouvoir tes produits contre une commission. Toi, tu gères stock, expédition et service client."
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de Nora",
+          "body": "Nora vend un sérum à **25 €** sur TikTok Shop. Imaginons une commission plateforme de **8 %** (les taux réels varient selon le pays et la catégorie).\n\n25 € − 2 € de commission − 6 € de produit − 4 € d'envoi = **13 € de marge** avant pub et affiliés. Elle fait toujours ce calcul avant de fixer une commission d'affiliation."
+        },
+        {
+          "type": "warning",
+          "body": "La plateforme surveille la qualité : délais d'expédition, annulations, retours, avis. Un vendeur qui expédie en retard peut voir son compte pénalisé. Ne lance pas TikTok Shop sans stock et sans logistique prête."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l07-e01",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage de TikTok Shop ?",
+          "choices": [
+            "Il n'y a aucune commission",
+            "Les produits y sont livrés gratuitement par TikTok",
+            "On n'a plus besoin de créer de vidéos",
+            "Le client achète sans quitter l'appli, donc moins d'abandons"
+          ],
+          "answer": 3,
+          "explanation": "Moins de clics, moins de chargements, moins de formulaires : chaque étape supprimée réduit les abandons d'achat."
+        },
+        {
+          "id": "m19-l07-e02",
+          "type": "true_false",
+          "statement": "TikTok Shop est disponible dans tous les pays du monde, avec les mêmes règles partout.",
+          "answer": false,
+          "explanation": "Le service n'existe que dans certains pays, et les conditions (commissions, catégories autorisées, inscription) varient. Vérifie sur la plateforme pour ton pays."
+        },
+        {
+          "id": "m19-l07-e03",
+          "type": "match",
+          "prompt": "Associe chaque vitrine TikTok Shop à sa description.",
+          "pairs": [
+            [
+              "Vidéo avec lien produit",
+              "On achète en regardant un contenu"
+            ],
+            [
+              "Live",
+              "On achète pendant une démo en direct"
+            ],
+            [
+              "Vitrine du profil",
+              "On parcourt tous tes produits"
+            ],
+            [
+              "Affiliés",
+              "Des créateurs vendent pour toi contre commission"
+            ]
+          ],
+          "explanation": "Plus tu actives de vitrines, plus tu multiplies les occasions de vente."
+        },
+        {
+          "id": "m19-l07-e04",
+          "type": "calc",
+          "context": "Tu vends une lampe à **40 €**. Imaginons une commission plateforme de **10 %**. Coût du produit : **12 €**. Expédition : **5 €**.",
+          "prompt": "Quelle est ta marge par vente, avant pub ?",
+          "answer": 19,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Commission : 40 × 10 % = 4 €. Marge = 40 − 4 − 12 − 5 = **19 €**. C'est ce qui reste pour payer la pub, les affiliés… et toi."
+        },
+        {
+          "id": "m19-l07-e05",
+          "type": "calc",
+          "context": "Le sérum de Nora coûte **25 €**. Commission plateforme : **8 %**. Produit : **6 €**. Envoi : **4 €**. Elle ajoute une commission affilié de **15 %** du prix.",
+          "prompt": "Quelle marge lui reste-t-il sur une vente faite par un affilié ?",
+          "answer": 9.25,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Plateforme : 2 €. Affilié : 25 × 15 % = 3,75 €. Marge = 25 − 2 − 3,75 − 6 − 4 = **9,25 €**. Toujours positive : la commission de 15 % est tenable."
+        },
+        {
+          "id": "m19-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Sur TikTok Shop, c'est toi, le vendeur, qui gères le stock, l'expédition et le ___.",
+          "choices": [
+            "choix des tendances",
+            "montage des vidéos de TikTok",
+            "service client",
+            "réglage de l'algorithme"
+          ],
+          "answer": 2,
+          "explanation": "TikTok fournit la vitrine et le paiement, mais le **service client** reste ta responsabilité (sauf services logistiques optionnels selon les pays)."
+        },
+        {
+          "id": "m19-l07-e07",
+          "type": "scenario",
+          "context": "Ta vidéo TikTok Shop explose : **300 commandes en 2 jours**. Tu n'as que 80 produits en stock et ton fournisseur met 3 semaines à livrer.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Je laisse les commandes arriver, je verrai plus tard",
+            "Je stoppe les ventes et je préviens honnêtement les clients déjà commandés",
+            "J'annule toutes les commandes sans prévenir",
+            "J'envoie un autre produit à la place"
+          ],
+          "answer": 1,
+          "explanation": "Les retards et annulations peuvent pénaliser ton compte. Stoppe les ventes que tu ne peux pas honorer et communique honnêtement avec les clients."
+        },
+        {
+          "id": "m19-l07-e08",
+          "type": "order",
+          "prompt": "Le parcours d'un achat sur TikTok Shop, dans l'ordre :",
+          "items": [
+            "Le client voit ta vidéo dans Pour toi",
+            "Il touche le lien produit",
+            "Il paie dans l'appli",
+            "Tu prépares et expédies la commande",
+            "Il reçoit le produit et laisse un avis"
+          ],
+          "explanation": "Le client fait tout dans TikTok ; toi, tu dois assurer la suite rapidement. Les avis nourrissent ensuite tes prochaines ventes."
+        },
+        {
+          "id": "m19-l07-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi les avis et les délais d'expédition comptent-ils autant ?",
+          "choices": [
+            "La plateforme les surveille et ils influencent la confiance des acheteurs",
+            "Ils servent uniquement à calculer les impôts",
+            "Ils changent la couleur de ta boutique",
+            "Ils ne comptent que pour les grosses marques"
+          ],
+          "answer": 0,
+          "explanation": "Une boutique fiable rassure les acheteurs et respecte les exigences de la plateforme. Une boutique en retard perd des ventes et peut être sanctionnée."
+        }
+      ]
+    },
+    {
+      "id": "m19-l08",
+      "title": "Collaborer avec des créateurs",
+      "summary": "Forfait, affiliation, envoi de produits : fais vendre ton produit par d'autres, sans te ruiner.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "3 façons de collaborer",
+          "body": "- **Forfait** : tu paies un montant fixe pour une ou plusieurs vidéos\n- **Affiliation** : le créateur touche une **commission par vente** (souvent via TikTok Shop)\n- **Envoi de produits** (seeding) : tu offres le produit, sans obligation, en espérant une vidéo\n\nAu début, l'affiliation limite ton risque : tu paies seulement quand ça vend."
+        },
+        {
+          "type": "concept",
+          "title": "Bien choisir",
+          "body": "Le nombre d'abonnés ne fait pas tout. Regarde :\n- **La cohérence** : son public correspond-il à tes clients ?\n- **L'engagement** : commentaires réels, pas juste des vues\n- **Sa façon de parler des produits** : naturelle ou pub forcée ?\n\nLes **micro-créateurs** (quelques milliers à quelques dizaines de milliers d'abonnés) ont souvent une communauté très engagée."
+        },
+        {
+          "type": "example",
+          "title": "Le brief de Julien",
+          "body": "Julien vend des chaussettes de rando. Son brief tient en 5 lignes :\n- 1 message clé : « zéro ampoule après 20 km »\n- 1 chose à montrer : le talon renforcé\n- 1 interdit : ne pas dire « imperméable » (c'est faux)\n- Liberté totale sur le ton\n- Mention claire du partenariat\n\nIl guide sans transformer le créateur en robot."
+        },
+        {
+          "type": "warning",
+          "body": "Une collaboration commerciale doit être signalée clairement au public. En France, l'influence commerciale est encadrée par la loi, et les plateformes ont leurs propres outils de mention. Vérifie les règles en vigueur."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l08-e01",
+          "type": "match",
+          "prompt": "Associe chaque type de collaboration à son fonctionnement.",
+          "pairs": [
+            [
+              "Forfait",
+              "Un prix fixe pour une vidéo"
+            ],
+            [
+              "Affiliation",
+              "Une commission sur chaque vente"
+            ],
+            [
+              "Envoi de produits",
+              "Produit offert, sans garantie de vidéo"
+            ]
+          ],
+          "explanation": "Chaque formule répartit le risque différemment. L'affiliation est la plus sûre pour un petit budget."
+        },
+        {
+          "id": "m19-l08-e02",
+          "type": "calc",
+          "context": "Un créateur te propose 2 options :\n- **Forfait** de 300 €\n- **Affiliation** à 20 % du prix de vente\nSa vidéo devrait générer environ **40 ventes à 25 €**.",
+          "prompt": "Combien coûterait l'option affiliation (en €) ?",
+          "answer": 200,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Ventes : 40 × 25 = 1 000 €. Commission : 1 000 × 20 % = **200 €**, soit moins que le forfait de 300 €. Et si ça vend moins, tu paies moins."
+        },
+        {
+          "id": "m19-l08-e03",
+          "type": "calc",
+          "context": "Tu as payé un créateur **400 € en forfait**. Sa vidéo a généré **32 ventes**.",
+          "prompt": "Combien t'a coûté chaque vente (coût par acquisition) ?",
+          "answer": 12.5,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "400 ÷ 32 = **12,50 € par vente**. Compare ce chiffre à ta marge : s'il est inférieur, la collab est rentable."
+        },
+        {
+          "id": "m19-l08-e04",
+          "type": "scenario",
+          "context": "Tu vends des jouets en bois pour enfants. Deux créateurs :\n- A : 800 000 abonnés, vidéos de blagues, public ado\n- B : 25 000 abonnés, maman qui partage des activités Montessori, commentaires nombreux",
+          "prompt": "Avec qui collabores-tu en priorité ?",
+          "choices": [
+            "A, il a beaucoup plus d'abonnés",
+            "Les deux en même temps, sans brief",
+            "Aucun, les créateurs ne vendent pas",
+            "B, son public correspond exactement à tes clients"
+          ],
+          "answer": 3,
+          "explanation": "B parle à des parents intéressés par ce type de jouets, avec une communauté engagée. A a de la portée, mais son public n'achète pas de jouets Montessori."
+        },
+        {
+          "id": "m19-l08-e05",
+          "type": "true_false",
+          "statement": "Un bon brief impose un script mot à mot au créateur, pour garder le contrôle.",
+          "answer": false,
+          "explanation": "Un script rigide sonne faux. Donne le message clé, les points à montrer et les interdits, puis laisse le créateur parler à sa façon : c'est ce que sa communauté aime."
+        },
+        {
+          "id": "m19-l08-e06",
+          "type": "fill_blank",
+          "prompt": "Une collaboration commerciale doit toujours être ___ clairement au public.",
+          "choices": [
+            "chronométrée",
+            "cachée",
+            "signalée",
+            "traduite"
+          ],
+          "answer": 2,
+          "explanation": "La transparence est une obligation légale dans de nombreux pays, dont la France, et elle protège la confiance des abonnés."
+        },
+        {
+          "id": "m19-l08-e07",
+          "type": "calc",
+          "context": "Un créateur a **20 000 abonnés**. Sur ses dernières vidéos, il fait en moyenne **1 200 interactions** (likes + commentaires + partages) pour **30 000 vues**.",
+          "prompt": "Quel est son taux d'engagement par vue (en %) ?",
+          "answer": 4,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explanation": "1 200 ÷ 30 000 × 100 = **4 %**. On calcule sur les vues, pas les abonnés, car sur TikTok beaucoup de vues viennent de non-abonnés."
+        },
+        {
+          "id": "m19-l08-e08",
+          "type": "order",
+          "prompt": "Dans quel ordre lancer une collaboration ?",
+          "items": [
+            "Lister des créateurs dont le public colle à ta cible",
+            "Vérifier leur engagement et leur style",
+            "Les contacter avec une proposition claire",
+            "Envoyer le produit et un brief court",
+            "Mesurer les ventes générées"
+          ],
+          "explanation": "Sélectionner, vérifier, proposer, briefer, mesurer. Sans la dernière étape, impossible de savoir qui recontacter."
+        },
+        {
+          "id": "m19-l08-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi l'affiliation est-elle souvent conseillée pour débuter ?",
+          "choices": [
+            "Parce qu'elle est toujours gratuite",
+            "Parce que tu paies seulement quand une vente est réalisée",
+            "Parce que les créateurs préfèrent toujours ça",
+            "Parce qu'elle garantit des millions de vues"
+          ],
+          "answer": 1,
+          "explanation": "Tu ne paies que sur résultat : ton risque est limité. Certains gros créateurs exigent quand même un forfait, d'où l'intérêt des micro-créateurs."
+        }
+      ]
+    },
+    {
+      "id": "m19-l09",
+      "title": "TikTok Ads : ta première campagne",
+      "summary": "Campagne, groupe d'annonces, annonce : comprends la structure et les chiffres clés d'une pub TikTok.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "3 étages",
+          "body": "Dans le gestionnaire de pubs TikTok, une pub s'organise en 3 niveaux :\n- **Campagne** : ton **objectif** (notoriété, trafic, ventes…)\n- **Groupe d'annonces** : **qui** (audience), **où**, **combien** (budget) et **quand**\n- **Annonce** : la **vidéo**, le texte et le bouton d'action\n\nLes noms exacts des menus peuvent changer, la logique reste."
+        },
+        {
+          "type": "concept",
+          "title": "Les chiffres à connaître",
+          "body": "- **CPM** = dépense ÷ impressions × 1 000 (coût pour 1 000 affichages)\n- **CTR** = clics ÷ impressions × 100\n- **CPA** = dépense ÷ nombre d'achats\n- **ROAS** = chiffre d'affaires ÷ dépense pub\n\nPour mesurer les achats, installe le **pixel TikTok** (ou une intégration équivalente) sur ton site."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Marc",
+          "body": "Marc vend un organiseur de voiture à **39 €**. Sa marge avant pub : **15 €**. Donc son **CPA maximal** = 15 € : au-delà, il perd de l'argent.\n\nIl lance 1 campagne Ventes, 1 groupe d'annonces avec audience large, 3 vidéos différentes, 20 €/jour. Il attend quelques jours avant de juger."
+        },
+        {
+          "type": "tip",
+          "body": "Il existe des budgets minimums par campagne et groupe d'annonces, et ils changent selon les pays : vérifie-les dans le gestionnaire au moment de lancer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l09-e01",
+          "type": "match",
+          "prompt": "Associe chaque niveau à ce qu'on y règle.",
+          "pairs": [
+            [
+              "Campagne",
+              "L'objectif"
+            ],
+            [
+              "Groupe d'annonces",
+              "Audience, budget, calendrier"
+            ],
+            [
+              "Annonce",
+              "La vidéo, le texte, le bouton"
+            ]
+          ],
+          "explanation": "Objectif en haut, ciblage et budget au milieu, créa en bas. Cette logique se retrouve sur la plupart des plateformes pub."
+        },
+        {
+          "id": "m19-l09-e02",
+          "type": "calc",
+          "context": "Ta pub a coûté **150 €** pour **60 000 impressions**.",
+          "prompt": "Quel est ton CPM ?",
+          "answer": 2.5,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CPM = 150 ÷ 60 000 × 1 000 = **2,50 €** pour 1 000 affichages."
+        },
+        {
+          "id": "m19-l09-e03",
+          "type": "calc",
+          "context": "Même pub : **60 000 impressions** et **600 clics**.",
+          "prompt": "Quel est ton CTR (en %) ?",
+          "answer": 1,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "CTR = 600 ÷ 60 000 × 100 = **1 %**. 1 personne sur 100 qui voit la pub clique."
+        },
+        {
+          "id": "m19-l09-e04",
+          "type": "calc",
+          "context": "Pour **150 €** de dépense, tu as obtenu **10 achats** à **39 €**.",
+          "prompt": "Quel est ton ROAS ?",
+          "answer": 2.6,
+          "tolerance": 0.01,
+          "unit": "",
+          "explanation": "CA = 10 × 39 = 390 €. ROAS = 390 ÷ 150 = **2,6**. Chaque euro de pub a généré 2,60 € de ventes."
+        },
+        {
+          "id": "m19-l09-e05",
+          "type": "calc",
+          "context": "Marc vend son organiseur **39 €**. Produit + livraison + frais de paiement = **24 €**.",
+          "prompt": "Quel CPA maximal peut-il payer sans perdre d'argent ?",
+          "answer": 15,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Marge = 39 − 24 = **15 €**. Si une vente coûte plus de 15 € en pub, Marc perd de l'argent sur chaque commande."
+        },
+        {
+          "id": "m19-l09-e06",
+          "type": "scenario",
+          "context": "CPA maximal de Marc : **15 €**. Après 4 jours :\n- Vidéo A : 60 € dépensés, 5 achats\n- Vidéo B : 45 € dépensés, 0 achat\n- Vidéo C : 40 € dépensés, 2 achats",
+          "prompt": "Que fait Marc ?",
+          "choices": [
+            "Il coupe B (0 achat pour 3× son CPA max) et garde A",
+            "Il coupe tout, TikTok ne marche pas",
+            "Il double le budget de B pour lui donner une chance",
+            "Il coupe A, elle a trop dépensé"
+          ],
+          "answer": 0,
+          "explanation": "A : CPA 12 €, rentable. B : 45 € sans vente, soit 3 fois son CPA max : on coupe. C : CPA 20 €, au-dessus du seuil, à surveiller ou à améliorer."
+        },
+        {
+          "id": "m19-l09-e07",
+          "type": "fill_blank",
+          "prompt": "Pour que TikTok sache qui achète sur ton site, tu installes le ___ TikTok.",
+          "choices": [
+            "filtre",
+            "son",
+            "hashtag",
+            "pixel"
+          ],
+          "answer": 3,
+          "explanation": "Le **pixel** (ou une intégration équivalente avec ta boutique) remonte les achats. Sans lui, impossible de mesurer ton CPA et ton ROAS."
+        },
+        {
+          "id": "m19-l09-e08",
+          "type": "true_false",
+          "statement": "Après 6 heures de diffusion, on a assez de données pour juger définitivement une pub.",
+          "answer": false,
+          "explanation": "Les premiers résultats bougent beaucoup. Laisse en général quelques jours et une dépense suffisante (par exemple 2 à 3 fois ton CPA cible) avant de trancher."
+        },
+        {
+          "id": "m19-l09-e09",
+          "type": "order",
+          "prompt": "Dans quel ordre préparer ta première campagne ?",
+          "items": [
+            "Installer le pixel et calculer ton CPA maximal",
+            "Créer la campagne avec un objectif ventes",
+            "Régler le groupe d'annonces (audience, budget)",
+            "Ajouter 2 à 3 vidéos différentes"
+          ],
+          "explanation": "On mesure avant de dépenser, on connaît son seuil de rentabilité, puis on construit de haut en bas."
+        },
+        {
+          "id": "m19-l09-e10",
+          "type": "mcq",
+          "prompt": "Quel indicateur te dit directement si tes pubs sont rentables par vente ?",
+          "choices": [
+            "Le CPM",
+            "Le nombre de likes",
+            "Le CPA comparé à ta marge",
+            "Le nombre d'impressions"
+          ],
+          "answer": 2,
+          "explanation": "Le CPM et les impressions mesurent la diffusion, les likes l'attention. Seul le **CPA comparé à ta marge** dit si chaque vente te rapporte ou te coûte."
+        }
+      ]
+    },
+    {
+      "id": "m19-l10",
+      "title": "Spark Ads et pubs qui ne ressemblent pas à des pubs",
+      "summary": "Booste des vidéos organiques qui marchent déjà et crée des pubs aussi naturelles qu'un TikTok.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les Spark Ads",
+          "body": "Les **Spark Ads** permettent de transformer une **publication organique existante** en pub : la tienne, ou celle d'un créateur qui t'a donné son autorisation.\n\nAvantage : la pub s'affiche comme un vrai TikTok, avec le compte, les likes et les commentaires, et les interactions s'ajoutent en général à la publication d'origine. Les modalités exactes d'autorisation évoluent : vérifie-les."
+        },
+        {
+          "type": "concept",
+          "title": "Fais des TikToks, pas des pubs",
+          "body": "Sur TikTok, une pub trop « pub » (studio, voix off corporate, logo géant) se fait zapper.\n\nCe qui marche mieux en général :\n- filmé au **téléphone**, face caméra\n- une vraie personne, un vrai problème\n- un **hook** dès la 1re seconde\n- le style des vidéos qui tournent dans ta niche"
+        },
+        {
+          "type": "example",
+          "title": "Studio vs téléphone",
+          "body": "Une marque de gourdes teste 2 pubs avec **200 € chacune** :\n- Pub studio, musique épique : **8 ventes**\n- Une cliente qui filme sa gourde au bureau, en mode « ma routine » : **16 ventes**\n\nMême produit, même budget. La vidéo « native » vend deux fois plus."
+        },
+        {
+          "type": "tip",
+          "body": "Ta meilleure vidéo organique est souvent ta meilleure pub. Elle a déjà prouvé qu'elle retient l'attention : c'est un test gratuit."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l10-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'une Spark Ad ?",
+          "choices": [
+            "Une pub qui s'affiche uniquement en live",
+            "Une publication organique existante utilisée comme pub",
+            "Une pub affichée sur un autre réseau social",
+            "Une pub sans vidéo, juste du texte"
+          ],
+          "answer": 1,
+          "explanation": "On booste un vrai post (le tien ou celui d'un créateur autorisé). La pub garde l'apparence d'un TikTok normal."
+        },
+        {
+          "id": "m19-l10-e02",
+          "type": "true_false",
+          "statement": "Pour booster la vidéo d'un créateur en Spark Ad, il faut son autorisation.",
+          "answer": true,
+          "explanation": "Oui. Le créateur doit autoriser l'utilisation de sa publication (souvent via un code ou une demande dans l'outil). Les modalités exactes peuvent changer."
+        },
+        {
+          "id": "m19-l10-e03",
+          "type": "calc",
+          "context": "La marque de gourdes a dépensé **200 €** sur la pub « native » et obtenu **16 ventes**.",
+          "prompt": "Quel est le CPA de cette pub ?",
+          "answer": 12.5,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CPA = 200 ÷ 16 = **12,50 €**. La pub studio, elle : 200 ÷ 8 = 25 €. Deux fois plus cher par vente."
+        },
+        {
+          "id": "m19-l10-e04",
+          "type": "calc",
+          "context": "Ta Spark Ad a fait **50 000 impressions** avec un CTR de **1,5 %**.",
+          "prompt": "Combien de clics a-t-elle générés ?",
+          "answer": 750,
+          "tolerance": 0,
+          "unit": "clics",
+          "explanation": "Clics = 50 000 × 1,5 ÷ 100 = **750 clics**."
+        },
+        {
+          "id": "m19-l10-e05",
+          "type": "scenario",
+          "context": "Tu veux lancer une Spark Ad. Tes vidéos organiques du mois :\n- A : 90 000 vues, tendance humour, 0 vente\n- B : 15 000 vues, démo produit, 55 % de visionnage complet, 30 commentaires « c'est où ? »\n- C : 4 000 vues, photo du produit",
+          "prompt": "Laquelle boostes-tu ?",
+          "choices": [
+            "B, elle retient et donne envie d'acheter",
+            "Aucune, il faut tourner une pub en studio",
+            "A, elle a le plus de vues",
+            "C, elle est la plus sobre"
+          ],
+          "answer": 0,
+          "explanation": "B montre le produit, retient l'attention et les commentaires prouvent l'intention d'achat. Les vues de A viennent d'un public qui n'achète pas."
+        },
+        {
+          "id": "m19-l10-e06",
+          "type": "match",
+          "prompt": "Associe chaque élément de pub à son effet sur le spectateur.",
+          "pairs": [
+            [
+              "Filmé au téléphone, face caméra",
+              "Ressemble à un TikTok normal"
+            ],
+            [
+              "Voix off corporate et musique épique",
+              "Sonne comme une pub télé"
+            ],
+            [
+              "Logo géant pendant 3 s au début",
+              "Retarde le moment intéressant"
+            ],
+            [
+              "Un client qui montre sa routine",
+              "Apporte une preuve sociale"
+            ]
+          ],
+          "explanation": "Les pubs qui ressemblent à du contenu normal de la plateforme sont moins zappées. Le studio n'est pas interdit, mais il part avec un handicap."
+        },
+        {
+          "id": "m19-l10-e07",
+          "type": "fill_blank",
+          "prompt": "Sur TikTok, la règle d'or des pubs : « Fais des ___, pas des pubs. »",
+          "choices": [
+            "spots TV",
+            "catalogues",
+            "affiches",
+            "TikToks"
+          ],
+          "answer": 3,
+          "explanation": "Une pub qui a le look et le rythme d'un **TikTok** normal se fond dans le fil et garde l'attention."
+        },
+        {
+          "id": "m19-l10-e08",
+          "type": "order",
+          "prompt": "Comment trouver ta prochaine pub gagnante ?",
+          "items": [
+            "Publier régulièrement en organique",
+            "Repérer la vidéo qui retient et fait réagir le plus",
+            "La booster en Spark Ad avec un petit budget",
+            "Mesurer le CPA",
+            "Augmenter le budget si le CPA est sous ta marge"
+          ],
+          "explanation": "L'organique sert de laboratoire gratuit. Tu ne mets de l'argent que derrière ce qui a déjà prouvé qu'il accroche."
+        },
+        {
+          "id": "m19-l10-e09",
+          "type": "scenario",
+          "context": "Une créatrice a fait une vidéo sur ton produit, sans contrat, qui tourne bien. Tu veux la booster.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Je signale sa vidéo pour qu'elle disparaisse",
+            "Je la télécharge et je la mets en pub sans rien dire",
+            "Je la contacte pour obtenir son autorisation, et je propose de la rémunérer",
+            "Je refilme la même vidéo à l'identique"
+          ],
+          "answer": 2,
+          "explanation": "Sa vidéo lui appartient. Demande son accord (et rémunère-la, c'est la base). Bonus : une collaboration durable peut naître."
+        }
+      ]
+    },
+    {
+      "id": "m19-l11",
+      "title": "Lives et vente en direct",
+      "summary": "Prépare, anime et mesure un live shopping qui vend sans avoir l'air d'un téléachat.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi le live vend",
+          "body": "En live, les gens posent leurs questions et obtiennent la réponse **tout de suite**. Tu montres le produit sous tous les angles, tu rassures en direct.\n\nAvec une boutique intégrée, tu peux souvent **épingler** le produit pendant le live pour un achat en quelques touches. L'accès au live dépend de conditions (âge, compte…) qui changent : vérifie les tiennes."
+        },
+        {
+          "type": "concept",
+          "title": "Préparer son live",
+          "body": "- **Un plan** : intro, démos, questions, offre, rappel\n- **Bonne lumière** et son clair (un micro-cravate change tout)\n- **Stock vérifié** pour les produits présentés\n- **Un co-animateur** si possible, pour lire les commentaires\n- **Annonce** le live à l'avance dans tes vidéos"
+        },
+        {
+          "type": "example",
+          "title": "Le live de Clara",
+          "body": "Clara vend des bijoux en acier. Chaque jeudi 20 h, live de 45 min :\n- démo de 5 bijoux portés\n- réponses aux questions (« ça noircit ? »)\n- une offre réservée au live, limitée dans le temps\n\nMoyenne : **400 spectateurs**, **12 commandes**. Elle répète les infos clés toutes les 10 min, car les gens arrivent en cours de route."
+        },
+        {
+          "type": "warning",
+          "body": "Pas de fausse urgence (« plus que 2 ! » alors qu'il en reste 200). C'est trompeur, ça peut être illégal, et ta communauté finit toujours par le voir."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m19-l11-e01",
+          "type": "mcq",
+          "prompt": "Quel est le grand atout du live pour vendre ?",
+          "choices": [
+            "Il n'a besoin d'aucune préparation",
+            "On répond aux questions en direct, ce qui lève les doutes",
+            "Il est vu par tout le monde, toujours",
+            "Il remplace le service client"
+          ],
+          "answer": 1,
+          "explanation": "Le direct crée une conversation : une hésitation levée en temps réel, c'est souvent une vente gagnée."
+        },
+        {
+          "id": "m19-l11-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le déroulé d'un live shopping.",
+          "items": [
+            "Accueil et annonce du programme",
+            "Démo du produit sous tous les angles",
+            "Réponses aux questions",
+            "Présentation de l'offre du live",
+            "Rappel de l'offre et conclusion"
+          ],
+          "explanation": "On accueille, on montre, on rassure, puis on propose. Et on rappelle tout pour ceux qui arrivent en cours de route."
+        },
+        {
+          "id": "m19-l11-e03",
+          "type": "calc",
+          "context": "Ton live a réuni **500 spectateurs**. **2 %** ont acheté, avec un panier moyen de **30 €**.",
+          "prompt": "Quel chiffre d'affaires a généré le live ?",
+          "answer": 300,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "500 × 2 % = 10 acheteurs. 10 × 30 € = **300 €** de chiffre d'affaires."
+        },
+        {
+          "id": "m19-l11-e04",
+          "type": "calc",
+          "context": "Live de jeudi : **1 200 spectateurs**, **36 commandes**.",
+          "prompt": "Quel est le taux de conversion du live (en %) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "36 ÷ 1 200 × 100 = **3 %**. Suis ce chiffre de live en live pour voir si tes changements aident."
+        },
+        {
+          "id": "m19-l11-e05",
+          "type": "calc",
+          "context": "Un live a généré **1 350 €** de chiffre d'affaires avec **45 commandes**.",
+          "prompt": "Quel est le panier moyen ?",
+          "answer": 30,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Panier moyen = 1 350 ÷ 45 = **30 €**. Proposer un lot (2 bijoux achetés = 1 offert, par exemple) peut le faire monter."
+        },
+        {
+          "id": "m19-l11-e06",
+          "type": "true_false",
+          "statement": "Annoncer « plus que 2 en stock ! » alors qu'il en reste 200 est une technique acceptable pour créer l'urgence.",
+          "answer": false,
+          "explanation": "C'est une pratique trompeuse, potentiellement illégale, et ça détruit la confiance. Une vraie offre limitée dans le temps suffit."
+        },
+        {
+          "id": "m19-l11-e07",
+          "type": "scenario",
+          "context": "En plein live, 3 personnes demandent : « Ça passe sous la douche ? » Tu es en train de présenter un autre bijou.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Je réponds tout de suite, puis je reprends mon plan",
+            "Je réponds à la fin du live",
+            "Je supprime les commentaires pour garder le fil",
+            "J'ignore, je suivrai mon plan à la lettre"
+          ],
+          "answer": 0,
+          "explanation": "Une question répétée, c'est une objection d'achat. Y répondre vite peut débloquer plusieurs ventes d'un coup."
+        },
+        {
+          "id": "m19-l11-e08",
+          "type": "fill_blank",
+          "prompt": "Pendant le live, tu ___ le produit pour que les spectateurs puissent l'acheter en quelques touches.",
+          "choices": [
+            "supprimes",
+            "floutes",
+            "caches",
+            "épingles"
+          ],
+          "answer": 3,
+          "explanation": "**Épingler** le produit (quand ta boutique est connectée) le rend cliquable à l'écran pendant que tu en parles."
+        },
+        {
+          "id": "m19-l11-e09",
+          "type": "match",
+          "prompt": "Associe chaque élément de préparation à son utilité.",
+          "pairs": [
+            [
+              "Micro-cravate",
+              "Un son clair malgré le bruit"
+            ],
+            [
+              "Co-animateur",
+              "Lire et remonter les questions"
+            ],
+            [
+              "Stock vérifié",
+              "Ne pas vendre ce qu'on n'a pas"
+            ],
+            [
+              "Annonce à l'avance",
+              "Avoir du monde dès le début"
+            ]
+          ],
+          "explanation": "Un live réussi se gagne surtout avant d'appuyer sur « Lancer »."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m19-g01",
+      "type": "builder",
+      "title": "Monte ton script de 30 secondes",
+      "intro": "Tu vends une brosse anti-poils pour canapé. Choisis la bonne pièce pour chaque moment de ta vidéo TikTok.",
+      "afterLesson": 3,
+      "xp": 20,
+      "context": "Ta vidéo dure **30 secondes**, filmée au téléphone. Objectif : stopper le scroll, montrer que ça marche, puis envoyer vers ta boutique.",
+      "slots": [
+        {
+          "label": "Hook (0-3 s)",
+          "options": [
+            "« Salut tout le monde, aujourd'hui je vais vous présenter un produit… »",
+            "Mon canapé avant / après 10 secondes avec ce truc 😳",
+            "Ton logo en plein écran pendant 3 secondes, en musique"
+          ],
+          "answer": 1,
+          "why": "Un avant/après promet un résultat visible tout de suite. Les intros polies et les logos, c'est le meilleur moyen de se faire swiper."
+        },
+        {
+          "label": "Le problème",
+          "options": [
+            "Les poils de chat partout, même après 3 passages d'aspirateur.",
+            "Notre entreprise a été fondée en 2021 avec une vision forte.",
+            "Le marché des accessoires pour animaux explose en Europe."
+          ],
+          "answer": 0,
+          "why": "On reconnaît sa propre galère en une phrase. Ton histoire d'entreprise et les chiffres du marché n'intéressent pas (encore) ton spectateur."
+        },
+        {
+          "label": "La démo",
+          "options": [
+            "Une photo fixe du produit sur fond blanc",
+            "Les 12 caractéristiques techniques lues à voix haute",
+            "Gros plan : un seul passage, la brosse se remplit de poils"
+          ],
+          "answer": 2,
+          "why": "Sur TikTok, on montre au lieu d'expliquer. Un gros plan satisfaisant vaut mieux qu'une fiche technique récitée."
+        },
+        {
+          "label": "La preuve",
+          "options": [
+            "« Croyez-moi, c'est le meilleur produit du monde »",
+            "Le tas de poils récupéré + un avis client affiché à l'écran",
+            "Un écran noir avec « 100 % garanti » écrit en petit"
+          ],
+          "answer": 1,
+          "why": "Une preuve se voit : le résultat concret et la parole d'un vrai client rassurent bien plus qu'une promesse que tu fais toi-même."
+        },
+        {
+          "label": "La fin (appel à l'action)",
+          "options": [
+            "Lien en bio, et dis-moi en commentaire la race de ton animal 👇",
+            "ACHETEZ MAINTENANT !!! PROMO !!! DERNIÈRE CHANCE !!!",
+            "Rien : la vidéo s'arrête net, sans rien proposer"
+          ],
+          "answer": 0,
+          "why": "Une action claire + une question qui fait commenter : tu vends ET tu fais vivre la vidéo. Le ton télé-achat fait fuir, le silence fait perdre la vente."
+        }
+      ]
+    },
+    {
+      "id": "m19-g02",
+      "type": "simulator",
+      "title": "Garde-les jusqu'à l'offre",
+      "intro": "Ta vidéo est montrée à 10 000 personnes. Règle ton hook et ta durée pour qu'au moins 4 000 d'entre elles voient ton offre à la fin.",
+      "afterLesson": 6,
+      "xp": 25,
+      "context": "Ton offre arrive à la **fin** de la vidéo. Le **hook** décide qui reste après 3 secondes. Ensuite, dans ce modèle simplifié, plus la vidéo est longue, plus on décroche : une vidéo de 30 s garde **70 %** de ceux qui ont passé le hook, une de 60 s seulement **40 %**.",
+      "variables": [
+        {
+          "id": "hook",
+          "label": "Spectateurs encore là après 3 s",
+          "min": 10,
+          "max": 90,
+          "step": 5,
+          "default": 30,
+          "unit": "%"
+        },
+        {
+          "id": "duree",
+          "label": "Durée de la vidéo",
+          "min": 15,
+          "max": 90,
+          "step": 5,
+          "default": 45,
+          "unit": "s"
+        }
+      ],
+      "formula": "10000 * hook / 100 * (100 - duree) / 100",
+      "resultLabel": "Personnes qui voient ton offre",
+      "resultUnit": "personnes",
+      "target": {
+        "min": 4000,
+        "max": 10000
+      },
+      "successText": "Le hook décide **qui reste**, la durée décide **qui tient**. Une accroche forte + une vidéo sans temps mort, et ton offre est vue par bien plus de monde.",
+      "hint": "Même la vidéo la plus courte ne sauve pas un hook faible : commence par les 3 premières secondes."
+    },
+    {
+      "id": "m19-g03",
+      "type": "swipe",
+      "title": "Natif ou pub ratée ?",
+      "intro": "Sur TikTok, les pubs qui marchent ne ressemblent pas à des pubs. Glisse chaque idée de vidéo du bon côté.",
+      "afterLesson": 10,
+      "xp": 20,
+      "leftLabel": "Ça sent la pub",
+      "rightLabel": "Ça fait TikTok",
+      "cards": [
+        {
+          "text": "Une créatrice filme sa routine du matin et utilise ton produit au passage",
+          "side": "right",
+          "why": "Le produit est montré en situation réelle, dans un format que les gens regardent déjà de leur plein gré."
+        },
+        {
+          "text": "Logo animé + voix off de radio : « Découvrez notre nouvelle gamme ! »",
+          "side": "left",
+          "why": "Le ton « spot télé » se repère en une seconde, et le pouce swipe aussi vite."
+        },
+        {
+          "text": "« POV : t'as enfin trouvé un sac qui rentre sous le siège de l'avion »",
+          "side": "right",
+          "why": "Un format POV parle d'une situation vécue : on se reconnaît avant même de comprendre qu'il y a un produit."
+        },
+        {
+          "text": "Photo produit sur fond blanc avec un prix qui clignote",
+          "side": "left",
+          "why": "Une image fixe façon catalogue n'a rien à faire dans un fil vidéo : elle crie « publicité »."
+        },
+        {
+          "text": "Tu réponds en vidéo, face caméra, au commentaire « ça tient vraiment ? »",
+          "side": "right",
+          "why": "Répondre à un vrai commentaire, c'est un code natif de TikTok, et ça lève une objection au passage."
+        },
+        {
+          "text": "Texte « -50 % » en plein écran pendant 10 secondes sur une musique générique",
+          "side": "left",
+          "why": "Une promo sans histoire ni démo ne donne aucune raison de rester. L'offre arrive après l'envie, pas avant."
+        },
+        {
+          "text": "Coulisses : tu emballes 40 commandes et tu racontes la galère du jour",
+          "side": "right",
+          "why": "Les coulisses créent du lien et prouvent, sans le dire, que des gens achètent déjà."
+        },
+        {
+          "text": "Un film corporate tourné à l'horizontale, avec des bandes noires",
+          "side": "left",
+          "why": "Le format horizontal sur une appli verticale signale immédiatement un contenu recyclé, pas pensé pour TikTok."
+        },
+        {
+          "text": "Avant/après en 2 plans, filmé au téléphone, sous-titres incrustés",
+          "side": "right",
+          "why": "Simple, vertical, sous-titré : exactement ce qu'on voit dans le fil Pour toi, avec un résultat visible."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m19-q01",
+        "type": "mcq",
+        "prompt": "Pourquoi un compte à 0 abonné peut-il faire beaucoup de vues sur TikTok ?",
+        "choices": [
+          "Parce que les vidéos sont affichées par ordre chronologique",
+          "Parce que TikTok offre 10 000 vues aux nouveaux",
+          "Parce que les vidéos sont jugées sur leurs signaux, pas la taille du compte",
+          "Parce que les abonnés ne servent à rien"
+        ],
+        "answer": 2,
+        "explanation": "Chaque vidéo est testée sur un petit groupe. Si elle retient l'attention, elle est diffusée plus largement, abonnés ou pas."
+      },
+      {
+        "id": "m19-q02",
+        "type": "scenario",
+        "context": "Ta vidéo de déodorant solide : rétention à 3 s **20 %**. Hook actuel : « Coucou, petite vidéo pour vous parler de notre déo ».",
+        "prompt": "Quel hook tester ?",
+        "choices": [
+          "« Coucou tout le monde, ça va ? »",
+          "Un t-shirt blanc sans aucune trace après une journée + « 12 h de canicule »",
+          "Le logo de la marque pendant 3 s",
+          "« Abonnez-vous pour la suite »"
+        ],
+        "answer": 1,
+        "explanation": "Preuve visuelle immédiate + promesse concrète. Les autres retardent le moment intéressant."
+      },
+      {
+        "id": "m19-q03",
+        "type": "calc",
+        "context": "Ta vidéo dure **20 s**, durée moyenne de visionnage **9 s**.",
+        "prompt": "Quel pourcentage est regardé en moyenne ?",
+        "answer": 45,
+        "tolerance": 0.5,
+        "unit": "%",
+        "explanation": "9 ÷ 20 × 100 = **45 %**."
+      },
+      {
+        "id": "m19-q04",
+        "type": "true_false",
+        "statement": "Une marque doit vérifier qu'un son est autorisé pour un usage commercial avant de l'utiliser.",
+        "answer": true,
+        "explanation": "Oui. Les comptes de marque ont en général accès à une bibliothèque de sons commerciaux. Un son non autorisé peut faire couper ou retirer ta vidéo."
+      },
+      {
+        "id": "m19-q05",
+        "type": "match",
+        "prompt": "Associe chaque indicateur à sa formule.",
+        "pairs": [
+          [
+            "CPM",
+            "Dépense ÷ impressions × 1 000"
+          ],
+          [
+            "CTR",
+            "Clics ÷ impressions × 100"
+          ],
+          [
+            "CPA",
+            "Dépense ÷ achats"
+          ],
+          [
+            "ROAS",
+            "Chiffre d'affaires ÷ dépense"
+          ]
+        ],
+        "explanation": "Ces 4 formules suffisent pour piloter tes premières campagnes."
+      },
+      {
+        "id": "m19-q06",
+        "type": "calc",
+        "context": "Ta campagne TikTok : **240 €** dépensés, **12 achats** à **45 €**.",
+        "prompt": "Quel est ton ROAS ?",
+        "answer": 2.25,
+        "tolerance": 0.01,
+        "unit": "",
+        "explanation": "CA = 12 × 45 = 540 €. ROAS = 540 ÷ 240 = **2,25**."
+      },
+      {
+        "id": "m19-q07",
+        "type": "scenario",
+        "context": "Ta marge avant pub est de **18 €**. Une pub a dépensé **54 €** sans aucun achat. Une autre a un CPA de **11 €**.",
+        "prompt": "Quelle décision prends-tu ?",
+        "choices": [
+          "Je coupe la pub à 0 achat et je garde celle à 11 €",
+          "Je coupe les deux",
+          "Je double le budget de la pub à 0 achat",
+          "Je garde les deux sans rien changer"
+        ],
+        "answer": 0,
+        "explanation": "54 € = 3 fois ta marge sans résultat : on coupe. Un CPA de 11 € pour 18 € de marge est rentable : on garde."
+      },
+      {
+        "id": "m19-q08",
+        "type": "fill_blank",
+        "prompt": "Booster une publication organique existante en pub, c'est faire une ___ Ad.",
+        "choices": [
+          "Flash",
+          "Story",
+          "Pin",
+          "Spark"
+        ],
+        "answer": 3,
+        "explanation": "Les **Spark Ads** utilisent une vraie publication, la tienne ou celle d'un créateur qui a donné son accord."
+      },
+      {
+        "id": "m19-q09",
+        "type": "calc",
+        "context": "Un affilié vend ton produit à **30 €** avec **15 %** de commission. Il a fait **50 ventes**.",
+        "prompt": "Combien lui verses-tu au total ?",
+        "answer": 225,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "50 × 30 = 1 500 € de ventes. 1 500 × 15 % = **225 €** de commission."
+      },
+      {
+        "id": "m19-q10",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la stratégie TikTok complète d'un débutant.",
+        "items": [
+          "Créer un compte avec une niche claire",
+          "Publier régulièrement et tester des hooks",
+          "Analyser les stats et refaire ce qui marche",
+          "Booster les vidéos gagnantes en pub",
+          "Scaler avec affiliés et lives"
+        ],
+        "explanation": "L'organique d'abord pour apprendre, la pub ensuite pour amplifier ce qui marche, puis les créateurs et les lives pour aller plus loin."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Dompteur d'algo",
+    "description": "Tu sais accrocher en 3 secondes, lire tes stats et transformer des vues TikTok en ventes."
+  },
+  "toVerify": [
+    "Types de comptes TikTok (personnel / professionnel) et fonctionnalités associées (statistiques, lien en bio, outils business)",
+    "Restrictions de musique pour les comptes professionnels (bibliothèque de sons commerciaux)",
+    "Conditions d'accès au lien cliquable en bio",
+    "Pays où TikTok Shop est disponible, conditions d'inscription vendeur, taux de commission par pays et catégorie (8 % et 10 % utilisés comme hypothèses)",
+    "Exigences de performance vendeur TikTok Shop (délais d'expédition, taux d'annulation, sanctions)",
+    "Disponibilité de CapCut selon les pays et répartition fonctions gratuites / payantes (sous-titres automatiques, modèles)",
+    "Noms des objectifs et des menus dans TikTok Ads Manager, budgets minimums par campagne et groupe d'annonces",
+    "Nom et fonctionnement du pixel TikTok / API d'événements et intégrations e-commerce",
+    "Fonctionnement et modalités d'autorisation des Spark Ads (codes d'autorisation, durée, attribution des interactions)",
+    "Conditions d'accès au LIVE et au LIVE shopping (âge, nombre d'abonnés, pays)",
+    "Cadre légal de l'influence commerciale en France et outils de mention de partenariat sur TikTok"
+  ],
+  "lastReviewed": "2026-12"
+}

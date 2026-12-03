@@ -1,0 +1,190 @@
+# Skalzy — Cahier des charges (v0.2)
+
+> Application **iOS** d'apprentissage de l'e-commerce, au format Mimo / Duolingo :
+> leçons courtes, exercices interactifs, gamification.
+
+## 1. Décisions prises
+
+| Sujet | Décision |
+|---|---|
+| Nom | **Skalzy** |
+| Plateforme | **iOS uniquement** (iPhone d'abord, iPad ensuite) |
+| Langue | **Français** au lancement, **anglais** dans une version majeure suivante |
+| Ton | Comme Duolingo : tutoiement, chaleureux, drôle par touches |
+| Style visuel | Simple et épuré, police Nunito (maquettes : lien privé) |
+| Thèmes | **4 thèmes au choix de l'utilisateur** (onboarding + réglages) : Menthe, Indigo, Corail, Noir & Lime. Le thème change les couleurs de l'app ET la couleur de Puffy |
+| Mascotte | **Puffy le poisson-globe**, en 3D, décliné dans les 4 couleurs (`assets/mascot/`). Il gonfle quand la série grandit |
+| Contenu | 26 modules, tous complets dès le lancement |
+| Domaines | skalzy.com, skalzy.app — libres au 03/12/2026, **non réservés** |
+
+Promesse : « Apprends à lancer et scaler ton business en ligne, 5 minutes par jour. »
+Cible : débutants 18-35 ans qui veulent lancer un business en ligne.
+
+## 2. Concept pédagogique
+
+- **Parcours** → **Modules** → **Leçons** (3 à 5 min) → **Exercices**
+- Chaque leçon : 2 à 4 cartes d'explication puis 8 à 10 exercices
+- Types d'exercices : QCM, vrai/faux, texte à trous, remettre dans l'ordre, associer des paires, **mise en situation**, **calcul** (ROAS, marge, CPA…)
+- Quiz final + badge à la fin de chaque module
+- Format détaillé : `content/SCHEMA.md` — programme : `content/curriculum.json`
+
+## 3. Gamification
+
+- XP par leçon, niveaux
+- Série de jours (streak) + rappel quotidien (notification)
+- Vies (version gratuite limitée)
+- Ligues hebdomadaires (v1.1)
+- Badges par module
+- Mascotte animée qui réagit (bonne réponse, erreur, série)
+
+## 4. Modules (26)
+
+| Parcours | Modules |
+|---|---|
+| 🧭 Démarrer | 1 Bienvenue · 2 Pré-requis · 3 Budget · 4 Outils indispensables |
+| 🔍 Trouver son business | 5 Niche · 6 Problème/solution · 7 Analyse de marché · 8 Persona · 9 Sourcing |
+| 🏗️ Construire | 10 Site no-code · 11 Hébergement · 12 App no-code · 13 Paiements · 14 Gestion de boutique |
+| 📣 Vendre | 15 Bases du marketing · 16 Marketing digital · 17 Marketing organique · 18 Marketing ads · 19 TikTok · 20 Meta Ads · 21 YouTube · 22 Personal branding |
+| 🤖 IA & automatisation | 23 Outils IA · 24 Contenu animé & UGC IA · 25 Agents IA · 26 Automatisation |
+
+Plus tard : analyse avancée des pubs, email marketing, SAV, juridique et statut.
+
+## 5. Modèle économique
+
+- **Version gratuite** : **3 modules maximum** (au choix de l'utilisateur), **5 vies maximum**
+  - Recharge automatique : **1 vie toutes les 4 h** (5 vies pleines en 20 h)
+  - **Révision** : une session de 5 exercices déjà vus, réussie, rend 1 vie (3 fois par jour maximum)
+  - Plus de vies → écran avec 3 choix : packs de vies, packs d'énergie, ou Skalzy Pro (mis en avant)
+- **Packs (achats Apple consommables)** :
+  - Vies : **5 vies = 0,99 €** · **15 vies = 2,49 €** (le stock peut dépasser 5 avec un pack)
+  - Énergie (vies illimitées) : **24 h = 1,99 €** · **7 jours = 4,99 €**
+- **Skalzy Pro** : tous les modules et mini-jeux, vies illimitées
+  - **9,99 €/mois**
+  - **59,99 €/an** (≈ 5 €/mois, −50 %) avec **7 jours d'essai gratuit** — offre mise en avant
+- **Parrainage** : **1 filleul inscrit = 1 jour de Pro offert** au parrain (cumulable) ; **le filleul reçoit 3 jours de Pro** à l'inscription avec le code. Lien/code de parrainage partageable depuis le profil
+- Achats via **l'In-App Purchase d'Apple** (obligatoire sur iOS pour du contenu numérique) : Apple prélève 15 % (Small Business Program, < 1 M$/an) à 30 %
+
+## 6. Stack technique (iOS)
+
+| Brique | Choix | Pourquoi |
+|---|---|---|
+| App | **React Native + Expo**, cible iOS uniquement | Développement rapide, animations fluides (Reanimated), mises à jour du contenu sans repasser par la review Apple, Android possible plus tard sans tout réécrire |
+| Build & publication | EAS Build + EAS Submit → App Store Connect / TestFlight | Pas besoin de gérer les certificats à la main |
+| Backend | Supabase (auth, base de données, progression) | Gratuit au début, simple |
+| Connexion | **Sign in with Apple** + email | Apple impose Sign in with Apple si on propose une connexion tierce |
+| Abonnements | RevenueCat (au-dessus de StoreKit) | Gère les abonnements, essais, restaurations |
+| Notifications | Expo Notifications (APNs) | Rappels de série |
+| Contenu | JSON versionné, embarqué dans l'app + mise à jour à distance | Fonctionne hors ligne |
+| Analytics | PostHog (à confirmer) | |
+
+Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique, mode sombre, VoiceOver, retours haptiques.
+
+## 7. Organisation en agents
+
+| Agent | Rôle | Statut |
+|---|---|---|
+| Rédacteurs (×9) | Écrivent les 26 modules au format JSON | 🔄 en cours |
+| Vérificateur | Exactitude, cohérence, ton, points datés (`toVerify`) | ⬜ |
+| Designer UX/UI | Mascotte, palette, écrans, animations | 🔄 propositions |
+| Développeur iOS | App Expo | ⬜ |
+| Développeur backend | Supabase, progression, gamification | ⬜ |
+| Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
+
+## 8. Feuille de route complète
+
+### Phase 0 — Fondations
+- [x] Nom : Skalzy
+- [x] Décisions : iOS, FR puis EN, ton Duolingo, style épuré
+- [x] Programme détaillé des 26 modules (`content/curriculum.json`)
+- [x] Format des leçons et exercices (`content/SCHEMA.md`) + validateur (`scripts/validate-content.mjs`)
+- [ ] **Toi** : réserver skalzy.com + skalzy.app
+- [ ] **Toi** : vérifier la marque sur INPI / TMview, puis déposer « Skalzy » (classes 9 et 41)
+- [ ] **Toi** : créer le compte Apple Developer (99 $/an)
+- [ ] **Toi** : réserver @skalzy sur TikTok, Instagram, YouTube
+
+### Phase 1 — Contenu
+- [x] Rédaction des 26 modules — 231 leçons, 2 341 exercices, tous valides (03/12/2026)
+- [x] Passe de vérification : 85 corrections sur les 26 modules (rapports dans `docs/relecture/`)
+- [ ] Traitement des points `toVerify` (infos datées)
+- [ ] Relecture humaine d'un échantillon par toi
+
+### Phase 2 — Identité visuelle
+- [x] Mascotte : Puffy, rendu 3D dans les 4 couleurs (`assets/mascot/puffy-*.png`)
+- [x] Palettes : les 4 sont gardées, au choix de l'utilisateur
+- [ ] Logo + icône d'app
+- [x] 24 poses de Puffy (6 poses × 4 couleurs) : bravo, oups, fête, réfléchit, gonflé, dégonflé (`assets/mascot/poses/`)
+- [ ] Design system : couleurs, typographie, composants
+
+### Phase 3 — App iOS (MVP)
+- [x] Projet Expo SDK 58, iOS uniquement (`mobile/`)
+- [x] Onboarding : objectif, rythme quotidien, choix du thème (notifications : écran seulement)
+- [x] Carte des parcours et modules
+- [x] Moteur de leçon : cartes + 7 types d'exercices + retours (haptique, Puffy)
+- [x] Fin de leçon : XP, série, mascotte
+- [x] Profil : XP, niveau, série, badges, changement de thème
+- [x] Vies et rechargement (1 cœur / 30 min)
+- [x] Mode hors ligne (contenu embarqué)
+- [x] Accueil = menu des parcours et modules (cartes illustrées), plus une liste complète
+- [x] Recherche de modules (titre, thèmes, mots-clés) — onglet Explorer
+- [x] Illustration 3D par module (26) dans le style de Puffy (`assets/modules/`)
+- [x] Contenu des mini-jeux : 78 jeux (3 par module, 5 types), validés automatiquement et relus (22 corrections, `docs/relecture/mini-jeux-*.md`)
+- [x] Mini-jeux jouables dans l'app (5 moteurs de jeu)
+- [x] Animations : entrées d'écran, Puffy qui rebondit, confettis, transitions
+- [x] Version gratuite limitée à 3 modules + paywall Skalzy Pro (9,99 €/mois · 59,99 €/an) — achats simulés, RevenueCat en phase 4
+- [x] Parrainage : 1 filleul = 1 jour Pro, filleul = 3 jours Pro (écran + partage ; validation côté serveur en phase 4)
+- [ ] Build natif (nécessite CocoaPods : Ruby ≥ 3.3 / Homebrew)
+- [ ] Icône d'app, mode sombre, sons
+
+### Phase 3 bis — Un « Duolingo complet »
+Comptes et identification :
+- [ ] Connexion **Sign in with Apple**, email + mot de passe, **lien magique** par email, mot de passe oublié
+- [ ] Mode invité (commencer sans compte, créer le compte pour sauvegarder) et fusion de la progression
+- [ ] Profil : pseudo, avatar (Puffy de sa couleur + accessoires), suppression du compte (obligatoire App Store)
+
+Notifications et alertes (si autorisées) :
+- [ ] Demande d'autorisation au bon moment (après la 1ère leçon, pas au lancement)
+- [ ] Rappel quotidien à l'heure choisie, rappel « ta série est en danger » le soir, cœurs rechargés
+- [ ] Récap hebdo, nouveau module dispo, filleul inscrit (jour Pro gagné), fin d'essai gratuit
+- [ ] Réglages fins par type de notification + messages de Puffy au ton Duolingo
+- [ ] Centre d'alertes dans l'app (badges, ligues, parrainage)
+
+Motivation façon Duolingo :
+- [ ] Objectif quotidien d'XP + **quêtes du jour** (ex. « Termine 2 leçons », « Fais un mini-jeu sans erreur »)
+- [ ] **Gel de série** (protège la série 1 jour) et réparation de série
+- [ ] **Ligues hebdomadaires** (Bronze → Diamant, promotion/relégation)
+- [ ] **Succès / trophées** à paliers (séries, XP, modules, jeux parfaits)
+- [ ] **Gemmes** (monnaie virtuelle) gagnées en jouant : gel de série, recharge de cœurs, tenues de Puffy
+- [ ] **Révisions intelligentes** : session « Entraînement » qui ressort les exercices ratés (répétition espacée)
+- [ ] Amis : ajouter, suivre la série, encourager ; classement entre amis
+- [ ] Écran stats : XP par jour, temps d'apprentissage, précision, calendrier de série
+- [ ] Sons et musiques légères (désactivables), widgets iOS (série du jour), mode sombre
+
+### Phase 4 — Backend & monétisation
+- [ ] Supabase : comptes, Sign in with Apple, synchronisation de la progression
+- [ ] RevenueCat + produits In-App Purchase dans App Store Connect
+- [ ] Écran d'abonnement (paywall) + essai gratuit
+- [ ] Notifications de rappel de série
+- [ ] Analytics
+
+### Phase 5 — Qualité
+- [ ] Tests sur simulateurs et vrais iPhone
+- [ ] Accessibilité (VoiceOver, texte dynamique, contraste)
+- [ ] Bêta TestFlight avec 20 à 50 testeurs
+- [ ] Corrections
+
+### Phase 6 — Lancement
+- [ ] Politique de confidentialité + CGU (obligatoires pour l'App Store)
+- [ ] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo
+- [ ] Soumission à la review Apple
+- [ ] Landing page skalzy.com
+- [ ] Plan de lancement TikTok / Instagram
+
+### Phase 7 — Après le lancement
+- [ ] Ligues hebdomadaires
+- [ ] Nouveaux modules
+- [ ] Version anglaise (traduction + adaptation des exemples)
+- [ ] Version iPad
+- [ ] Android (si la demande le justifie)
+
+## 9. Questions encore ouvertes
+

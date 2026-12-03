@@ -1,0 +1,73 @@
+import * as Haptics from "expo-haptics";
+import { router } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
+
+import { useNow } from "../../hooks/useNow";
+import { canEarnReviewHeart, livesStatus, type LivesStatus, reviewsLeftToday } from "../../lib/gamification";
+import { canBuildReview } from "../../lib/review";
+import { type ConsumableId, getConsumable, purchases } from "../../services/purchases";
+import { isProAt, useEntitlements, useIsPro } from "../../store/entitlementsStore";
+import { useProgress } from "../../store/progressStore";
+
+/** État des vies (stock, énergie, Pro), réévalué toutes les `intervalMs`. */
+export function useLives(intervalMs = 30_000): LivesStatus {
+  const now = useNow(intervalMs);
+  const hearts = useProgress((s) => s.hearts);
+  const energyUntil = useProgress((s) => s.energyUntil);
+  const isPro = useIsPro();
+  return useMemo(() => livesStatus({ hearts, energyUntil, isPro }, now), [hearts, energyUntil, isPro, now]);
+}
+
+/** État des vies à l'instant présent, hors rendu (au moment d'un appui). */
+export function currentLives(): LivesStatus {
+  const now = Date.now();
+  const { hearts, energyUntil } = useProgress.getState();
+  return livesStatus({ hearts, energyUntil, isPro: isProAt(useEntitlements.getState(), now) }, now);
+}
+
+/** Avant de démarrer une leçon : true si on peut jouer, sinon ouvre l'écran « Plus de vies ». */
+export function useEnsureLives() {
+  return useCallback(() => {
+    if (!currentLives().blocked) return true;
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+    router.push("/out-of-hearts");
+    return false;
+  }, []);
+}
+
+/** Révision pour regagner une vie : restantes aujourd'hui, et si elle peut être lancée. */
+export function useReviewAvailability() {
+  const now = useNow(60_000);
+  const hearts = useProgress((s) => s.hearts);
+  const reviewLog = useProgress((s) => s.reviewLog);
+  const completedLessons = useProgress((s) => s.completedLessons);
+  const missedExercises = useProgress((s) => s.missedExercises);
+  const enoughExercises = useMemo(() => canBuildReview(completedLessons, missedExercises), [completedLessons, missedExercises]);
+  return useMemo(() => {
+    const left = reviewsLeftToday(reviewLog, new Date(now));
+    return { left, enoughExercises, canEarn: enoughExercises && canEarnReviewHeart(hearts, reviewLog, now) };
+  }, [reviewLog, hearts, now, enoughExercises]);
+}
+
+/** Achat d'un pack (vies ou énergie) : appelle la couche d'achats puis crédite le compte. */
+export function useBuyConsumable() {
+  const grantConsumable = useProgress((s) => s.grantConsumable);
+  const [pending, setPending] = useState<ConsumableId | null>(null);
+  const buy = useCallback(
+    async (id: ConsumableId) => {
+      if (pending) return false;
+      setPending(id);
+      try {
+        const result = await purchases.purchaseConsumable(id);
+        if (!result.ok) return false;
+        grantConsumable(getConsumable(id).grant);
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        return true;
+      } finally {
+        setPending(null);
+      }
+    },
+    [pending, grantConsumable],
+  );
+  return { buy, pending };
+}

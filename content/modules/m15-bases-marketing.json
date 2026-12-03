@@ -1,0 +1,1472 @@
+{
+  "id": "m15-bases-marketing",
+  "order": 15,
+  "parcours": "vendre",
+  "title": "Les bases du marketing",
+  "emoji": "📚",
+  "description": "Comprendre ce qui donne envie d'acheter : cible, 4P, positionnement, marque, tunnel de vente, copywriting et mesure.",
+  "objectives": [
+    "Expliquer ce qu'est le marketing et définir sa cible",
+    "Utiliser les 4P pour construire une offre cohérente",
+    "Formuler un positionnement et une promesse de marque claire",
+    "Organiser son marketing selon un tunnel de vente (AIDA, TOFU/MOFU/BOFU)",
+    "Écrire des textes qui vendent et utiliser la psychologie d'achat de façon éthique",
+    "Mesurer ses résultats avec quelques indicateurs simples"
+  ],
+  "lessons": [
+    {
+      "id": "m15-l01",
+      "title": "C'est quoi, le marketing ?",
+      "summary": "Bien plus que de la pub : comprendre un besoin et y répondre.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une définition simple",
+          "body": "Le marketing, c'est **comprendre ce que veulent des gens précis**, leur proposer une offre qui y répond, et le **leur faire savoir** de la bonne façon. La pub n'est qu'une petite partie du marketing : tout commence par le client."
+        },
+        {
+          "type": "concept",
+          "title": "La cible",
+          "body": "Ta **cible**, c'est le groupe de personnes à qui tu t'adresses en priorité. « Tout le monde » n'est pas une cible ! Plus tu la connais (âge, habitudes, problèmes, envies, lieux où elle traîne en ligne), plus ton message touche juste."
+        },
+        {
+          "type": "example",
+          "title": "Le persona de Lina",
+          "body": "Lina vend des gourdes isothermes. Son persona : **Chloé, 28 ans**, cycliste urbaine, travaille en open space, veut réduire le plastique, suit des comptes zéro déchet sur Instagram. Chaque photo, chaque texte, Lina l'imagine pour Chloé."
+        },
+        {
+          "type": "tip",
+          "body": "Le client n'achète pas un produit, il achète un **résultat** : on n'achète pas une perceuse, on achète un trou dans le mur (et une étagère bien droite)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l01-e01",
+          "type": "mcq",
+          "prompt": "Quelle définition du marketing est la plus juste ?",
+          "choices": [
+            "Faire de la publicité partout",
+            "Comprendre les besoins d'une cible et y répondre avec une offre bien communiquée",
+            "Baisser ses prix au maximum",
+            "Publier tous les jours sur les réseaux"
+          ],
+          "answer": 1,
+          "explanation": "Le marketing part du **client** : ses besoins, puis l'offre, puis la communication. La pub n'est qu'un outil."
+        },
+        {
+          "id": "m15-l01-e02",
+          "type": "true_false",
+          "statement": "« Tout le monde » est une bonne cible pour une petite marque qui démarre.",
+          "answer": false,
+          "explanation": "Parler à tout le monde, c'est ne toucher **personne**. Une cible précise rend ton message plus percutant."
+        },
+        {
+          "id": "m15-l01-e03",
+          "type": "scenario",
+          "context": "Tom vend des **coques de téléphone** et décrit sa cible ainsi : « les gens qui ont un téléphone ».",
+          "prompt": "Quelle cible serait plus utile ?",
+          "choices": [
+            "Les gens qui ont un téléphone et des mains",
+            "Les randonneurs qui veulent une coque résistante aux chutes et à la pluie",
+            "Tous les Français",
+            "Les gens qui aiment les coques"
+          ],
+          "answer": 1,
+          "explanation": "Une cible avec un **profil** et un **besoin précis** permet de choisir le bon produit, le bon message et le bon canal."
+        },
+        {
+          "id": "m15-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Un ___ est un portrait fictif mais réaliste de ton client idéal.",
+          "choices": [
+            "persona",
+            "slogan",
+            "logo",
+            "bundle"
+          ],
+          "answer": 0,
+          "explanation": "Le **persona** te sert de boussole : tu écris et crées pour cette personne précise."
+        },
+        {
+          "id": "m15-l01-e05",
+          "type": "match",
+          "prompt": "Associe chaque produit au résultat que le client achète vraiment.",
+          "pairs": [
+            [
+              "Une crème anti-cernes",
+              "Avoir l'air reposé"
+            ],
+            [
+              "Un cours de guitare en ligne",
+              "Jouer sa chanson préférée"
+            ],
+            [
+              "Un sac à dos antivol",
+              "Se sentir en sécurité en voyage"
+            ],
+            [
+              "Un planner papier",
+              "Se sentir organisé et serein"
+            ]
+          ],
+          "explanation": "On vend un **résultat** ou une **émotion**, pas des caractéristiques techniques."
+        },
+        {
+          "id": "m15-l01-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la démarche marketing.",
+          "items": [
+            "Comprendre sa cible et ses besoins",
+            "Construire une offre qui y répond",
+            "Choisir son message",
+            "Communiquer sur les bons canaux",
+            "Mesurer et ajuster"
+          ],
+          "explanation": "Le marketing commence par **le client**, pas par la pub. Et il se termine toujours par la mesure."
+        },
+        {
+          "id": "m15-l01-e07",
+          "type": "mcq",
+          "prompt": "Quelle info est la plus utile pour décrire ta cible ?",
+          "choices": [
+            "Ses problèmes et ses envies liés à ton produit",
+            "Son nombre d'abonnés sur Instagram",
+            "Sa date de naissance exacte",
+            "Le modèle de son téléphone"
+          ],
+          "answer": 0,
+          "explanation": "Ce qui compte : ses **problèmes**, ses **envies**, ses **habitudes** en lien avec ce que tu vends."
+        },
+        {
+          "id": "m15-l01-e08",
+          "type": "scenario",
+          "context": "Lina veut savoir ce que pensent vraiment ses clientes de ses gourdes, sans budget d'étude.",
+          "prompt": "Que peut-elle faire ?",
+          "choices": [
+            "Deviner, elle connaît son produit",
+            "Interroger 5 à 10 clientes, lire les avis et les commentaires",
+            "Acheter une étude à 10 000 €",
+            "Copier les avis d'une autre marque"
+          ],
+          "answer": 1,
+          "explanation": "Parler à de **vrais clients** et lire leurs mots, c'est gratuit et c'est de l'or pour ton marketing."
+        },
+        {
+          "id": "m15-l01-e09",
+          "type": "true_false",
+          "statement": "Le marketing commence avant même d'avoir créé le produit.",
+          "answer": true,
+          "explanation": "Comprendre la cible **avant** de créer évite de fabriquer un produit dont personne ne veut."
+        }
+      ]
+    },
+    {
+      "id": "m15-l02",
+      "title": "Le marketing mix : les 4P",
+      "summary": "Produit, Prix, Place, Promotion : les 4 piliers d'une offre cohérente.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 4P",
+          "body": "- **Produit** : ce que tu vends (qualité, design, emballage)\n- **Prix** : combien, et comment (promos, paiement fractionné)\n- **Place** (distribution) : où on l'achète (ton site, marketplace, boutique)\n- **Promotion** (communication) : comment on en entend parler (réseaux, emails, pub)"
+        },
+        {
+          "type": "concept",
+          "title": "La clé : la cohérence",
+          "body": "Les 4P doivent **raconter la même histoire**. Un parfum de luxe à 4 € vendu en promo dans un bac en vrac ? Personne n'y croit. Chaque P doit correspondre à ta cible et à ton positionnement."
+        },
+        {
+          "type": "example",
+          "title": "Les bougies de Maya",
+          "body": "- **Produit** : bougie en cire de soja, pot en verre ambré\n- **Prix** : **32 €**, prix premium\n- **Place** : son site + 3 concept stores\n- **Promotion** : Instagram ambiance cocooning, newsletter\nTout respire le haut de gamme artisanal."
+        },
+        {
+          "type": "tip",
+          "body": "Pour fixer un prix, regarde trois choses : tes **coûts** (pour ne pas vendre à perte), les prix des **concurrents**, et la **valeur perçue** par ta cible."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque P à son exemple.",
+          "pairs": [
+            [
+              "Produit",
+              "Bougie en cire de soja dans un pot en verre"
+            ],
+            [
+              "Prix",
+              "32 €, avec -10 % pour la fête des mères"
+            ],
+            [
+              "Place",
+              "Vendue sur son site et en concept store"
+            ],
+            [
+              "Promotion",
+              "Posts Instagram et newsletter"
+            ]
+          ],
+          "explanation": "Les 4P couvrent **quoi**, **combien**, **où** et **comment on en parle**."
+        },
+        {
+          "id": "m15-l02-e02",
+          "type": "scenario",
+          "context": "Hugo lance une montre haut de gamme à **450 €**, au design soigné. Il prévoit de la vendre uniquement sur un site de déstockage à petits prix.",
+          "prompt": "Quel P est incohérent avec les autres ?",
+          "choices": [
+            "Le produit",
+            "Le prix",
+            "La place (distribution)",
+            "Aucun, tout est cohérent"
+          ],
+          "answer": 2,
+          "explanation": "Un produit premium vendu dans un lieu associé aux **petits prix** brouille l'image. La distribution doit suivre le positionnement."
+        },
+        {
+          "id": "m15-l02-e03",
+          "type": "calc",
+          "context": "Une bougie te coûte **8 €** à fabriquer (matières + pot + emballage). Tu veux la vendre avec un **coefficient de 3**.",
+          "prompt": "À quel prix la vends-tu ?",
+          "answer": 24,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "8 × 3 = **24 €**. Le coefficient multiplie le coût pour couvrir tes autres frais et dégager une marge."
+        },
+        {
+          "id": "m15-l02-e04",
+          "type": "fill_blank",
+          "prompt": "Dans les 4P, « Place » désigne la ___ : là où le client peut acheter ton produit.",
+          "choices": [
+            "distribution",
+            "décoration",
+            "photo",
+            "publicité"
+          ],
+          "answer": 0,
+          "explanation": "**Place** = distribution : ton site, une marketplace, un magasin, un salon…"
+        },
+        {
+          "id": "m15-l02-e05",
+          "type": "mcq",
+          "prompt": "Lequel de ces éléments fait partie du P « Promotion » ?",
+          "choices": [
+            "La matière du produit",
+            "Une campagne d'emails",
+            "Le choix du transporteur",
+            "Le coût de fabrication"
+          ],
+          "answer": 1,
+          "explanation": "**Promotion** = toute la communication : emails, réseaux, pub, influence, relations presse."
+        },
+        {
+          "id": "m15-l02-e06",
+          "type": "true_false",
+          "statement": "Pour fixer ton prix, il suffit de copier celui du concurrent le moins cher.",
+          "answer": false,
+          "explanation": "Pense **coûts**, **concurrence** et **valeur perçue**. Copier le moins cher peut te faire vendre à perte."
+        },
+        {
+          "id": "m15-l02-e07",
+          "type": "calc",
+          "context": "Un concurrent vend un produit similaire **30 €**. Ton coût est de **12 €**. Tu décides de vendre au même prix que lui.",
+          "prompt": "Quel est ton coefficient ?",
+          "answer": 2.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "explanation": "30 ÷ 12 = **2,5**. À toi de vérifier que ça couvre bien tes autres frais (pub, port, frais de paiement)."
+        },
+        {
+          "id": "m15-l02-e08",
+          "type": "scenario",
+          "context": "Sarah vend des jouets en bois **éco-conçus**, pour parents soucieux de l'environnement. Elle hésite sur l'emballage.",
+          "prompt": "Quel choix est le plus cohérent ?",
+          "choices": [
+            "Un blister plastique brillant",
+            "Une boîte en carton recyclé avec impression sobre",
+            "Un emballage en polystyrène",
+            "Pas d'emballage du tout, en vrac dans le carton"
+          ],
+          "answer": 1,
+          "explanation": "L'emballage fait partie du **Produit**. Il doit raconter la même histoire : ici, l'éco-conception."
+        },
+        {
+          "id": "m15-l02-e09",
+          "type": "order",
+          "prompt": "Range ces questions dans l'ordre des 4P : Produit, Prix, Place, Promotion.",
+          "items": [
+            "Que vends-je exactement ?",
+            "Combien je le vends ?",
+            "Où peut-on l'acheter ?",
+            "Comment les gens vont-ils en entendre parler ?"
+          ],
+          "explanation": "**Quoi**, **combien**, **où**, **comment on le fait savoir**."
+        }
+      ]
+    },
+    {
+      "id": "m15-l03",
+      "title": "Positionnement et différenciation",
+      "summary": "Trouver ta place dans la tête du client, et pourquoi toi plutôt qu'un autre.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le positionnement",
+          "body": "Le positionnement, c'est **la place que tu veux occuper dans la tête de ta cible** face aux concurrents. Une phrase pour le résumer :\n« Pour [cible] qui [besoin], [marque] est [catégorie] qui [bénéfice unique], contrairement à [alternative]. »"
+        },
+        {
+          "type": "concept",
+          "title": "Se différencier",
+          "body": "Tu peux te démarquer par : le **prix**, la **qualité**, le **design**, une **spécialisation** (niche), le **service**, des **valeurs** (local, éthique), ou une **personnalité** de marque. Choisis 1 ou 2 axes forts, pas 10 moyens."
+        },
+        {
+          "type": "example",
+          "title": "Le positionnement de Lina",
+          "body": "« Pour les citadines actives qui veulent zéro plastique, **Gourdi** est la gourde isotherme qui tient 12 h et se glisse dans un sac à main, contrairement aux gourdes sportives trop encombrantes. »"
+        },
+        {
+          "type": "warning",
+          "body": "« Meilleure qualité au meilleur prix » n'est pas un positionnement : tout le monde le dit. Ta différence doit être **précise et crédible**."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l03-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce que le positionnement ?",
+          "choices": [
+            "L'endroit où tu ranges ton stock",
+            "La place que ta marque occupe dans l'esprit de ta cible face aux concurrents",
+            "La position de ton logo sur le site",
+            "Ton classement sur Google"
+          ],
+          "answer": 1,
+          "explanation": "Le positionnement se joue **dans la tête du client** : à quoi pense-t-il quand il voit ta marque ?"
+        },
+        {
+          "id": "m15-l03-e02",
+          "type": "scenario",
+          "context": "Paul vend du café en ligne. Il écrit : « Le meilleur café, de qualité, au meilleur prix. » Ses ventes stagnent.",
+          "prompt": "Quel positionnement serait plus fort ?",
+          "choices": [
+            "« Le café le plus café de tous les cafés »",
+            "« Le café de spécialité torréfié à la commande, livré en 48 h pour les télétravailleurs »",
+            "« Du café pas cher »",
+            "« Un café comme les autres, mais chez nous »"
+          ],
+          "answer": 1,
+          "explanation": "Une **cible précise** + un **bénéfice concret** (fraîcheur, rapidité) = un positionnement qui se retient."
+        },
+        {
+          "id": "m15-l03-e03",
+          "type": "match",
+          "prompt": "Associe chaque marque fictive à son axe de différenciation.",
+          "pairs": [
+            [
+              "« Sacs cousus à Lyon »",
+              "Fabrication locale"
+            ],
+            [
+              "« Le moins cher du marché »",
+              "Prix"
+            ],
+            [
+              "« Chaussures pour pieds larges »",
+              "Spécialisation (niche)"
+            ],
+            [
+              "« Réponse en moins d'1 h, 7j/7 »",
+              "Service"
+            ]
+          ],
+          "explanation": "Chaque axe est un **choix stratégique**. Choisis celui que tu peux tenir dans la durée."
+        },
+        {
+          "id": "m15-l03-e04",
+          "type": "fill_blank",
+          "prompt": "Dire « meilleure qualité au meilleur prix » ne te ___ pas, car tout le monde le dit.",
+          "choices": [
+            "différencie",
+            "rembourse",
+            "livre",
+            "référence"
+          ],
+          "answer": 0,
+          "explanation": "Une promesse que tout le monde fait ne **différencie** personne."
+        },
+        {
+          "id": "m15-l03-e05",
+          "type": "true_false",
+          "statement": "Mieux vaut choisir 1 ou 2 axes de différenciation forts que d'essayer d'être un peu meilleur sur tout.",
+          "answer": true,
+          "explanation": "Les clients retiennent **une** idée forte. Être moyen partout, c'est être invisible."
+        },
+        {
+          "id": "m15-l03-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la phrase de positionnement.",
+          "items": [
+            "Pour [cible]",
+            "qui [besoin]",
+            "[marque] est [catégorie]",
+            "qui [bénéfice unique]",
+            "contrairement à [alternative]"
+          ],
+          "explanation": "Cette structure t'oblige à préciser **pour qui**, **quoi** et **pourquoi toi**."
+        },
+        {
+          "id": "m15-l03-e07",
+          "type": "scenario",
+          "context": "Sur le marché des bougies, tous les concurrents misent sur des parfums classiques (vanille, fleurs). Emma adore les odeurs de livres anciens et de bibliothèque.",
+          "prompt": "Quelle stratégie de différenciation lui conseilles-tu ?",
+          "choices": [
+            "Faire aussi des bougies vanille, moins cher",
+            "Lancer une gamme « bibliothèque » pour amoureux des livres",
+            "Copier le best-seller du leader",
+            "Vendre de tout pour plaire à tout le monde"
+          ],
+          "answer": 1,
+          "explanation": "Une **niche** originale et sincère, avec une cible claire (les lecteurs) : c'est une vraie différence."
+        },
+        {
+          "id": "m15-l03-e08",
+          "type": "mcq",
+          "prompt": "Pourquoi se battre uniquement sur le prix est-il risqué pour une petite marque ?",
+          "choices": [
+            "Parce que les clients détestent les prix bas",
+            "Parce qu'un concurrent plus gros pourra presque toujours vendre moins cher",
+            "Parce que c'est interdit",
+            "Parce que ça améliore trop la marge"
+          ],
+          "answer": 1,
+          "explanation": "Les gros acteurs ont des **coûts plus bas** grâce aux volumes. Mieux vaut te différencier sur autre chose."
+        },
+        {
+          "id": "m15-l03-e09",
+          "type": "true_false",
+          "statement": "Ton positionnement doit être crédible : tu dois pouvoir prouver ce que tu promets.",
+          "answer": true,
+          "explanation": "Une promesse non tenue se paie en **avis négatifs**. Promets ce que tu sais livrer."
+        }
+      ]
+    },
+    {
+      "id": "m15-l04",
+      "title": "La marque : nom, identité, promesse",
+      "summary": "Ce qui fait qu'on se souvient de toi et qu'on te fait confiance.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une marque, c'est quoi ?",
+          "body": "Une marque, ce n'est pas qu'un logo. C'est **l'ensemble de ce que les gens ressentent** quand ils pensent à toi :\n- le **nom**\n- l'**identité visuelle** (logo, couleurs, typos, photos)\n- le **ton** (ta façon de parler)\n- la **promesse** (ce que tu garantis)"
+        },
+        {
+          "type": "concept",
+          "title": "Un bon nom",
+          "body": "Un bon nom de marque est :\n- **facile** à prononcer et à écrire\n- **mémorable**\n- **disponible** (nom de domaine, réseaux sociaux)\n- **pas déjà protégé** par quelqu'un d'autre : vérifie les bases de marques (en France, l'INPI)"
+        },
+        {
+          "type": "example",
+          "title": "La promesse de Gourdi",
+          "body": "**Promesse** : « Ta boisson à la bonne température toute la journée. »\n**Ton** : complice et léger (« Ton thé t'attend, bien au chaud »).\n**Couleurs** : vert sauge et crème.\nTout est **cohérent** : site, colis, posts, emails."
+        },
+        {
+          "type": "warning",
+          "body": "Avant de tout imprimer, vérifie que ton nom n'est pas déjà déposé comme marque dans ta catégorie. Un nom déjà pris peut t'obliger à tout changer plus tard."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l04-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'une marque ?",
+          "choices": [
+            "Juste un logo",
+            "L'ensemble de ce que les gens perçoivent et ressentent de ton entreprise",
+            "Ton numéro SIRET",
+            "Ton nom de domaine"
+          ],
+          "answer": 1,
+          "explanation": "Une marque = **nom + identité + ton + promesse**, et surtout l'image que les gens en gardent."
+        },
+        {
+          "id": "m15-l04-e02",
+          "type": "match",
+          "prompt": "Associe chaque élément de marque à son exemple.",
+          "pairs": [
+            [
+              "Nom",
+              "Gourdi"
+            ],
+            [
+              "Promesse",
+              "Ta boisson à la bonne température toute la journée"
+            ],
+            [
+              "Ton",
+              "Complice et léger, avec tutoiement"
+            ],
+            [
+              "Identité visuelle",
+              "Vert sauge, crème et typo arrondie"
+            ]
+          ],
+          "explanation": "Chaque élément contribue à une **image cohérente** et reconnaissable."
+        },
+        {
+          "id": "m15-l04-e03",
+          "type": "scenario",
+          "context": "Tu adores le nom « Xyloqhtëa » pour ta marque de thé. Tes amis n'arrivent ni à le prononcer ni à l'écrire.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu le gardes, ça fait mystérieux",
+            "Tu cherches un nom plus simple à dire et à retenir",
+            "Tu ajoutes encore des lettres",
+            "Tu changes de nom chaque mois"
+          ],
+          "answer": 1,
+          "explanation": "Si on ne peut pas le **dire** ni l'**écrire**, on ne peut ni te recommander, ni te retrouver sur Google."
+        },
+        {
+          "id": "m15-l04-e04",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes pour valider un nom de marque.",
+          "items": [
+            "Lister des idées de noms",
+            "Tester leur prononciation auprès de proches",
+            "Vérifier le nom de domaine et les réseaux sociaux",
+            "Vérifier qu'il n'est pas déjà déposé comme marque",
+            "Déposer ta marque si tu le souhaites"
+          ],
+          "explanation": "On brainstorme, on teste, on vérifie la **disponibilité** puis la **protection** avant de se lancer."
+        },
+        {
+          "id": "m15-l04-e05",
+          "type": "true_false",
+          "statement": "Si le nom de domaine est libre, ça veut dire que tu peux utiliser ce nom comme marque sans risque.",
+          "answer": false,
+          "explanation": "Un domaine libre ne garantit rien : le nom peut être **déposé comme marque** par quelqu'un d'autre. Vérifie les bases de marques."
+        },
+        {
+          "id": "m15-l04-e06",
+          "type": "fill_blank",
+          "prompt": "La ___ de marque, c'est ce que tu garantis à tes clients.",
+          "choices": [
+            "promesse",
+            "facture",
+            "typographie",
+            "livraison"
+          ],
+          "answer": 0,
+          "explanation": "La **promesse** répond à « qu'est-ce que je gagne avec cette marque ? »"
+        },
+        {
+          "id": "m15-l04-e07",
+          "type": "scenario",
+          "context": "Ta marque de cosmétiques a un ton doux et bienveillant sur Instagram. Mais tes emails de commande sont froids et administratifs : « Votre transaction n° 4471 a été enregistrée. »",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Aucun, les emails ne font pas partie de la marque",
+            "Le ton n'est pas cohérent sur tous les points de contact",
+            "Il faut plus d'emojis sur Instagram",
+            "Le numéro de commande est trop long"
+          ],
+          "answer": 1,
+          "explanation": "Chaque **point de contact** (site, email, colis, SAV) doit avoir le même ton. C'est ce qui rend la marque forte."
+        },
+        {
+          "id": "m15-l04-e08",
+          "type": "mcq",
+          "prompt": "Quel nom de marque est le plus efficace pour une boutique de plantes d'intérieur ?",
+          "choices": [
+            "« Plantis Ltd Corporation International »",
+            "« Feuille & Co »",
+            "« Boutique en ligne numéro 47 »",
+            "« Pkmzz »"
+          ],
+          "answer": 1,
+          "explanation": "**Court**, facile à prononcer, évocateur sans être générique. (Pense quand même à vérifier sa disponibilité !)"
+        },
+        {
+          "id": "m15-l04-e09",
+          "type": "true_false",
+          "statement": "Une identité visuelle cohérente aide les clients à reconnaître ta marque au premier coup d'œil.",
+          "answer": true,
+          "explanation": "Mêmes **couleurs**, mêmes **typos**, même style photo : on te reconnaît avant même de lire ton nom."
+        }
+      ]
+    },
+    {
+      "id": "m15-l05",
+      "title": "Le tunnel de vente",
+      "summary": "AIDA et TOFU/MOFU/BOFU : guider un inconnu jusqu'à l'achat.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le modèle AIDA",
+          "body": "Avant d'acheter, un client passe en général par 4 étapes :\n- **A**ttention : il te remarque\n- **I**ntérêt : il veut en savoir plus\n- **D**ésir : il a envie du produit\n- **A**ction : il achète\nTon marketing doit l'accompagner à chaque marche."
+        },
+        {
+          "type": "concept",
+          "title": "TOFU, MOFU, BOFU",
+          "body": "- **TOFU** (haut du tunnel) : faire connaître, attirer. Ex. vidéos TikTok, articles de blog.\n- **MOFU** (milieu) : rassurer, éduquer. Ex. guides, newsletter, avis.\n- **BOFU** (bas) : convaincre d'acheter. Ex. offre, relance de panier, garantie."
+        },
+        {
+          "type": "example",
+          "title": "Le tunnel de Gourdi",
+          "body": "10 000 personnes voient une vidéo (**TOFU**). 300 cliquent et visitent le site (**MOFU** : avis, guide « Comment choisir sa gourde »). 6 achètent (**BOFU** : livraison offerte dès 40 €). À chaque étape, il y a des pertes : c'est normal."
+        },
+        {
+          "type": "tip",
+          "body": "Identifie l'étape où tu perds le plus de monde : c'est là que tu dois agir en priorité."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l05-e01",
+          "type": "order",
+          "prompt": "Remets les étapes du modèle AIDA dans l'ordre.",
+          "items": [
+            "Attention",
+            "Intérêt",
+            "Désir",
+            "Action"
+          ],
+          "explanation": "**A**ttention → **I**ntérêt → **D**ésir → **A**ction. On ne saute pas d'étape."
+        },
+        {
+          "id": "m15-l05-e02",
+          "type": "calc",
+          "context": "**10 000 personnes** voient ta vidéo. **3 %** cliquent vers ton site. Parmi les visiteurs, **2 %** achètent.",
+          "prompt": "Combien de ventes obtiens-tu ?",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "10 000 × 3 % = 300 visiteurs. 300 × 2 % = **6 ventes**."
+        },
+        {
+          "id": "m15-l05-e03",
+          "type": "match",
+          "prompt": "Associe chaque contenu à son étape du tunnel.",
+          "pairs": [
+            [
+              "Vidéo TikTok humoristique",
+              "TOFU : se faire connaître"
+            ],
+            [
+              "Guide « Comment choisir sa gourde »",
+              "MOFU : éduquer et rassurer"
+            ],
+            [
+              "Email « Ton panier t'attend, -10 % »",
+              "BOFU : déclencher l'achat"
+            ]
+          ],
+          "explanation": "Chaque contenu a un **rôle** différent selon où en est le client."
+        },
+        {
+          "id": "m15-l05-e04",
+          "type": "scenario",
+          "context": "Ton site reçoit **5 000 visiteurs** par mois, beaucoup ajoutent au panier, mais très peu finissent l'achat.",
+          "prompt": "Sur quelle étape dois-tu travailler en priorité ?",
+          "choices": [
+            "TOFU : faire encore plus de vidéos pour attirer",
+            "BOFU : rassurer et faciliter l'achat (relance, livraison, garanties)",
+            "Changer de nom de marque",
+            "Rien, c'est normal"
+          ],
+          "answer": 1,
+          "explanation": "Tu as déjà du trafic et de l'intérêt. Les pertes sont **en bas du tunnel** : c'est là qu'il faut agir."
+        },
+        {
+          "id": "m15-l05-e05",
+          "type": "fill_blank",
+          "prompt": "TOFU signifie « Top of the funnel » : c'est le ___ du tunnel.",
+          "choices": [
+            "haut",
+            "milieu",
+            "bas",
+            "côté"
+          ],
+          "answer": 0,
+          "explanation": "**TOFU** = haut (Top), **MOFU** = milieu (Middle), **BOFU** = bas (Bottom)."
+        },
+        {
+          "id": "m15-l05-e06",
+          "type": "calc",
+          "context": "Ce mois-ci : **2 000 visiteurs** sur ton site, **400** voient une fiche produit, **40** ajoutent au panier, **12** achètent.",
+          "prompt": "Quel pourcentage des personnes qui ont ajouté au panier ont acheté ?",
+          "answer": 30,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "12 ÷ 40 = 0,30, soit **30 %**. Donc 70 % des paniers sont abandonnés."
+        },
+        {
+          "id": "m15-l05-e07",
+          "type": "true_false",
+          "statement": "Il est normal de perdre des gens à chaque étape du tunnel de vente.",
+          "answer": true,
+          "explanation": "C'est pour ça qu'on parle d'**entonnoir** : large en haut, étroit en bas. Le but est de réduire les pertes, pas de les supprimer."
+        },
+        {
+          "id": "m15-l05-e08",
+          "type": "mcq",
+          "prompt": "Quel contenu est le plus adapté pour quelqu'un qui découvre ta marque pour la première fois ?",
+          "choices": [
+            "Un code promo de -20 % valable 2 h",
+            "Une vidéo divertissante ou utile qui montre ton univers",
+            "Un email de relance de panier",
+            "Ta facture type"
+          ],
+          "answer": 1,
+          "explanation": "En haut du tunnel, on capte l'**attention** sans forcer la vente. La promo viendra plus tard."
+        },
+        {
+          "id": "m15-l05-e09",
+          "type": "scenario",
+          "context": "Une visiteuse a lu ton guide et s'est inscrite à ta newsletter, mais n'a pas encore acheté.",
+          "prompt": "Où en est-elle dans le tunnel ?",
+          "choices": [
+            "TOFU : elle ne te connaît pas",
+            "MOFU : elle s'intéresse, il faut la rassurer et l'éduquer",
+            "Elle est déjà cliente fidèle",
+            "Elle est sortie du tunnel"
+          ],
+          "answer": 1,
+          "explanation": "Elle est **intéressée** mais pas encore décidée : c'est le milieu du tunnel (MOFU). Avis, conseils et témoignages l'aideront."
+        }
+      ]
+    },
+    {
+      "id": "m15-l06",
+      "title": "Copywriting : écrire pour vendre",
+      "summary": "Des mots qui parlent au client, pas à ton ego.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Bénéfices avant caractéristiques",
+          "body": "Une **caractéristique** décrit le produit : « Double paroi en inox ». Un **bénéfice** dit ce que ça change pour le client : « Ton café reste chaud jusqu'à ta réunion de 11 h ». Mets le bénéfice en avant, la caractéristique sert de preuve."
+        },
+        {
+          "type": "concept",
+          "title": "La formule PAS",
+          "body": "Une structure simple pour écrire un texte qui vend :\n- **P**roblème : nomme ce qui gêne ton client\n- **A**gitation : montre pourquoi c'est pénible\n- **S**olution : présente ton produit comme la réponse"
+        },
+        {
+          "type": "example",
+          "title": "Avant / après",
+          "body": "**Avant** : « Sac à dos 25 L en polyester recyclé avec compartiment ordinateur. »\n**Après** : « Ton ordi, ton déj et ta veste de pluie, tout tient dedans. Et il est fait à partir de bouteilles recyclées. »"
+        },
+        {
+          "type": "tip",
+          "body": "Écris comme tu parles à **une seule personne**. Phrases courtes. Un appel à l'action clair : « Ajouter au panier », « Je découvre ». Et reprends les mots exacts que tes clients utilisent dans leurs avis."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l06-e01",
+          "type": "mcq",
+          "prompt": "Lequel de ces textes est un bénéfice ?",
+          "choices": [
+            "« Batterie 5 000 mAh »",
+            "« Recharge ton téléphone 2 fois sans chercher de prise »",
+            "« Coque en polycarbonate »",
+            "« Poids : 180 g »"
+          ],
+          "answer": 1,
+          "explanation": "Le bénéfice dit **ce que ça change** pour le client. Les trois autres sont des caractéristiques."
+        },
+        {
+          "id": "m15-l06-e02",
+          "type": "match",
+          "prompt": "Associe chaque caractéristique à son bénéfice.",
+          "pairs": [
+            [
+              "Tissu anti-transpiration",
+              "Tu restes au sec même pendant ta séance"
+            ],
+            [
+              "Livraison en 24 h",
+              "Ton cadeau arrive à temps, même si tu t'y prends tard"
+            ],
+            [
+              "Pot de 500 g",
+              "De quoi tenir tout l'hiver"
+            ],
+            [
+              "Garantie 2 ans",
+              "Tu achètes l'esprit tranquille"
+            ]
+          ],
+          "explanation": "Traduis chaque caractéristique en **gain concret** pour le client."
+        },
+        {
+          "id": "m15-l06-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la formule PAS.",
+          "items": [
+            "Problème",
+            "Agitation",
+            "Solution"
+          ],
+          "explanation": "On nomme le **problème**, on montre pourquoi c'est pénible, puis on apporte la **solution**."
+        },
+        {
+          "id": "m15-l06-e04",
+          "type": "scenario",
+          "context": "Ta fiche produit d'oreiller dit : « Oreiller en mousse à mémoire de forme, 60 × 40 cm, housse amovible. » Les visiteurs ne l'achètent pas.",
+          "prompt": "Quelle première phrase est la plus efficace ?",
+          "choices": [
+            "« Oreiller ergonomique de qualité supérieure. »",
+            "« Fini les réveils avec la nuque raide : cet oreiller épouse ta position. »",
+            "« Nous sommes leaders du marché de l'oreiller. »",
+            "« Dimensions 60 × 40 cm. »"
+          ],
+          "answer": 1,
+          "explanation": "Elle part d'un **problème** vécu par le client et promet un **bénéfice** clair."
+        },
+        {
+          "id": "m15-l06-e05",
+          "type": "fill_blank",
+          "prompt": "« Ajouter au panier » et « Je découvre » sont des appels à l'___.",
+          "choices": [
+            "action",
+            "aide",
+            "avis",
+            "attention"
+          ],
+          "answer": 0,
+          "explanation": "Un **appel à l'action** (CTA) dit clairement au lecteur ce qu'il doit faire ensuite."
+        },
+        {
+          "id": "m15-l06-e06",
+          "type": "true_false",
+          "statement": "Un bon texte de vente utilise des mots compliqués pour paraître professionnel.",
+          "answer": false,
+          "explanation": "Le jargon éloigne. Des **mots simples**, ceux de tes clients, convainquent bien mieux."
+        },
+        {
+          "id": "m15-l06-e07",
+          "type": "calc",
+          "context": "Tu testes deux objets d'email. **Version A** : 1 000 envois, **30 clics**. **Version B** : 1 000 envois, **45 clics**.",
+          "prompt": "De combien de % la version B a-t-elle augmenté le nombre de clics par rapport à la A ?",
+          "answer": 50,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "(45 − 30) ÷ 30 = 15 ÷ 30 = 0,5, soit **+50 %**. Les mots comptent !"
+        },
+        {
+          "id": "m15-l06-e08",
+          "type": "scenario",
+          "context": "En lisant tes avis, tu vois que beaucoup de clientes écrivent : « Enfin un sac où je retrouve mes clés ! »",
+          "prompt": "Comment utiliser cette info ?",
+          "choices": [
+            "L'ignorer, les clientes ne sont pas des copywriters",
+            "Reprendre ces mots dans ta fiche produit et tes pubs",
+            "Supprimer ces avis",
+            "Changer de produit"
+          ],
+          "answer": 1,
+          "explanation": "Les **mots de tes clients** sont le meilleur copywriting : ils décrivent le vrai problème résolu."
+        },
+        {
+          "id": "m15-l06-e09",
+          "type": "mcq",
+          "prompt": "À qui doit s'adresser un texte de vente ?",
+          "choices": [
+            "À une seule personne, comme dans une conversation",
+            "À toute l'humanité",
+            "À tes concurrents",
+            "À ton banquier"
+          ],
+          "answer": 0,
+          "explanation": "Écrire pour **une personne** (ton persona) rend le texte plus chaleureux et plus convaincant."
+        }
+      ]
+    },
+    {
+      "id": "m15-l07",
+      "title": "Psychologie d'achat",
+      "summary": "Preuve sociale, rareté, réciprocité : comprendre les ressorts, les utiliser honnêtement.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois grands principes",
+          "body": "- **Preuve sociale** : on fait confiance à ce que d'autres ont choisi (« 1 200 clientes ravies »).\n- **Rareté** : ce qui est limité paraît plus précieux (« Série limitée de 50 pièces »).\n- **Réciprocité** : quand on reçoit, on a envie de rendre (un guide gratuit, un échantillon)."
+        },
+        {
+          "type": "concept",
+          "title": "Et aussi…",
+          "body": "- **Autorité** : l'avis d'un expert rassure.\n- **Ancrage** : le premier prix vu sert de référence (un prix barré, un modèle premium affiché en premier).\n- **Engagement** : après un petit « oui » (inscription), un plus grand devient plus facile."
+        },
+        {
+          "type": "warning",
+          "body": "Fausse rareté (« Plus que 2 en stock ! » alors que c'est faux), faux compte à rebours, faux avis : c'est **trompeur**, souvent **interdit** et ça détruit la confiance. Les règles sur les pratiques commerciales et les prix barrés sont strictes : vérifie-les."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l07-e01",
+          "type": "match",
+          "prompt": "Associe chaque principe à son exemple.",
+          "pairs": [
+            [
+              "Preuve sociale",
+              "« Déjà 1 200 clientes ravies »"
+            ],
+            [
+              "Rareté",
+              "« Édition limitée à 50 exemplaires »"
+            ],
+            [
+              "Réciprocité",
+              "Un guide gratuit offert avant tout achat"
+            ],
+            [
+              "Autorité",
+              "« Recommandé par une diététicienne »"
+            ]
+          ],
+          "explanation": "Ces ressorts sont **universels**. Bien utilisés, ils aident le client à décider."
+        },
+        {
+          "id": "m15-l07-e02",
+          "type": "scenario",
+          "context": "Ton stock est de **500 pièces**. Un ami te conseille d'afficher en permanence « Plus que 3 en stock ! » pour créer l'urgence.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu l'affiches, tout le monde le fait",
+            "Tu refuses : c'est une fausse rareté, trompeuse et risquée",
+            "Tu affiches « Plus que 1 » pour être encore plus efficace",
+            "Tu affiches un faux compte à rebours en plus"
+          ],
+          "answer": 1,
+          "explanation": "Une **fausse rareté** est une pratique trompeuse. Si les clients s'en rendent compte, ta crédibilité s'effondre."
+        },
+        {
+          "id": "m15-l07-e03",
+          "type": "calc",
+          "context": "Tu lances une **vraie série limitée** de **50 carnets**. **35** sont déjà vendus.",
+          "prompt": "Quel pourcentage du stock reste-t-il ?",
+          "answer": 30,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "50 − 35 = 15 restants. 15 ÷ 50 = **30 %**. Tu peux l'annoncer honnêtement : « Plus que 15 carnets »."
+        },
+        {
+          "id": "m15-l07-e04",
+          "type": "fill_blank",
+          "prompt": "Offrir un échantillon gratuit joue sur le principe de ___.",
+          "choices": [
+            "réciprocité",
+            "rareté",
+            "ancrage",
+            "autorité"
+          ],
+          "answer": 0,
+          "explanation": "On a naturellement envie de **rendre** ce qu'on a reçu : c'est la réciprocité."
+        },
+        {
+          "id": "m15-l07-e05",
+          "type": "mcq",
+          "prompt": "Tu affiches d'abord ton coffret à 89 €, puis le kit simple à 39 €. Quel principe utilises-tu ?",
+          "choices": [
+            "La réciprocité",
+            "L'ancrage",
+            "La preuve sociale",
+            "L'engagement"
+          ],
+          "answer": 1,
+          "explanation": "Le premier prix vu (89 €) sert d'**ancre** : à côté, 39 € paraît plus accessible."
+        },
+        {
+          "id": "m15-l07-e06",
+          "type": "true_false",
+          "statement": "Afficher un prix barré fictif, qui n'a jamais été pratiqué, est une bonne technique sans risque.",
+          "answer": false,
+          "explanation": "Un prix de référence inventé est une **pratique trompeuse**, encadrée par la loi. Les règles sur les prix barrés sont à vérifier."
+        },
+        {
+          "id": "m15-l07-e07",
+          "type": "scenario",
+          "context": "Tu vends des plans de repas. Tu proposes d'abord un **mini-guide gratuit** contre l'email, puis quelques jours après, ton programme complet.",
+          "prompt": "Quels principes utilises-tu ?",
+          "choices": [
+            "Rareté et ancrage",
+            "Réciprocité et engagement",
+            "Autorité uniquement",
+            "Aucun"
+          ],
+          "answer": 1,
+          "explanation": "Le cadeau crée de la **réciprocité**, l'inscription est un premier petit « oui » (**engagement**)."
+        },
+        {
+          "id": "m15-l07-e08",
+          "type": "mcq",
+          "prompt": "Quelle utilisation de la preuve sociale est honnête ?",
+          "choices": [
+            "Inventer des témoignages",
+            "Afficher de vrais avis vérifiés avec le prénom du client (avec son accord)",
+            "Acheter des followers",
+            "Copier les avis d'un concurrent"
+          ],
+          "answer": 1,
+          "explanation": "La preuve sociale doit être **vraie et vérifiable**. Sinon, c'est de la tromperie."
+        },
+        {
+          "id": "m15-l07-e09",
+          "type": "true_false",
+          "statement": "Une vraie série limitée, annoncée honnêtement, est une utilisation légitime de la rareté.",
+          "answer": true,
+          "explanation": "Si c'est **vrai**, c'est une info utile pour le client. La rareté pose problème quand elle est inventée."
+        }
+      ]
+    },
+    {
+      "id": "m15-l08",
+      "title": "Mesurer ses résultats",
+      "summary": "Savoir ce qui marche (et arrêter ce qui ne marche pas).",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les indicateurs de base",
+          "body": "- **Taux de clic (CTR)** = clics ÷ impressions\n- **Taux de conversion** = ventes ÷ visiteurs\n- **Coût d'acquisition client (CAC)** = dépenses marketing ÷ nouveaux clients\n- **ROAS** = chiffre d'affaires généré ÷ dépense pub\nChoisis 3 ou 4 indicateurs selon ton objectif."
+        },
+        {
+          "type": "example",
+          "title": "La campagne de Malik",
+          "body": "Malik dépense **300 €** en pub. Résultat : **15 nouveaux clients** et **1 200 €** de ventes.\n- CAC = 300 ÷ 15 = **20 €**\n- ROAS = 1 200 ÷ 300 = **4**\nChaque euro de pub a généré 4 € de chiffre d'affaires."
+        },
+        {
+          "type": "concept",
+          "title": "Tester, mesurer, ajuster",
+          "body": "Un **test A/B** compare deux versions (titre, photo, prix) en ne changeant **qu'une chose** à la fois. Laisse tourner assez longtemps pour avoir assez de données, puis garde la gagnante."
+        },
+        {
+          "type": "tip",
+          "body": "Un ROAS de 4 n'est pas forcément rentable : tout dépend de ta **marge**. Si tu gagnes 25 % de marge sur chaque vente, il te faut au moins un ROAS de 4 juste pour couvrir la pub."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m15-l08-e01",
+          "type": "calc",
+          "context": "Tu as dépensé **300 €** en pub et gagné **15 nouveaux clients**.",
+          "prompt": "Quel est ton coût d'acquisition client (CAC) ?",
+          "answer": 20,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "CAC = 300 ÷ 15 = **20 €** par nouveau client."
+        },
+        {
+          "id": "m15-l08-e02",
+          "type": "calc",
+          "context": "Ta pub a coûté **250 €** et généré **1 000 €** de ventes.",
+          "prompt": "Quel est ton ROAS ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "ROAS = 1 000 ÷ 250 = **4**. Chaque euro investi a rapporté 4 € de chiffre d'affaires (pas de bénéfice !)."
+        },
+        {
+          "id": "m15-l08-e03",
+          "type": "calc",
+          "context": "Ta pub a été affichée **5 000 fois** et a reçu **150 clics**.",
+          "prompt": "Quel est son taux de clic (CTR) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "150 ÷ 5 000 = 0,03, soit **3 %**."
+        },
+        {
+          "id": "m15-l08-e04",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à sa formule.",
+          "pairs": [
+            [
+              "CTR",
+              "Clics ÷ impressions"
+            ],
+            [
+              "Taux de conversion",
+              "Ventes ÷ visiteurs"
+            ],
+            [
+              "CAC",
+              "Dépenses marketing ÷ nouveaux clients"
+            ],
+            [
+              "ROAS",
+              "Chiffre d'affaires ÷ dépense pub"
+            ]
+          ],
+          "explanation": "Quatre formules simples pour savoir **où tu en es**."
+        },
+        {
+          "id": "m15-l08-e05",
+          "type": "scenario",
+          "context": "Tu veux tester si une nouvelle photo produit vend mieux. En même temps, tu changes aussi le titre et le prix.",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Aucun, plus on change, plus on apprend",
+            "Tu ne sauras pas quel changement a fait la différence",
+            "Les tests A/B sont interdits",
+            "Il faut changer encore plus de choses"
+          ],
+          "answer": 1,
+          "explanation": "Un bon test A/B change **une seule chose** à la fois. Sinon, impossible de savoir ce qui a marché."
+        },
+        {
+          "id": "m15-l08-e06",
+          "type": "true_false",
+          "statement": "Un ROAS de 4 veut dire que tu as gagné 4 fois ta mise en bénéfice net.",
+          "answer": false,
+          "explanation": "Le ROAS mesure le **chiffre d'affaires**, pas le bénéfice. Il faut encore retirer le coût des produits, la livraison, les frais…"
+        },
+        {
+          "id": "m15-l08-e07",
+          "type": "calc",
+          "context": "Ta page de vente a reçu **600 visiteurs** et **18 ventes**.",
+          "prompt": "Quel est son taux de conversion ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "18 ÷ 600 = 0,03, soit **3 %**."
+        },
+        {
+          "id": "m15-l08-e08",
+          "type": "fill_blank",
+          "prompt": "Un test ___ compare deux versions d'un même élément pour garder la plus efficace.",
+          "choices": [
+            "A/B",
+            "PCI",
+            "TVA",
+            "SEO"
+          ],
+          "answer": 0,
+          "explanation": "Le **test A/B** : version A contre version B, une seule différence, et les chiffres tranchent."
+        },
+        {
+          "id": "m15-l08-e09",
+          "type": "scenario",
+          "context": "Ta campagne Instagram a eu **50 000 vues** et beaucoup de likes, mais **0 vente**. Ta campagne email, plus discrète, a généré **20 ventes**.",
+          "prompt": "Quelle conclusion tires-tu ?",
+          "choices": [
+            "Instagram est un succès, regarde les likes !",
+            "Il faut juger sur l'objectif (les ventes) et pas seulement sur les vues",
+            "Il faut arrêter l'email",
+            "Les chiffres ne servent à rien"
+          ],
+          "answer": 1,
+          "explanation": "Les vues et les likes sont des **indicateurs de vanité** s'ils ne mènent à rien. Mesure ce qui compte pour ton objectif."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m15-q01",
+        "type": "mcq",
+        "prompt": "Par quoi commence toute démarche marketing ?",
+        "choices": [
+          "Acheter de la pub",
+          "Comprendre sa cible et ses besoins",
+          "Choisir un logo",
+          "Baisser ses prix"
+        ],
+        "answer": 1,
+        "explanation": "Tout part du **client** : ses besoins guident l'offre, le message et les canaux."
+      },
+      {
+        "id": "m15-q02",
+        "type": "match",
+        "prompt": "Associe chaque P à sa question.",
+        "pairs": [
+          [
+            "Produit",
+            "Que vends-je ?"
+          ],
+          [
+            "Prix",
+            "Combien ?"
+          ],
+          [
+            "Place",
+            "Où l'acheter ?"
+          ],
+          [
+            "Promotion",
+            "Comment le faire savoir ?"
+          ]
+        ],
+        "explanation": "Les **4P** doivent raconter la même histoire."
+      },
+      {
+        "id": "m15-q03",
+        "type": "scenario",
+        "context": "Tu lances une marque de chaussettes. Tous les concurrents vendent des chaussettes unies. Toi, tu proposes des motifs inspirés des plats régionaux français.",
+        "prompt": "Quel est ton axe de différenciation ?",
+        "choices": [
+          "Le prix",
+          "Le design et une identité originale",
+          "La livraison",
+          "Aucun"
+        ],
+        "answer": 1,
+        "explanation": "Ton **design décalé** te rend reconnaissable et mémorable."
+      },
+      {
+        "id": "m15-q04",
+        "type": "true_false",
+        "statement": "Un nom de domaine disponible garantit que le nom n'est pas déjà déposé comme marque.",
+        "answer": false,
+        "explanation": "Il faut vérifier séparément les **bases de marques** (INPI en France, par exemple)."
+      },
+      {
+        "id": "m15-q05",
+        "type": "order",
+        "prompt": "Remets les étapes AIDA dans l'ordre.",
+        "items": [
+          "Attention",
+          "Intérêt",
+          "Désir",
+          "Action"
+        ],
+        "explanation": "Le client remarque, s'intéresse, désire, puis **agit**."
+      },
+      {
+        "id": "m15-q06",
+        "type": "calc",
+        "context": "**20 000 personnes** voient ta pub. **2 %** cliquent. **3 %** des visiteurs achètent.",
+        "prompt": "Combien de ventes obtiens-tu ?",
+        "answer": 12,
+        "tolerance": 0,
+        "unit": "",
+        "explanation": "20 000 × 2 % = 400 visiteurs. 400 × 3 % = **12 ventes**."
+      },
+      {
+        "id": "m15-q07",
+        "type": "mcq",
+        "prompt": "Lequel de ces textes met en avant un bénéfice ?",
+        "choices": [
+          "« Semelle en mousse EVA »",
+          "« Marche toute la journée sans avoir mal aux pieds »",
+          "« Pointure 36 à 45 »",
+          "« Fabriquée en 2026 »"
+        ],
+        "answer": 1,
+        "explanation": "Le **bénéfice** décrit ce que le client y gagne, pas comment le produit est fait."
+      },
+      {
+        "id": "m15-q08",
+        "type": "fill_blank",
+        "prompt": "Afficher « Déjà 3 000 clients satisfaits » utilise le principe de preuve ___.",
+        "choices": [
+          "sociale",
+          "fiscale",
+          "technique",
+          "juridique"
+        ],
+        "answer": 0,
+        "explanation": "La **preuve sociale** rassure : si d'autres l'ont choisi, c'est que ça vaut le coup. À condition que ce soit vrai !"
+      },
+      {
+        "id": "m15-q09",
+        "type": "calc",
+        "context": "Tu dépenses **400 €** en pub et obtiens **1 600 €** de ventes.",
+        "prompt": "Quel est ton ROAS ?",
+        "answer": 4,
+        "tolerance": 0.05,
+        "unit": "",
+        "explanation": "1 600 ÷ 400 = **4**. Reste à vérifier que ta marge couvre bien cette dépense."
+      },
+      {
+        "id": "m15-q10",
+        "type": "scenario",
+        "context": "Tu veux savoir si un nouveau titre de fiche produit vend mieux que l'ancien.",
+        "prompt": "Comment t'y prends-tu ?",
+        "choices": [
+          "Tu changes le titre, la photo et le prix d'un coup",
+          "Tu fais un test A/B en ne changeant que le titre",
+          "Tu demandes l'avis de ta tante",
+          "Tu gardes l'ancien sans tester"
+        ],
+        "answer": 1,
+        "explanation": "Un **test A/B** avec une seule variable te dit précisément ce qui marche."
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "m15-g01",
+      "type": "builder",
+      "title": "Monte le tunnel de Maya",
+      "intro": "Maya vend des bougies à 32 €. Choisis le bon contenu pour chaque marche du tunnel, de l'inconnue qui scrolle à la cliente ravie.",
+      "afterLesson": 5,
+      "xp": 20,
+      "context": "Les bougies de Maya : cire de soja, pot en verre ambré, ambiance cocooning. Sa cible : des citadines qui adorent les soirées plaid. Construis son tunnel **AIDA** : Attention, Intérêt, Désir, Action.",
+      "slots": [
+        {
+          "label": "Attention : se faire remarquer",
+          "options": [
+            "Une vidéo TikTok : la flamme qui danse pendant qu'il pleut dehors, « Ton dimanche idéal »",
+            "Un email de relance de panier avec la bougie oubliée",
+            "La page des conditions générales de vente, bien détaillée"
+          ],
+          "answer": 0,
+          "why": "Pour l'**Attention**, il faut toucher des inconnues là où elles scrollent. La relance de panier, c'est pour celles qui sont déjà presque clientes."
+        },
+        {
+          "label": "Intérêt : en savoir plus",
+          "options": [
+            "Un bouton « Payer maintenant » en plein milieu du fil",
+            "Un carrousel « 3 raisons de choisir une bougie en cire de soja »",
+            "Un compte à rebours « Offre finie dans 10 minutes ! »"
+          ],
+          "answer": 1,
+          "why": "À l'étape **Intérêt**, on veut en savoir plus : un contenu qui explique et éduque fait le job. Le bouton de paiement arrive trop tôt."
+        },
+        {
+          "label": "Désir : avoir envie",
+          "options": [
+            "Le logo de Maya en très grand, sans rien d'autre",
+            "La liste de ses fournisseurs de cire",
+            "Des avis clientes avec photos de leurs salons cosy, bougie allumée"
+          ],
+          "answer": 2,
+          "why": "Le **Désir** naît quand on s'imagine avec le produit. Les photos de vraies clientes ajoutent de la **preuve sociale** : « elles ont adoré, moi aussi »."
+        },
+        {
+          "label": "Action : acheter",
+          "options": [
+            "Un nouveau post d'ambiance, sans lien vers la boutique",
+            "Une offre claire : livraison offerte + bouton « Ajouter au panier »",
+            "Un sondage en story : « Plutôt vanille ou figue ? »"
+          ],
+          "answer": 1,
+          "why": "Pour l'**Action**, on lève le dernier frein et on rend l'achat évident : une offre simple et un appel à l'action clair."
+        }
+      ]
+    },
+    {
+      "id": "m15-g02",
+      "type": "spot_error",
+      "title": "La fiche qui ne vend pas",
+      "intro": "La fiche produit de Gourdi cache 3 erreurs de débutant. Touche-les avant qu'elles ne fassent fuir Chloé !",
+      "afterLesson": 7,
+      "xp": 20,
+      "context": "Lina vend des gourdes isothermes **Gourdi**. Elle a **400 gourdes** en stock. Sa cible : Chloé, 28 ans, citadine active qui veut zéro plastique.",
+      "mock": "product_page",
+      "blocks": [
+        {
+          "id": "b1",
+          "role": "title",
+          "text": "Gourdi : la gourde isotherme qui se glisse dans ton sac à main"
+        },
+        {
+          "id": "b2",
+          "role": "image",
+          "text": "La gourde vert sauge dans un sac à main, à côté d'un ordinateur portable et d'un carnet"
+        },
+        {
+          "id": "b3",
+          "role": "badge",
+          "text": "⏳ Plus que 2 en stock !"
+        },
+        {
+          "id": "b4",
+          "role": "price",
+          "text": "29 €"
+        },
+        {
+          "id": "b5",
+          "role": "text",
+          "text": "Pourquoi tu vas l'adorer : double paroi en inox 18/8, contenance 500 mL, bouchon en polypropylène, 24 cm."
+        },
+        {
+          "id": "b6",
+          "role": "review",
+          "text": "★★★★★ « Mon thé est encore chaud à 17 h. » — Camille, cliente vérifiée"
+        },
+        {
+          "id": "b7",
+          "role": "button",
+          "text": "En savoir plus sur notre histoire"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "b3",
+          "why": "Lina a 400 gourdes : « Plus que 2 en stock » est une **fausse rareté**. C'est trompeur, souvent interdit, et ça détruit la confiance."
+        },
+        {
+          "blockId": "b5",
+          "why": "On promet des raisons de l'adorer, mais que des **caractéristiques**, aucun **bénéfice** ! Dis plutôt : « Ton thé reste chaud jusqu'à 16 h. » Les caractéristiques servent de preuve."
+        },
+        {
+          "blockId": "b7",
+          "why": "Sur une fiche produit, le bouton principal doit faire **acheter** : « Ajouter au panier ». Ici, on envoie Chloé lire autre chose au lieu de commander."
+        }
+      ]
+    },
+    {
+      "id": "m15-g03",
+      "type": "simulator",
+      "title": "Rentable ou pas ?",
+      "intro": "Ta pub affiche un ROAS de 4. Champagne ? Pas si vite ! Ajuste ROAS et marge pour dégager au moins 60 € de bénéfice.",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Tu vends des plaids et tu dépenses **300 €** en pub. Ta **marge**, c'est la part de chaque vente qui te reste après produit, emballage et livraison (avant pub). Rappel : **ROAS** = chiffre d'affaires généré ÷ dépense pub.",
+      "variables": [
+        {
+          "id": "roas",
+          "label": "ROAS de ta campagne",
+          "min": 2,
+          "max": 5,
+          "step": 0.1,
+          "default": 4,
+          "unit": ""
+        },
+        {
+          "id": "marge",
+          "label": "Ta marge (avant pub)",
+          "min": 15,
+          "max": 35,
+          "step": 1,
+          "default": 20,
+          "unit": "%"
+        }
+      ],
+      "formula": "300 * roas * marge / 100 - 300",
+      "resultLabel": "Bénéfice après pub",
+      "resultUnit": "€",
+      "target": {
+        "min": 60,
+        "max": 100000
+      },
+      "successText": "Bien vu ! Un ROAS de 4 avec 20 % de marge fait **perdre** 60 €. Pour juger une pub, regarde toujours le ROAS **et** ta marge ensemble.",
+      "hint": "Avec 20 % de marge, il faut un ROAS de 5 rien que pour rembourser la pub. Joue aussi sur la marge (prix, coûts)."
+    }
+  ],
+  "badge": {
+    "name": "Sorcier·ère du marketing",
+    "description": "Cible, 4P, marque, tunnel et copywriting : tu sais donner envie (honnêtement)."
+  },
+  "toVerify": [
+    "Recherche d'antériorité et dépôt de marque (INPI en France, EUIPO pour l'UE) : procédures et coûts",
+    "Règles sur les pratiques commerciales trompeuses (fausse rareté, faux comptes à rebours, faux avis)",
+    "Réglementation des prix barrés / annonces de réduction (prix de référence)",
+    "Règles RGPD pour la collecte d'emails via un cadeau (lead magnet)"
+  ],
+  "lastReviewed": "2026-12"
+}

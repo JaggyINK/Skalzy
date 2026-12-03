@@ -1,0 +1,1578 @@
+{
+  "id": "m14-gestion-boutique",
+  "order": 14,
+  "parcours": "construire",
+  "title": "Gérer sa boutique e-commerce",
+  "emoji": "🏪",
+  "description": "Commandes, stocks, colis, service client, avis, KPI : le quotidien d'une boutique qui tourne, sans y laisser tes soirées.",
+  "objectives": [
+    "Suivre une commande de la validation à la livraison",
+    "Gérer ses stocks et calculer quand recommander",
+    "Choisir un mode d'expédition et gérer le suivi de colis",
+    "Répondre au service client vite et bien, et exploiter les avis",
+    "Fidéliser ses clients et augmenter son panier moyen",
+    "Suivre les KPI clés et automatiser les tâches répétitives"
+  ],
+  "lessons": [
+    {
+      "id": "m14-l01",
+      "title": "Le cycle d'une commande",
+      "summary": "De « commande reçue » à « client ravi » : les grandes étapes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les étapes clés",
+          "body": "1. **Commande reçue** et paiement validé\n2. **Préparation** : on prélève les articles, on emballe\n3. **Expédition** : étiquette, dépôt, numéro de suivi\n4. **Livraison** au client\n5. **Après-vente** : avis, retour éventuel, fidélisation\nChaque étape a un **statut** dans ton back-office."
+        },
+        {
+          "type": "example",
+          "title": "La commande n°1042",
+          "body": "Mardi 10 h : Camille commande un savon et une serviette (**34 €**). Statut « payée ». 14 h : tu emballes, statut « en préparation ». Mercredi : dépôt au point relais, statut « expédiée » + email de suivi automatique. Vendredi : « livrée ». Lundi : email pour demander son avis."
+        },
+        {
+          "type": "tip",
+          "body": "Annonce un délai de préparation réaliste (ex. « expédié sous 48 h ouvrées ») et tiens-le. Un client prévenu est un client patient."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l01-e01",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le cycle d'une commande.",
+          "items": [
+            "Commande reçue et payée",
+            "Préparation du colis",
+            "Expédition avec numéro de suivi",
+            "Livraison au client",
+            "Demande d'avis"
+          ],
+          "explanation": "Réception, **préparation**, **expédition**, livraison, puis l'après-vente avec la demande d'avis."
+        },
+        {
+          "id": "m14-l01-e02",
+          "type": "mcq",
+          "prompt": "À quel moment envoies-tu le numéro de suivi au client ?",
+          "choices": [
+            "Dès qu'il ajoute un produit au panier",
+            "Quand le colis est expédié",
+            "Une fois qu'il a laissé un avis",
+            "Jamais, il le demandera"
+          ],
+          "answer": 1,
+          "explanation": "Le numéro de suivi existe **quand le colis part**. La plupart des plateformes l'envoient automatiquement en passant la commande en « expédiée »."
+        },
+        {
+          "id": "m14-l01-e03",
+          "type": "true_false",
+          "statement": "Mettre à jour le statut des commandes aide à informer automatiquement le client.",
+          "answer": true,
+          "explanation": "Chaque changement de statut peut déclencher un **email automatique** : confirmation, expédition, livraison."
+        },
+        {
+          "id": "m14-l01-e04",
+          "type": "scenario",
+          "context": "Tu annonces « expédié sous 24 h ». Mais tu fabriques chaque bougie à la main et il te faut en réalité **3 jours**. Les clients t'écrivent tous les jours.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu gardes « 24 h », ça fait vendre",
+            "Tu annonces un délai réaliste, par exemple « expédié sous 3 à 4 jours ouvrés »",
+            "Tu arrêtes de répondre aux emails",
+            "Tu supprimes la mention du délai"
+          ],
+          "answer": 1,
+          "explanation": "Un délai **honnête** évite les messages inquiets et les mauvais avis. Mieux vaut promettre moins et livrer plus vite."
+        },
+        {
+          "id": "m14-l01-e05",
+          "type": "match",
+          "prompt": "Associe chaque statut à ce qu'il signifie.",
+          "pairs": [
+            [
+              "Payée",
+              "Le client a réglé, rien n'est encore préparé"
+            ],
+            [
+              "En préparation",
+              "Tu emballes la commande"
+            ],
+            [
+              "Expédiée",
+              "Le colis est parti chez le transporteur"
+            ],
+            [
+              "Livrée",
+              "Le client a reçu son colis"
+            ]
+          ],
+          "explanation": "Des statuts à jour, c'est une vue claire de ce qu'il te reste à faire chaque matin."
+        },
+        {
+          "id": "m14-l01-e06",
+          "type": "calc",
+          "context": "Ce matin, ton back-office affiche **18 commandes « payées »**. Tu mets en moyenne **6 minutes** pour préparer une commande.",
+          "prompt": "Combien de minutes te faut-il pour toutes les préparer ?",
+          "answer": 108,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "18 × 6 = **108 minutes**, soit 1 h 48. Bon à savoir pour organiser ta journée !"
+        },
+        {
+          "id": "m14-l01-e07",
+          "type": "fill_blank",
+          "prompt": "Après la livraison commence l'___ : avis, retours, fidélisation.",
+          "choices": [
+            "après-vente",
+            "avant-vente",
+            "inventaire",
+            "prospection"
+          ],
+          "answer": 0,
+          "explanation": "L'**après-vente** transforme un acheteur en client fidèle. La vente ne s'arrête pas à la livraison !"
+        },
+        {
+          "id": "m14-l01-e08",
+          "type": "mcq",
+          "prompt": "Quelle est la meilleure façon de traiter les commandes quand tu en as une vingtaine par jour ?",
+          "choices": [
+            "Au fil de l'eau, dès qu'une notification arrive",
+            "Par lots, à heures fixes (ex. 10 h et 16 h)",
+            "Une fois par semaine",
+            "Quand tu as le temps"
+          ],
+          "answer": 1,
+          "explanation": "Le **traitement par lots** évite d'être interrompu toute la journée et accélère la préparation."
+        },
+        {
+          "id": "m14-l01-e09",
+          "type": "true_false",
+          "statement": "Une commande annulée par le client avant expédition doit être remboursée.",
+          "answer": true,
+          "explanation": "Pas de produit envoyé = pas d'argent gardé. Tu rembourses et tu remets l'article en stock."
+        }
+      ]
+    },
+    {
+      "id": "m14-l02",
+      "title": "Gérer ses stocks",
+      "summary": "Ni rupture, ni cartons qui dorment : trouver le bon niveau.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les deux ennemis",
+          "body": "- **La rupture** : un client veut acheter, tu n'as plus rien. Vente perdue, et parfois client perdu.\n- **Le surstock** : des cartons qui dorment. C'est de l'argent bloqué, de la place prise et un risque d'invendus.\nLe but : avoir **assez**, mais pas trop."
+        },
+        {
+          "type": "concept",
+          "title": "Le seuil de réapprovisionnement",
+          "body": "Quand recommander ? Utilise cette formule simple :\n**Seuil = ventes par jour × délai fournisseur (en jours) + stock de sécurité**\nQuand ton stock descend sous ce seuil, tu passes commande."
+        },
+        {
+          "type": "example",
+          "title": "Les tasses de Zoé",
+          "body": "Zoé vend **5 tasses par jour**. Son fournisseur livre en **10 jours**. Elle garde **20 tasses** de sécurité. Seuil = 5 × 10 + 20 = **70 tasses**. Dès qu'il en reste 70, elle recommande."
+        },
+        {
+          "type": "tip",
+          "body": "Active les **alertes de stock bas** dans ton outil e-commerce et fais un inventaire physique régulier : l'écran et l'étagère ne disent pas toujours la même chose."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l02-e01",
+          "type": "calc",
+          "context": "Tu vends **8 gourdes par jour**. Ton fournisseur livre en **7 jours**. Tu veux garder **30 gourdes** de sécurité.",
+          "prompt": "À partir de combien de gourdes en stock dois-tu recommander ?",
+          "answer": 86,
+          "tolerance": 0,
+          "unit": "",
+          "explanation": "Seuil = 8 × 7 + 30 = 56 + 30 = **86 gourdes**."
+        },
+        {
+          "id": "m14-l02-e02",
+          "type": "calc",
+          "context": "Il te reste **120 carnets**. Tu en vends en moyenne **4 par jour**.",
+          "prompt": "Dans combien de jours seras-tu en rupture si tu ne recommandes pas ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "jours",
+          "explanation": "120 ÷ 4 = **30 jours** de stock."
+        },
+        {
+          "id": "m14-l02-e03",
+          "type": "calc",
+          "context": "Ton best-seller à **25 €** est en rupture pendant **6 jours**. D'habitude, tu en vends **8 par jour**.",
+          "prompt": "Quel chiffre d'affaires as-tu manqué ?",
+          "answer": 1200,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "6 × 8 × 25 = **1 200 €**. La rupture coûte cher, surtout sur un best-seller."
+        },
+        {
+          "id": "m14-l02-e04",
+          "type": "mcq",
+          "prompt": "Pourquoi le surstock est-il un problème ?",
+          "choices": [
+            "Il bloque de l'argent et de la place",
+            "Il fait baisser tes frais de port",
+            "Il améliore tes avis clients",
+            "Ce n'est jamais un problème"
+          ],
+          "answer": 0,
+          "explanation": "Chaque produit qui dort, c'est de la **trésorerie immobilisée** et un risque d'invendus (mode, saison, péremption)."
+        },
+        {
+          "id": "m14-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Le stock de ___ sert à absorber un pic de ventes ou un retard du fournisseur.",
+          "choices": [
+            "sécurité",
+            "vitrine",
+            "retour",
+            "promotion"
+          ],
+          "answer": 0,
+          "explanation": "Le **stock de sécurité** est ton coussin anti-imprévus."
+        },
+        {
+          "id": "m14-l02-e06",
+          "type": "scenario",
+          "context": "Ton back-office indique **12 bougies** en stock. Sur l'étagère, tu n'en comptes que **9**. Deux clients viennent d'en commander.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Rien, le logiciel a forcément raison",
+            "Tu corriges le stock dans le logiciel et tu cherches la cause de l'écart",
+            "Tu supprimes la fiche produit",
+            "Tu ajoutes 3 bougies imaginaires"
+          ],
+          "answer": 1,
+          "explanation": "C'est le rôle de l'**inventaire** : aligner l'écran sur la réalité. Cherche la cause (casse, oubli de saisie, retour non compté)."
+        },
+        {
+          "id": "m14-l02-e07",
+          "type": "true_false",
+          "statement": "Les alertes de stock bas te préviennent quand un produit passe sous un seuil que tu as choisi.",
+          "answer": true,
+          "explanation": "Fixe ce seuil grâce à la formule du **seuil de réapprovisionnement**, et laisse l'outil te prévenir."
+        },
+        {
+          "id": "m14-l02-e08",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "Rupture",
+              "Plus de produit disponible à la vente"
+            ],
+            [
+              "Surstock",
+              "Trop de produits qui ne se vendent pas assez vite"
+            ],
+            [
+              "Inventaire",
+              "Compter physiquement ce que tu as"
+            ],
+            [
+              "Délai fournisseur",
+              "Temps entre ta commande et la réception"
+            ]
+          ],
+          "explanation": "Ces quatre notions suffisent pour piloter un stock de petite boutique."
+        },
+        {
+          "id": "m14-l02-e09",
+          "type": "scenario",
+          "context": "En novembre, tes ventes de calendriers passent de **3 à 15 par jour**. Ton seuil de recommande a été calculé en juin.",
+          "prompt": "Que dois-tu faire ?",
+          "choices": [
+            "Garder le même seuil toute l'année",
+            "Recalculer ton seuil avec les ventes actuelles",
+            "Arrêter de vendre des calendriers",
+            "Baisser le prix"
+          ],
+          "answer": 1,
+          "explanation": "Le seuil dépend des **ventes par jour**. Quand elles changent (saison, promo), on recalcule."
+        }
+      ]
+    },
+    {
+      "id": "m14-l03",
+      "title": "Expédition et suivi de colis",
+      "summary": "Choisir ses modes de livraison et rassurer avec le suivi.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les grands modes de livraison",
+          "body": "- **Point relais** : souvent le moins cher, le client va chercher son colis.\n- **Domicile** : plus confortable, souvent plus cher.\n- **Express** : livré en 24-48 h, pour les pressés.\nPropose au moins une option économique et une option confort."
+        },
+        {
+          "type": "concept",
+          "title": "Ce qui fait le prix",
+          "body": "Le tarif d'envoi dépend surtout du **poids**, des **dimensions** du colis, de la **destination** et du **mode** choisi. Un emballage adapté (pas un carton géant pour une paire de chaussettes) fait baisser la note."
+        },
+        {
+          "type": "example",
+          "title": "Livraison offerte… mais calculée",
+          "body": "Ton panier moyen est de **38 €**. Tu offres la livraison **dès 50 €**. Résultat : beaucoup de clients ajoutent un petit article pour atteindre le seuil. Tu paies le port, mais ton panier moyen monte."
+        },
+        {
+          "type": "tip",
+          "body": "Le **suivi de colis** rassure et réduit les « Il est où mon colis ? ». Envoie-le automatiquement dès l'expédition. Les tarifs transporteurs changent souvent : compare-les régulièrement."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l03-e01",
+          "type": "mcq",
+          "prompt": "Quel mode de livraison est en général le plus économique pour le client ?",
+          "choices": [
+            "L'express 24 h",
+            "Le point relais",
+            "La livraison à domicile sur rendez-vous",
+            "Le coursier à vélo"
+          ],
+          "answer": 1,
+          "explanation": "Le **point relais** mutualise les livraisons : c'est souvent l'option la moins chère."
+        },
+        {
+          "id": "m14-l03-e02",
+          "type": "calc",
+          "context": "Ton panier moyen est de **38 €**. Tu offres la livraison dès **50 €**.",
+          "prompt": "Combien un client au panier moyen doit-il ajouter pour avoir la livraison offerte ?",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 − 38 = **12 €**. Propose des petits articles autour de ce prix pour l'aider à franchir le seuil."
+        },
+        {
+          "id": "m14-l03-e03",
+          "type": "true_false",
+          "statement": "Le prix d'un envoi dépend du poids, des dimensions et de la destination du colis.",
+          "answer": true,
+          "explanation": "Ce sont les principaux critères. Un **emballage ajusté** fait souvent économiser."
+        },
+        {
+          "id": "m14-l03-e04",
+          "type": "scenario",
+          "context": "Tu envoies des boucles d'oreilles de **20 g** dans un carton de chaussures. Tes frais de port te semblent énormes.",
+          "prompt": "Quelle est la première chose à changer ?",
+          "choices": [
+            "Passer à l'express",
+            "Utiliser une petite enveloppe matelassée ou un mini-colis",
+            "Augmenter le prix des boucles d'oreilles de 10 €",
+            "Arrêter d'envoyer en France"
+          ],
+          "answer": 1,
+          "explanation": "Un **emballage adapté** (plus petit, plus léger) peut faire changer de tranche tarifaire."
+        },
+        {
+          "id": "m14-l03-e05",
+          "type": "match",
+          "prompt": "Associe chaque mode de livraison au client idéal.",
+          "pairs": [
+            [
+              "Point relais",
+              "Client qui veut payer le moins possible"
+            ],
+            [
+              "Domicile",
+              "Client qui veut recevoir chez lui"
+            ],
+            [
+              "Express",
+              "Client qui a besoin d'un cadeau pour demain"
+            ]
+          ],
+          "explanation": "Proposer **plusieurs modes** permet à chacun de choisir entre prix et confort."
+        },
+        {
+          "id": "m14-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Le numéro de ___ permet au client de savoir où se trouve son colis.",
+          "choices": [
+            "suivi",
+            "commande",
+            "facture",
+            "SIRET"
+          ],
+          "answer": 0,
+          "explanation": "Le **numéro de suivi** réduit l'inquiétude et les messages au service client."
+        },
+        {
+          "id": "m14-l03-e07",
+          "type": "scenario",
+          "context": "Le suivi d'un colis n'a pas bougé depuis **7 jours**. Le client t'écrit, inquiet.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu lui dis d'attendre encore un mois",
+            "Tu le rassures, ouvres une réclamation transporteur et renvoies si le colis est perdu",
+            "Tu lui demandes de contacter lui-même le transporteur",
+            "Tu ne réponds pas"
+          ],
+          "answer": 1,
+          "explanation": "C'est **à toi** de gérer avec le transporteur, c'est ton contrat. Le client, lui, veut juste une solution."
+        },
+        {
+          "id": "m14-l03-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'expédition d'un colis.",
+          "items": [
+            "Peser et mesurer le colis",
+            "Choisir le transporteur et le mode",
+            "Imprimer l'étiquette",
+            "Déposer le colis",
+            "Envoyer le suivi au client"
+          ],
+          "explanation": "Poids et taille déterminent le tarif, puis étiquette, dépôt et **suivi** envoyé au client."
+        },
+        {
+          "id": "m14-l03-e09",
+          "type": "calc",
+          "context": "Envoyer un colis te coûte **6 €**. Tu factures la livraison **4,90 €** au client.",
+          "prompt": "Combien paies-tu de ta poche sur chaque envoi ?",
+          "answer": 1.1,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "6 − 4,90 = **1,10 €** par colis. Ce coût doit être intégré dans ta marge."
+        }
+      ]
+    },
+    {
+      "id": "m14-l04",
+      "title": "Le service client",
+      "summary": "Les bons canaux, les bons délais, les bons mots.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Choisir ses canaux",
+          "body": "Email, chat sur le site, messages Instagram, WhatsApp, téléphone… Inutile d'être partout. Choisis **2 ou 3 canaux** que tu peux tenir et indique-les clairement (page Contact, pied de page). Mieux vaut un email qui répond vite qu'un chat qui ne répond jamais."
+        },
+        {
+          "type": "concept",
+          "title": "Délais et modèles",
+          "body": "Fixe-toi un objectif : par exemple répondre **sous 24 h ouvrées**. Prépare des **modèles de réponse** pour les questions fréquentes : où est mon colis, retour, taille, délai. Tu personnalises 2 lignes et c'est envoyé."
+        },
+        {
+          "type": "example",
+          "title": "La méthode en 4 temps",
+          "body": "Pour un client mécontent :\n1. **Remercier** et nommer le problème\n2. **S'excuser** sincèrement\n3. **Proposer une solution** concrète\n4. **Confirmer** la suite\n« Merci Inès, désolée pour ce pull taché ! Je vous envoie un neuf dès aujourd'hui. Vous recevrez le suivi ce soir. »"
+        },
+        {
+          "type": "tip",
+          "body": "Une **FAQ** bien faite répond aux questions avant même qu'on te les pose. Mets-y les 10 questions que tu reçois le plus souvent."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l04-e01",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la méthode pour répondre à un client mécontent.",
+          "items": [
+            "Remercier et nommer le problème",
+            "S'excuser sincèrement",
+            "Proposer une solution concrète",
+            "Confirmer la suite"
+          ],
+          "explanation": "On montre qu'on a **compris**, on s'excuse, on **résout**, et on dit ce qui va se passer."
+        },
+        {
+          "id": "m14-l04-e02",
+          "type": "mcq",
+          "prompt": "Combien de canaux de contact proposer quand on débute seul ?",
+          "choices": [
+            "Tous les canaux possibles",
+            "2 ou 3 canaux que tu peux vraiment tenir",
+            "Aucun, la FAQ suffit",
+            "Uniquement le téléphone"
+          ],
+          "answer": 1,
+          "explanation": "Quelques canaux **bien tenus** valent mieux que dix canaux où personne ne répond."
+        },
+        {
+          "id": "m14-l04-e03",
+          "type": "scenario",
+          "context": "Tu reçois chaque semaine **15 messages** « Où est mon colis ? ». Tu passes une heure à répondre un par un.",
+          "prompt": "Quelle est la meilleure amélioration ?",
+          "choices": [
+            "Supprimer ton adresse email",
+            "Créer un modèle de réponse et envoyer le suivi automatiquement à l'expédition",
+            "Répondre seulement une fois par mois",
+            "Recopier chaque réponse à la main, c'est plus personnel"
+          ],
+          "answer": 1,
+          "explanation": "Le **suivi automatique** évite la plupart des questions, et un **modèle** traite les autres en un clin d'œil."
+        },
+        {
+          "id": "m14-l04-e04",
+          "type": "true_false",
+          "statement": "Un modèle de réponse doit être envoyé tel quel, sans jamais le personnaliser.",
+          "answer": false,
+          "explanation": "Le modèle fait gagner du temps, mais ajoute **le prénom et un détail** de la commande : le client doit sentir qu'un humain lui répond."
+        },
+        {
+          "id": "m14-l04-e05",
+          "type": "calc",
+          "context": "Tu reçois **40 messages** par semaine. Sans modèle, tu mets **6 min** par réponse. Avec un modèle, **2 min**.",
+          "prompt": "Combien de minutes gagnes-tu par semaine ?",
+          "answer": 160,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "40 × (6 − 2) = 40 × 4 = **160 minutes**, soit 2 h 40 par semaine."
+        },
+        {
+          "id": "m14-l04-e06",
+          "type": "fill_blank",
+          "prompt": "Une bonne ___ répond aux questions fréquentes avant même qu'on te les pose.",
+          "choices": [
+            "FAQ",
+            "facture",
+            "étiquette",
+            "promo"
+          ],
+          "answer": 0,
+          "explanation": "La **FAQ** réduit le volume de messages et rassure le visiteur avant l'achat."
+        },
+        {
+          "id": "m14-l04-e07",
+          "type": "scenario",
+          "context": "Un client t'écrit samedi soir, très en colère, en majuscules : « JE N'AI TOUJOURS RIEN REÇU, C'EST UNE ARNAQUE ! »",
+          "prompt": "Quelle réponse choisis-tu ?",
+          "choices": [
+            "« Calmez-vous, ce n'est pas une arnaque. »",
+            "« Je comprends votre inquiétude. Je vérifie le suivi et reviens vers vous avant midi. »",
+            "Tu ne réponds pas, il est impoli",
+            "« Vous auriez dû choisir l'express. »"
+          ],
+          "answer": 1,
+          "explanation": "On reste **calme et empathique**, on prend le problème en main et on donne un délai précis."
+        },
+        {
+          "id": "m14-l04-e08",
+          "type": "match",
+          "prompt": "Associe chaque question fréquente à sa réponse type.",
+          "pairs": [
+            [
+              "Où est mon colis ?",
+              "Lien de suivi + délai estimé"
+            ],
+            [
+              "Je veux retourner un article",
+              "Lien vers la procédure de retour"
+            ],
+            [
+              "Quelle taille choisir ?",
+              "Guide des tailles + conseil personnalisé"
+            ],
+            [
+              "Le produit est abîmé",
+              "Excuses + photo demandée + solution"
+            ]
+          ],
+          "explanation": "Ces **modèles** couvrent la majorité des messages d'une petite boutique."
+        },
+        {
+          "id": "m14-l04-e09",
+          "type": "mcq",
+          "prompt": "Quel objectif de délai de réponse est raisonnable pour une petite boutique ?",
+          "choices": [
+            "Sous 24 h ouvrées",
+            "Sous 2 semaines",
+            "Quand le client relance",
+            "En moins de 30 secondes, jour et nuit"
+          ],
+          "answer": 0,
+          "explanation": "**24 h ouvrées** est un objectif tenable et rassurant. Annonce-le sur ta page Contact."
+        }
+      ]
+    },
+    {
+      "id": "m14-l05",
+      "title": "Avis clients et preuve sociale",
+      "summary": "Récolter des avis, y répondre et les mettre en valeur.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi c'est puissant",
+          "body": "Avant d'acheter à une boutique inconnue, on regarde ce que disent **les autres**. C'est la **preuve sociale**. Des avis récents, nombreux et détaillés rassurent bien plus qu'un beau slogan."
+        },
+        {
+          "type": "concept",
+          "title": "Récolter des avis",
+          "body": "Le meilleur moment : quelques jours **après la livraison**, quand le client a testé le produit. Envoie un email court avec un lien direct. Les avis avec **photo** sont particulièrement convaincants."
+        },
+        {
+          "type": "example",
+          "title": "Répondre à un avis négatif",
+          "body": "Avis 2 ★ : « Jolie tasse, mais arrivée ébréchée. » Ta réponse publique : « Merci Marc, et désolée ! On vous a renvoyé une tasse et renforcé nos emballages. » Les futurs clients voient une boutique **qui assume**."
+        },
+        {
+          "type": "warning",
+          "body": "Faux avis, avis achetés, avis négatifs supprimés : c'est **interdit** dans de nombreux pays et ça détruit la confiance. Les règles sur les avis en ligne évoluent : vérifie celles qui s'appliquent à toi."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l05-e01",
+          "type": "calc",
+          "context": "Tu as reçu **30 avis à 5 ★**, **10 avis à 4 ★** et **10 avis à 1 ★**.",
+          "prompt": "Quelle est ta note moyenne ?",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "★",
+          "explanation": "(30 × 5 + 10 × 4 + 10 × 1) ÷ 50 = (150 + 40 + 10) ÷ 50 = 200 ÷ 50 = **4 ★**."
+        },
+        {
+          "id": "m14-l05-e02",
+          "type": "mcq",
+          "prompt": "Quel est le meilleur moment pour demander un avis ?",
+          "choices": [
+            "Juste après le clic sur « Payer »",
+            "Quelques jours après la livraison",
+            "Un an plus tard",
+            "Avant même la commande"
+          ],
+          "answer": 1,
+          "explanation": "Le client a **reçu et testé** le produit : son avis sera concret et utile."
+        },
+        {
+          "id": "m14-l05-e03",
+          "type": "true_false",
+          "statement": "Acheter de faux avis positifs est une bonne technique pour démarrer.",
+          "answer": false,
+          "explanation": "C'est **interdit** dans de nombreux pays, risqué pour ta réputation et souvent repéré par les plateformes."
+        },
+        {
+          "id": "m14-l05-e04",
+          "type": "scenario",
+          "context": "Un client laisse un avis 1 ★ : « Livraison super lente, 10 jours ! » C'est vrai : ton transporteur a eu un gros retard.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu supprimes l'avis",
+            "Tu réponds publiquement, poliment, en expliquant et en montrant ce que tu as changé",
+            "Tu réponds « C'est la faute du transporteur, pas la mienne ! »",
+            "Tu ignores l'avis"
+          ],
+          "answer": 1,
+          "explanation": "Une réponse **calme et constructive** rassure les futurs clients plus que cent avis 5 ★ sans réponse."
+        },
+        {
+          "id": "m14-l05-e05",
+          "type": "fill_blank",
+          "prompt": "Le fait d'être rassuré par l'avis des autres s'appelle la preuve ___.",
+          "choices": [
+            "sociale",
+            "fiscale",
+            "bancaire",
+            "technique"
+          ],
+          "answer": 0,
+          "explanation": "La **preuve sociale** : si d'autres l'ont acheté et aimé, ça doit être bien."
+        },
+        {
+          "id": "m14-l05-e06",
+          "type": "match",
+          "prompt": "Associe chaque type de preuve sociale à un exemple.",
+          "pairs": [
+            [
+              "Avis client",
+              "« Taille parfaite, je recommande ! » 5 ★"
+            ],
+            [
+              "Photo client",
+              "Une cliente qui porte ton collier"
+            ],
+            [
+              "Chiffre",
+              "« Déjà 2 000 colis envoyés »"
+            ],
+            [
+              "Mention presse",
+              "« Vu dans le magazine local »"
+            ]
+          ],
+          "explanation": "Mélange les formats : **avis, photos, chiffres, médias**. Ils doivent tous être vrais et vérifiables."
+        },
+        {
+          "id": "m14-l05-e07",
+          "type": "calc",
+          "context": "Tu envoies un email de demande d'avis à **200 clients**. **24** laissent un avis.",
+          "prompt": "Quel est ton taux de réponse ?",
+          "answer": 12,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "24 ÷ 200 = 0,12, soit **12 %**."
+        },
+        {
+          "id": "m14-l05-e08",
+          "type": "mcq",
+          "prompt": "Où afficher tes avis pour qu'ils aident le plus à vendre ?",
+          "choices": [
+            "Uniquement dans tes CGV",
+            "Sur les fiches produits, près du bouton d'achat",
+            "Dans un PDF à télécharger",
+            "Nulle part, ça fait prétentieux"
+          ],
+          "answer": 1,
+          "explanation": "C'est au moment de **décider** que le client a besoin d'être rassuré : sur la fiche produit."
+        },
+        {
+          "id": "m14-l05-e09",
+          "type": "true_false",
+          "statement": "Quelques avis négatifs bien gérés peuvent rendre une boutique plus crédible qu'une note parfaite de 5,0.",
+          "answer": true,
+          "explanation": "Une note **trop parfaite** peut éveiller les soupçons. Des réponses soignées aux critiques montrent ton sérieux."
+        }
+      ]
+    },
+    {
+      "id": "m14-l06",
+      "title": "Fidéliser ses clients",
+      "summary": "Faire revenir ceux qui ont déjà acheté, par email et programme de fidélité.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi fidéliser ?",
+          "body": "Faire revenir un client qui te connaît déjà coûte en général **bien moins cher** que d'en convaincre un nouveau. Il a déjà confiance, il connaît tes produits. Les clients fidèles sont souvent ceux qui dépensent le plus sur la durée."
+        },
+        {
+          "type": "concept",
+          "title": "Les leviers",
+          "body": "- **Emails** : remerciement après achat, conseils d'utilisation, nouveautés, relance quand le produit doit être racheté.\n- **Programme de fidélité** : points, paliers, avantages.\n- **Petites attentions** : mot manuscrit, échantillon, offre d'anniversaire."
+        },
+        {
+          "type": "example",
+          "title": "Le café de Romain",
+          "body": "Romain vend du café en grains. Un paquet de 250 g dure environ **3 semaines**. Il programme un email automatique 18 jours après l'achat : « Ton café arrive bientôt au bout ? Recommande en 1 clic. » Son taux de réachat grimpe."
+        },
+        {
+          "type": "warning",
+          "body": "Pour envoyer des emails marketing, il te faut en général le **consentement** du client (RGPD en Europe) et un lien de désinscription dans chaque email. Vérifie les règles applicables."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l06-e01",
+          "type": "calc",
+          "context": "Sur les **400 clients** de l'an dernier, **120** ont passé au moins une deuxième commande.",
+          "prompt": "Quel est ton taux de réachat ?",
+          "answer": 30,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "120 ÷ 400 = 0,30, soit **30 %**."
+        },
+        {
+          "id": "m14-l06-e02",
+          "type": "calc",
+          "context": "Ton programme : **1 point par euro** dépensé. Chaque palier complet de **100 points** donne **5 €** de réduction. Léa a déjà 40 points et commande pour **80 €**.",
+          "prompt": "Combien d'euros de réduction peut-elle obtenir avec ses points après cette commande ?",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "40 + 80 = 120 points, soit **1 palier complet** de 100 points : **5 €** de réduction. Il lui restera 20 points pour la suite."
+        },
+        {
+          "id": "m14-l06-e03",
+          "type": "mcq",
+          "prompt": "Pourquoi fidéliser est-il souvent plus rentable que conquérir ?",
+          "choices": [
+            "Parce que les clients fidèles ne paient pas la livraison",
+            "Parce qu'un client qui te connaît coûte moins cher à convaincre",
+            "Parce que la loi l'impose",
+            "Parce que les nouveaux clients n'achètent jamais"
+          ],
+          "answer": 1,
+          "explanation": "Il te fait déjà **confiance** : pas besoin de pub coûteuse pour le convaincre à nouveau."
+        },
+        {
+          "id": "m14-l06-e04",
+          "type": "scenario",
+          "context": "Tu vends de la crème hydratante en pot qui dure environ **2 mois**. Tu veux encourager le réachat.",
+          "prompt": "Quelle action est la plus pertinente ?",
+          "choices": [
+            "Un email de relance environ 7 semaines après l'achat",
+            "Un email tous les jours pendant 2 mois",
+            "Une réduction de 50 % dès le lendemain",
+            "Attendre qu'ils reviennent seuls"
+          ],
+          "answer": 0,
+          "explanation": "Relancer **juste avant** que le produit soit fini, c'est le timing parfait : utile, pas envahissant."
+        },
+        {
+          "id": "m14-l06-e05",
+          "type": "true_false",
+          "statement": "En Europe, tu peux en général envoyer des emails marketing à n'importe quelle adresse trouvée sur internet.",
+          "answer": false,
+          "explanation": "Il faut en principe le **consentement** (RGPD) et un lien de désinscription. Vérifie les règles exactes, notamment pour tes clients existants."
+        },
+        {
+          "id": "m14-l06-e06",
+          "type": "match",
+          "prompt": "Associe chaque email à son moment idéal.",
+          "pairs": [
+            [
+              "Merci pour ta commande",
+              "Juste après l'achat"
+            ],
+            [
+              "Conseils d'utilisation",
+              "À la livraison"
+            ],
+            [
+              "Relance de réachat",
+              "Quand le produit arrive à sa fin"
+            ],
+            [
+              "Offre d'anniversaire",
+              "Le jour de l'anniversaire du client"
+            ]
+          ],
+          "explanation": "Le bon message **au bon moment** : c'est le cœur des emails de fidélisation automatisés."
+        },
+        {
+          "id": "m14-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Un programme de ___ récompense les clients qui achètent souvent.",
+          "choices": [
+            "fidélité",
+            "parrainage inversé",
+            "stockage",
+            "facturation"
+          ],
+          "answer": 0,
+          "explanation": "Points, paliers, avantages exclusifs : le **programme de fidélité** donne une raison de revenir."
+        },
+        {
+          "id": "m14-l06-e08",
+          "type": "scenario",
+          "context": "Ta boutique est petite et tu n'as pas de budget pour un logiciel de fidélité.",
+          "prompt": "Quelle idée simple peux-tu appliquer dès demain ?",
+          "choices": [
+            "Glisser un mot manuscrit et un code de réduction pour la prochaine commande",
+            "Attendre d'avoir 10 000 clients",
+            "Doubler tes prix pour les nouveaux clients",
+            "Supprimer ta newsletter"
+          ],
+          "answer": 0,
+          "explanation": "Une **petite attention** + une incitation à revenir : ça coûte peu et ça marque les esprits."
+        },
+        {
+          "id": "m14-l06-e09",
+          "type": "true_false",
+          "statement": "Chaque email marketing doit contenir un moyen simple de se désinscrire.",
+          "answer": true,
+          "explanation": "Le **lien de désinscription** est une obligation courante… et une marque de respect."
+        }
+      ]
+    },
+    {
+      "id": "m14-l07",
+      "title": "Les KPI de ta boutique",
+      "summary": "Les quelques chiffres qui disent si ta boutique va bien.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La formule magique",
+          "body": "**Chiffre d'affaires = visiteurs × taux de conversion × panier moyen**\nPour vendre plus, tu as 3 leviers : attirer plus de **visiteurs**, en convertir **plus**, ou vendre **plus par commande**."
+        },
+        {
+          "type": "concept",
+          "title": "Les KPI essentiels",
+          "body": "- **Taux de conversion** = commandes ÷ visiteurs\n- **Panier moyen** = chiffre d'affaires ÷ commandes\n- **Taux de réachat** : part des clients qui reviennent\n- **Taux d'abandon de panier** : paniers créés mais non payés\n- **Marge** : ce qu'il te reste après le coût des produits"
+        },
+        {
+          "type": "example",
+          "title": "Le mois de Sofia",
+          "body": "Sofia a eu **3 000 visiteurs** et **60 commandes** pour **2 400 €**.\n- Conversion : 60 ÷ 3 000 = **2 %**\n- Panier moyen : 2 400 ÷ 60 = **40 €**\nElle sait maintenant où agir."
+        },
+        {
+          "type": "tip",
+          "body": "Regarde tes KPI **une fois par semaine**, toujours le même jour. Compare avec la semaine ou le mois précédent : c'est l'évolution qui compte."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l07-e01",
+          "type": "calc",
+          "context": "Ce mois-ci : **3 000 visiteurs** et **60 commandes**.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "60 ÷ 3 000 = 0,02, soit **2 %**."
+        },
+        {
+          "id": "m14-l07-e02",
+          "type": "calc",
+          "context": "Tu as fait **3 600 €** de chiffre d'affaires avec **90 commandes**.",
+          "prompt": "Quel est ton panier moyen ?",
+          "answer": 40,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "3 600 ÷ 90 = **40 €** par commande."
+        },
+        {
+          "id": "m14-l07-e03",
+          "type": "calc",
+          "context": "Le mois prochain, tu vises **5 000 visiteurs**, un taux de conversion de **2 %** et un panier moyen de **40 €**.",
+          "prompt": "Quel chiffre d'affaires peux-tu espérer ?",
+          "answer": 4000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "5 000 × 0,02 = 100 commandes. 100 × 40 = **4 000 €**."
+        },
+        {
+          "id": "m14-l07-e04",
+          "type": "match",
+          "prompt": "Associe chaque KPI à son calcul.",
+          "pairs": [
+            [
+              "Taux de conversion",
+              "Commandes ÷ visiteurs"
+            ],
+            [
+              "Panier moyen",
+              "Chiffre d'affaires ÷ commandes"
+            ],
+            [
+              "Taux de réachat",
+              "Clients revenus ÷ total des clients"
+            ],
+            [
+              "Abandon de panier",
+              "Paniers non payés ÷ paniers créés"
+            ]
+          ],
+          "explanation": "Quatre calculs simples, à suivre **chaque semaine**."
+        },
+        {
+          "id": "m14-l07-e05",
+          "type": "scenario",
+          "context": "Ton trafic a doublé grâce à une vidéo virale, mais ton chiffre d'affaires n'a presque pas bougé.",
+          "prompt": "Quel KPI a probablement chuté ?",
+          "choices": [
+            "Le taux de conversion",
+            "Le stock de sécurité",
+            "Le délai fournisseur",
+            "Le numéro de SIRET"
+          ],
+          "answer": 0,
+          "explanation": "Plus de visiteurs mais pas plus de ventes : ces nouveaux visiteurs **convertissent peu**. Le taux de conversion baisse."
+        },
+        {
+          "id": "m14-l07-e06",
+          "type": "true_false",
+          "statement": "Un gros chiffre d'affaires signifie forcément que ta boutique est rentable.",
+          "answer": false,
+          "explanation": "Le CA ne dit rien des **coûts** : produits, pub, frais, livraison. Regarde aussi ta **marge**."
+        },
+        {
+          "id": "m14-l07-e07",
+          "type": "fill_blank",
+          "prompt": "Chiffre d'affaires = visiteurs × taux de conversion × ___.",
+          "choices": [
+            "panier moyen",
+            "nombre de produits",
+            "frais de port",
+            "note moyenne"
+          ],
+          "answer": 0,
+          "explanation": "Les **3 leviers** du CA : trafic, conversion, **panier moyen**."
+        },
+        {
+          "id": "m14-l07-e08",
+          "type": "calc",
+          "context": "Sur ta boutique, **200 paniers** ont été créés cette semaine et **140** n'ont pas été payés.",
+          "prompt": "Quel est ton taux d'abandon de panier ?",
+          "answer": 70,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "140 ÷ 200 = 0,70, soit **70 %**. Un email de relance de panier peut en récupérer une partie."
+        },
+        {
+          "id": "m14-l07-e09",
+          "type": "mcq",
+          "prompt": "À quelle fréquence regarder tes KPI quand tu débutes ?",
+          "choices": [
+            "Toutes les 10 minutes",
+            "Une fois par semaine, toujours le même jour",
+            "Une fois par an",
+            "Jamais, l'intuition suffit"
+          ],
+          "answer": 1,
+          "explanation": "Un **rendez-vous hebdo** permet de voir les tendances sans stresser à chaque vente."
+        }
+      ]
+    },
+    {
+      "id": "m14-l08",
+      "title": "Augmenter le panier moyen",
+      "summary": "Upsell, cross-sell et bundles : vendre un peu plus à chaque commande.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois techniques",
+          "body": "- **Upsell** : proposer une version **supérieure** (le grand format plutôt que le petit).\n- **Cross-sell** : proposer un produit **complémentaire** (la housse avec le téléphone).\n- **Bundle** : vendre un **lot** à prix avantageux (le kit savon + porte-savon + serviette)."
+        },
+        {
+          "type": "example",
+          "title": "Le kit thé de Jade",
+          "body": "Jade vend un thé à **15 €**, une théière à **25 €** et une tasse à **10 €**. Séparément : 50 €. Le **kit découverte** : **44 €**. Les clients ont l'impression de faire une affaire, et son panier moyen grimpe."
+        },
+        {
+          "type": "tip",
+          "body": "Propose ce qui est **vraiment utile** au client : « Les clients qui ont pris ce carnet ont aussi aimé ce stylo ». Une suggestion pertinente rend service ; une suggestion au hasard agace."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l08-e01",
+          "type": "match",
+          "prompt": "Associe chaque technique à son exemple.",
+          "pairs": [
+            [
+              "Upsell",
+              "Proposer la bougie 400 g au lieu de la 200 g"
+            ],
+            [
+              "Cross-sell",
+              "Proposer des mèches de rechange avec la bougie"
+            ],
+            [
+              "Bundle",
+              "Vendre un coffret de 3 bougies à prix réduit"
+            ]
+          ],
+          "explanation": "Upsell = **monter en gamme**, cross-sell = **compléter**, bundle = **regrouper**."
+        },
+        {
+          "id": "m14-l08-e02",
+          "type": "calc",
+          "context": "Jade vend un thé **15 €**, une théière **25 €** et une tasse **10 €**. Le kit des trois est à **44 €**.",
+          "prompt": "Combien le client économise-t-il en pourcentage ?",
+          "answer": 12,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "Prix séparés : 50 €. Économie : 6 €. 6 ÷ 50 = **12 %**."
+        },
+        {
+          "id": "m14-l08-e03",
+          "type": "calc",
+          "context": "Ton panier moyen passe de **35 €** à **42 €** après avoir ajouté des suggestions de produits complémentaires.",
+          "prompt": "De combien de pourcents a-t-il augmenté ?",
+          "answer": 20,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "(42 − 35) ÷ 35 = 7 ÷ 35 = 0,20, soit **+20 %**."
+        },
+        {
+          "id": "m14-l08-e04",
+          "type": "scenario",
+          "context": "Un client ajoute un **appareil photo instantané** à son panier.",
+          "prompt": "Quel cross-sell est le plus pertinent ?",
+          "choices": [
+            "Des recharges de films photo",
+            "Un tapis de yoga",
+            "Une poêle à frire",
+            "Un second appareil photo identique"
+          ],
+          "answer": 0,
+          "explanation": "Sans film, l'appareil ne sert à rien ! Le meilleur cross-sell est **indispensable** ou très utile au produit principal."
+        },
+        {
+          "id": "m14-l08-e05",
+          "type": "fill_blank",
+          "prompt": "Proposer la version plus grande ou plus haut de gamme d'un produit s'appelle l'___.",
+          "choices": [
+            "upsell",
+            "cross-sell",
+            "inventaire",
+            "dropshipping"
+          ],
+          "answer": 0,
+          "explanation": "L'**upsell** fait monter en gamme. Le cross-sell, lui, ajoute un produit différent."
+        },
+        {
+          "id": "m14-l08-e06",
+          "type": "true_false",
+          "statement": "Proposer 15 produits complémentaires au moment du paiement augmente toujours le panier moyen.",
+          "answer": false,
+          "explanation": "Trop de suggestions **distraient** et peuvent faire abandonner l'achat. Mieux vaut 1 à 3 suggestions bien choisies."
+        },
+        {
+          "id": "m14-l08-e07",
+          "type": "mcq",
+          "prompt": "Où placer une suggestion de cross-sell pour qu'elle soit efficace sans gêner ?",
+          "choices": [
+            "Sur la fiche produit ou dans le panier",
+            "Dans un pop-up qui bloque le paiement",
+            "Dans les mentions légales",
+            "Uniquement dans la facture"
+          ],
+          "answer": 0,
+          "explanation": "Sur la **fiche produit** ou dans le **panier**, la suggestion arrive au bon moment sans bloquer l'achat."
+        },
+        {
+          "id": "m14-l08-e08",
+          "type": "scenario",
+          "context": "Tu vends des pinceaux à **6 €** l'unité. Les clients en achètent souvent 1 seul.",
+          "prompt": "Quelle offre augmente le plus naturellement le panier ?",
+          "choices": [
+            "Un lot de 5 pinceaux assortis à 25 €",
+            "Une réduction de 50 % sur 1 pinceau",
+            "Des frais de port plus élevés",
+            "Retirer les pinceaux à l'unité du site, sans prévenir"
+          ],
+          "answer": 0,
+          "explanation": "Le **bundle** (5 pinceaux = 30 € séparément, 25 € en lot) donne envie d'en prendre plus, avec une vraie économie."
+        },
+        {
+          "id": "m14-l08-e09",
+          "type": "calc",
+          "context": "Le mois dernier : **100 commandes**, panier moyen **35 €**. Ce mois-ci : toujours **100 commandes**, mais panier moyen **42 €**.",
+          "prompt": "Combien de chiffre d'affaires en plus ?",
+          "answer": 700,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "100 × 42 − 100 × 35 = 4 200 − 3 500 = **700 €**, sans un seul visiteur de plus."
+        }
+      ]
+    },
+    {
+      "id": "m14-l09",
+      "title": "Organiser son temps et automatiser",
+      "summary": "Reprendre le contrôle de tes journées grâce à la routine et l'automatisation.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Repère les tâches répétitives",
+          "body": "Pendant une semaine, note tout ce que tu fais. Tu verras vite les tâches qui reviennent : emails de confirmation, mise à jour des stocks, relances, publications… Ce sont tes **candidates à l'automatisation**."
+        },
+        {
+          "type": "concept",
+          "title": "Ce qu'on peut automatiser",
+          "body": "- Emails de commande, d'expédition, de demande d'avis\n- Relance des paniers abandonnés\n- Alertes de stock bas\n- Étiquettes d'expédition en lot\n- Publication programmée sur les réseaux\nTa plateforme e-commerce, des applis ou des outils comme Zapier ou Make peuvent s'en charger."
+        },
+        {
+          "type": "example",
+          "title": "La semaine type de Yasmine",
+          "body": "- **Lundi** : KPI + commandes fournisseurs\n- **Mardi à vendredi** : commandes à 10 h, service client à 16 h\n- **Mercredi** : création de contenu\n- **Vendredi** : bilan et préparation de la semaine\nElle a gagné ses soirées."
+        },
+        {
+          "type": "warning",
+          "body": "Automatiser un processus bancal, c'est faire des erreurs plus vite. Teste chaque automatisation sur une vraie commande avant de la laisser tourner seule."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m14-l09-e01",
+          "type": "calc",
+          "context": "Tu passes **10 minutes** par commande à créer l'étiquette à la main. Tu as **30 commandes** par semaine. Un outil d'étiquettes en lot ferait tout en quelques clics.",
+          "prompt": "Combien d'heures par semaine passes-tu sur cette tâche aujourd'hui ?",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "30 × 10 = 300 minutes = **5 heures** par semaine. Gros potentiel d'automatisation !"
+        },
+        {
+          "id": "m14-l09-e02",
+          "type": "mcq",
+          "prompt": "Laquelle de ces tâches est la plus facile à automatiser ?",
+          "choices": [
+            "Inventer un nouveau produit",
+            "Envoyer l'email de confirmation de commande",
+            "Négocier avec un nouveau fournisseur",
+            "Répondre à une cliente très mécontente"
+          ],
+          "answer": 1,
+          "explanation": "C'est **toujours le même message** déclenché par le même événement : parfait pour l'automatisation."
+        },
+        {
+          "id": "m14-l09-e03",
+          "type": "true_false",
+          "statement": "Avant d'automatiser une tâche, il vaut mieux la tester et vérifier que le processus fonctionne bien à la main.",
+          "answer": true,
+          "explanation": "Une automatisation **répète** ce que tu lui demandes, erreurs comprises. Teste d'abord."
+        },
+        {
+          "id": "m14-l09-e04",
+          "type": "scenario",
+          "context": "Tu réponds aux emails dès qu'ils arrivent, tu prépares les commandes entre deux stories Instagram… Le soir, tu as l'impression de n'avoir rien fini.",
+          "prompt": "Quelle est la meilleure solution ?",
+          "choices": [
+            "Travailler plus tard le soir",
+            "Regrouper les tâches par blocs horaires fixes",
+            "Couper toutes les notifications pour toujours et ne plus répondre",
+            "Fermer la boutique deux jours par semaine sans prévenir"
+          ],
+          "answer": 1,
+          "explanation": "Le **travail par blocs** (commandes à 10 h, emails à 16 h…) limite les interruptions et te rend bien plus efficace."
+        },
+        {
+          "id": "m14-l09-e05",
+          "type": "match",
+          "prompt": "Associe chaque tâche à son automatisation.",
+          "pairs": [
+            [
+              "Paniers abandonnés",
+              "Email de relance automatique"
+            ],
+            [
+              "Stock qui baisse",
+              "Alerte de stock bas"
+            ],
+            [
+              "Demander un avis",
+              "Email programmé après livraison"
+            ],
+            [
+              "Posts réseaux sociaux",
+              "Publication programmée"
+            ]
+          ],
+          "explanation": "Chacune de ces tâches tourne **toute seule** une fois bien configurée."
+        },
+        {
+          "id": "m14-l09-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la démarche pour automatiser une tâche.",
+          "items": [
+            "Repérer une tâche répétitive",
+            "Décrire précisément ses étapes",
+            "Choisir l'outil adapté",
+            "Tester sur un vrai cas",
+            "Activer et vérifier de temps en temps"
+          ],
+          "explanation": "On **repère**, on **décrit**, on choisit l'outil, on **teste**, puis on surveille."
+        },
+        {
+          "id": "m14-l09-e07",
+          "type": "fill_blank",
+          "prompt": "Des outils comme Zapier ou Make permettent de ___ des applications entre elles pour automatiser des tâches.",
+          "choices": [
+            "connecter",
+            "supprimer",
+            "pirater",
+            "imprimer"
+          ],
+          "answer": 0,
+          "explanation": "Ils **connectent** tes applis : « quand X se passe ici, fais Y là-bas »."
+        },
+        {
+          "id": "m14-l09-e08",
+          "type": "calc",
+          "context": "Une appli d'automatisation coûte **20 € par mois** et te fait gagner **8 heures** par mois.",
+          "prompt": "Combien te coûte chaque heure gagnée ?",
+          "answer": 2.5,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "20 ÷ 8 = **2,50 €** de l'heure. Un très bon deal si ton temps vaut plus que ça (et il vaut plus !)."
+        },
+        {
+          "id": "m14-l09-e09",
+          "type": "scenario",
+          "context": "Une cliente écrit pour un problème inhabituel : son colis a été livré chez une voisine absente pour 3 semaines.",
+          "prompt": "Cette réponse doit-elle être automatisée ?",
+          "choices": [
+            "Oui, un robot répondra parfaitement",
+            "Non, un cas unique et sensible mérite une réponse humaine",
+            "Oui, avec le modèle « Où est mon colis ? » sans modification",
+            "Non, il vaut mieux ne pas répondre"
+          ],
+          "answer": 1,
+          "explanation": "On automatise le **répétitif**. Les cas particuliers et émotionnels méritent ton attention personnelle."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m14-g01",
+      "type": "simulator",
+      "title": "Ni rupture, ni cartons qui dorment",
+      "intro": "Les ventes de Zoé explosent ! Règle son seuil de réapprovisionnement et son fournisseur pour que la livraison arrive pile au bon moment.",
+      "afterLesson": 2,
+      "xp": 25,
+      "context": "Depuis un passage dans un podcast, Zoé vend **8 tasses par jour**. Elle recommande dès que son stock passe sous un **seuil**. Objectif : quand le carton arrive, il doit lui rester un coussin de sécurité de **2 à 5 jours de ventes**. Pas moins (rupture), pas plus (argent qui dort).",
+      "variables": [
+        {
+          "id": "seuil",
+          "label": "Seuil de recommande",
+          "min": 40,
+          "max": 200,
+          "step": 10,
+          "default": 70,
+          "unit": "tasses"
+        },
+        {
+          "id": "delai",
+          "label": "Délai du fournisseur",
+          "min": 3,
+          "max": 15,
+          "step": 1,
+          "default": 10,
+          "unit": "jours"
+        }
+      ],
+      "formula": "seuil - 8 * delai",
+      "resultLabel": "Stock restant à l'arrivée du carton",
+      "resultUnit": "tasses",
+      "target": {
+        "min": 16,
+        "max": 40
+      },
+      "successText": "Bien vu ! Seuil = ventes/jour × délai + stock de sécurité. Quand tes ventes montent, remonte ton seuil tout de suite, sinon la rupture arrive avant le camion.",
+      "hint": "Pendant le délai fournisseur, Zoé vend 8 tasses par jour. Ton seuil doit couvrir ça, plus 16 à 40 tasses."
+    },
+    {
+      "id": "m14-g02",
+      "type": "builder",
+      "title": "Sauve le client furieux",
+      "intro": "Construis la réponse parfaite, phrase par phrase, avec la méthode en 4 temps : remercier, s'excuser, proposer, confirmer.",
+      "afterLesson": 4,
+      "xp": 20,
+      "context": "Message de Thomas : « Colis reçu avec 6 jours de retard, et la bougie est cassée. Super cadeau d'anniversaire… » Il est en colère, mais il t'a écrit à toi plutôt que de laisser un avis 1 ★. Saisis ta chance !",
+      "slots": [
+        {
+          "label": "1. Remercier et nommer le problème",
+          "options": [
+            "Bonjour, nous avons bien reçu votre message.",
+            "Le retard vient du transporteur, pas de nous.",
+            "Merci Thomas de nous avoir écrit : une bougie cassée pour un cadeau, c'est rageant."
+          ],
+          "answer": 2,
+          "why": "On remercie et on **nomme** le vrai problème. La phrase neutre fait robot ; rejeter la faute sur le transporteur, le client s'en moque : il a acheté chez toi."
+        },
+        {
+          "label": "2. S'excuser",
+          "options": [
+            "Toutes nos excuses pour le retard et ce colis abîmé.",
+            "Désolés si nos délais n'étaient pas clairs pour vous.",
+            "Bon, ce genre de chose arrive, c'est la vie !"
+          ],
+          "answer": 0,
+          "why": "Des excuses sincères et sans « si ». « Désolés si… » renvoie la faute au client ; la blague, elle, tombe à plat face à un cadeau gâché."
+        },
+        {
+          "label": "3. Proposer une solution",
+          "options": [
+            "Renvoyez-nous la bougie cassée à vos frais, nous étudierons votre cas.",
+            "Une bougie neuve part aujourd'hui en express, à nos frais.",
+            "Voici un code de -5 % sur votre prochaine commande."
+          ],
+          "answer": 1,
+          "why": "Une solution **concrète et immédiate** qui répare le vrai problème. Faire payer le retour ou offrir -5 %, c'est transformer un client déçu en client perdu."
+        },
+        {
+          "label": "4. Confirmer la suite",
+          "options": [
+            "N'hésitez pas à revenir vers nous.",
+            "Merci de ne pas laisser d'avis négatif.",
+            "Vous recevrez le numéro de suivi ce soir par email."
+          ],
+          "answer": 2,
+          "why": "On dit **quoi** et **quand**. Le client sait à quoi s'attendre. Et demander de ne pas laisser d'avis négatif, ce n'est jamais une bonne idée."
+        }
+      ]
+    },
+    {
+      "id": "m14-g03",
+      "type": "swipe",
+      "title": "Upsell ou cross-sell ?",
+      "intro": "Glisse à gauche si on propose une version supérieure (upsell), à droite si on propose un produit complémentaire (cross-sell).",
+      "afterLesson": 8,
+      "xp": 15,
+      "leftLabel": "Upsell (mieux)",
+      "rightLabel": "Cross-sell (en plus)",
+      "cards": [
+        {
+          "text": "Le paquet de café de 500 g plutôt que celui de 250 g",
+          "side": "left",
+          "why": "Même produit, en plus grand : c'est une version supérieure, donc un upsell."
+        },
+        {
+          "text": "Une coque assortie avec le téléphone",
+          "side": "right",
+          "why": "Un produit différent qui complète l'achat : cross-sell."
+        },
+        {
+          "text": "La bougie grand format (60 h) au lieu de la petite (40 h)",
+          "side": "left",
+          "why": "On monte en gamme sur le même article : upsell."
+        },
+        {
+          "text": "Un stylo assorti au carnet",
+          "side": "right",
+          "why": "Le stylo complète le carnet : cross-sell classique (« les clients ont aussi aimé… »)."
+        },
+        {
+          "text": "Le sac en cuir plutôt que la version en toile",
+          "side": "left",
+          "why": "Une version plus premium du même sac : upsell."
+        },
+        {
+          "text": "Le porte-savon avec le savon",
+          "side": "right",
+          "why": "Un produit complémentaire, utile avec le premier : cross-sell."
+        },
+        {
+          "text": "Des lacets de rechange avec les baskets",
+          "side": "right",
+          "why": "Un petit complément pertinent : cross-sell."
+        },
+        {
+          "text": "La trottinette à grande autonomie plutôt que le modèle de base",
+          "side": "left",
+          "why": "Le même produit en version plus performante (et plus chère) : upsell."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m14-q01",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le cycle d'une commande.",
+        "items": [
+          "Commande payée",
+          "Préparation",
+          "Expédition",
+          "Livraison",
+          "Après-vente"
+        ],
+        "explanation": "Paiement, **préparation**, **expédition**, livraison, puis après-vente (avis, fidélisation)."
+      },
+      {
+        "id": "m14-q02",
+        "type": "calc",
+        "context": "Tu vends **6 sacs par jour**. Ton fournisseur livre en **12 jours**. Stock de sécurité : **18 sacs**.",
+        "prompt": "Quel est ton seuil de réapprovisionnement ?",
+        "answer": 90,
+        "tolerance": 0,
+        "unit": "",
+        "explanation": "6 × 12 + 18 = 72 + 18 = **90 sacs**."
+      },
+      {
+        "id": "m14-q03",
+        "type": "mcq",
+        "prompt": "Quel est l'avantage principal du point relais ?",
+        "choices": [
+          "Il est en général moins cher",
+          "Il livre toujours en 2 heures",
+          "Il évite d'emballer le colis",
+          "Il supprime le suivi"
+        ],
+        "answer": 0,
+        "explanation": "Le **point relais** est souvent l'option économique, appréciée des clients sensibles au prix."
+      },
+      {
+        "id": "m14-q04",
+        "type": "scenario",
+        "context": "Un client écrit : « Mon colis est arrivé écrasé et le vase est cassé. »",
+        "prompt": "Quelle réponse est la meilleure ?",
+        "choices": [
+          "« Désolée ! Envoyez-moi une photo, je vous renvoie un vase dès aujourd'hui. »",
+          "« Voyez avec le transporteur. »",
+          "« Les vases sont fragiles, c'est normal. »",
+          "Ne pas répondre avant une semaine"
+        ],
+        "answer": 0,
+        "explanation": "S'excuser, proposer une **solution concrète** et annoncer la suite. La photo te servira pour réclamer auprès du transporteur."
+      },
+      {
+        "id": "m14-q05",
+        "type": "true_false",
+        "statement": "Supprimer les avis négatifs et publier de faux avis positifs est une pratique acceptable.",
+        "answer": false,
+        "explanation": "C'est trompeur et **interdit** dans de nombreux pays. Réponds plutôt aux critiques avec soin."
+      },
+      {
+        "id": "m14-q06",
+        "type": "calc",
+        "context": "Ce mois-ci : **4 000 visiteurs**, **100 commandes**, **4 500 €** de chiffre d'affaires.",
+        "prompt": "Quel est ton panier moyen ?",
+        "answer": 45,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "4 500 ÷ 100 = **45 €**. Et ton taux de conversion est de 100 ÷ 4 000 = 2,5 %."
+      },
+      {
+        "id": "m14-q07",
+        "type": "match",
+        "prompt": "Associe chaque technique à sa définition.",
+        "pairs": [
+          [
+            "Upsell",
+            "Proposer une version supérieure"
+          ],
+          [
+            "Cross-sell",
+            "Proposer un produit complémentaire"
+          ],
+          [
+            "Bundle",
+            "Vendre un lot à prix avantageux"
+          ]
+        ],
+        "explanation": "Trois façons d'augmenter le **panier moyen** sans plus de visiteurs."
+      },
+      {
+        "id": "m14-q08",
+        "type": "fill_blank",
+        "prompt": "Faire revenir un client existant coûte en général ___ que d'en conquérir un nouveau.",
+        "choices": [
+          "moins cher",
+          "plus cher",
+          "exactement autant",
+          "dix fois plus"
+        ],
+        "answer": 0,
+        "explanation": "Il te connaît et te fait confiance : la **fidélisation** est souvent très rentable."
+      },
+      {
+        "id": "m14-q09",
+        "type": "scenario",
+        "context": "Tu passes **4 heures par semaine** à relancer à la main les clients qui ont abandonné leur panier.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu mets en place un email de relance automatique, testé sur un vrai cas",
+          "Tu arrêtes complètement les relances",
+          "Tu relances par téléphone chaque client",
+          "Tu embauches quelqu'un à temps plein pour ça"
+        ],
+        "answer": 0,
+        "explanation": "Tâche **répétitive et identique** : candidate idéale à l'automatisation."
+      },
+      {
+        "id": "m14-q10",
+        "type": "calc",
+        "context": "Sur **250 clients**, **50** ont recommandé au moins une fois.",
+        "prompt": "Quel est ton taux de réachat ?",
+        "answer": 20,
+        "tolerance": 0.05,
+        "unit": "%",
+        "explanation": "50 ÷ 250 = 0,20, soit **20 %**."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Chef·fe de rayon galactique",
+    "description": "Stocks au carré, colis qui filent, clients qui reviennent : ta boutique tourne comme une horloge."
+  },
+  "toVerify": [
+    "Tarifs et modes de livraison des transporteurs (point relais, domicile, express)",
+    "Règles sur les avis en ligne (interdiction des faux avis, obligations d'information sur la vérification des avis)",
+    "Règles RGPD et e-privacy sur le consentement aux emails marketing (y compris l'exception pour clients existants)",
+    "Noms et fonctionnalités des outils d'automatisation cités (Zapier, Make) et des applis de plateforme",
+    "Délais de réponse service client recommandés ou exigés selon les plateformes de vente"
+  ],
+  "lastReviewed": "2026-12"
+}

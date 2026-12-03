@@ -1,0 +1,1572 @@
+{
+  "id": "m21-youtube",
+  "order": 21,
+  "parcours": "vendre",
+  "title": "YouTube",
+  "emoji": "▶️",
+  "description": "Fais de YouTube une machine à clients : idées, titres, miniatures, rétention, SEO et monétisation, sans te perdre dans l'algorithme.",
+  "objectives": [
+    "Expliquer pourquoi YouTube attire des clients pendant des années",
+    "Créer et optimiser une chaîne pensée pour ton business",
+    "Choisir entre vidéos longues et Shorts selon ton objectif",
+    "Trouver des idées et des mots-clés que les gens cherchent vraiment",
+    "Écrire des titres et miniatures qui donnent envie de cliquer",
+    "Structurer une vidéo pour garder les spectateurs jusqu'au bout",
+    "Optimiser une vidéo pour la recherche YouTube",
+    "Comparer les sources de revenus et lancer une première campagne YouTube Ads"
+  ],
+  "lessons": [
+    {
+      "id": "m21-l01",
+      "title": "Pourquoi YouTube pour un business",
+      "summary": "YouTube est un moteur de recherche vidéo : une bonne vidéo t'apporte des clients pendant des années.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un moteur de recherche, pas juste un réseau",
+          "body": "Sur TikTok ou Instagram, un post vit quelques jours. Sur YouTube, les gens **cherchent** des réponses : « comment choisir une cafetière », « avis vélo électrique ». Une vidéo qui répond bien à une recherche peut être vue **pendant des années**. C'est du marketing qui travaille pendant que tu dors."
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses savons",
+          "body": "Léa vend des savons artisanaux. Elle publie « Comment fabriquer un savon à froid (débutant) ». Deux ans plus tard, la vidéo fait encore **environ 1 500 vues par mois**. Dans la description, un lien vers ses kits. Résultat : des ventes chaque semaine… sans repasser une seule fois devant la caméra."
+        },
+        {
+          "type": "tip",
+          "body": "YouTube crée aussi de la **confiance** : quand on t'a regardé expliquer pendant 10 minutes, on a l'impression de te connaître. Et on achète plus facilement à quelqu'un qu'on connaît."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l01-e01",
+          "type": "mcq",
+          "prompt": "Quelle est la grande différence entre YouTube et la plupart des réseaux sociaux ?",
+          "choices": [
+            "YouTube ne montre que des vidéos de plus de 10 minutes",
+            "YouTube interdit de parler de ses produits",
+            "Les vidéos YouTube disparaissent au bout de 24 heures",
+            "Les gens y cherchent activement des réponses, donc une vidéo peut vivre des années"
+          ],
+          "answer": 3,
+          "explanation": "YouTube fonctionne comme un **moteur de recherche**. Une vidéo qui répond à une question fréquente continue d'être trouvée longtemps après sa publication."
+        },
+        {
+          "id": "m21-l01-e02",
+          "type": "true_false",
+          "statement": "Sur YouTube, une vidéo publiée il y a deux ans peut encore t'apporter des clients aujourd'hui.",
+          "answer": true,
+          "explanation": "Oui ! Tant que la vidéo répond à une recherche que les gens font encore, YouTube continue de la proposer. C'est l'effet « longue traîne »."
+        },
+        {
+          "id": "m21-l01-e03",
+          "type": "calc",
+          "context": "Ta vidéo « Comment détartrer sa machine à café » fait **20 000 vues**. **2 %** des spectateurs cliquent sur le lien de ta boutique, et **3 %** de ces visiteurs achètent ton kit détartrant.",
+          "prompt": "Combien de ventes cette vidéo t'a-t-elle rapportées ?",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "20 000 × 2 % = **400 clics**. Puis 400 × 3 % = **12 ventes**. Petit pourcentage, mais une vidéo continue de vendre longtemps."
+        },
+        {
+          "id": "m21-l01-e04",
+          "type": "scenario",
+          "context": "Karim vend des accessoires de randonnée. Il hésite : publier 1 vidéo YouTube par semaine, ou rien que des stories Instagram. Son objectif : des ventes régulières sur le long terme.",
+          "prompt": "Quel est le meilleur argument pour YouTube dans son cas ?",
+          "choices": [
+            "Les stories rapportent toujours plus que YouTube",
+            "YouTube garantit des ventes dès la première vidéo",
+            "Ses vidéos (ex. « que mettre dans son sac de rando ») seront trouvées pendant des mois",
+            "YouTube ne demande aucun effort de préparation"
+          ],
+          "answer": 2,
+          "explanation": "Une story disparaît en 24 h. Une vidéo qui répond à une vraie question de randonneur peut être trouvée **pendant des mois**, voire des années. Mais rien n'est garanti dès la première vidéo !"
+        },
+        {
+          "id": "m21-l01-e05",
+          "type": "fill_blank",
+          "prompt": "YouTube fonctionne comme un ___ : les gens y tapent des questions et cherchent des réponses.",
+          "choices": [
+            "moteur de recherche",
+            "réseau de messagerie",
+            "site de petites annonces",
+            "service de streaming musical"
+          ],
+          "answer": 0,
+          "explanation": "C'est la clé de tout le module : YouTube est un **moteur de recherche vidéo**. Tes vidéos doivent répondre à ce que les gens cherchent."
+        },
+        {
+          "id": "m21-l01-e06",
+          "type": "match",
+          "prompt": "Associe chaque atout de YouTube à son effet sur ton business.",
+          "pairs": [
+            [
+              "Vidéos trouvées longtemps",
+              "Ventes sur plusieurs années"
+            ],
+            [
+              "Formats longs",
+              "Confiance : on te connaît mieux"
+            ],
+            [
+              "Lien en description",
+              "Trafic vers ta boutique"
+            ],
+            [
+              "Recherche active",
+              "Spectateurs déjà intéressés"
+            ]
+          ],
+          "explanation": "Chaque force de YouTube nourrit ton business : durée de vie, confiance, trafic et audience **qualifiée**."
+        },
+        {
+          "id": "m21-l01-e07",
+          "type": "calc",
+          "context": "Ta vidéo tutoriel fait en moyenne **500 vues par mois** et ça reste stable pendant **2 ans**.",
+          "prompt": "Combien de vues aura-t-elle cumulées sur ces 2 ans ?",
+          "answer": 12000,
+          "tolerance": 0,
+          "unit": "vues",
+          "explanation": "2 ans = 24 mois. 24 × 500 = **12 000 vues**. Une seule vidéo, tournée une fois, qui travaille pour toi tous les mois."
+        },
+        {
+          "id": "m21-l01-e08",
+          "type": "true_false",
+          "statement": "Pour qu'une chaîne YouTube serve ton business, il faut forcément des centaines de milliers d'abonnés.",
+          "answer": false,
+          "explanation": "Pas du tout ! Une petite chaîne de niche avec quelques milliers de spectateurs **très intéressés** peut générer plus de ventes qu'une grosse chaîne de divertissement."
+        },
+        {
+          "id": "m21-l01-e09",
+          "type": "scenario",
+          "context": "Sonia vend des plantes d'intérieur. Elle se demande quel type de vidéo publier en premier sur sa nouvelle chaîne.",
+          "prompt": "Quelle vidéo a le plus de chances d'attirer des clients sur la durée ?",
+          "choices": [
+            "« Ma journée de lundi en vlog »",
+            "« Pourquoi les feuilles de ton monstera jaunissent (et comment le sauver) »",
+            "« Unboxing de mon nouveau téléphone »",
+            "« Je réagis aux tendances de la semaine »"
+          ],
+          "answer": 1,
+          "explanation": "Cette vidéo répond à un **problème que les gens cherchent** et elle est liée à ses produits. Le vlog et les tendances vieillissent vite et attirent un public moins ciblé."
+        }
+      ]
+    },
+    {
+      "id": "m21-l02",
+      "title": "Créer et optimiser sa chaîne",
+      "summary": "Une chaîne claire dit en 3 secondes qui tu aides et pourquoi s'abonner.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ta chaîne, c'est ta vitrine",
+          "body": "Quand quelqu'un aime ta vidéo, il clique sur ton nom. Il doit comprendre **en 3 secondes** : qui tu aides, sur quel sujet, et ce qu'il gagne à s'abonner. Les éléments clés :\n- **Nom** facile à retenir\n- **Photo de profil** lisible en tout petit\n- **Bannière** avec ta promesse\n- **Description** avec tes mots-clés\n- **Liens** vers ta boutique"
+        },
+        {
+          "type": "example",
+          "title": "Avant / après",
+          "body": "Avant : « Chaîne de Thomas », bannière floue, aucune description.\nAprès : « Thomas | Café maison », bannière « Un café de barista chez toi, sans matériel hors de prix », description qui parle de **café, cafetière, mouture**, et un lien vers sa boutique de grains. Même Thomas, mais tout est clair."
+        },
+        {
+          "type": "tip",
+          "body": "Utilise la **bande-annonce de chaîne** (vidéo mise en avant) pour les visiteurs non abonnés : 30 à 60 secondes pour dire ce que tu proposes. Les options exactes de personnalisation évoluent : vérifie dans YouTube Studio."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel nom de chaîne est le plus efficace pour une marque de bijoux faits main ?",
+          "choices": [
+            "« xX_Julie_Officiel_2026_Xx »",
+            "« Ma chaîne YouTube »",
+            "« Julie | Bijoux faits main »",
+            "« Julie Bijoux Créations Artisanales Faites Main en France Depuis 2019 »"
+          ],
+          "answer": 2,
+          "explanation": "Court, facile à retenir et qui dit **le sujet**. Le dernier est trop long, les deux premiers ne disent rien de ce que tu proposes."
+        },
+        {
+          "id": "m21-l02-e02",
+          "type": "order",
+          "prompt": "Remets dans un ordre logique la création d'une chaîne business.",
+          "items": [
+            "Définir à qui s'adresse la chaîne",
+            "Choisir un nom clair qui dit le sujet",
+            "Habiller la chaîne : photo, bannière, description, liens",
+            "Publier tes premières vidéos",
+            "Mettre une vidéo en avant pour les visiteurs non abonnés"
+          ],
+          "explanation": "On commence toujours par **l'audience** : tout le reste (nom, visuels, description) découle de « qui j'aide »."
+        },
+        {
+          "id": "m21-l02-e03",
+          "type": "true_false",
+          "statement": "La photo de profil doit rester lisible même affichée en tout petit à côté des commentaires.",
+          "answer": true,
+          "explanation": "Oui : elle apparaît souvent en très petit. Un visage bien cadré ou un logo simple fonctionne mieux qu'une image chargée."
+        },
+        {
+          "id": "m21-l02-e04",
+          "type": "scenario",
+          "context": "Inès lance une chaîne pour sa boutique de thés bio. Sa bannière actuelle : une belle photo de montagne, sans texte. Les visiteurs repartent sans s'abonner.",
+          "prompt": "Que devrait-elle changer en priorité ?",
+          "choices": [
+            "Ajouter sa promesse sur la bannière, ex. « Le bon thé pour chaque moment de ta journée »",
+            "Mettre une photo de montagne encore plus belle",
+            "Supprimer complètement la bannière",
+            "Écrire « Abonnez-vous !!! » en rouge"
+          ],
+          "answer": 0,
+          "explanation": "La bannière doit dire **ce que le visiteur gagne**. Une jolie photo sans message ne l'aide pas à décider. Et un « abonnez-vous » sans raison ne convainc personne."
+        },
+        {
+          "id": "m21-l02-e05",
+          "type": "fill_blank",
+          "prompt": "La description de ta chaîne doit contenir les ___ que ton audience utilise, pour aider YouTube à comprendre ton sujet.",
+          "choices": [
+            "hashtags tendance du jour",
+            "mots-clés",
+            "noms de tes concurrents",
+            "emojis les plus populaires"
+          ],
+          "answer": 1,
+          "explanation": "Des **mots-clés** naturels (ex. « thé vert, infusion, bien-être ») aident YouTube et les visiteurs à comprendre de quoi parle ta chaîne."
+        },
+        {
+          "id": "m21-l02-e06",
+          "type": "match",
+          "prompt": "Associe chaque élément de la chaîne à son rôle.",
+          "pairs": [
+            [
+              "Bannière",
+              "Afficher ta promesse"
+            ],
+            [
+              "Bande-annonce",
+              "Convaincre les nouveaux visiteurs"
+            ],
+            [
+              "Description",
+              "Expliquer ton sujet avec tes mots-clés"
+            ],
+            [
+              "Liens",
+              "Envoyer vers ta boutique"
+            ]
+          ],
+          "explanation": "Chaque élément a un job précis. Ensemble, ils transforment un visiteur curieux en abonné… puis en client."
+        },
+        {
+          "id": "m21-l02-e07",
+          "type": "calc",
+          "context": "Le mois dernier, **800 personnes** ont visité ta page de chaîne et **40** se sont abonnées. Après avoir refait ta bannière et ta bande-annonce, **800 visiteurs** donnent **72** abonnés.",
+          "prompt": "De combien de points de pourcentage ton taux d'abonnement a-t-il augmenté ?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "points",
+          "explanation": "Avant : 40 ÷ 800 = **5 %**. Après : 72 ÷ 800 = **9 %**. Gain : 9 − 5 = **4 points**. Une vitrine claire, ça se voit dans les chiffres !"
+        },
+        {
+          "id": "m21-l02-e08",
+          "type": "scenario",
+          "context": "Tu vends des tapis de yoga. Tu veux utiliser ta vidéo de bande-annonce pour les visiteurs non abonnés.",
+          "prompt": "Quel contenu est le plus adapté ?",
+          "choices": [
+            "Une vidéo de 15 minutes sur ton parcours depuis l'enfance",
+            "Ta vidéo la plus récente, quelle qu'elle soit",
+            "Un montage de bloopers sans explication",
+            "45 secondes : qui tu aides, ce que tu publies, et pourquoi s'abonner"
+          ],
+          "answer": 3,
+          "explanation": "La bande-annonce doit être **courte** et répondre à « qu'est-ce que j'y gagne ? ». Ton histoire complète, ce sera pour une autre vidéo."
+        },
+        {
+          "id": "m21-l02-e09",
+          "type": "true_false",
+          "statement": "Les options de personnalisation de chaîne YouTube sont figées et ne changent jamais.",
+          "answer": false,
+          "explanation": "YouTube modifie régulièrement son interface et ses options. Le bon réflexe : **vérifier dans YouTube Studio** plutôt que de suivre un vieux tuto."
+        }
+      ]
+    },
+    {
+      "id": "m21-l03",
+      "title": "Vidéos longues vs Shorts",
+      "summary": "Les Shorts font découvrir, les vidéos longues font confiance et vendent.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux formats, deux missions",
+          "body": "**Shorts** : vidéos verticales courtes, dans un fil qu'on fait défiler. Parfaits pour **être découvert** par plein de nouvelles personnes.\n**Vidéos longues** : souvent 8 à 20 minutes, trouvées via la recherche et les suggestions. Parfaites pour **expliquer, rassurer et vendre**."
+        },
+        {
+          "type": "example",
+          "title": "Le duo gagnant",
+          "body": "Marie vend des moules à gâteaux. Short : « Le démoulage parfait en 3 secondes 🤯 » → **60 000 vues**, des curieux découvrent la chaîne. Vidéo longue : « Réussir son premier fraisier : le guide complet » → **4 000 vues**, mais un vrai public qui achète ses moules via le lien."
+        },
+        {
+          "type": "warning",
+          "body": "Un Short avec beaucoup de vues ne veut pas dire beaucoup de ventes : on swipe vite. Utilise les Shorts pour **amener vers tes vidéos longues**. La durée max d'un Short évolue : vérifie la règle actuelle sur YouTube."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l03-e01",
+          "type": "match",
+          "prompt": "Associe chaque contenu de Marie à ce qu'il lui apporte.",
+          "pairs": [
+            [
+              "Short « démoulage parfait » à 60 000 vues",
+              "Des curieux qui découvrent la chaîne"
+            ],
+            [
+              "Guide complet du fraisier à 4 000 vues",
+              "Un public qui achète via le lien"
+            ],
+            [
+              "Short qui renvoie vers le guide complet",
+              "Un pont entre découverte et confiance"
+            ]
+          ],
+          "explanation": "Shorts = **découverte**. Vidéos longues = **profondeur**, recherche et confiance. Le lien entre les deux transforme les curieux en acheteurs."
+        },
+        {
+          "id": "m21-l03-e02",
+          "type": "mcq",
+          "prompt": "Quel est le rôle principal des Shorts dans une stratégie business ?",
+          "choices": [
+            "Faire découvrir ta chaîne et amener vers tes vidéos longues",
+            "Remplacer complètement les vidéos longues",
+            "Expliquer en détail le fonctionnement de tes produits",
+            "Garantir la monétisation de ta chaîne"
+          ],
+          "answer": 0,
+          "explanation": "Les Shorts sont une **porte d'entrée**. Les gens y découvrent ta chaîne, puis les vidéos longues créent la confiance qui mène à l'achat."
+        },
+        {
+          "id": "m21-l03-e03",
+          "type": "calc",
+          "context": "Ton Short fait **50 000 vues**. Seulement **0,2 %** des spectateurs cliquent pour visiter ta chaîne.",
+          "prompt": "Combien de personnes ont visité ta chaîne grâce à ce Short ?",
+          "answer": 100,
+          "tolerance": 0,
+          "unit": "visites",
+          "explanation": "50 000 × 0,2 % = 50 000 × 0,002 = **100 visites**. Beaucoup de vues, peu d'action : c'est normal pour un Short. D'où l'importance du lien vers une vidéo longue."
+        },
+        {
+          "id": "m21-l03-e04",
+          "type": "calc",
+          "context": "Ta vidéo longue « Bien choisir sa poêle » fait **8 000 vues**, avec une durée moyenne de visionnage de **6 minutes**.",
+          "prompt": "Combien d'heures de visionnage cette vidéo a-t-elle générées ?",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "heures",
+          "explanation": "8 000 × 6 min = **48 000 minutes**. 48 000 ÷ 60 = **800 heures**. Le temps de visionnage est un indicateur clé pour YouTube (et pour la monétisation)."
+        },
+        {
+          "id": "m21-l03-e05",
+          "type": "scenario",
+          "context": "Hugo vend des claviers mécaniques à 120 €. Ses Shorts font 30 000 vues chacun, mais il ne vend presque rien. Il n'a aucune vidéo longue.",
+          "prompt": "Quelle est la meilleure prochaine étape ?",
+          "choices": [
+            "Arrêter YouTube, ça ne marche pas",
+            "Publier 5 Shorts par jour au lieu de 1",
+            "Acheter des abonnés pour paraître plus crédible",
+            "Créer des vidéos longues (tests, comparatifs) et les relier à ses Shorts"
+          ],
+          "answer": 3,
+          "explanation": "Un produit à **120 €** demande de la confiance. Un comparatif détaillé rassure. Les Shorts attirent, la vidéo longue convertit. Et acheter des abonnés ne crée aucune vente."
+        },
+        {
+          "id": "m21-l03-e06",
+          "type": "true_false",
+          "statement": "Un Short à 100 000 vues rapporte forcément plus de ventes qu'une vidéo longue à 5 000 vues.",
+          "answer": false,
+          "explanation": "Pas forcément ! Les spectateurs de Shorts swipent vite. Ceux d'une vidéo longue ont choisi de rester **plusieurs minutes** : ils sont souvent bien plus proches de l'achat."
+        },
+        {
+          "id": "m21-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Les Shorts sont surtout un outil de ___, les vidéos longues un outil de confiance.",
+          "choices": [
+            "facturation",
+            "service client",
+            "logistique",
+            "découverte"
+          ],
+          "answer": 3,
+          "explanation": "Shorts = **découverte**. Ils exposent ta chaîne à de nouvelles personnes. Les vidéos longues prennent le relais pour convaincre."
+        },
+        {
+          "id": "m21-l03-e08",
+          "type": "scenario",
+          "context": "Tu as tourné une vidéo longue de 12 minutes : « 5 erreurs qui ruinent ton pain maison ». Tu veux aussi en tirer des Shorts.",
+          "prompt": "Quelle approche est la plus maligne ?",
+          "choices": [
+            "Extraire 1 erreur par Short et inviter à voir la vidéo complète",
+            "Publier la vidéo de 12 min en format vertical",
+            "Ne rien faire, un format suffit",
+            "Faire un Short qui résume les 5 erreurs en 3 secondes"
+          ],
+          "answer": 0,
+          "explanation": "Recycler une vidéo longue en **plusieurs Shorts** te fait gagner du temps et crée des ponts vers la vidéo complète. 5 erreurs en 3 secondes, personne ne retiendra rien."
+        },
+        {
+          "id": "m21-l03-e09",
+          "type": "true_false",
+          "statement": "La durée maximale d'un Short est fixée une fois pour toutes par YouTube.",
+          "answer": false,
+          "explanation": "YouTube a déjà modifié cette limite par le passé. Vérifie la règle en vigueur avant de produire tes Shorts."
+        }
+      ]
+    },
+    {
+      "id": "m21-l04",
+      "title": "Trouver des idées et des mots-clés",
+      "summary": "Les meilleures idées viennent des questions que ton audience tape déjà.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pars de ce que les gens cherchent",
+          "body": "Ne te demande pas « de quoi j'ai envie de parler ? » mais « **qu'est-ce que mes clients tapent dans la barre de recherche ?** ». Les sources gratuites :\n- L'**autocomplétion** de YouTube\n- Les **commentaires** de tes concurrents\n- Les questions de tes **clients** (SAV, DM)\n- Les vidéos qui marchent bien chez les autres"
+        },
+        {
+          "type": "example",
+          "title": "L'autocomplétion en action",
+          "body": "Tu vends des gourdes isothermes. Tu tapes « gourde » dans YouTube et tu vois : « gourde isotherme comment nettoyer », « gourde qui garde au frais 24h », « gourde inox ou plastique ». Trois idées de vidéos, **validées par de vraies recherches**, en 10 secondes."
+        },
+        {
+          "type": "tip",
+          "body": "Vise des **mots-clés de longue traîne** : précis, moins concurrencés. « Café » est imbattable. « Comment régler sa mouture pour un espresso » est atteignable pour une petite chaîne."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l04-e01",
+          "type": "mcq",
+          "prompt": "Quel mot-clé est le plus réaliste pour une nouvelle petite chaîne ?",
+          "choices": [
+            "« maquillage »",
+            "« beauté »",
+            "« tuto »",
+            "« maquillage naturel peau mature en 5 minutes »"
+          ],
+          "answer": 3,
+          "explanation": "C'est un mot-clé de **longue traîne** : précis, avec une intention claire et moins de concurrence. Les mots génériques sont dominés par des chaînes énormes."
+        },
+        {
+          "id": "m21-l04-e02",
+          "type": "true_false",
+          "statement": "L'autocomplétion de la barre de recherche YouTube montre des recherches que de vraies personnes effectuent.",
+          "answer": true,
+          "explanation": "Oui : les suggestions s'appuient sur des recherches réelles. C'est une mine d'idées **gratuite** (même si elle ne donne pas les volumes exacts)."
+        },
+        {
+          "id": "m21-l04-e03",
+          "type": "scenario",
+          "context": "Tu vends des croquettes pour chats. Sous la vidéo d'un concurrent, tu vois 40 commentaires du type : « Et pour un chat stérilisé qui grossit ? »",
+          "prompt": "Que fais-tu de cette info ?",
+          "choices": [
+            "Tu réponds à chaque commentaire chez le concurrent avec ton lien",
+            "Tu crées une vidéo « Chat stérilisé qui grossit : quoi lui donner ? »",
+            "Tu ignores, ce sont les clients du concurrent",
+            "Tu copies la vidéo du concurrent à l'identique"
+          ],
+          "answer": 1,
+          "explanation": "40 personnes posent la même question : c'est une **demande non satisfaite**. Une vidéo dédiée y répond. Spammer chez le concurrent ou copier sa vidéo, c'est mal vu et peu efficace."
+        },
+        {
+          "id": "m21-l04-e04",
+          "type": "match",
+          "prompt": "Associe chaque source d'idées à ce qu'elle t'apprend.",
+          "pairs": [
+            [
+              "Autocomplétion YouTube",
+              "Ce que les gens tapent"
+            ],
+            [
+              "Commentaires des concurrents",
+              "Les questions restées sans réponse"
+            ],
+            [
+              "Messages de tes clients",
+              "Les vrais blocages avant l'achat"
+            ],
+            [
+              "Vidéos populaires de ta niche",
+              "Les sujets qui intéressent déjà"
+            ]
+          ],
+          "explanation": "Croiser ces sources te donne des idées **validées** par ton audience, au lieu de deviner."
+        },
+        {
+          "id": "m21-l04-e05",
+          "type": "fill_blank",
+          "prompt": "Un mot-clé précis comme « comment nettoyer une gourde inox » est appelé mot-clé de ___.",
+          "choices": [
+            "courte vue",
+            "première page",
+            "longue traîne",
+            "haute fréquence"
+          ],
+          "answer": 2,
+          "explanation": "**Longue traîne** = requêtes précises, chacune avec moins de volume, mais moins de concurrence et une intention très claire."
+        },
+        {
+          "id": "m21-l04-e06",
+          "type": "calc",
+          "context": "Dans ta niche, une chaîne similaire à la tienne a publié **10 vidéos**. Elles cumulent **45 000 vues**, mais une seule (« Lisseur : erreurs à éviter ») en fait **18 000**.",
+          "prompt": "Quelle est la moyenne de vues des 9 autres vidéos ?",
+          "answer": 3000,
+          "tolerance": 0,
+          "unit": "vues",
+          "explanation": "45 000 − 18 000 = 27 000 vues pour 9 vidéos. 27 000 ÷ 9 = **3 000**. La vidéo « erreurs » fait **6 fois** la moyenne : ce type de sujet mérite d'être exploré !"
+        },
+        {
+          "id": "m21-l04-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une méthode simple pour trouver une idée de vidéo.",
+          "items": [
+            "Lister les problèmes de tes clients",
+            "Taper chaque problème dans la recherche YouTube",
+            "Noter les suggestions de l'autocomplétion",
+            "Regarder les vidéos existantes et repérer ce qui manque",
+            "Choisir l'angle que tu peux traiter mieux que les autres"
+          ],
+          "explanation": "On part du **client**, on valide avec la recherche, on analyse la concurrence, puis on choisit un angle où tu apportes plus."
+        },
+        {
+          "id": "m21-l04-e08",
+          "type": "scenario",
+          "context": "Nadia vend des sacs de voyage. Elle a trois idées de vidéo et ne sait pas laquelle choisir.",
+          "prompt": "Laquelle est la plus prometteuse pour attirer des acheteurs ?",
+          "choices": [
+            "« Mes pensées du dimanche »",
+            "« Pourquoi j'aime voyager »",
+            "« Bagage cabine : comment tout faire tenir pour 1 semaine »",
+            "« Les 10 plus beaux pays du monde »"
+          ],
+          "answer": 2,
+          "explanation": "C'est une vraie **recherche**, avec un problème concret, directement lié à ses sacs. Les autres sont vagues ou trop éloignées de son produit."
+        },
+        {
+          "id": "m21-l04-e09",
+          "type": "true_false",
+          "statement": "Si une vidéo sur un sujet existe déjà, c'est inutile d'en faire une sur le même thème.",
+          "answer": false,
+          "explanation": "Au contraire, ça prouve qu'il y a une demande ! Ton job : faire **mieux** ou **différent** (plus clair, plus récent, plus concret, pour un public plus précis)."
+        }
+      ]
+    },
+    {
+      "id": "m21-l05",
+      "title": "Titres et miniatures",
+      "summary": "Titre et miniature décident si on clique. Ils doivent promettre, sans mentir.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le CTR, ton premier score",
+          "body": "Le **taux de clics (CTR)** = clics ÷ impressions. Si ta vidéo est affichée 10 000 fois et cliquée 500 fois, ton CTR est de **5 %**. Titre et miniature sont les deux leviers qui font monter ce chiffre. Une vidéo géniale que personne ne clique… reste invisible."
+        },
+        {
+          "type": "example",
+          "title": "Le duo titre + miniature",
+          "body": "Titre : « J'ai testé 5 aspirateurs à moins de 150 € ».\nMiniature : 5 aspirateurs alignés, un gros ✅ sur l'un d'eux, ton visage surpris, 3 mots max : « LE MEILLEUR ? ».\nLe titre **informe**, la miniature **intrigue**. Ils se complètent sans se répéter mot pour mot."
+        },
+        {
+          "type": "warning",
+          "body": "Pas de **piège à clics** ! Si la vidéo ne tient pas la promesse, les gens partent vite : ta rétention chute et YouTube te montre moins. Promets fort, mais livre ce que tu promets."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l05-e01",
+          "type": "calc",
+          "context": "Dans YouTube Studio, ta vidéo affiche **30 000 impressions** et **1 500 vues** issues de ces impressions.",
+          "prompt": "Quel est son taux de clics (CTR) ?",
+          "answer": 5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "CTR = clics ÷ impressions = 1 500 ÷ 30 000 = 0,05 = **5 %**."
+        },
+        {
+          "id": "m21-l05-e02",
+          "type": "calc",
+          "context": "Ta vidéo reçoit **50 000 impressions**. Avec ta nouvelle miniature, le CTR passe de **4 %** à **6 %**.",
+          "prompt": "Combien de vues en plus obtiens-tu ?",
+          "answer": 1000,
+          "tolerance": 0,
+          "unit": "vues",
+          "explanation": "Avant : 50 000 × 4 % = 2 000 vues. Après : 50 000 × 6 % = 3 000 vues. Soit **1 000 vues de plus**, juste en changeant une image !"
+        },
+        {
+          "id": "m21-l05-e03",
+          "type": "mcq",
+          "prompt": "Quel titre est le meilleur pour une vidéo qui compare des gourdes ?",
+          "choices": [
+            "« Vidéo gourdes »",
+            "« J'ai testé 4 gourdes isothermes pendant 24 h : une seule tient sa promesse »",
+            "« LA MEILLEURE GOURDE DU MONDE !!! (CHOQUANT) »",
+            "« Gourdes, réflexions et partage d'expérience personnelle en randonnée »"
+          ],
+          "answer": 1,
+          "explanation": "Clair, précis, avec un **mot-clé** (gourdes isothermes) et une **curiosité honnête**. Le troisième sent le piège à clics, le quatrième est flou."
+        },
+        {
+          "id": "m21-l05-e04",
+          "type": "match",
+          "prompt": "Associe chaque bonne pratique de miniature à sa raison.",
+          "pairs": [
+            [
+              "3 mots max",
+              "Lisible sur un petit écran"
+            ],
+            [
+              "Un visage expressif",
+              "Crée une émotion et capte l'œil"
+            ],
+            [
+              "Couleurs contrastées",
+              "Se démarque des autres vidéos"
+            ],
+            [
+              "Un seul sujet clair",
+              "Compris en une seconde"
+            ]
+          ],
+          "explanation": "Une miniature se lit en **une fraction de seconde**, souvent sur mobile. Simplicité et contraste gagnent."
+        },
+        {
+          "id": "m21-l05-e05",
+          "type": "scenario",
+          "context": "Ta vidéo « 3 recettes de granola maison » a un CTR élevé, mais les spectateurs partent après 20 secondes. Ta miniature montre un gâteau au chocolat géant.",
+          "prompt": "Quel est le problème le plus probable ?",
+          "choices": [
+            "La vidéo est trop courte",
+            "Le titre contient trop de mots-clés",
+            "Les spectateurs n'aiment pas le granola",
+            "La miniature promet autre chose que la vidéo : les gens sont déçus"
+          ],
+          "answer": 3,
+          "explanation": "CTR élevé + départ rapide = **promesse non tenue**. La miniature attire avec un gâteau, la vidéo parle de granola. Les spectateurs se sentent piégés."
+        },
+        {
+          "id": "m21-l05-e06",
+          "type": "true_false",
+          "statement": "Le titre et le texte de la miniature doivent répéter exactement les mêmes mots.",
+          "answer": false,
+          "explanation": "Mieux vaut qu'ils se **complètent** : le titre informe (et contient le mot-clé), la miniature ajoute de l'émotion ou de la curiosité."
+        },
+        {
+          "id": "m21-l05-e07",
+          "type": "fill_blank",
+          "prompt": "Le CTR se calcule en divisant le nombre de clics par le nombre d'___.",
+          "choices": [
+            "abonnés",
+            "impressions",
+            "commentaires",
+            "likes"
+          ],
+          "answer": 1,
+          "explanation": "CTR = clics ÷ **impressions**. Une impression = ta miniature a été affichée à quelqu'un."
+        },
+        {
+          "id": "m21-l05-e08",
+          "type": "scenario",
+          "context": "Tu hésites entre deux miniatures pour ta vidéo de test de casque audio. Tu voudrais savoir laquelle marche le mieux.",
+          "prompt": "Quelle est la démarche la plus fiable ?",
+          "choices": [
+            "Comparer les deux sur des données réelles (test A/B si dispo, ou en alternant)",
+            "Demander à ta mère laquelle elle préfère",
+            "Choisir celle qui t'a pris le plus de temps",
+            "Mettre les deux images côte à côte dans une seule miniature"
+          ],
+          "answer": 0,
+          "explanation": "Seuls les **chiffres réels** disent ce qui marche. YouTube propose parfois un outil de test de miniatures : vérifie s'il est disponible sur ta chaîne."
+        },
+        {
+          "id": "m21-l05-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'un titre efficace.",
+          "items": [
+            "Identifier le mot-clé principal",
+            "Formuler le bénéfice, avec un chiffre ou une touche de curiosité",
+            "Vérifier que la vidéo tient la promesse"
+          ],
+          "explanation": "Mot-clé pour être **trouvé**, bénéfice et curiosité pour être **cliqué**, et vérification pour **ne pas décevoir**."
+        }
+      ]
+    },
+    {
+      "id": "m21-l06",
+      "title": "Rétention et structure d'une vidéo",
+      "summary": "Les 30 premières secondes décident de tout : accroche, promesse, puis rythme.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La rétention, c'est quoi ?",
+          "body": "La **rétention** mesure combien de temps les gens restent. Si ta vidéo dure 10 min et que la durée moyenne de visionnage est 4 min, la rétention moyenne est de **40 %**. Plus les gens restent, plus YouTube a de raisons de recommander ta vidéo."
+        },
+        {
+          "type": "example",
+          "title": "Une structure qui tient",
+          "body": "1. **Accroche** (0-10 s) : « Ton pain est plat ? C'est sûrement à cause de cette erreur. »\n2. **Promesse** : « À la fin, tu sauras le rattraper. »\n3. **Contenu** en étapes claires, avec des relances (« et l'erreur n°3 est la plus courante… »)\n4. **Appel à l'action** : lien vers ton kit levain, vidéo suivante."
+        },
+        {
+          "type": "tip",
+          "body": "Évite les longues intros (« Salut tout le monde, avant de commencer… »). Va droit au sujet, coupe les blancs et change de plan régulièrement. La **courbe de rétention** dans YouTube Studio te montre où les gens décrochent."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l06-e01",
+          "type": "calc",
+          "context": "Ta vidéo dure **10 minutes**. La durée moyenne de visionnage est de **4 minutes**.",
+          "prompt": "Quelle est la rétention moyenne (en %) ?",
+          "answer": 40,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "Rétention = durée moyenne ÷ durée totale = 4 ÷ 10 = **40 %**."
+        },
+        {
+          "id": "m21-l06-e02",
+          "type": "calc",
+          "context": "**1 000 personnes** lancent ta vidéo. **35 %** partent dans les 30 premières secondes.",
+          "prompt": "Combien de spectateurs restent après 30 secondes ?",
+          "answer": 650,
+          "tolerance": 0,
+          "unit": "personnes",
+          "explanation": "1 000 × 35 % = 350 départs. 1 000 − 350 = **650 spectateurs**. Améliorer l'accroche, c'est récupérer une partie de ces 350 personnes."
+        },
+        {
+          "id": "m21-l06-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la structure d'une vidéo qui retient.",
+          "items": [
+            "Accroche qui pose le problème",
+            "Promesse de ce qu'on va apprendre",
+            "Contenu en étapes, ponctué de relances",
+            "Appel à l'action vers ton produit",
+            "Écran de fin vers la vidéo suivante"
+          ],
+          "explanation": "Accroche et promesse retiennent au début, les étapes et leurs relances maintiennent le rythme, puis l'appel à l'action et la vidéo suivante transforment en **résultat business**."
+        },
+        {
+          "id": "m21-l06-e04",
+          "type": "mcq",
+          "prompt": "Quelle accroche est la plus efficace pour une vidéo sur le rangement ?",
+          "choices": [
+            "« Salut à tous, bienvenue sur ma chaîne, n'oubliez pas de vous abonner… »",
+            "« Aujourd'hui, on va parler de rangement. »",
+            "« Ton placard déborde ? En 15 minutes, je te montre comment gagner 30 % de place. »",
+            "« Avant de commencer, petite anecdote sur mon week-end… »"
+          ],
+          "answer": 2,
+          "explanation": "Elle nomme un **problème**, une **durée** et un **résultat chiffré**. Les autres font attendre le spectateur, qui swipe avant d'arriver au sujet."
+        },
+        {
+          "id": "m21-l06-e05",
+          "type": "scenario",
+          "context": "Dans la courbe de rétention de ta vidéo, tu vois une grosse chute à 2 min 10. À ce moment-là, tu passes 1 minute à parler de ton matériel de tournage.",
+          "prompt": "Que fais-tu pour les prochaines vidéos ?",
+          "choices": [
+            "Couper ou déplacer ce passage hors sujet, voire le résumer en 5 secondes",
+            "Ajouter encore plus de détails sur ton matériel",
+            "Ne rien changer, les chutes sont aléatoires",
+            "Rendre la vidéo plus longue pour compenser"
+          ],
+          "answer": 0,
+          "explanation": "Une chute nette à un moment précis indique un **passage qui ennuie**. La courbe de rétention est ton meilleur prof de montage."
+        },
+        {
+          "id": "m21-l06-e06",
+          "type": "true_false",
+          "statement": "Une longue introduction avant d'entrer dans le sujet aide généralement à garder les spectateurs.",
+          "answer": false,
+          "explanation": "C'est l'inverse : beaucoup de spectateurs partent dans les premières secondes s'ils n'ont pas la preuve que la vidéo répond à leur question. **Va droit au but.**"
+        },
+        {
+          "id": "m21-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Dans YouTube Studio, la ___ montre à quel moment précis les spectateurs quittent ta vidéo.",
+          "choices": [
+            "liste d'abonnés",
+            "courbe de rétention",
+            "page de monétisation",
+            "bannière de chaîne"
+          ],
+          "answer": 1,
+          "explanation": "La **courbe de rétention** te dit seconde par seconde qui reste et qui part. Les chutes nettes signalent les passages à améliorer."
+        },
+        {
+          "id": "m21-l06-e08",
+          "type": "match",
+          "prompt": "Associe chaque technique à son effet sur la rétention.",
+          "pairs": [
+            [
+              "Couper les blancs",
+              "Rythme plus dynamique"
+            ],
+            [
+              "Annoncer la suite",
+              "Donne une raison de rester"
+            ],
+            [
+              "Changer de plan",
+              "Relance l'attention visuelle"
+            ],
+            [
+              "Promesse au début",
+              "Le spectateur sait ce qu'il va gagner"
+            ]
+          ],
+          "explanation": "Chaque technique s'attaque à une cause d'ennui. Combinées, elles font grimper ta durée moyenne de visionnage."
+        },
+        {
+          "id": "m21-l06-e09",
+          "type": "calc",
+          "context": "Vidéo A : 6 min, rétention moyenne **50 %**. Vidéo B : 15 min, rétention moyenne **30 %**.",
+          "prompt": "Combien de minutes de plus un spectateur moyen regarde-t-il la vidéo B par rapport à la A ?",
+          "answer": 1.5,
+          "tolerance": 0.05,
+          "unit": "min",
+          "explanation": "A : 6 × 50 % = 3 min. B : 15 × 30 % = 4,5 min. Différence : **1,5 min**. Un pourcentage plus bas peut cacher plus de temps regardé : regarde les deux chiffres !"
+        }
+      ]
+    },
+    {
+      "id": "m21-l07",
+      "title": "SEO YouTube",
+      "summary": "Aide YouTube à comprendre ta vidéo pour qu'il la montre aux bonnes personnes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les signaux qui comptent",
+          "body": "Le SEO YouTube, c'est aider l'algorithme à comprendre **de quoi parle ta vidéo**. Les éléments clés :\n- **Titre** avec le mot-clé principal\n- **Description** : 2-3 premières lignes claires, puis détails\n- **Chapitres** (horodatages)\n- **Sous-titres** soignés\n- Et surtout : CTR et rétention, qui prouvent que la vidéo plaît."
+        },
+        {
+          "type": "example",
+          "title": "Une description bien faite",
+          "body": "« Ton espresso est amer ? Dans cette vidéo, je t'explique comment **régler la mouture** de ta machine à café.\n🛒 Mon moulin recommandé : [lien]\n00:00 Le problème\n01:15 Mouture trop fine\n03:40 Le bon réglage »\nMot-clé au début, lien utile, chapitres : YouTube et le spectateur comprennent tout."
+        },
+        {
+          "type": "warning",
+          "body": "Le **bourrage de mots-clés** (répéter « café café café ») est inutile, voire pénalisant. Et les tags ont aujourd'hui un rôle mineur selon YouTube. Les limites de caractères des champs peuvent changer : vérifie-les dans YouTube Studio."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l07-e01",
+          "type": "mcq",
+          "prompt": "Où placer en priorité ton mot-clé principal ?",
+          "choices": [
+            "Uniquement dans les tags",
+            "Répété 20 fois à la fin de la description",
+            "Dans le nom de fichier seulement",
+            "Dans le titre et les premières lignes de la description"
+          ],
+          "answer": 3,
+          "explanation": "Le **titre** et le **début de la description** sont les zones les plus visibles, pour YouTube comme pour les spectateurs. La répétition en masse ne sert à rien."
+        },
+        {
+          "id": "m21-l07-e02",
+          "type": "true_false",
+          "statement": "Répéter un mot-clé des dizaines de fois dans la description garantit un meilleur classement.",
+          "answer": false,
+          "explanation": "C'est du **bourrage de mots-clés** : peu efficace et risqué. YouTube privilégie les vidéos qui satisfont réellement les spectateurs."
+        },
+        {
+          "id": "m21-l07-e03",
+          "type": "fill_blank",
+          "prompt": "Les ___ (horodatages dans la description) découpent ta vidéo et aident les spectateurs à trouver le passage qui les intéresse.",
+          "choices": [
+            "chapitres",
+            "hashtags",
+            "playlists",
+            "abonnements"
+          ],
+          "answer": 0,
+          "explanation": "Les **chapitres** améliorent l'expérience et donnent à YouTube des indices sur le contenu de chaque partie."
+        },
+        {
+          "id": "m21-l07-e04",
+          "type": "scenario",
+          "context": "Ta vidéo « Comment rempoter un cactus » a un bon titre et une bonne description, mais un CTR faible et les gens partent après 30 s.",
+          "prompt": "Pourquoi YouTube la montre-t-il peu, malgré ton SEO ?",
+          "choices": [
+            "Parce qu'il manque des tags",
+            "Parce que la description est trop courte d'une ligne",
+            "Les spectateurs ne cliquent pas et ne restent pas : la vidéo semble peu utile",
+            "Parce que les cactus ne sont pas un sujet autorisé"
+          ],
+          "answer": 2,
+          "explanation": "Le SEO aide YouTube à **comprendre** ta vidéo. Mais c'est le **comportement des spectateurs** (clics, rétention) qui décide s'il continue à la recommander."
+        },
+        {
+          "id": "m21-l07-e05",
+          "type": "match",
+          "prompt": "Associe chaque élément SEO à son utilité.",
+          "pairs": [
+            [
+              "Titre",
+              "Mot-clé principal + promesse"
+            ],
+            [
+              "Début de description",
+              "Résumé clair visible sans cliquer"
+            ],
+            [
+              "Sous-titres",
+              "Texte exploitable et accessibilité"
+            ],
+            [
+              "Playlist",
+              "Enchaîner des vidéos sur le même thème"
+            ]
+          ],
+          "explanation": "Chaque élément aide YouTube à classer ta vidéo… et le spectateur à rester sur ta chaîne."
+        },
+        {
+          "id": "m21-l07-e06",
+          "type": "calc",
+          "context": "Ta vidéo a fait **5 000 vues**. D'après YouTube Studio, **40 %** viennent de la recherche YouTube.",
+          "prompt": "Combien de vues viennent de la recherche ?",
+          "answer": 2000,
+          "tolerance": 0,
+          "unit": "vues",
+          "explanation": "5 000 × 40 % = **2 000 vues**. Les sources de trafic te disent si ton SEO fonctionne : beaucoup de vues « recherche » = tu réponds bien à des requêtes."
+        },
+        {
+          "id": "m21-l07-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'optimisation d'une vidéo avant publication.",
+          "items": [
+            "Choisir le mot-clé principal",
+            "Écrire le titre avec ce mot-clé",
+            "Rédiger les premières lignes de la description",
+            "Ajouter les chapitres sous ce résumé"
+          ],
+          "explanation": "Tout part du **mot-clé**, puis on remplit du plus visible (titre) au plus détaillé (chapitres). Pense aussi à relire les sous-titres."
+        },
+        {
+          "id": "m21-l07-e08",
+          "type": "scenario",
+          "context": "Tu publies une série de 6 vidéos sur la couture pour débutants. Elles sont éparpillées sur ta chaîne.",
+          "prompt": "Que fais-tu pour que les spectateurs en regardent plusieurs à la suite ?",
+          "choices": [
+            "Tu les regroupes dans une playlist « Couture débutant » dans l'ordre logique",
+            "Tu les supprimes et republies le même jour",
+            "Tu changes leurs titres pour qu'ils soient identiques",
+            "Tu désactives les commentaires"
+          ],
+          "answer": 0,
+          "explanation": "Une **playlist** enchaîne automatiquement les vidéos : plus de temps passé sur ta chaîne, et un parcours clair pour le débutant."
+        },
+        {
+          "id": "m21-l07-e09",
+          "type": "true_false",
+          "statement": "Les sous-titres soignés aident à la fois l'accessibilité et la compréhension de ta vidéo par YouTube.",
+          "answer": true,
+          "explanation": "Les sous-titres servent aux personnes malentendantes, à ceux qui regardent sans le son, et donnent du **texte** sur le contenu. Vérifie toujours les sous-titres automatiques."
+        }
+      ]
+    },
+    {
+      "id": "m21-l08",
+      "title": "Monétisation : partenariat, affiliation, produits",
+      "summary": "La pub YouTube n'est qu'une source de revenus parmi d'autres, et rarement la plus grosse.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois façons de gagner de l'argent",
+          "body": "- **Programme Partenaire YouTube** : une part des revenus publicitaires, une fois certains seuils atteints (abonnés + heures de visionnage ou vues de Shorts).\n- **Affiliation** : une commission sur les produits que tu recommandes via un lien.\n- **Tes propres produits** : ta boutique, tes formations, tes services. Souvent la source la plus rentable."
+        },
+        {
+          "type": "example",
+          "title": "Le RPM en pratique",
+          "body": "Le **RPM** = ce que tu touches pour 1 000 vues. Avec 100 000 vues et un RPM de 2 €, tu gagnes environ **200 €** de pub. La même audience, avec ta propre boutique : 15 ventes d'un kit à 39 € = **585 €**. Le RPM varie beaucoup selon la niche, le pays et la saison."
+        },
+        {
+          "type": "warning",
+          "body": "Les seuils d'accès au Programme Partenaire et les règles de partage des revenus **évoluent** : vérifie-les sur la page d'aide officielle de YouTube. Et signale toujours tes liens affiliés et partenariats : c'est une obligation légale."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l08-e01",
+          "type": "calc",
+          "context": "Ta vidéo fait **100 000 vues** monétisées avec un **RPM de 2 €**.",
+          "prompt": "Combien gagnes-tu en revenus publicitaires ?",
+          "answer": 200,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "RPM = gain pour 1 000 vues. 100 000 ÷ 1 000 = 100 tranches. 100 × 2 € = **200 €**."
+        },
+        {
+          "id": "m21-l08-e02",
+          "type": "calc",
+          "context": "Dans ta vidéo « Mon setup de télétravail », ton lien affilié génère **30 ventes** d'une lampe à **80 €**, avec une commission de **5 %**.",
+          "prompt": "Combien te rapporte l'affiliation ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "30 × 80 € = 2 400 € de ventes. 2 400 × 5 % = **120 €** de commission."
+        },
+        {
+          "id": "m21-l08-e03",
+          "type": "match",
+          "prompt": "Associe chaque source de revenus à sa définition.",
+          "pairs": [
+            [
+              "Programme Partenaire",
+              "Part des revenus de la pub"
+            ],
+            [
+              "Affiliation",
+              "Commission sur un produit recommandé"
+            ],
+            [
+              "Produits propres",
+              "Tu vends tes produits ou ta formation"
+            ],
+            [
+              "Partenariat de marque",
+              "Une marque te paie pour une mention"
+            ]
+          ],
+          "explanation": "Les créateurs qui vivent de YouTube **combinent** souvent plusieurs sources, plutôt que de dépendre de la seule pub."
+        },
+        {
+          "id": "m21-l08-e04",
+          "type": "scenario",
+          "context": "Paul a 2 000 abonnés sur sa chaîne de bricolage. Il n'est pas encore éligible au Programme Partenaire et se dit qu'il ne peut rien gagner.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Attendre d'être éligible avant de penser revenus",
+            "Utiliser l'affiliation ou vendre ses propres produits dès maintenant",
+            "Acheter des heures de visionnage pour accélérer",
+            "Supprimer ses vidéos peu vues"
+          ],
+          "answer": 1,
+          "explanation": "L'affiliation et les produits propres **n'exigent pas** le Programme Partenaire. Acheter des vues ou des heures enfreint les règles et peut faire supprimer ta chaîne."
+        },
+        {
+          "id": "m21-l08-e05",
+          "type": "true_false",
+          "statement": "Le RPM est le même pour toutes les chaînes, quelle que soit leur niche.",
+          "answer": false,
+          "explanation": "Le RPM varie énormément selon la **niche** (finance vs divertissement), le **pays** des spectateurs et la **période** de l'année."
+        },
+        {
+          "id": "m21-l08-e06",
+          "type": "fill_blank",
+          "prompt": "Le ___ indique combien tu gagnes réellement pour 1 000 vues.",
+          "choices": [
+            "CTR",
+            "ROAS",
+            "SEO",
+            "RPM"
+          ],
+          "answer": 3,
+          "explanation": "Le **RPM** (revenu pour mille) est ce que tu touches vraiment pour 1 000 vues, après la part de YouTube."
+        },
+        {
+          "id": "m21-l08-e07",
+          "type": "scenario",
+          "context": "Une marque de café te propose 300 € pour parler de sa cafetière dans ta prochaine vidéo.",
+          "prompt": "Que dois-tu faire ?",
+          "choices": [
+            "Accepter et ne surtout pas le dire, ça fait plus naturel",
+            "Refuser, les partenariats sont interdits sur YouTube",
+            "Accepter uniquement si tu peux cacher le lien",
+            "Accepter si le produit te plaît, et signaler clairement le partenariat"
+          ],
+          "answer": 3,
+          "explanation": "Les partenariats sont autorisés, mais doivent être **déclarés** (dans la vidéo et via l'option prévue par YouTube). Cacher une pub est illégal et détruit la confiance."
+        },
+        {
+          "id": "m21-l08-e08",
+          "type": "calc",
+          "context": "Même vidéo, **100 000 vues**. Option A : pub seule, RPM de 2 €. Option B : tu vends ton kit à **39 €** et tu fais **15 ventes**.",
+          "prompt": "Combien d'euros de plus rapporte l'option B ?",
+          "answer": 385,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "A : 100 × 2 € = 200 €. B : 15 × 39 € = 585 €. Différence : 585 − 200 = **385 €** (chiffre d'affaires, avant le coût du produit). Ton produit est souvent ton meilleur levier."
+        },
+        {
+          "id": "m21-l08-e09",
+          "type": "mcq",
+          "prompt": "Où trouver les seuils d'accès à jour du Programme Partenaire YouTube ?",
+          "choices": [
+            "Dans une vidéo tuto d'il y a 4 ans",
+            "Sur la page d'aide officielle de YouTube et dans YouTube Studio",
+            "Dans les commentaires d'une chaîne au hasard",
+            "Ils ne changent jamais, inutile de vérifier"
+          ],
+          "answer": 1,
+          "explanation": "Ces seuils ont déjà évolué plusieurs fois. La **source officielle** est la seule fiable."
+        }
+      ]
+    },
+    {
+      "id": "m21-l09",
+      "title": "YouTube Ads (notions)",
+      "summary": "Payer pour montrer ta vidéo aux bonnes personnes, en surveillant ce que coûte chaque client.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Comment ça marche",
+          "body": "YouTube Ads se gère depuis **Google Ads**. Tu choisis une vidéo, une audience (centres d'intérêt, recherches, mots-clés…) et un budget. Formats courants : annonces **désactivables** (skippables), **non désactivables** courtes, et annonces dans les résultats ou suggestions. Les noms et options exacts évoluent : vérifie dans Google Ads."
+        },
+        {
+          "type": "example",
+          "title": "Lire les chiffres",
+          "body": "Tu dépenses **150 €**. Coût par vue (CPV) : 0,05 € → 3 000 vues. 1 % cliquent = 30 visites. 10 % achètent = **3 ventes**. Coût par acquisition (CPA) : 150 ÷ 3 = **50 €**. Si ton produit rapporte 20 € de marge, tu perds de l'argent. Les chiffres décident, pas les vues."
+        },
+        {
+          "type": "tip",
+          "body": "Commence **petit** (un budget test que tu acceptes de perdre), avec ta vidéo qui convertit déjà le mieux en organique. Une bonne pub YouTube accroche dans les **toutes premières secondes**, avant que le bouton « Passer » (souvent après environ 5 s) ne tente le spectateur."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m21-l09-e01",
+          "type": "calc",
+          "context": "Ta campagne YouTube a un **coût par vue (CPV) de 0,03 €**. Elle génère **10 000 vues**.",
+          "prompt": "Combien as-tu dépensé ?",
+          "answer": 300,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "10 000 × 0,03 € = **300 €**."
+        },
+        {
+          "id": "m21-l09-e02",
+          "type": "calc",
+          "context": "Tu dépenses **150 €** et ta campagne te rapporte **3 ventes**.",
+          "prompt": "Quel est ton coût par acquisition (CPA) ?",
+          "answer": 50,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "CPA = dépense ÷ ventes = 150 ÷ 3 = **50 €** par client."
+        },
+        {
+          "id": "m21-l09-e03",
+          "type": "scenario",
+          "context": "Ton CPA YouTube Ads est de **50 €**. Ton produit se vend 60 € et te laisse **20 € de marge** (avant pub).",
+          "prompt": "Quelle conclusion tires-tu ?",
+          "choices": [
+            "Super, chaque vente rapporte 10 €",
+            "Tu perds environ 30 € par vente : il faut améliorer la pub, le ciblage ou l'offre",
+            "C'est rentable car tu as eu des vues",
+            "Il faut doubler le budget immédiatement"
+          ],
+          "answer": 1,
+          "explanation": "20 € de marge − 50 € de pub = **−30 €** par vente. Augmenter le budget ferait juste perdre plus vite. On optimise d'abord, on scale ensuite."
+        },
+        {
+          "id": "m21-l09-e04",
+          "type": "mcq",
+          "prompt": "Pourquoi les 5 premières secondes d'une pub YouTube désactivable sont-elles cruciales ?",
+          "choices": [
+            "Parce que le son est coupé après",
+            "Parce que YouTube coupe toutes les pubs après 5 secondes",
+            "Parce que c'est le moment où le spectateur décide de passer ou de rester",
+            "Parce que c'est la seule partie facturée dans tous les cas"
+          ],
+          "answer": 2,
+          "explanation": "Sur un format désactivable, le spectateur peut vite passer la pub. Si tu ne captes pas son attention **tout de suite**, il zappe."
+        },
+        {
+          "id": "m21-l09-e05",
+          "type": "true_false",
+          "statement": "Les campagnes YouTube Ads se créent et se gèrent depuis Google Ads.",
+          "answer": true,
+          "explanation": "YouTube appartient à Google : les campagnes vidéo passent par **Google Ads**, où tu définis audience, budget et enchères."
+        },
+        {
+          "id": "m21-l09-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le lancement d'une première campagne YouTube.",
+          "items": [
+            "Choisir la vidéo qui convertit déjà le mieux",
+            "Définir l'objectif, l'audience et un petit budget test",
+            "Lancer et laisser tourner quelques jours",
+            "Analyser CPV, clics et CPA avant d'augmenter"
+          ],
+          "explanation": "On part d'un contenu qui a fait ses preuves, on teste petit, puis on **décide avec les chiffres**."
+        },
+        {
+          "id": "m21-l09-e07",
+          "type": "calc",
+          "context": "Tu as un budget de **150 €** et un CPV moyen de **0,05 €**.",
+          "prompt": "Combien de vues peux-tu espérer ?",
+          "answer": 3000,
+          "tolerance": 0,
+          "unit": "vues",
+          "explanation": "150 ÷ 0,05 = **3 000 vues**. Le CPV réel varie selon l'audience, la concurrence et la qualité de ta pub."
+        },
+        {
+          "id": "m21-l09-e08",
+          "type": "match",
+          "prompt": "Associe chaque indicateur à sa définition.",
+          "pairs": [
+            [
+              "CPV",
+              "Coût moyen d'une vue"
+            ],
+            [
+              "CPA",
+              "Coût pour obtenir une vente"
+            ],
+            [
+              "CTR",
+              "Part des gens qui cliquent"
+            ],
+            [
+              "Budget test",
+              "Somme que tu acceptes de perdre pour apprendre"
+            ]
+          ],
+          "explanation": "Ces indicateurs te disent si ta pub **attire**, **fait cliquer** et surtout si elle est **rentable**."
+        },
+        {
+          "id": "m21-l09-e09",
+          "type": "fill_blank",
+          "prompt": "Avant d'augmenter le budget d'une campagne, vérifie que ton ___ est inférieur à ta marge par vente.",
+          "choices": [
+            "nombre d'abonnés",
+            "nombre de likes",
+            "CPA",
+            "temps de montage"
+          ],
+          "answer": 2,
+          "explanation": "Si le **CPA** dépasse ta marge, chaque vente te coûte de l'argent. Les likes et abonnés ne paient pas les factures."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m21-g01",
+      "type": "swipe",
+      "title": "Bon titre ou titre mou ?",
+      "intro": "Ta chaîne parle d'e-commerce. Glisse chaque titre : est-ce qu'il donne envie de cliquer… et tient-il sa promesse ?",
+      "afterLesson": 5,
+      "xp": 20,
+      "leftLabel": "Titre mou",
+      "rightLabel": "Bon titre",
+      "cards": [
+        {
+          "text": "Vlog #47",
+          "side": "left",
+          "why": "Aucune promesse, aucun mot-clé : personne ne cherche « vlog 47 », et rien ne donne envie de cliquer."
+        },
+        {
+          "text": "J'ai testé 5 imprimeurs à la demande : voici le seul que je garde",
+          "side": "right",
+          "why": "Un test concret, un chiffre et un suspense : on veut connaître le gagnant."
+        },
+        {
+          "text": "Ma vidéo sur Shopify",
+          "side": "left",
+          "why": "Le sujet est là, mais aucun bénéfice : qu'est-ce que j'apprends ? Pourquoi regarder celle-ci plutôt qu'une autre ?"
+        },
+        {
+          "text": "Comment faire tes premières ventes Etsy sans budget pub",
+          "side": "right",
+          "why": "Il reprend une vraie recherche de débutant et promet un résultat clair, avec une contrainte qui parle à beaucoup de monde."
+        },
+        {
+          "text": "CETTE ASTUCE VA CHANGER TA VIE (INCROYABLE) 😱😱😱",
+          "side": "left",
+          "why": "Tout en majuscules et sans sujet : ça sent l'arnaque, et YouTube ne sait pas à qui montrer la vidéo."
+        },
+        {
+          "text": "Shopify ou WooCommerce : lequel choisir pour ta 1re boutique ?",
+          "side": "right",
+          "why": "Une comparaison très recherchée, posée comme la question que se pose ton spectateur."
+        },
+        {
+          "text": "Nouvelles choses sur la chaîne",
+          "side": "left",
+          "why": "Ça n'intéresse que toi (et ta mère). Un titre doit parler du spectateur et de ce qu'il va y gagner."
+        },
+        {
+          "text": "3 erreurs qui tuent ta fiche produit (et comment les corriger)",
+          "side": "right",
+          "why": "Un chiffre, une peur concrète et la solution promise : clair, utile, et la vidéo peut tenir la promesse."
+        },
+        {
+          "text": "« J'ai gagné 1 million en 1 semaine » (la vidéo parle d'autre chose)",
+          "side": "left",
+          "why": "Les gens cliquent, se sentent trompés et partent vite. La rétention s'effondre et la vidéo est moins recommandée."
+        }
+      ]
+    },
+    {
+      "id": "m21-g02",
+      "type": "simulator",
+      "title": "Ta chaîne, combien ça rapporte ?",
+      "intro": "Avec la pub YouTube seule, ta chaîne rapporte des miettes. Atteins 600 € par mois en combinant pub et lien vers ton produit.",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Dans cet exemple, la pub te verse un **RPM** (revenu pour 1 000 vues) qui varie selon ta niche. Tu peux aussi mettre un lien vers ton produit : **3 %** de ceux qui cliquent l'achètent, et chaque vente te laisse **30 €**.",
+      "variables": [
+        {
+          "id": "vues",
+          "label": "Vues par mois (en milliers)",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "k"
+        },
+        {
+          "id": "rpm",
+          "label": "RPM de ta niche",
+          "min": 1,
+          "max": 5,
+          "step": 0.5,
+          "default": 2,
+          "unit": "€"
+        },
+        {
+          "id": "clic",
+          "label": "Spectateurs qui cliquent sur ton lien",
+          "min": 0,
+          "max": 3,
+          "step": 0.25,
+          "default": 0,
+          "unit": "%"
+        }
+      ],
+      "formula": "vues * rpm + vues * 1000 * clic / 100 * 3 / 100 * 30",
+      "resultLabel": "Revenus du mois",
+      "resultUnit": "€",
+      "target": {
+        "min": 600,
+        "max": 100000
+      },
+      "successText": "Même à 100 000 vues, la pub seule n'y arrive pas ici. Ton **propre produit** (ou l'affiliation) rapporte bien plus par spectateur : la pub n'est qu'un bonus.",
+      "hint": "Pousse les vues et le RPM au maximum : ça ne suffit pas. Regarde ce que change un lien produit bien placé."
+    },
+    {
+      "id": "m21-g03",
+      "type": "speed_round",
+      "title": "Chrono YouTube",
+      "intro": "Vrai ou faux ? Révise tout le module YouTube avant que le chrono ne tombe à zéro.",
+      "afterLesson": 9,
+      "xp": 20,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "YouTube fonctionne aussi comme un moteur de recherche vidéo.",
+          "answer": true
+        },
+        {
+          "text": "Une miniature doit rester lisible en tout petit, sur un téléphone.",
+          "answer": true
+        },
+        {
+          "text": "Un titre qui promet ce que la vidéo ne montre pas, c'est sans risque.",
+          "answer": false
+        },
+        {
+          "text": "Les premières secondes pèsent lourd dans la rétention d'une vidéo.",
+          "answer": true
+        },
+        {
+          "text": "Shorts et vidéos longues servent exactement au même objectif.",
+          "answer": false
+        },
+        {
+          "text": "Les questions que ton audience tape déjà sont une mine d'idées de vidéos.",
+          "answer": true
+        },
+        {
+          "text": "La pub est toujours la plus grosse source de revenus d'une chaîne.",
+          "answer": false
+        },
+        {
+          "text": "Un lien d'affiliation doit être signalé clairement à ton audience.",
+          "answer": true
+        },
+        {
+          "text": "Coller 40 mots-clés sans rapport dans la description fait grimper ta vidéo.",
+          "answer": false
+        },
+        {
+          "text": "Une bonne vidéo peut t'apporter des clients pendant des années.",
+          "answer": true
+        },
+        {
+          "text": "En YouTube Ads, seul le nombre de vues compte, pas le coût par client.",
+          "answer": false
+        },
+        {
+          "text": "Une chaîne qui parle de tout à tout le monde fidélise plus facilement.",
+          "answer": false
+        },
+        {
+          "text": "Découper ta vidéo en chapitres aide le spectateur à trouver ce qu'il cherche.",
+          "answer": true
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m21-q01",
+        "type": "mcq",
+        "prompt": "Pourquoi YouTube est-il intéressant pour un business sur le long terme ?",
+        "choices": [
+          "Les vidéos disparaissent vite, donc il faut publier sans arrêt",
+          "C'est un moteur de recherche : une bonne vidéo peut être trouvée pendant des années",
+          "YouTube garantit des ventes à toutes les chaînes",
+          "Il suffit d'avoir beaucoup d'abonnés pour vendre"
+        ],
+        "answer": 1,
+        "explanation": "Les gens **cherchent** sur YouTube. Une vidéo qui répond à une vraie question continue d'attirer des spectateurs, et donc des clients."
+      },
+      {
+        "id": "m21-q02",
+        "type": "calc",
+        "context": "Ta vidéo a **40 000 impressions** et **2 400 vues** issues de ces impressions.",
+        "prompt": "Quel est son CTR ?",
+        "answer": 6,
+        "tolerance": 0.05,
+        "unit": "%",
+        "explanation": "CTR = 2 400 ÷ 40 000 = 0,06 = **6 %**."
+      },
+      {
+        "id": "m21-q03",
+        "type": "match",
+        "prompt": "Associe chaque format à sa mission principale.",
+        "pairs": [
+          [
+            "Short",
+            "Faire découvrir la chaîne"
+          ],
+          [
+            "Vidéo longue",
+            "Créer la confiance et vendre"
+          ],
+          [
+            "Bande-annonce de chaîne",
+            "Convaincre un visiteur de s'abonner"
+          ]
+        ],
+        "explanation": "Chaque format a son rôle. Les combiner crée un parcours complet : découverte → confiance → achat."
+      },
+      {
+        "id": "m21-q04",
+        "type": "scenario",
+        "context": "Tu vends des graines de légumes. Tu cherches ta prochaine idée de vidéo et tu tapes « semis tomates » dans YouTube. L'autocomplétion propose « semis tomates qui filent ».",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu ignores, ce n'est qu'une suggestion",
+          "Tu fais une vidéo générale « Le jardinage »",
+          "Tu crées « Semis de tomates qui filent : pourquoi et comment les sauver »",
+          "Tu copies la vidéo la plus vue sur ce sujet"
+        ],
+        "answer": 2,
+        "explanation": "L'autocomplétion révèle une **vraie recherche**, précise et liée à tes produits. C'est un sujet de longue traîne idéal."
+      },
+      {
+        "id": "m21-q05",
+        "type": "calc",
+        "context": "Ta vidéo dure **12 minutes** et la durée moyenne de visionnage est de **3 minutes**.",
+        "prompt": "Quelle est la rétention moyenne ?",
+        "answer": 25,
+        "tolerance": 0.5,
+        "unit": "%",
+        "explanation": "3 ÷ 12 = 0,25 = **25 %**. Regarde la courbe de rétention pour savoir où les gens décrochent."
+      },
+      {
+        "id": "m21-q06",
+        "type": "true_false",
+        "statement": "Une miniature qui promet autre chose que le contenu de la vidéo finit généralement par nuire à sa diffusion.",
+        "answer": true,
+        "explanation": "Les spectateurs déçus partent vite : la rétention chute et YouTube recommande moins la vidéo. **Promets fort, mais tiens ta promesse.**"
+      },
+      {
+        "id": "m21-q07",
+        "type": "order",
+        "prompt": "Remets dans l'ordre la structure d'une vidéo qui retient.",
+        "items": [
+          "Accroche",
+          "Promesse",
+          "Contenu en étapes",
+          "Appel à l'action"
+        ],
+        "explanation": "On capte, on annonce ce que le spectateur va gagner, on livre, puis on l'oriente vers l'étape suivante."
+      },
+      {
+        "id": "m21-q08",
+        "type": "calc",
+        "context": "Ton lien affilié dans une vidéo génère **20 ventes** d'un robot pâtissier à **250 €**, avec **4 %** de commission.",
+        "prompt": "Combien gagnes-tu ?",
+        "answer": 200,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "20 × 250 € = 5 000 € de ventes. 5 000 × 4 % = **200 €** de commission."
+      },
+      {
+        "id": "m21-q09",
+        "type": "fill_blank",
+        "prompt": "Pour le SEO YouTube, place ton mot-clé principal dans le titre et dans les premières lignes de la ___.",
+        "choices": [
+          "bannière",
+          "photo de profil",
+          "section commentaires",
+          "description"
+        ],
+        "answer": 3,
+        "explanation": "Titre + début de **description** : les zones les plus lues par YouTube et par les spectateurs."
+      },
+      {
+        "id": "m21-q10",
+        "type": "scenario",
+        "context": "Ta campagne YouTube Ads coûte **200 €** et rapporte **8 ventes**. Ta marge par vente est de **30 €** (avant pub).",
+        "prompt": "Ta campagne est-elle rentable ?",
+        "choices": [
+          "Oui : CPA de 25 €, inférieur à ta marge de 30 €",
+          "Non : CPA de 40 €, supérieur à ta marge",
+          "Impossible à savoir sans le nombre de likes",
+          "Non : il faudrait au moins 100 ventes"
+        ],
+        "answer": 0,
+        "explanation": "CPA = 200 ÷ 8 = **25 €**. Marge 30 € − 25 € = **+5 € par vente**. C'est rentable, mais serré : on peut chercher à optimiser avant de scaler."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Roi de la miniature",
+    "description": "Tu sais transformer une vidéo YouTube en aimant à clients."
+  },
+  "toVerify": [
+    "Seuils d'accès au Programme Partenaire YouTube (abonnés, heures de visionnage, vues de Shorts) et paliers intermédiaires",
+    "Part des revenus publicitaires reversée aux créateurs (vidéos longues et Shorts)",
+    "Durée maximale actuelle d'un Short",
+    "Disponibilité et nom de l'outil de test A/B de miniatures dans YouTube Studio",
+    "Limites de caractères du titre, de la description et des tags",
+    "Rôle actuel des tags selon la documentation YouTube",
+    "Options de personnalisation de chaîne (bande-annonce, liens, bannière)",
+    "Formats d'annonces vidéo disponibles dans Google Ads et leur mode de facturation (CPV, etc.)",
+    "Option de déclaration des partenariats rémunérés sur YouTube et obligations légales en France",
+    "Ordres de grandeur de RPM et CPV utilisés dans les exemples",
+    "Délai avant le bouton « Passer » sur les annonces vidéo désactivables (environ 5 secondes)"
+  ],
+  "lastReviewed": "2026-12"
+}

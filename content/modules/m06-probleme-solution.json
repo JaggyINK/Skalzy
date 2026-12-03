@@ -1,0 +1,1421 @@
+{
+  "id": "m06-probleme-solution",
+  "order": 6,
+  "parcours": "trouver",
+  "title": "Problème / solution",
+  "emoji": "💡",
+  "description": "Les gens n'achètent pas des produits, ils achètent des solutions. Apprends à trouver un vrai problème et à tester ton idée avant d'investir.",
+  "objectives": [
+    "Présenter un produit comme la solution à un problème",
+    "Évaluer un problème selon sa douleur, sa fréquence et son urgence",
+    "Écouter le marché et formuler une proposition de valeur claire",
+    "Transformer des caractéristiques en bénéfices",
+    "Tester une idée à petit budget et reconnaître les signaux du product-market fit"
+  ],
+  "lessons": [
+    {
+      "id": "m06-l01",
+      "title": "Vendre une solution, pas un produit",
+      "summary": "Personne ne veut une perceuse. On veut un trou dans le mur.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le trou, pas la perceuse",
+          "body": "Un classique du marketing : les gens n'achètent pas une perceuse, ils achètent **un trou dans le mur**… et derrière, une étagère enfin posée.\n\nTon client ne cherche pas ton produit. Il cherche à **régler un problème** ou à **atteindre un résultat**. Ton produit n'est que le moyen."
+        },
+        {
+          "type": "example",
+          "title": "Le coussin de Zoé",
+          "body": "Version produit : « Coussin lombaire en mousse à mémoire de forme. »\nVersion solution : « Fini le mal de dos après une journée au bureau. »\n\nMême coussin. Mais la deuxième version parle à la douleur du client, pas à la fiche technique."
+        },
+        {
+          "type": "tip",
+          "body": "Pose-toi toujours la question : **« Qu'est-ce que mon client veut vraiment obtenir ? »** Puis demande « pourquoi ? » encore une fois. La vraie motivation est souvent un cran plus loin."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l01-e01",
+          "type": "mcq",
+          "prompt": "Quand quelqu'un achète un réveil lumineux, que cherche-t-il vraiment ?",
+          "choices": [
+            "Un objet avec une LED",
+            "Un appareil électronique de plus",
+            "Se réveiller en douceur, de meilleure humeur",
+            "Un objet à poser sur sa table de nuit"
+          ],
+          "answer": 2,
+          "explanation": "La LED est une caractéristique. Le **résultat** recherché, c'est un réveil moins brutal et une meilleure matinée."
+        },
+        {
+          "id": "m06-l01-e02",
+          "type": "match",
+          "prompt": "Associe chaque produit au résultat que le client recherche.",
+          "pairs": [
+            [
+              "Gourde isotherme",
+              "De l'eau fraîche toute la journée"
+            ],
+            [
+              "Organiseur de valise",
+              "Retrouver ses affaires sans tout vider"
+            ],
+            [
+              "Brosse anti-poils",
+              "Un canapé propre malgré le chat"
+            ],
+            [
+              "Lampe de luminothérapie",
+              "Plus d'énergie pendant l'hiver"
+            ]
+          ],
+          "explanation": "Derrière chaque produit se cache un résultat concret. C'est ce résultat que tu dois vendre."
+        },
+        {
+          "id": "m06-l01-e03",
+          "type": "true_false",
+          "statement": "Une fiche produit qui liste uniquement les dimensions et les matériaux suffit à convaincre la plupart des clients.",
+          "answer": false,
+          "explanation": "Les infos techniques sont utiles pour rassurer, mais elles ne disent pas **ce que le produit change dans la vie du client**. C'est ça qui donne envie."
+        },
+        {
+          "id": "m06-l01-e04",
+          "type": "scenario",
+          "context": "Théo vend un support de téléphone pour vélo. Sa page dit : « Support en aluminium, rotation 360°, compatible 4,7 à 6,8 pouces. »",
+          "prompt": "Quelle accroche serait plus efficace ?",
+          "choices": [
+            "« Support en aluminium de haute qualité »",
+            "« Ton GPS sous les yeux, ton téléphone en sécurité, même sur les pavés »",
+            "« Le meilleur support du monde »",
+            "« Nouveau modèle 2.0 »"
+          ],
+          "answer": 1,
+          "explanation": "Cette accroche parle du **résultat** : suivre son itinéraire sans stress et ne pas faire tomber son téléphone. Les specs viennent ensuite."
+        },
+        {
+          "id": "m06-l01-e05",
+          "type": "fill_blank",
+          "prompt": "Les gens n'achètent pas une perceuse, ils achètent un ___ dans le mur.",
+          "choices": [
+            "clou",
+            "mur",
+            "tournevis",
+            "trou"
+          ],
+          "answer": 3,
+          "explanation": "L'image célèbre : ce qui compte, c'est le **résultat** (le trou, puis l'étagère posée), pas l'outil."
+        },
+        {
+          "id": "m06-l01-e06",
+          "type": "order",
+          "prompt": "Remonte la chaîne des « pourquoi » pour une gourde isotherme.",
+          "items": [
+            "Je veux une gourde isotherme",
+            "Pour avoir de l'eau fraîche en randonnée",
+            "Pour boire régulièrement sans eau tiède",
+            "Pour profiter de ma rando sans coup de fatigue"
+          ],
+          "explanation": "En creusant les « pourquoi », on arrive à la vraie motivation : **profiter** de sa randonnée. C'est ce message qui touche."
+        },
+        {
+          "id": "m06-l01-e07",
+          "type": "scenario",
+          "context": "Zoé hésite entre deux titres pour sa pub de coussin lombaire : A « Coussin mémoire de forme 45 × 35 cm » ; B « Ton dos te dira merci à 18 h ».",
+          "prompt": "Lequel a le plus de chances d'accrocher un employé de bureau ?",
+          "choices": [
+            "A, les dimensions sont rassurantes",
+            "Les deux se valent exactement",
+            "Aucun, il ne faut pas parler du dos",
+            "B, il parle du soulagement attendu"
+          ],
+          "answer": 3,
+          "explanation": "B évoque directement le **résultat** que l'employé veut : finir la journée sans douleur. Les dimensions ont leur place, mais plus bas sur la page."
+        },
+        {
+          "id": "m06-l01-e08",
+          "type": "calc",
+          "context": "Zoé teste ses deux accroches avec **1 000 vues** chacune. Accroche produit : **12 clics**. Accroche solution : **30 clics**.",
+          "prompt": "De combien de pourcents l'accroche solution fait-elle mieux ?",
+          "answer": 150,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "(30 − 12) ÷ 12 × 100 = 18 ÷ 12 × 100 = **150 %** de clics en plus. Chiffres d'exemple, mais c'est typiquement le genre d'écart qu'un bon angle peut créer."
+        }
+      ]
+    },
+    {
+      "id": "m06-l02",
+      "title": "Identifier un vrai problème",
+      "summary": "Douleur, fréquence, urgence : le test des 3 curseurs.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 curseurs d'un problème",
+          "body": "- **Douleur** : à quel point ça gêne ? Légère contrariété ou vraie galère ?\n- **Fréquence** : une fois par an ou tous les jours ?\n- **Urgence** : il faut régler ça maintenant ou « un jour peut-être » ?\n\nPlus les trois curseurs sont hauts, plus les gens sont prêts à payer."
+        },
+        {
+          "type": "example",
+          "title": "Antidouleur ou vitamine ?",
+          "body": "Un **antidouleur** soulage un problème qui fait mal tout de suite : on l'achète sans hésiter. Une **vitamine**, c'est « sympa à avoir » : on remet souvent l'achat à plus tard.\n\nUn chargeur de secours quand ton téléphone est à 3 % : antidouleur. Un joli porte-clés : vitamine."
+        },
+        {
+          "type": "tip",
+          "body": "Les produits « vitamine » peuvent marcher (cadeaux, déco, plaisir), mais il faut alors miser davantage sur l'émotion et l'envie que sur l'urgence."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l02-e01",
+          "type": "match",
+          "prompt": "Associe chaque curseur à sa question.",
+          "pairs": [
+            [
+              "Douleur",
+              "À quel point ça gêne ?"
+            ],
+            [
+              "Fréquence",
+              "À quelle fréquence ça arrive ?"
+            ],
+            [
+              "Urgence",
+              "Faut-il régler ça maintenant ?"
+            ]
+          ],
+          "explanation": "Douleur, fréquence, urgence : les trois curseurs qui mesurent la force d'un problème."
+        },
+        {
+          "id": "m06-l02-e02",
+          "type": "mcq",
+          "prompt": "Lequel de ces problèmes est le plus « antidouleur » ?",
+          "choices": [
+            "Avoir une décoration un peu banale",
+            "Avoir envie d'un nouveau mug",
+            "Ne pas avoir de coque assortie à sa tenue",
+            "Avoir mal au dos chaque jour devant l'ordinateur"
+          ],
+          "answer": 3,
+          "explanation": "Douleur forte, quotidienne, et on veut que ça s'arrête vite : les trois curseurs sont au maximum."
+        },
+        {
+          "id": "m06-l02-e03",
+          "type": "true_false",
+          "statement": "Un problème qui arrive tous les jours est en général plus intéressant qu'un problème qui arrive une fois par an.",
+          "answer": true,
+          "explanation": "La **fréquence** rend le problème présent à l'esprit, et justifie l'achat. Un problème annuel est vite oublié entre deux fois."
+        },
+        {
+          "id": "m06-l02-e04",
+          "type": "scenario",
+          "context": "Rania hésite entre deux idées : un étui pour ranger les câbles en voyage, ou une solution pour les propriétaires de chiens qui aboient dès qu'ils sont seuls (plaintes des voisins).",
+          "prompt": "Quel problème est le plus urgent et douloureux ?",
+          "choices": [
+            "Les câbles en voyage",
+            "Les aboiements avec plaintes des voisins",
+            "Les deux sont équivalents",
+            "Aucun des deux n'est un problème"
+          ],
+          "answer": 1,
+          "explanation": "Les aboiements créent stress, conflit et urgence (voisins, peur de devoir se séparer du chien). Les câbles emmêlés, c'est agaçant mais moins pressant."
+        },
+        {
+          "id": "m06-l02-e05",
+          "type": "calc",
+          "context": "Rania note deux problèmes de 1 à 5. Câbles : douleur **2**, fréquence **2**, urgence **1**. Aboiements : douleur **5**, fréquence **4**, urgence **5**.",
+          "prompt": "Quel est l'écart de score total entre les deux ?",
+          "answer": 9,
+          "tolerance": 0,
+          "unit": "points",
+          "explanation": "Câbles : 2 + 2 + 1 = 5. Aboiements : 5 + 4 + 5 = 14. Écart : 14 − 5 = **9 points**. Le problème des aboiements est bien plus fort."
+        },
+        {
+          "id": "m06-l02-e06",
+          "type": "fill_blank",
+          "prompt": "Un produit « sympa à avoir » mais pas indispensable, c'est un produit ___.",
+          "choices": [
+            "antidouleur",
+            "urgent",
+            "vitamine"
+          ],
+          "answer": 2,
+          "explanation": "Une **vitamine**, c'est agréable mais pas pressant. Ça peut se vendre, surtout en cadeau, mais l'achat se reporte facilement."
+        },
+        {
+          "id": "m06-l02-e07",
+          "type": "scenario",
+          "context": "Paolo veut vendre des bougies décoratives. Son ami lui dit : « Ce n'est pas un vrai problème, ça ne marchera jamais. »",
+          "prompt": "Quelle réponse est la plus juste ?",
+          "choices": [
+            "Son ami a raison, seuls les produits antidouleur se vendent",
+            "Il faut inventer un problème médical pour vendre",
+            "Une vitamine peut marcher, en misant sur l'émotion, l'ambiance et le cadeau",
+            "Il suffit de baisser les prix"
+          ],
+          "answer": 2,
+          "explanation": "Les produits plaisir se vendent très bien. On ne vend pas un soulagement, mais une **ambiance**, une émotion, une idée cadeau. Inventer un problème serait trompeur."
+        },
+        {
+          "id": "m06-l02-e08",
+          "type": "match",
+          "prompt": "Antidouleur ou vitamine ?",
+          "pairs": [
+            [
+              "Patch anti-ampoules pour randonneurs",
+              "Antidouleur"
+            ],
+            [
+              "Bougie parfumée à la figue",
+              "Vitamine"
+            ],
+            [
+              "Housse imperméable pour poussette sous l'averse",
+              "Antidouleur"
+            ],
+            [
+              "Affiche décorative minimaliste",
+              "Vitamine"
+            ]
+          ],
+          "explanation": "Antidouleur = soulager un problème concret et pressant. Vitamine = plaisir, envie, déco."
+        },
+        {
+          "id": "m06-l02-e09",
+          "type": "true_false",
+          "statement": "Plus un problème est urgent, plus le client a tendance à acheter rapidement.",
+          "answer": true,
+          "explanation": "Quand ça presse, on compare moins longtemps et on achète vite. C'est pourquoi l'urgence est un curseur clé."
+        }
+      ]
+    },
+    {
+      "id": "m06-l03",
+      "title": "Écouter le marché",
+      "summary": "Avis, forums, commentaires : tes futurs clients te disent tout.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les clients parlent déjà",
+          "body": "Avant d'inventer, **écoute**. Les gens racontent leurs galères partout :\n- avis clients sur les marketplaces et sites concurrents\n- forums, Reddit, groupes Facebook\n- commentaires TikTok, Instagram, YouTube\n- questions-réponses sous les fiches produits"
+        },
+        {
+          "type": "example",
+          "title": "La pépite de Malo",
+          "body": "Malo lit 100 avis sur des sacs à dos pour ordinateur. Il voit revenir : « les bretelles me cisaillent les épaules », « pas de poche pour la gourde », « dos trempé l'été ». Il note **les mots exacts** des clients. Ces phrases deviendront ses futures accroches."
+        },
+        {
+          "type": "tip",
+          "body": "Crée un tableau « Verbatims » : la phrase exacte du client, la source, le problème évoqué. Utiliser les mots de tes clients dans tes pubs, c'est leur montrer que tu les comprends."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l03-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi noter les mots exacts utilisés par les clients ?",
+          "choices": [
+            "Pour les réutiliser dans tes textes et pubs, car ils parlent à ta cible",
+            "Pour corriger leurs fautes d'orthographe",
+            "Pour les publier comme faux avis",
+            "Pour les envoyer aux concurrents"
+          ],
+          "answer": 0,
+          "explanation": "Les mots du client sont les plus parlants pour… les autres clients. Ils se reconnaissent immédiatement."
+        },
+        {
+          "id": "m06-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque source à ce que tu y trouves.",
+          "pairs": [
+            [
+              "Avis 2-3 étoiles des concurrents",
+              "Ce qui déçoit dans les produits existants"
+            ],
+            [
+              "Forums et groupes",
+              "Les galères racontées en détail"
+            ],
+            [
+              "Commentaires sous les vidéos",
+              "Les réactions spontanées et les questions"
+            ],
+            [
+              "Questions sous les fiches produits",
+              "Les doutes avant l'achat"
+            ]
+          ],
+          "explanation": "Chaque source révèle une facette différente du client : déceptions, galères, réactions, hésitations."
+        },
+        {
+          "id": "m06-l03-e03",
+          "type": "calc",
+          "context": "Malo a lu **120 avis**. **42** se plaignent de bretelles inconfortables.",
+          "prompt": "Quel pourcentage des avis évoque ce problème ?",
+          "answer": 35,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "42 ÷ 120 × 100 = **35 %**. Plus d'un client sur trois : c'est un problème majeur que son produit doit absolument régler."
+        },
+        {
+          "id": "m06-l03-e04",
+          "type": "scenario",
+          "context": "Dans un groupe de jeunes parents, Lina lit souvent : « Je n'arrive jamais à couper les ongles de mon bébé, il bouge trop, j'ai peur de le blesser. »",
+          "prompt": "Que représente ce message pour elle ?",
+          "choices": [
+            "Un détail sans importance",
+            "La preuve qu'il faut vendre des ciseaux classiques",
+            "Une plainte à ignorer car trop émotionnelle",
+            "Un problème réel, fréquent et chargé d'émotion à explorer"
+          ],
+          "answer": 3,
+          "explanation": "Peur, répétition, impuissance : douleur, fréquence et urgence sont là. Un vrai point de départ pour une solution."
+        },
+        {
+          "id": "m06-l03-e05",
+          "type": "true_false",
+          "statement": "Les avis 5 étoiles sont toujours les plus utiles pour trouver des problèmes à résoudre.",
+          "answer": false,
+          "explanation": "Les 5 étoiles disent ce qui plaît. Pour trouver les **manques**, ce sont les avis moyens et négatifs qui sont les plus riches."
+        },
+        {
+          "id": "m06-l03-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une session d'écoute du marché.",
+          "items": [
+            "Choisir 3 à 5 sources (avis, forums, commentaires)",
+            "Lire et copier les phrases marquantes",
+            "Regrouper les phrases par problème",
+            "Compter combien de fois chaque problème revient",
+            "Choisir le problème le plus fréquent et douloureux"
+          ],
+          "explanation": "Lire, noter, regrouper, compter, choisir. Une méthode simple pour transformer du bruit en décision."
+        },
+        {
+          "id": "m06-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Une phrase exacte prononcée ou écrite par un client s'appelle un ___.",
+          "choices": [
+            "slogan",
+            "verbatim",
+            "pixel"
+          ],
+          "answer": 1,
+          "explanation": "Un **verbatim**, c'est la citation mot pour mot. Précieux pour comprendre et pour écrire."
+        },
+        {
+          "id": "m06-l03-e08",
+          "type": "scenario",
+          "context": "Sacha a lu 3 avis négatifs sur une gourde, tous écrits par la même personne sur des sites différents. Il veut lancer une gourde « qui corrige ce défaut ».",
+          "prompt": "Quel est le problème de sa démarche ?",
+          "choices": [
+            "Aucun, 3 avis c'est suffisant",
+            "Il devrait lire seulement les avis positifs",
+            "Son échantillon est trop petit et vient d'une seule personne",
+            "Il faut toujours ignorer les avis négatifs"
+          ],
+          "answer": 2,
+          "explanation": "Une seule personne ne fait pas un marché. Il faut lire **beaucoup** d'avis, de sources variées, et compter ce qui revient vraiment."
+        },
+        {
+          "id": "m06-l03-e09",
+          "type": "calc",
+          "context": "Sur **80 commentaires** sous des vidéos de rangement de cuisine, **14** demandent « Où acheter ça ? ».",
+          "prompt": "Quel pourcentage des commentaires montre une intention d'achat ?",
+          "answer": 17.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "14 ÷ 80 × 100 = **17,5 %**. Un commentaire sur six environ demande où acheter : un signal intéressant."
+        }
+      ]
+    },
+    {
+      "id": "m06-l04",
+      "title": "La proposition de valeur",
+      "summary": "Une phrase qui dit pourquoi t'acheter à toi.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une phrase, trois secondes",
+          "body": "Ta **proposition de valeur** répond en une phrase à : « Pourquoi j'achèterais ici ? »\n\nUne formule simple :\n**Pour** [cible] **qui** [problème], [ton produit] **permet de** [bénéfice principal], **contrairement à** [l'alternative habituelle]."
+        },
+        {
+          "type": "example",
+          "title": "Le sac de Malo",
+          "body": "« Pour les étudiants qui portent leur ordi toute la journée, notre sac répartit le poids pour ne plus avoir mal aux épaules, contrairement aux sacs classiques à bretelles fines. »\n\nVersion accroche : **« Ton ordi toute la journée. Zéro douleur aux épaules. »**"
+        },
+        {
+          "type": "warning",
+          "body": "« Qualité premium », « meilleur rapport qualité-prix », « fait avec amour »… Tout le monde le dit. Une bonne proposition de valeur est **précise** et **vérifiable**."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l04-e01",
+          "type": "mcq",
+          "prompt": "Quelle proposition de valeur est la plus forte ?",
+          "choices": [
+            "« Des produits de qualité au meilleur prix »",
+            "« Une marque jeune et dynamique »",
+            "« Le thé qui aide les étudiants à se concentrer sans la nervosité du café »",
+            "« Fait avec passion depuis 2025 »"
+          ],
+          "answer": 2,
+          "explanation": "Elle dit **pour qui** (étudiants), **quel bénéfice** (concentration) et **contre quelle alternative** (café, nervosité). Les autres sont vagues."
+        },
+        {
+          "id": "m06-l04-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les morceaux de la formule.",
+          "items": [
+            "Pour les télétravailleurs",
+            "qui ont mal au dos le soir,",
+            "notre coussin lombaire permet de finir la journée sans douleur,",
+            "contrairement aux coussins plats qui s'affaissent."
+          ],
+          "explanation": "Cible, problème, bénéfice, différence : la structure de base d'une proposition de valeur."
+        },
+        {
+          "id": "m06-l04-e03",
+          "type": "true_false",
+          "statement": "« Qualité premium » est une proposition de valeur claire et différenciante.",
+          "answer": false,
+          "explanation": "Presque toutes les marques le disent. Ça ne précise ni pour qui, ni quel problème, ni en quoi tu es différent."
+        },
+        {
+          "id": "m06-l04-e04",
+          "type": "fill_blank",
+          "prompt": "Pour [cible] qui [problème], mon produit permet de [bénéfice], ___ [alternative].",
+          "choices": [
+            "contrairement à",
+            "exactement comme",
+            "sans parler de"
+          ],
+          "answer": 0,
+          "explanation": "« **Contrairement à** » montre ta différence. Sans elle, le client ne sait pas pourquoi te choisir toi."
+        },
+        {
+          "id": "m06-l04-e05",
+          "type": "scenario",
+          "context": "Inès vend des bijoux en acier inoxydable. Sa proposition actuelle : « De jolis bijoux tendance. » Ses clientes ont souvent la peau sensible.",
+          "prompt": "Quelle version est la meilleure ?",
+          "choices": [
+            "« Des bijoux encore plus jolis et tendance »",
+            "« Le bijou du moment, à petit prix »",
+            "« Bijoux de qualité, livraison rapide »",
+            "« Des bijoux qui ne noircissent pas et n'irritent pas les peaux sensibles »"
+          ],
+          "answer": 3,
+          "explanation": "Elle cible un **problème précis** (irritation, noircissement) vécu par sa cible. Vérifie quand même que la promesse est vraie pour tes produits !"
+        },
+        {
+          "id": "m06-l04-e06",
+          "type": "match",
+          "prompt": "Associe chaque morceau de la phrase à son rôle.",
+          "pairs": [
+            [
+              "« Pour les jeunes parents… »",
+              "La cible"
+            ],
+            [
+              "« …qui manquent de sommeil… »",
+              "Le problème"
+            ],
+            [
+              "« …notre veilleuse aide bébé à se rendormir seul… »",
+              "Le bénéfice"
+            ],
+            [
+              "« …contrairement aux veilleuses trop lumineuses. »",
+              "La différence"
+            ]
+          ],
+          "explanation": "Chaque morceau a sa fonction. Si l'un manque, la phrase perd en clarté."
+        },
+        {
+          "id": "m06-l04-e07",
+          "type": "scenario",
+          "context": "Hugo écrit : « Notre gourde garde l'eau fraîche 48 heures, deux fois plus que les autres. » Il n'a jamais testé ni comparé.",
+          "prompt": "Quel est le risque ?",
+          "choices": [
+            "Aucun, c'est une bonne accroche",
+            "Promettre une performance non vérifiée peut être trompeur",
+            "Il devrait plutôt dire 72 heures",
+            "Les clients ne lisent jamais ce genre de phrase"
+          ],
+          "answer": 1,
+          "explanation": "Une promesse doit être **vérifiable**. Sans test, c'est potentiellement trompeur, et les clients déçus le feront savoir dans les avis."
+        },
+        {
+          "id": "m06-l04-e08",
+          "type": "calc",
+          "context": "Pour tester sa proposition de valeur, Malo montre sa phrase à **25 étudiants**. **18** disent la comprendre immédiatement.",
+          "prompt": "Quel pourcentage l'a comprise tout de suite ?",
+          "answer": 72,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "18 ÷ 25 × 100 = **72 %**. Bon début. Il peut demander aux 7 autres ce qui n'était pas clair pour l'améliorer."
+        }
+      ]
+    },
+    {
+      "id": "m06-l05",
+      "title": "Bénéfices vs caractéristiques",
+      "summary": "Ce que le produit est, contre ce qu'il change pour le client.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Est vs fait pour toi",
+          "body": "- **Caractéristique** : ce que le produit **est** ou **a**. « Batterie 5 000 mAh. »\n- **Bénéfice** : ce que ça **change pour le client**. « Ton téléphone tient tout le festival. »\n\nLes caractéristiques rassurent. Les bénéfices donnent envie."
+        },
+        {
+          "type": "example",
+          "title": "L'astuce du « donc »",
+          "body": "Prends une caractéristique et ajoute **« donc »** :\n- Tissu respirant, **donc** tu ne transpires pas sous ton sac.\n- Housse lavable en machine, **donc** plus de taches sur le canapé.\n- Pliable, **donc** ça tient dans ta valise cabine."
+        },
+        {
+          "type": "tip",
+          "body": "Sur une page produit : les **bénéfices** en haut, pour accrocher ; les **caractéristiques** plus bas, pour rassurer ceux qui veulent les détails."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque caractéristique à son bénéfice.",
+          "pairs": [
+            [
+              "Batterie 5 000 mAh",
+              "Ton téléphone tient toute la journée"
+            ],
+            [
+              "Housse lavable en machine",
+              "Fini les taches incrustées"
+            ],
+            [
+              "Format pliable",
+              "Ça tient dans ta valise cabine"
+            ],
+            [
+              "Semelle antidérapante",
+              "Tu marches sereinement même sur sol mouillé"
+            ]
+          ],
+          "explanation": "Le bénéfice traduit la caractéristique en **résultat concret** pour le client."
+        },
+        {
+          "id": "m06-l05-e02",
+          "type": "mcq",
+          "prompt": "Laquelle de ces phrases est un bénéfice ?",
+          "choices": [
+            "« Tu dors enfin d'une traite, même avec un conjoint qui ronfle »",
+            "« Mousse viscoélastique 5 cm »",
+            "« Dimensions : 20 × 10 cm »",
+            "« Disponible en 3 coloris »"
+          ],
+          "answer": 0,
+          "explanation": "Elle décrit ce que le client **vit** grâce au produit. Les autres décrivent le produit lui-même."
+        },
+        {
+          "id": "m06-l05-e03",
+          "type": "true_false",
+          "statement": "« Acier inoxydable 304 » est un bénéfice.",
+          "answer": false,
+          "explanation": "C'est une **caractéristique**. Le bénéfice serait par exemple : « Ne rouille pas, même après des centaines de lavages. »"
+        },
+        {
+          "id": "m06-l05-e04",
+          "type": "fill_blank",
+          "prompt": "Tissu imperméable, ___ tu arrives au bureau au sec même sous l'averse.",
+          "choices": [
+            "donc",
+            "mais",
+            "sauf si"
+          ],
+          "answer": 0,
+          "explanation": "Le **« donc »** transforme une caractéristique en bénéfice. Une astuce simple à utiliser partout."
+        },
+        {
+          "id": "m06-l05-e05",
+          "type": "scenario",
+          "context": "Sur sa page produit, Yasmine présente un sac à langer. En haut, elle a mis : « Polyester 600D, 14 poches, 42 × 30 × 18 cm ».",
+          "prompt": "Que devrait-elle améliorer en priorité ?",
+          "choices": [
+            "Ajouter encore plus de mesures techniques en haut",
+            "Supprimer toutes les caractéristiques de la page",
+            "Mettre le prix en plus gros",
+            "Commencer par les bénéfices, et placer les caractéristiques plus bas"
+          ],
+          "answer": 3,
+          "explanation": "Les parents veulent d'abord savoir : « Est-ce que ça va me simplifier la vie ? » Les détails techniques viennent ensuite pour rassurer."
+        },
+        {
+          "id": "m06-l05-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'organisation d'une page produit efficace.",
+          "items": [
+            "Une accroche qui parle du bénéfice principal",
+            "3 bénéfices clés en liste",
+            "Des photos ou vidéos du produit en situation",
+            "Les caractéristiques techniques détaillées",
+            "Les avis clients et la FAQ"
+          ],
+          "explanation": "On accroche avec le bénéfice, on montre, on rassure avec les détails, puis avec la preuve sociale."
+        },
+        {
+          "id": "m06-l05-e07",
+          "type": "scenario",
+          "context": "Léo vend une gourde. Il hésite entre deux phrases : A « Double paroi isotherme en acier ». B « De l'eau fraîche du matin jusqu'au soir, même en plein été ».",
+          "prompt": "Laquelle mettre en titre ?",
+          "choices": [
+            "A, car c'est plus technique donc plus sérieux",
+            "B, car elle dit ce que le client y gagne",
+            "Aucune, il faut juste mettre le prix",
+            "Les deux en même temps, en majuscules"
+          ],
+          "answer": 1,
+          "explanation": "B est un **bénéfice** : le client se projette directement. A est utile plus bas pour expliquer **comment** c'est possible."
+        },
+        {
+          "id": "m06-l05-e08",
+          "type": "calc",
+          "context": "Une page produit liste **10 éléments**. Léo compte **7 caractéristiques** et **3 bénéfices**.",
+          "prompt": "Quel pourcentage de la liste est consacré aux bénéfices ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "3 ÷ 10 × 100 = **30 %**. Léo pourrait transformer plusieurs caractéristiques en bénéfices avec l'astuce du « donc »."
+        },
+        {
+          "id": "m06-l05-e09",
+          "type": "true_false",
+          "statement": "Les caractéristiques techniques sont inutiles et doivent être supprimées de la page.",
+          "answer": false,
+          "explanation": "Elles rassurent les clients qui comparent et évitent les mauvaises surprises (taille, compatibilité). Elles passent juste **après** les bénéfices."
+        }
+      ]
+    },
+    {
+      "id": "m06-l06",
+      "title": "Le produit minimum viable",
+      "summary": "La version la plus simple qui résout le problème, pour apprendre vite.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "C'est quoi un MVP ?",
+          "body": "Le **MVP** (Minimum Viable Product, ou produit minimum viable), c'est la version **la plus simple** de ton offre qui résout déjà le problème principal.\n\nObjectif : vendre vite à de vrais clients pour **apprendre**, avant d'investir dans la version parfaite."
+        },
+        {
+          "type": "example",
+          "title": "Le MVP de Camille",
+          "body": "Camille rêve d'une marque de 30 thés bio avec packaging sur mesure. Son MVP : **3 thés**, des sachets kraft avec une étiquette imprimée chez elle, une page de vente simple. En 3 semaines, elle sait quel thé plaît le plus et ce que les clients demandent."
+        },
+        {
+          "type": "warning",
+          "body": "Minimum ne veut pas dire bâclé. Le produit doit **vraiment** résoudre le problème et respecter les règles de sécurité et d'étiquetage. On simplifie le reste."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l06-e01",
+          "type": "mcq",
+          "prompt": "Quel est le but principal d'un MVP ?",
+          "choices": [
+            "Avoir le produit le plus beau du marché",
+            "Économiser sur la qualité pour gagner plus",
+            "Tester vite auprès de vrais clients pour apprendre",
+            "Impressionner les investisseurs avec un gros catalogue"
+          ],
+          "answer": 2,
+          "explanation": "Le MVP sert à **apprendre** avec le moins de temps et d'argent possible : qu'est-ce qui plaît, qu'est-ce qui manque ?"
+        },
+        {
+          "id": "m06-l06-e02",
+          "type": "true_false",
+          "statement": "Un MVP peut être de mauvaise qualité, puisque c'est juste un test.",
+          "answer": false,
+          "explanation": "Il doit résoudre **vraiment** le problème, sinon tes clients jugeront une mauvaise version de ton idée. On simplifie les options, pas la qualité de base."
+        },
+        {
+          "id": "m06-l06-e03",
+          "type": "scenario",
+          "context": "Nathan veut lancer une marque de housses de vélo. Il prévoit 12 couleurs, 4 tailles et un site sur mesure avant de vendre la moindre housse.",
+          "prompt": "Quel MVP lui conseilles-tu ?",
+          "choices": [
+            "Tout faire comme prévu, pour être pro dès le départ",
+            "2 couleurs, 2 tailles, une page de vente simple",
+            "Une seule housse en papier",
+            "Ne rien lancer avant d'avoir 50 000 € de budget"
+          ],
+          "answer": 1,
+          "explanation": "Avec 2 couleurs et 2 tailles, il teste le vrai produit sans immobiliser un stock énorme. Il ajoutera des variantes selon la demande réelle."
+        },
+        {
+          "id": "m06-l06-e04",
+          "type": "calc",
+          "context": "Nathan comparait : **12 couleurs × 4 tailles** avec **20 housses** par variante, contre un MVP de **2 couleurs × 2 tailles** avec **20 housses** par variante. Chaque housse coûte **8 €**.",
+          "prompt": "Combien d'euros de stock économise-t-il avec le MVP ?",
+          "answer": 7040,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Plan initial : 48 variantes × 20 × 8 € = 7 680 €. MVP : 4 variantes × 20 × 8 € = 640 €. Économie : 7 680 − 640 = **7 040 €**."
+        },
+        {
+          "id": "m06-l06-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le cycle du MVP.",
+          "items": [
+            "Construire la version la plus simple",
+            "La proposer à de vrais clients",
+            "Mesurer les ventes et recueillir les retours",
+            "Améliorer à partir de ce qu'on a appris"
+          ],
+          "explanation": "Construire, tester, mesurer, apprendre… et recommencer. Chaque tour te rapproche du produit que les clients veulent."
+        },
+        {
+          "id": "m06-l06-e06",
+          "type": "fill_blank",
+          "prompt": "MVP signifie produit minimum ___.",
+          "choices": [
+            "viable",
+            "virtuel",
+            "visible",
+            "vendu"
+          ],
+          "answer": 0,
+          "explanation": "**Viable** : le produit fonctionne et résout vraiment le problème, même dans sa version la plus simple."
+        },
+        {
+          "id": "m06-l06-e07",
+          "type": "match",
+          "prompt": "Associe chaque projet à un MVP possible.",
+          "pairs": [
+            [
+              "Une marque de 30 thés",
+              "3 thés en sachets simples"
+            ],
+            [
+              "Une appli de recettes",
+              "Une newsletter hebdo avec 3 recettes"
+            ],
+            [
+              "Une gamme de bijoux personnalisés",
+              "5 modèles gravés à la main"
+            ],
+            [
+              "Une formation en ligne complète",
+              "Un atelier en direct pour 10 personnes"
+            ]
+          ],
+          "explanation": "À chaque fois, on garde le cœur de la promesse en enlevant tout le superflu."
+        },
+        {
+          "id": "m06-l06-e08",
+          "type": "scenario",
+          "context": "Camille a vendu ses 3 thés pendant un mois. Les clients adorent le thé « nuit calme » et demandent une version en vrac. Les deux autres se vendent peu.",
+          "prompt": "Quelle est la suite logique ?",
+          "choices": [
+            "Lancer immédiatement 30 nouveaux thés",
+            "Abandonner le projet",
+            "Ignorer les retours et continuer pareil",
+            "Miser sur « nuit calme », tester le vrac, revoir les deux autres"
+          ],
+          "answer": 3,
+          "explanation": "Le MVP a rempli son rôle : il lui a montré **ce qui marche** et ce que les clients veulent. Elle avance à partir de données réelles."
+        }
+      ]
+    },
+    {
+      "id": "m06-l07",
+      "title": "Tester une idée avant d'investir",
+      "summary": "Pré-vente, landing page, sondage : des preuves avant les gros chèques.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois tests à petit budget",
+          "body": "- **Landing page** : une page qui présente l'offre avec un bouton « Je veux être prévenu·e ». Tu mesures les inscriptions.\n- **Pré-vente** : tu vends avant d'avoir le stock, avec une date de livraison annoncée. La preuve la plus forte.\n- **Sondage** : tu poses des questions à ta cible. Utile, mais moins fiable."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Rayan",
+          "body": "Rayan imagine un organiseur pour coffre de voiture. Il crée une landing page et dépense 100 € en pub. Résultat : **800 visiteurs**, **64 inscrits** (8 %). Puis il ouvre une pré-vente à ses inscrits : **15 commandes**. Il peut lancer la production en confiance."
+        },
+        {
+          "type": "warning",
+          "body": "Dire « oui, j'achèterais » ne coûte rien. **Sortir sa carte bancaire**, si. Les intentions déclarées surestiment souvent les ventes réelles. Et en pré-vente, sois transparent sur les délais et le remboursement."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l07-e01",
+          "type": "mcq",
+          "prompt": "Quel test apporte la preuve la plus solide qu'une idée intéresse ?",
+          "choices": [
+            "Un sondage où les gens disent qu'ils aiment l'idée",
+            "Les encouragements de ta famille",
+            "Un nombre de likes sur un post",
+            "Une pré-vente où des clients paient réellement"
+          ],
+          "answer": 3,
+          "explanation": "Payer, c'est l'engagement ultime. Un like ou un « oui » dans un sondage ne coûte rien à personne."
+        },
+        {
+          "id": "m06-l07-e02",
+          "type": "calc",
+          "context": "Ta landing page a reçu **1 200 visiteurs** et **84** se sont inscrits pour être prévenus.",
+          "prompt": "Quel est le taux d'inscription ?",
+          "answer": 7,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "84 ÷ 1 200 × 100 = **7 %**. Compare ce taux d'un test à l'autre pour voir quelle offre ou quel message intéresse le plus."
+        },
+        {
+          "id": "m06-l07-e03",
+          "type": "calc",
+          "context": "Rayan a dépensé **100 €** en pub pour obtenir **64 inscrits** sur sa landing page.",
+          "prompt": "Combien lui a coûté chaque inscrit (arrondi au centime) ?",
+          "answer": 1.56,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "100 ÷ 64 ≈ **1,56 €** par inscrit. Ce coût te donne une première idée de ce que coûtera l'acquisition de clients."
+        },
+        {
+          "id": "m06-l07-e04",
+          "type": "true_false",
+          "statement": "Si 80 % des personnes sondées disent qu'elles achèteraient ton produit, tu peux compter sur 80 % de ventes.",
+          "answer": false,
+          "explanation": "Dire oui ne coûte rien. Dans la réalité, une petite partie seulement passe à l'achat. Les sondages donnent des pistes, pas des prévisions de ventes."
+        },
+        {
+          "id": "m06-l07-e05",
+          "type": "scenario",
+          "context": "Léa lance une pré-vente pour un sac en tissu recyclé. Elle n'a pas encore son stock et ne sait pas exactement quand elle le recevra.",
+          "prompt": "Que doit-elle faire en priorité ?",
+          "choices": [
+            "Annoncer une livraison sous 48 h pour vendre plus",
+            "Annoncer une date réaliste et expliquer clairement les conditions de remboursement",
+            "Ne rien dire sur les délais",
+            "Encaisser puis décider plus tard"
+          ],
+          "answer": 1,
+          "explanation": "La transparence protège ta réputation et tes clients. Un délai réaliste et un remboursement clair, c'est aussi souvent une exigence légale."
+        },
+        {
+          "id": "m06-l07-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un test progressif d'idée.",
+          "items": [
+            "Sonder quelques personnes de ta cible",
+            "Créer une landing page simple",
+            "Envoyer un peu de trafic dessus",
+            "Mesurer le taux d'inscription",
+            "Proposer une pré-vente aux inscrits"
+          ],
+          "explanation": "On monte en niveau de preuve : opinions, puis intérêt (inscriptions), puis achat réel (pré-vente)."
+        },
+        {
+          "id": "m06-l07-e07",
+          "type": "match",
+          "prompt": "Associe chaque test à ce qu'il mesure.",
+          "pairs": [
+            [
+              "Sondage",
+              "Les opinions et intentions déclarées"
+            ],
+            [
+              "Landing page",
+              "L'intérêt concret via des inscriptions"
+            ],
+            [
+              "Pré-vente",
+              "La volonté réelle de payer"
+            ]
+          ],
+          "explanation": "Du plus facile au plus engageant. Plus le test coûte au client, plus le signal est fiable."
+        },
+        {
+          "id": "m06-l07-e08",
+          "type": "calc",
+          "context": "Rayan a **64 inscrits**. **15** passent commande en pré-vente.",
+          "prompt": "Quel pourcentage des inscrits a commandé (arrondi au dixième) ?",
+          "answer": 23.4,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explanation": "15 ÷ 64 × 100 ≈ **23,4 %**. Près d'un inscrit sur quatre a payé : un signal fort que l'idée répond à une vraie demande."
+        },
+        {
+          "id": "m06-l07-e09",
+          "type": "fill_blank",
+          "prompt": "Vendre un produit avant d'avoir le stock, avec une date de livraison annoncée, s'appelle une ___.",
+          "choices": [
+            "promotion",
+            "liquidation",
+            "pré-vente",
+            "rupture"
+          ],
+          "answer": 2,
+          "explanation": "La **pré-vente** valide la demande avec de vrais paiements, et peut financer une partie de la production."
+        }
+      ]
+    },
+    {
+      "id": "m06-l08",
+      "title": "Le product-market fit",
+      "summary": "Reconnaître le moment où ton produit trouve vraiment son marché.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Quand le marché tire",
+          "body": "Le **product-market fit** (adéquation produit-marché), c'est quand ton produit répond si bien à un besoin que **le marché le réclame**.\n\nAvant : tu pousses, tu convaincs un par un, c'est dur.\nAprès : les clients reviennent, en parlent, recommandent. Tu as l'impression de courir derrière la demande."
+        },
+        {
+          "type": "example",
+          "title": "Les signaux qui ne trompent pas",
+          "body": "- Les clients **rachètent** sans relance.\n- Ils **recommandent** spontanément (« C'est mon amie qui m'en a parlé »).\n- Les avis sont enthousiastes et précis.\n- Une rupture de stock crée des **demandes** de réassort.\n- Les ventes montent même quand tu baisses la pub."
+        },
+        {
+          "type": "tip",
+          "body": "Un repère souvent cité : demande à tes clients « Comment te sentirais-tu si tu ne pouvais plus utiliser ce produit ? ». Si une grande part (on cite souvent **40 %**) répond « très déçu·e », c'est encourageant. C'est un indicateur, pas une loi."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m06-l08-e01",
+          "type": "mcq",
+          "prompt": "Lequel de ces signaux indique le plus un product-market fit ?",
+          "choices": [
+            "Beaucoup de likes sur ta page",
+            "Des clients qui rachètent et recommandent sans que tu le demandes",
+            "Ta famille qui achète pour te soutenir",
+            "Un concurrent qui te suit sur Instagram"
+          ],
+          "answer": 1,
+          "explanation": "Rachat et recommandation spontanée, ce sont des **comportements** coûteux pour le client. Les likes et le soutien des proches ne prouvent rien."
+        },
+        {
+          "id": "m06-l08-e02",
+          "type": "calc",
+          "context": "Tu sondes **50 clients** : « Comment te sentirais-tu sans ce produit ? ». **23** répondent « très déçu·e ».",
+          "prompt": "Quel pourcentage répond « très déçu·e » ?",
+          "answer": 46,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "23 ÷ 50 × 100 = **46 %**. Au-dessus du repère de 40 % souvent cité : un signal encourageant, à confirmer avec tes chiffres de rachat."
+        },
+        {
+          "id": "m06-l08-e03",
+          "type": "calc",
+          "context": "Sur **200 clients** des 6 derniers mois, **54** ont commandé au moins deux fois.",
+          "prompt": "Quel est ton taux de rachat ?",
+          "answer": 27,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "54 ÷ 200 × 100 = **27 %**. Suis ce chiffre dans le temps : s'il monte, tes clients sont de plus en plus attachés à ton produit."
+        },
+        {
+          "id": "m06-l08-e04",
+          "type": "true_false",
+          "statement": "Si tu dois baisser tes prix sans arrêt et pousser de plus en plus de pub pour vendre, c'est un signe de product-market fit.",
+          "answer": false,
+          "explanation": "C'est plutôt l'inverse : tu **pousses** un produit que le marché ne **tire** pas encore. Il faut retravailler l'offre, la cible ou le message."
+        },
+        {
+          "id": "m06-l08-e05",
+          "type": "scenario",
+          "context": "Camille a coupé ses pubs 2 semaines pour souffler. Ses ventes n'ont baissé que de 10 %, grâce au bouche-à-oreille et aux clients qui reviennent.",
+          "prompt": "Que suggère cette observation ?",
+          "choices": [
+            "Une demande organique solide, bon signe de product-market fit",
+            "Que la pub ne sert jamais à rien",
+            "Qu'elle doit fermer sa boutique",
+            "Que ses clients sont des robots"
+          ],
+          "answer": 0,
+          "explanation": "Quand les ventes tiennent sans pub, c'est que le produit vit grâce à ses clients. La pub reste utile pour accélérer, mais la base est saine."
+        },
+        {
+          "id": "m06-l08-e06",
+          "type": "match",
+          "prompt": "Avant ou après le product-market fit ?",
+          "pairs": [
+            [
+              "Tu convaincs chaque client un par un, difficilement",
+              "Avant"
+            ],
+            [
+              "Les clients recommandent spontanément",
+              "Après"
+            ],
+            [
+              "Tu changes de message chaque semaine sans résultat",
+              "Avant"
+            ],
+            [
+              "Les ruptures de stock déclenchent des demandes de réassort",
+              "Après"
+            ]
+          ],
+          "explanation": "Avant, tu pousses. Après, le marché tire. La sensation est très différente."
+        },
+        {
+          "id": "m06-l08-e07",
+          "type": "fill_blank",
+          "prompt": "Quand le produit répond si bien au besoin que le marché le réclame, on parle de product-market ___.",
+          "choices": [
+            "share",
+            "test",
+            "fit",
+            "price"
+          ],
+          "answer": 2,
+          "explanation": "**Fit** = adéquation. Le produit et le marché s'emboîtent parfaitement."
+        },
+        {
+          "id": "m06-l08-e08",
+          "type": "scenario",
+          "context": "Après 3 mois, Nathan a 40 clients. Presque aucun ne rachète, les avis sont tièdes (« correct, sans plus ») et chaque vente lui coûte de plus en plus cher en pub.",
+          "prompt": "Que devrait-il faire ?",
+          "choices": [
+            "Doubler son budget pub en espérant que ça décolle",
+            "Retourner écouter ses clients pour ajuster le produit, l'offre ou la cible",
+            "Ignorer les avis, ils ne veulent rien dire",
+            "Lancer 10 nouveaux produits au hasard"
+          ],
+          "answer": 1,
+          "explanation": "Les signaux disent « pas encore de fit ». Plutôt que d'arroser de pub, il revient à la base : comprendre ce qui manque pour que le produit devienne indispensable."
+        },
+        {
+          "id": "m06-l08-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le chemin parcouru dans ce module.",
+          "items": [
+            "Identifier un vrai problème",
+            "Écouter le marché",
+            "Formuler une proposition de valeur",
+            "Lancer un MVP et le tester",
+            "Repérer les signaux du product-market fit"
+          ],
+          "explanation": "Du problème à l'adéquation avec le marché : c'est la démarche complète pour lancer un produit qui a toutes ses chances."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m06-q01",
+        "type": "mcq",
+        "prompt": "Quelle accroche vend une solution plutôt qu'un produit ?",
+        "choices": [
+          "« Coussin en mousse 40 × 40 cm »",
+          "« Nouveau coussin disponible »",
+          "« Coussin 100 % polyester »",
+          "« Fini les fesses engourdies après 2 h de télétravail »"
+        ],
+        "answer": 3,
+        "explanation": "Elle parle du **résultat** pour le client. Les autres décrivent seulement le produit."
+      },
+      {
+        "id": "m06-q02",
+        "type": "match",
+        "prompt": "Associe chaque curseur à un exemple.",
+        "pairs": [
+          [
+            "Douleur forte",
+            "Mal de dos qui empêche de travailler"
+          ],
+          [
+            "Fréquence élevée",
+            "Un souci qui revient chaque matin"
+          ],
+          [
+            "Urgence",
+            "Téléphone à 2 % juste avant un rendez-vous"
+          ]
+        ],
+        "explanation": "Douleur, fréquence, urgence : plus les trois sont hauts, plus le problème vaut d'être résolu."
+      },
+      {
+        "id": "m06-q03",
+        "type": "true_false",
+        "statement": "Pour trouver des problèmes à résoudre, les avis moyens et négatifs des concurrents sont une mine d'or.",
+        "answer": true,
+        "explanation": "Ils révèlent les manques des produits existants, avec les mots exacts des clients."
+      },
+      {
+        "id": "m06-q04",
+        "type": "fill_blank",
+        "prompt": "Batterie longue durée, ___ tu n'as plus besoin de chercher une prise en voyage.",
+        "choices": [
+          "donc",
+          "sauf que",
+          "malgré que"
+        ],
+        "answer": 0,
+        "explanation": "L'astuce du **« donc »** transforme une caractéristique en bénéfice concret."
+      },
+      {
+        "id": "m06-q05",
+        "type": "scenario",
+        "context": "Sami veut lancer des tapis de yoga. Il hésite entre commander 3 000 pièces en 10 coloris tout de suite, ou commencer petit.",
+        "prompt": "Quelle approche est la plus sage ?",
+        "choices": [
+          "3 000 pièces pour avoir un meilleur prix unitaire",
+          "Un MVP : 2 coloris en petite quantité pour tester la demande",
+          "Réfléchir encore 2 ans avant de commander",
+          "Ne commander que des échantillons pour lui-même"
+        ],
+        "answer": 1,
+        "explanation": "Le MVP limite le risque : il apprend ce qui se vend avant d'immobiliser une grosse somme en stock."
+      },
+      {
+        "id": "m06-q06",
+        "type": "calc",
+        "context": "Ta landing page a reçu **1 500 visiteurs** et **120 inscrits**.",
+        "prompt": "Quel est le taux d'inscription ?",
+        "answer": 8,
+        "tolerance": 0,
+        "unit": "%",
+        "explanation": "120 ÷ 1 500 × 100 = **8 %**."
+      },
+      {
+        "id": "m06-q07",
+        "type": "order",
+        "prompt": "Classe ces tests du signal le plus faible au plus fort.",
+        "items": [
+          "Des likes sur un post",
+          "Des réponses positives à un sondage",
+          "Des inscriptions sur une landing page",
+          "Des paiements en pré-vente"
+        ],
+        "explanation": "Plus l'action coûte au client (temps, données, argent), plus le signal est fiable."
+      },
+      {
+        "id": "m06-q08",
+        "type": "mcq",
+        "prompt": "Quelle proposition de valeur est la plus précise ?",
+        "choices": [
+          "« Des chaussettes de qualité »",
+          "« La marque de chaussettes préférée des Français »",
+          "« Les chaussettes sans couture qui évitent les ampoules aux coureurs débutants »",
+          "« Des chaussettes stylées et tendance »"
+        ],
+        "answer": 2,
+        "explanation": "Elle précise la cible (coureurs débutants), le problème (ampoules) et ce qui différencie le produit (sans couture). Les autres sont vagues ou invérifiables."
+      },
+      {
+        "id": "m06-q09",
+        "type": "calc",
+        "context": "Sur **40 clients** interrogés, **18** seraient « très déçus » de ne plus pouvoir utiliser ton produit.",
+        "prompt": "Quel pourcentage cela représente-t-il ?",
+        "answer": 45,
+        "tolerance": 0,
+        "unit": "%",
+        "explanation": "18 ÷ 40 × 100 = **45 %**. Au-dessus du repère de 40 % souvent cité : encourageant, à confirmer avec le taux de rachat."
+      },
+      {
+        "id": "m06-q10",
+        "type": "scenario",
+        "context": "Les clients de Léa rachètent tous les 2 mois, parlent de sa marque à leurs amies, et sa dernière rupture de stock a généré 60 demandes d'alerte de réassort.",
+        "prompt": "Que montrent ces signaux ?",
+        "choices": [
+          "Rien de particulier",
+          "Qu'il faut baisser les prix d'urgence",
+          "Qu'elle doit changer de niche",
+          "Des signes forts de product-market fit"
+        ],
+        "answer": 3,
+        "explanation": "Rachat, bouche-à-oreille, demandes de réassort : le marché **tire** son produit. Elle peut accélérer en confiance."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Dénicheur de pépites",
+    "description": "Tu sais repérer un vrai problème, formuler une solution qui parle, et la tester avant de miser gros."
+  },
+  "toVerify": [
+    "Obligations légales en France/UE pour la pré-vente (information sur les délais de livraison, droit de rétractation, remboursement)",
+    "Encadrement des allégations de performance et des pratiques commerciales trompeuses dans les descriptions produits",
+    "Le repère des 40 % de clients « très déçus » (test attribué à Sean Ellis) : présenté comme indicateur, à garder formulé de façon non absolue",
+    "Règles d'étiquetage pour les produits alimentaires vendus en petite série (exemple des thés en MVP)"
+  ],
+  "lastReviewed": "2026-12",
+  "games": [
+    {
+      "id": "m06-g01",
+      "type": "builder",
+      "title": "Forge ta proposition de valeur",
+      "intro": "Tu lances une gourde filtrante pour la rando. Choisis la meilleure pièce pour chaque case de ta proposition de valeur.",
+      "afterLesson": 4,
+      "xp": 20,
+      "context": "La formule : **Pour** [cible] **qui** [problème], [ton produit] **permet de** [bénéfice], **contrairement à** [l'alternative habituelle]. Puis une accroche courte pour tes pubs.",
+      "slots": [
+        {
+          "label": "Pour… (la cible)",
+          "options": [
+            "Tout le monde, petits et grands",
+            "Les amoureux de la nature et du sport",
+            "Les randonneurs qui partent plusieurs jours"
+          ],
+          "answer": 2,
+          "why": "Une cible précise se reconnaît tout de suite. « Tout le monde » ou « les amoureux de la nature », c'est trop flou pour toucher qui que ce soit."
+        },
+        {
+          "label": "Qui… (le problème)",
+          "options": [
+            "cherchent une gourde de qualité premium",
+            "portent des litres d'eau sur le dos",
+            "aiment les beaux paysages"
+          ],
+          "answer": 1,
+          "why": "Un vrai problème, concret et pénible : le poids de l'eau. « Qualité premium » n'est pas un problème, et aimer les paysages non plus."
+        },
+        {
+          "label": "Permet de… (le bénéfice)",
+          "options": [
+            "filtrer l'eau des ruisseaux et partir plus léger",
+            "profiter d'une membrane filtrante ultra-fine",
+            "être fabriquée avec amour"
+          ],
+          "answer": 0,
+          "why": "Le bénéfice dit ce que ça **change** pour le client. La membrane, c'est une caractéristique : elle rassurera plus bas sur la page."
+        },
+        {
+          "label": "Contrairement à… (l'alternative)",
+          "options": [
+            "nos concurrents, qui sont franchement nuls",
+            "porter toute ton eau depuis le départ",
+            "des produits de moins bonne qualité"
+          ],
+          "answer": 1,
+          "why": "On compare à ce que le client fait **aujourd'hui**, de façon précise. Dénigrer les autres ou rester vague ne convainc personne."
+        },
+        {
+          "label": "L'accroche pour tes pubs",
+          "options": [
+            "La meilleure gourde du monde !",
+            "Gourde filtrante, qualité premium",
+            "Bois à la source. Marche plus léger."
+          ],
+          "answer": 2,
+          "why": "Courte, précise, centrée sur le bénéfice. « La meilleure du monde » est invérifiable, et « qualité premium », tout le monde le dit."
+        }
+      ]
+    },
+    {
+      "id": "m06-g02",
+      "type": "spot_error",
+      "title": "Cette fiche parle toute seule",
+      "intro": "Voici la fiche produit d'une batterie externe pour festivaliers. Touche ce qui parle du produit au lieu de parler au client.",
+      "afterLesson": 5,
+      "xp": 20,
+      "context": "Rappel : les **bénéfices** en haut pour accrocher, les **caractéristiques** plus bas pour rassurer. Et une promesse doit être précise et vérifiable.",
+      "mock": "product_page",
+      "blocks": [
+        {
+          "id": "b1",
+          "role": "title",
+          "text": "PowerGo, la batterie des festivals"
+        },
+        {
+          "id": "b2",
+          "role": "subtitle",
+          "text": "Cellules Li-Po 10 000 mAh, boîtier ABS, 210 g, port USB-C."
+        },
+        {
+          "id": "b3",
+          "role": "image",
+          "text": "La batterie branchée à un téléphone, posée devant une tente de festival au coucher du soleil"
+        },
+        {
+          "id": "b4",
+          "role": "price",
+          "text": "29,90 €"
+        },
+        {
+          "id": "b5",
+          "role": "text",
+          "text": "Qualité premium, meilleur rapport qualité-prix, fabriquée avec amour."
+        },
+        {
+          "id": "b6",
+          "role": "text",
+          "text": "Elle tient dans une poche de jean : tu l'oublies jusqu'au moment où tu en as besoin."
+        },
+        {
+          "id": "b7",
+          "role": "review",
+          "text": "« 3 jours de festival, mon téléphone n'a jamais lâché ! » – Hugo ★★★★★"
+        },
+        {
+          "id": "b8",
+          "role": "button",
+          "text": "Ajouter au panier"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "b2",
+          "why": "L'accroche en haut de page est une fiche technique. Le client veut savoir ce que ça change pour lui : « Ton téléphone tient tout le festival ». Les chiffres, plus bas."
+        },
+        {
+          "blockId": "b5",
+          "why": "« Qualité premium », « meilleur rapport qualité-prix », « fait avec amour » : tout le monde le dit. Rien de précis, rien de vérifiable, donc rien de convaincant."
+        }
+      ]
+    },
+    {
+      "id": "m06-g03",
+      "type": "simulator",
+      "title": "Décroche 20 pré-commandes",
+      "intro": "Tu testes ton idée avec une landing page et une pré-vente. Atteins 20 pré-commandes pour lancer la production en confiance.",
+      "afterLesson": 7,
+      "xp": 25,
+      "context": "Tu imagines un organiseur de coffre de voiture. Ta pub t'amène environ **8 visiteurs par euro** sur ta landing page. Une partie s'inscrit, puis une partie des inscrits pré-commande. Ton budget de test : **150 € max**.",
+      "variables": [
+        {
+          "id": "budget",
+          "label": "Budget pub",
+          "min": 50,
+          "max": 150,
+          "step": 10,
+          "default": 100,
+          "unit": "€"
+        },
+        {
+          "id": "inscription",
+          "label": "Visiteurs qui s'inscrivent",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 4,
+          "unit": "%"
+        },
+        {
+          "id": "prevente",
+          "label": "Inscrits qui pré-commandent",
+          "min": 5,
+          "max": 30,
+          "step": 5,
+          "default": 15,
+          "unit": "%"
+        }
+      ],
+      "formula": "budget * 8 * inscription / 100 * prevente / 100",
+      "resultLabel": "Pré-commandes",
+      "resultUnit": "",
+      "target": {
+        "min": 20,
+        "max": 10000
+      },
+      "successText": "Avec un petit budget, ce sont une page **claire** et une offre **forte** qui font les pré-commandes. Et une pré-commande payée vaut bien plus qu'un « oui, j'achèterais ».",
+      "hint": "Même avec 150 €, une page qui convertit à 4 % ne suffit pas. Travaille l'inscription et la pré-vente."
+    }
+  ]
+}

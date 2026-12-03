@@ -1,0 +1,79 @@
+import {
+  Nunito_400Regular,
+  Nunito_600SemiBold,
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+  Nunito_900Black,
+  useFonts,
+} from "@expo-google-fonts/nunito";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
+import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import { useStoresHydrated } from "../store/settingsStore";
+import { useColors } from "../theme/useTheme";
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const [fontsLoaded] = useFonts({
+    Nunito_400Regular,
+    Nunito_600SemiBold,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+    Nunito_900Black,
+  });
+  const hydrated = useStoresHydrated();
+  const c = useColors();
+  const ready = fontsLoaded && hydrated;
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(c.bg);
+  }, [c.bg]);
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: c.bg },
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "fade" }} />
+        <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
+        <Stack.Screen name="module/[id]" />
+        <Stack.Screen
+          name="lesson/[moduleId]/[lessonId]"
+          options={{ presentation: "fullScreenModal", gestureEnabled: false }}
+        />
+        <Stack.Screen
+          name="game/[moduleId]/[gameId]"
+          options={{ presentation: "fullScreenModal", gestureEnabled: false }}
+        />
+        <Stack.Screen name="review" options={{ presentation: "fullScreenModal", gestureEnabled: false }} />
+        <Stack.Screen name="out-of-hearts" options={{ presentation: "fullScreenModal" }} />
+        <Stack.Screen name="paywall" options={{ presentation: "modal" }} />
+        <Stack.Screen name="referral" />
+        <Stack.Screen name="r/[code]" options={{ animation: "none" }} />
+        <Stack.Screen
+          name="lesson-complete"
+          options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }}
+        />
+      </Stack>
+    </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}

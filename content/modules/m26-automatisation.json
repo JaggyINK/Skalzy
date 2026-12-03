@@ -1,0 +1,1433 @@
+{
+  "id": "m26-automatisation",
+  "order": 26,
+  "parcours": "ia",
+  "title": "L'automatisation",
+  "emoji": "⚙️",
+  "description": "Déclencheurs, actions, scénarios : fais tourner ta boutique pendant que tu dors, et récupère des heures chaque semaine.",
+  "objectives": [
+    "Repérer les tâches qui valent la peine d'être automatisées et chiffrer le temps gagné",
+    "Comprendre la logique déclencheur → actions → scénario",
+    "Choisir entre Zapier, Make et n8n selon ton profil",
+    "Automatiser commandes, notifications, e-mails, réseaux sociaux et reporting",
+    "Combiner automatisation et IA intelligemment",
+    "Éviter les erreurs classiques : boucles, doublons, pannes silencieuses"
+  ],
+  "lessons": [
+    {
+      "id": "m26-l01",
+      "title": "Pourquoi automatiser ?",
+      "summary": "Comprendre ce qu'on gagne à automatiser, et ce qu'il vaut mieux garder à la main.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Automatiser, c'est quoi ?",
+          "body": "**Automatiser**, c'est faire faire une tâche répétitive par un logiciel, sans intervention humaine, chaque fois qu'un événement se produit.\n\nExemple : à chaque nouvelle commande, ajouter le client à un tableur et t'envoyer une notif. Tu le configures **une fois**, ça tourne **pour toujours**."
+        },
+        {
+          "type": "concept",
+          "title": "Les 3 bénéfices",
+          "body": "- **Du temps** : les petites tâches de 2 minutes, répétées 30 fois par jour, ça fait une heure.\n- **Moins d'erreurs** : un logiciel n'oublie pas de copier une adresse.\n- **De la réactivité** : l'e-mail de bienvenue part à 3 h du matin, même si tu dors."
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de Julie",
+          "body": "Julie copie chaque commande de sa boutique de céramique dans un tableur, puis envoie un message à son atelier. **3 minutes** par commande, **15 commandes** par jour.\n\n= 45 min/jour, soit environ **16,5 heures par mois** (sur 22 jours). Une automatisation configurée en une heure fait le même travail, sans fautes de frappe."
+        },
+        {
+          "type": "tip",
+          "body": "Bonne candidate à l'automatisation : une tâche **répétitive**, avec des **règles claires**, que tu fais **souvent**. Si elle demande du jugement à chaque fois, garde-la (ou ajoute une validation humaine)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l01-e01",
+          "type": "mcq",
+          "prompt": "Quelle tâche est la meilleure candidate à l'automatisation ?",
+          "choices": [
+            "Choisir le thème de ta prochaine collection",
+            "Négocier un tarif avec un nouveau fournisseur",
+            "Ajouter chaque nouvelle commande dans un tableur",
+            "Répondre à un client très mécontent"
+          ],
+          "answer": 2,
+          "explanation": "C'est **répétitif**, avec une règle claire (nouvelle commande → nouvelle ligne). Les autres demandent du jugement humain."
+        },
+        {
+          "id": "m26-l01-e02",
+          "type": "calc",
+          "context": "Une tâche te prend **3 minutes** et tu la fais **15 fois par jour**, **22 jours** par mois.",
+          "prompt": "Combien d'heures par mois y passes-tu ?",
+          "answer": 16.5,
+          "tolerance": 0.1,
+          "unit": "h",
+          "explanation": "3 × 15 = 45 min/jour. 45 × 22 = 990 min. 990 ÷ 60 = **16,5 heures** par mois."
+        },
+        {
+          "id": "m26-l01-e03",
+          "type": "true_false",
+          "statement": "Une automatisation peut envoyer un e-mail à un client à 3 h du matin pendant que tu dors.",
+          "answer": true,
+          "explanation": "C'est tout l'intérêt : elle **tourne 24 h/24**. Ton client reçoit sa réponse immédiatement, quelle que soit l'heure."
+        },
+        {
+          "id": "m26-l01-e04",
+          "type": "match",
+          "prompt": "Associe chaque bénéfice à son exemple.",
+          "pairs": [
+            ["Gain de temps", "Plus besoin de recopier chaque commande"],
+            ["Moins d'erreurs", "Plus de faute de frappe dans les adresses"],
+            ["Réactivité", "E-mail de bienvenue envoyé en quelques secondes"],
+            ["Régularité", "Rapport envoyé chaque lundi sans oubli"]
+          ],
+          "explanation": "Une automatisation, c'est un assistant **rapide**, **précis**, **réactif** et qui n'oublie jamais."
+        },
+        {
+          "id": "m26-l01-e05",
+          "type": "calc",
+          "context": "Configurer une automatisation te prend **2 heures**. Elle te fait gagner **30 minutes** par semaine.",
+          "prompt": "Au bout de combien de semaines est-elle « rentabilisée » en temps ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "semaines",
+          "explanation": "2 h = 120 min. 120 ÷ 30 = **4 semaines**. Ensuite, chaque semaine est du temps gagné en plus."
+        },
+        {
+          "id": "m26-l01-e06",
+          "type": "scenario",
+          "context": "Chaque client qui laisse un avis 1 étoile reçoit une réponse. Tu hésites à automatiser une réponse type identique pour tous.",
+          "prompt": "Quelle est la meilleure approche ?",
+          "choices": [
+            "Automatiser l'alerte vers toi, mais répondre toi-même de façon personnalisée",
+            "Envoyer automatiquement la même réponse à tous",
+            "Supprimer automatiquement les avis 1 étoile",
+            "Ne rien faire, ces clients ne reviendront pas"
+          ],
+          "answer": 0,
+          "explanation": "On automatise la **partie mécanique** (être prévenu vite) et on garde l'humain pour la **partie sensible** (la réponse). Le bon mix."
+        },
+        {
+          "id": "m26-l01-e07",
+          "type": "fill_blank",
+          "prompt": "Une bonne tâche à automatiser est répétitive et suit des règles ___.",
+          "choices": ["floues", "secrètes", "changeantes", "claires"],
+          "answer": 3,
+          "explanation": "Un logiciel a besoin de **règles claires** : « si ceci, alors cela ». Si chaque cas est différent, c'est plus dur à automatiser."
+        },
+        {
+          "id": "m26-l01-e08",
+          "type": "calc",
+          "context": "Tu gagnes **16 heures** par mois grâce à tes automatisations. Tu valorises ton temps à **18 €/h**. Ton outil coûte **30 €** par mois.",
+          "prompt": "Quel est ton gain net mensuel ?",
+          "answer": 258,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "16 × 18 = 288 € de temps gagné. 288 − 30 = **258 €** de gain net par mois."
+        },
+        {
+          "id": "m26-l01-e09",
+          "type": "true_false",
+          "statement": "Il faut automatiser absolument tout dans sa boutique, dès le premier jour.",
+          "answer": false,
+          "explanation": "Automatise d'abord les tâches **fréquentes et stables**. Un process qui change encore chaque semaine, tu risques de devoir tout refaire."
+        }
+      ]
+    },
+    {
+      "id": "m26-l02",
+      "title": "Déclencheurs, actions, scénarios",
+      "summary": "La logique de toute automatisation : quand ceci arrive, fais cela.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Quand… alors…",
+          "body": "Toute automatisation suit la même logique :\n- **Déclencheur** (trigger) : l'événement qui lance tout. « Quand une commande est payée… »\n- **Actions** : ce qui se passe ensuite. « …ajoute une ligne au tableur, puis envoie un SMS à l'atelier. »\n\nL'ensemble s'appelle un **scénario** (ou workflow, ou « zap » selon l'outil)."
+        },
+        {
+          "type": "concept",
+          "title": "Filtres et conditions",
+          "body": "Tu peux ajouter des **conditions** :\n- **Filtre** : continue seulement si… « …le montant dépasse 100 € ».\n- **Branchement** : si A, fais ceci ; sinon, fais cela. « Si livraison en France → transporteur 1, sinon → transporteur 2. »\n\nC'est ce qui rend tes automatisations intelligentes."
+        },
+        {
+          "type": "example",
+          "title": "Le scénario de Paul",
+          "body": "**Déclencheur** : nouvelle commande sur sa boutique de café.\n**Filtre** : seulement si le panier dépasse 80 €.\n**Action 1** : ajouter le client au segment « VIP » de son outil d'e-mailing.\n**Action 2** : envoyer à Paul une notif « Grosse commande ! ».\n\nUn déclencheur, un filtre, deux actions."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l02-e01",
+          "type": "mcq",
+          "prompt": "Dans « Quand un client s'inscrit à la newsletter, envoie-lui un code promo », quel est le déclencheur ?",
+          "choices": [
+            "Envoyer un code promo",
+            "Le client s'inscrit à la newsletter",
+            "Le code promo",
+            "La newsletter du mois"
+          ],
+          "answer": 1,
+          "explanation": "Le **déclencheur**, c'est l'événement qui lance le tout : l'inscription. L'envoi du code est l'**action**."
+        },
+        {
+          "id": "m26-l02-e02",
+          "type": "match",
+          "prompt": "Classe chaque élément : déclencheur, action, filtre ou branchement ?",
+          "pairs": [
+            ["Une commande est payée", "Déclencheur"],
+            ["Envoyer un SMS à l'atelier", "Action"],
+            ["Seulement si le panier dépasse 100 €", "Filtre"],
+            ["Si France → transporteur A, sinon → B", "Branchement"]
+          ],
+          "explanation": "Déclencheur = **quand**. Action = **quoi faire**. Filtre = **seulement si**. Branchement = **si… sinon**."
+        },
+        {
+          "id": "m26-l02-e03",
+          "type": "order",
+          "prompt": "Remets ce scénario dans l'ordre.",
+          "items": [
+            "Un client laisse un avis 5 étoiles",
+            "Filtre : l'avis contient du texte",
+            "Créer un code promo -10 % unique",
+            "Envoyer au client un merci avec ce code"
+          ],
+          "explanation": "Toujours : **déclencheur**, puis les **conditions**, puis les **actions** dans l'ordre où elles doivent se produire."
+        },
+        {
+          "id": "m26-l02-e04",
+          "type": "scenario",
+          "context": "Tu veux être prévenu sur ton téléphone uniquement pour les commandes de plus de 150 €, pas pour toutes.",
+          "prompt": "Que dois-tu ajouter à ton scénario « nouvelle commande → notif » ?",
+          "choices": [
+            "Un deuxième déclencheur",
+            "Une action de suppression",
+            "Un filtre « montant supérieur à 150 € »",
+            "Un délai de 24 heures"
+          ],
+          "answer": 2,
+          "explanation": "Un **filtre** laisse passer seulement les cas qui t'intéressent. Le scénario s'arrête pour les autres commandes."
+        },
+        {
+          "id": "m26-l02-e05",
+          "type": "fill_blank",
+          "prompt": "L'événement qui lance une automatisation s'appelle le ___.",
+          "choices": ["déclencheur", "filtre", "rapport", "branchement"],
+          "answer": 0,
+          "explanation": "Le **déclencheur** (trigger en anglais). Sans lui, rien ne démarre."
+        },
+        {
+          "id": "m26-l02-e06",
+          "type": "true_false",
+          "statement": "Un même déclencheur peut lancer plusieurs actions à la suite.",
+          "answer": true,
+          "explanation": "Oui ! Une nouvelle commande peut déclencher : ajout au tableur, SMS à l'atelier, tag dans l'e-mailing… Un **déclencheur**, plusieurs **actions**."
+        },
+        {
+          "id": "m26-l02-e07",
+          "type": "calc",
+          "context": "Ton scénario fait **3 actions** à chaque nouvelle commande. Tu reçois **200 commandes** par mois.",
+          "prompt": "Combien d'actions sont exécutées par mois ?",
+          "answer": 600,
+          "tolerance": 0,
+          "unit": "actions",
+          "explanation": "200 × 3 = **600 actions**. Important : beaucoup d'outils facturent selon le nombre d'actions ou d'opérations exécutées."
+        },
+        {
+          "id": "m26-l02-e08",
+          "type": "calc",
+          "context": "Ton scénario a un filtre « panier > 80 € ». Sur **200 commandes**, **25 %** dépassent 80 €. Après le filtre, il y a **2 actions**.",
+          "prompt": "Combien d'actions sont exécutées après le filtre ?",
+          "answer": 100,
+          "tolerance": 0,
+          "unit": "actions",
+          "explanation": "200 × 0,25 = 50 commandes passent le filtre. 50 × 2 = **100 actions**. Un filtre bien placé fait aussi économiser."
+        },
+        {
+          "id": "m26-l02-e09",
+          "type": "mcq",
+          "prompt": "« Si le client est en France, utilise Colissimo, sinon utilise un autre transporteur. » C'est…",
+          "choices": [
+            "Un déclencheur",
+            "Une action unique",
+            "Un rapport",
+            "Un branchement conditionnel"
+          ],
+          "answer": 3,
+          "explanation": "Un **branchement** : le scénario prend un chemin différent selon une condition (si… sinon…)."
+        }
+      ]
+    },
+    {
+      "id": "m26-l03",
+      "title": "Les outils : Zapier, Make, n8n",
+      "summary": "Trois grands outils d'automatisation no-code, trois philosophies.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois styles",
+          "body": "- **Zapier** : réputé pour sa simplicité et son très grand nombre d'apps connectées. Idéal pour démarrer.\n- **Make** : un éditeur visuel en « bulles » reliées, pratique pour des scénarios avec plusieurs branches, souvent apprécié pour son rapport puissance/prix.\n- **n8n** : open source, utilisable en version hébergée ou installé sur ton propre serveur. Très flexible, un peu plus technique."
+        },
+        {
+          "type": "concept",
+          "title": "Comment ils facturent",
+          "body": "Chaque outil compte l'usage à sa manière (tâches, opérations, exécutions…) et propose en général une **offre gratuite limitée**, puis des abonnements selon le volume. Les prix et les quotas changent régulièrement : **compare sur leurs sites** au moment de choisir, avec ton volume réel."
+        },
+        {
+          "type": "tip",
+          "body": "Avant tout outil externe, regarde ce que ta **plateforme e-commerce** et ton **outil d'e-mailing** automatisent déjà nativement (e-mails de commande, panier abandonné…). Souvent, c'est gratuit et plus fiable."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l03-e01",
+          "type": "match",
+          "prompt": "Associe chaque outil à sa caractéristique principale.",
+          "pairs": [
+            ["Zapier", "Très simple, énormément d'apps connectées"],
+            ["Make", "Éditeur visuel en bulles, idéal pour les branches"],
+            ["n8n", "Open source, installable sur ton propre serveur"]
+          ],
+          "explanation": "Simplicité, visuel, contrôle : trois philosophies. Tous peuvent faire le job pour une petite boutique."
+        },
+        {
+          "id": "m26-l03-e02",
+          "type": "scenario",
+          "context": "Lucie débute, n'aime pas la technique et veut juste connecter sa boutique à un tableur et à sa messagerie.",
+          "prompt": "Quel type d'outil lui conseiller en premier ?",
+          "choices": [
+            "Un serveur à installer elle-même",
+            "Un outil simple, très guidé, comme Zapier, ou les automatisations natives de sa boutique",
+            "Développer son propre logiciel",
+            "Aucun, l'automatisation n'est pas pour elle"
+          ],
+          "answer": 1,
+          "explanation": "Pour débuter sans technique, la **simplicité** prime. Les automatisations natives ou un outil très guidé suffisent largement."
+        },
+        {
+          "id": "m26-l03-e03",
+          "type": "true_false",
+          "statement": "n8n peut être installé sur ton propre serveur, ce qui donne plus de contrôle sur tes données.",
+          "answer": true,
+          "explanation": "n8n est **open source** et peut être auto-hébergé. Plus de contrôle, mais aussi plus de responsabilité (mises à jour, sécurité)."
+        },
+        {
+          "id": "m26-l03-e04",
+          "type": "calc",
+          "context": "Ton offre inclut **750 tâches** par mois. Tu as **4 scénarios**, qui consomment chacun environ **150 tâches** par mois.",
+          "prompt": "Combien de tâches te reste-t-il chaque mois ?",
+          "answer": 150,
+          "tolerance": 0,
+          "unit": "tâches",
+          "explanation": "4 × 150 = 600 tâches utilisées. 750 − 600 = **150 tâches** de marge. Surveille ce compteur quand tes ventes augmentent !"
+        },
+        {
+          "id": "m26-l03-e05",
+          "type": "calc",
+          "context": "Ta boutique passe de **200** à **500** commandes par mois. Chaque commande consomme **3 tâches** dans ton scénario. Ton offre en inclut **1 000**.",
+          "prompt": "Combien de tâches te manquera-t-il par mois ?",
+          "answer": 500,
+          "tolerance": 0,
+          "unit": "tâches",
+          "explanation": "500 × 3 = 1 500 tâches. 1 500 − 1 000 = **500 tâches** manquantes. Il faudra changer d'offre ou optimiser le scénario."
+        },
+        {
+          "id": "m26-l03-e06",
+          "type": "mcq",
+          "prompt": "Que vérifier en premier avant de choisir un outil d'automatisation ?",
+          "choices": [
+            "Qu'il se connecte bien aux apps que tu utilises",
+            "Qu'il a la plus jolie page d'accueil",
+            "Qu'il est le plus cher",
+            "Que ton concurrent l'utilise"
+          ],
+          "answer": 0,
+          "explanation": "Sans **connexion** à ta boutique, ton e-mailing ou ton tableur, l'outil ne te servira à rien. Vérifie la liste des intégrations."
+        },
+        {
+          "id": "m26-l03-e07",
+          "type": "fill_blank",
+          "prompt": "Avant un outil externe, regarde les automatisations ___ de ta plateforme e-commerce.",
+          "choices": ["payantes", "concurrentes", "natives", "interdites"],
+          "answer": 2,
+          "explanation": "Beaucoup de plateformes automatisent déjà les e-mails de commande ou certaines notifications **nativement**. Pas besoin de réinventer la roue."
+        },
+        {
+          "id": "m26-l03-e08",
+          "type": "mcq",
+          "prompt": "Pourquoi ce cours ne donne-t-il pas les prix exacts de ces outils ?",
+          "choices": [
+            "Parce qu'ils sont tous gratuits",
+            "Parce qu'ils sont secrets",
+            "Parce que c'est interdit",
+            "Parce qu'ils changent souvent : il faut vérifier sur leurs sites"
+          ],
+          "answer": 3,
+          "explanation": "Tarifs, quotas et façons de compter l'usage **évoluent régulièrement**. Compare toujours avec les infos à jour et ton volume réel."
+        },
+        {
+          "id": "m26-l03-e09",
+          "type": "order",
+          "prompt": "Range les étapes pour choisir ton outil.",
+          "items": [
+            "Lister les automatisations dont tu as besoin",
+            "Vérifier ce que ta plateforme fait déjà nativement",
+            "Comparer les outils compatibles avec tes apps",
+            "Estimer ton volume mensuel et le prix correspondant",
+            "Tester avec l'offre gratuite"
+          ],
+          "explanation": "Besoin d'abord, natif ensuite, puis compatibilité, **volume** et test. Tu évites de payer pour rien."
+        }
+      ]
+    },
+    {
+      "id": "m26-l04",
+      "title": "Commandes et notifications",
+      "summary": "Faire circuler l'info de chaque commande sans lever le petit doigt.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Ce qu'on automatise autour d'une commande",
+          "body": "- **Tableur ou outil de gestion** : chaque commande enregistrée automatiquement.\n- **Fournisseur / atelier** : commande transmise pour préparation.\n- **Toi** : notif pour les grosses commandes ou les problèmes.\n- **Client** : confirmation, expédition, suivi de livraison.\n- **Stock** : alerte quand un produit passe sous un seuil."
+        },
+        {
+          "type": "example",
+          "title": "L'alerte stock de Sam",
+          "body": "Sam vend des bougies. Scénario :\n**Déclencheur** : le stock d'un produit change.\n**Filtre** : seulement si le stock passe sous **10 unités**.\n**Action** : message à Sam « Bougie Figue : plus que 8 en stock, recommande ! »\n\nFini les ruptures surprises un vendredi soir."
+        },
+        {
+          "type": "warning",
+          "body": "Trop de notifs tue la notif. Si ton téléphone vibre à chaque commande, tu finiras par **tout ignorer**, y compris l'alerte importante. Ne notifie que ce qui demande une **action** de ta part."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l04-e01",
+          "type": "scenario",
+          "context": "Tu reçois 80 commandes par jour et une notif pour chacune. Tu as raté une alerte « paiement refusé » noyée dans le flot.",
+          "prompt": "Que changer ?",
+          "choices": [
+            "Ajouter encore plus de notifications",
+            "Désactiver toutes les notifications",
+            "Regarder ton téléphone plus souvent",
+            "Ne garder que les notifs qui demandent une action (problèmes, grosses commandes)"
+          ],
+          "answer": 3,
+          "explanation": "Une notif doit servir à **agir**. Les commandes normales vont dans un tableur ou un résumé quotidien, les problèmes sur ton téléphone."
+        },
+        {
+          "id": "m26-l04-e02",
+          "type": "calc",
+          "context": "Ton alerte stock se déclenche quand il te reste **10 unités**. Tu vends en moyenne **4 bougies par jour**. Ton fournisseur livre en **3 jours**.",
+          "prompt": "Combien de bougies te manquera-t-il pour tenir jusqu'à la livraison ?",
+          "answer": 2,
+          "tolerance": 0,
+          "unit": "bougies",
+          "explanation": "Ventes pendant le délai : 4 × 3 = 12. Tu n'en as que 10 : il en manque **2**, donc rupture avant la livraison ! Ton seuil est trop bas : au moins 12, plus une marge."
+        },
+        {
+          "id": "m26-l04-e03",
+          "type": "calc",
+          "context": "Tu vends **5 unités par jour**. Ton fournisseur livre en **4 jours**. Tu veux garder **5 unités** de marge de sécurité.",
+          "prompt": "À quel seuil de stock régler ton alerte ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "unités",
+          "explanation": "Ventes pendant le délai : 5 × 4 = 20. Plus la marge : 20 + 5 = **25 unités**. À ce seuil, tu recommandes juste à temps."
+        },
+        {
+          "id": "m26-l04-e04",
+          "type": "match",
+          "prompt": "Associe chaque déclencheur à l'action la plus utile.",
+          "pairs": [
+            ["Commande payée", "Ajouter une ligne dans le tableur"],
+            ["Stock sous le seuil", "Te prévenir de recommander"],
+            ["Commande expédiée", "Envoyer le lien de suivi au client"],
+            ["Paiement refusé", "Alerte immédiate sur ton téléphone"]
+          ],
+          "explanation": "Chaque événement de la vie d'une commande peut déclencher la **bonne action**, au bon destinataire."
+        },
+        {
+          "id": "m26-l04-e05",
+          "type": "true_false",
+          "statement": "Envoyer automatiquement le lien de suivi au client dès l'expédition peut réduire les messages « Où est mon colis ? ».",
+          "answer": true,
+          "explanation": "Un client **informé** est un client qui n'écrit pas au service client. Moins de messages, plus de confiance."
+        },
+        {
+          "id": "m26-l04-e06",
+          "type": "fill_blank",
+          "prompt": "Une alerte stock se déclenche quand un produit passe sous un ___.",
+          "choices": ["prix", "seuil", "avis", "client"],
+          "answer": 1,
+          "explanation": "Le **seuil** : un nombre d'unités en dessous duquel tu veux être prévenu. À calculer selon tes ventes et ton délai fournisseur."
+        },
+        {
+          "id": "m26-l04-e07",
+          "type": "order",
+          "prompt": "Range les étapes automatisées de la vie d'une commande.",
+          "items": [
+            "Le client paie",
+            "La commande est ajoutée au tableur",
+            "L'atelier reçoit la commande à préparer",
+            "Le colis est expédié et le client reçoit le suivi"
+          ],
+          "explanation": "Chaque étape peut **déclencher** la suivante. Tu n'interviens que si quelque chose sort de l'ordinaire."
+        },
+        {
+          "id": "m26-l04-e08",
+          "type": "calc",
+          "context": "Recopier une commande à la main te prend **2 minutes**. Tu reçois **25 commandes** par jour, **30 jours** par mois.",
+          "prompt": "Combien d'heures par mois l'automatisation te fait-elle gagner ?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "25 × 2 = 50 min/jour. 50 × 30 = 1 500 min ÷ 60 = **25 heures** par mois."
+        },
+        {
+          "id": "m26-l04-e09",
+          "type": "mcq",
+          "prompt": "Quelle notification mérite vraiment d'arriver sur ton téléphone ?",
+          "choices": [
+            "Chaque nouvelle visite sur ton site",
+            "Chaque commande normale de 25 €",
+            "Un remboursement demandé ou un paiement en échec",
+            "Chaque nouvel abonné Instagram"
+          ],
+          "answer": 2,
+          "explanation": "Les **problèmes** qui demandent une action rapide méritent une alerte. Le reste peut attendre un résumé."
+        }
+      ]
+    },
+    {
+      "id": "m26-l05",
+      "title": "Automatiser l'e-mailing",
+      "summary": "Bienvenue, panier abandonné, post-achat : les flows qui vendent pendant que tu dors.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 flows essentiels",
+          "body": "Un **flow**, c'est une série d'e-mails envoyés automatiquement après un événement :\n- **Bienvenue** : après inscription. Présente la marque, offre souvent un code.\n- **Panier abandonné** : le client a laissé des produits dans son panier. On lui rappelle.\n- **Post-achat** : après la commande. Merci, conseils d'utilisation, demande d'avis, produits complémentaires."
+        },
+        {
+          "type": "example",
+          "title": "Le flow panier abandonné de Zoé",
+          "body": "Zoé vend des maillots de bain.\n- **1 h après** : « Tu as oublié quelque chose ? » + photo du produit.\n- **24 h après** : avis clients sur ce maillot.\n- **48 h après** : « Dernier rappel » (avec ou sans petit code).\n\nChaque e-mail s'arrête si le client achète entre-temps."
+        },
+        {
+          "type": "warning",
+          "body": "N'envoie des e-mails marketing qu'aux personnes qui y ont **consenti**, avec un lien de **désinscription** dans chaque e-mail (RGPD). Les règles précises du panier abandonné peuvent varier : vérifie avec ton outil d'e-mailing et les recommandations officielles."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque flow à son déclencheur.",
+          "pairs": [
+            ["Bienvenue", "Inscription à la newsletter"],
+            ["Panier abandonné", "Produits laissés dans le panier sans achat"],
+            ["Post-achat", "Commande passée"],
+            ["Réactivation", "Aucun achat depuis 6 mois"]
+          ],
+          "explanation": "Chaque flow démarre sur un **événement** précis du parcours client. C'est un scénario d'automatisation comme un autre."
+        },
+        {
+          "id": "m26-l05-e02",
+          "type": "calc",
+          "context": "Ce mois-ci, **400 paniers** sont abandonnés. Ton flow en récupère **10 %**. Le panier moyen est de **45 €**.",
+          "prompt": "Combien de chiffre d'affaires le flow a-t-il récupéré ?",
+          "answer": 1800,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "400 × 0,10 = 40 paniers récupérés. 40 × 45 = **1 800 €** de ventes, sans effort une fois le flow en place."
+        },
+        {
+          "id": "m26-l05-e03",
+          "type": "order",
+          "prompt": "Range les e-mails d'un flow panier abandonné.",
+          "items": [
+            "1 h après : rappel avec la photo du produit",
+            "24 h après : avis clients sur le produit",
+            "48 h après : dernier rappel"
+          ],
+          "explanation": "On commence **doux** (rappel), on **rassure** (avis), puis on **conclut** (dernier rappel). Progressif, jamais agressif."
+        },
+        {
+          "id": "m26-l05-e04",
+          "type": "scenario",
+          "context": "Un client abandonne son panier, puis achète 3 heures plus tard. Le lendemain, il reçoit « Tu as oublié ton panier ! ».",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Le flow n'a pas de condition de sortie quand le client achète",
+            "L'e-mail était trop court",
+            "Il fallait envoyer un SMS",
+            "Aucun, c'est normal"
+          ],
+          "answer": 0,
+          "explanation": "Un flow doit **s'arrêter** dès que l'objectif est atteint (l'achat). Sinon, le client se sent mal suivi."
+        },
+        {
+          "id": "m26-l05-e05",
+          "type": "true_false",
+          "statement": "Tu peux ajouter n'importe quelle adresse e-mail récupérée sur Internet à ton flow de bienvenue.",
+          "answer": false,
+          "explanation": "Le **consentement** est obligatoire pour l'e-mailing marketing (RGPD). Une adresse récupérée sans accord, c'est interdit, et ça abîme ta délivrabilité."
+        },
+        {
+          "id": "m26-l05-e06",
+          "type": "mcq",
+          "prompt": "Quel e-mail a sa place dans un flow post-achat ?",
+          "choices": [
+            "« Tu as oublié ton panier ! »",
+            "« Bienvenue, voici -10 % pour ta 1re commande »",
+            "« Ça fait 6 mois qu'on ne t'a pas vu »",
+            "« Comment utiliser ton nouveau produit + laisse-nous un avis »"
+          ],
+          "answer": 3,
+          "explanation": "Après l'achat, on **accompagne** (conseils), on demande un **avis**, puis on peut suggérer des produits complémentaires."
+        },
+        {
+          "id": "m26-l05-e07",
+          "type": "calc",
+          "context": "Ton flow de bienvenue reçoit **1 200 inscrits** par mois. **6 %** passent commande grâce à lui, avec un panier moyen de **38 €**.",
+          "prompt": "Quel chiffre d'affaires génère-t-il par mois ?",
+          "answer": 2736,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "1 200 × 0,06 = 72 commandes. 72 × 38 = **2 736 €** par mois."
+        },
+        {
+          "id": "m26-l05-e08",
+          "type": "fill_blank",
+          "prompt": "Chaque e-mail marketing doit contenir un lien de ___.",
+          "choices": ["parrainage", "paiement", "désinscription", "téléchargement"],
+          "answer": 2,
+          "explanation": "Le lien de **désinscription** est obligatoire. Il protège tes clients… et ta réputation d'expéditeur."
+        },
+        {
+          "id": "m26-l05-e09",
+          "type": "scenario",
+          "context": "Tu lances ta boutique et tu n'as le temps de créer qu'un seul flow e-mail cette semaine.",
+          "prompt": "Lequel créer en premier ?",
+          "choices": [
+            "Un flow d'anniversaire client",
+            "Un flow panier abandonné ou de bienvenue, qui touchent des gens déjà intéressés",
+            "Un flow de réactivation des clients inactifs depuis 2 ans",
+            "Aucun, les e-mails manuels suffisent"
+          ],
+          "answer": 1,
+          "explanation": "Bienvenue et panier abandonné touchent des personnes **déjà intéressées**, au moment chaud. Ce sont souvent les flows les plus rentables pour démarrer."
+        }
+      ]
+    },
+    {
+      "id": "m26-l06",
+      "title": "Automatiser les réseaux sociaux",
+      "summary": "Programmer tes posts à l'avance pour rester régulier sans y penser chaque jour.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La programmation",
+          "body": "**Programmer** un post, c'est le préparer à l'avance et choisir la date et l'heure de publication. Les réseaux proposent souvent leur propre outil de programmation, et il existe des outils tiers pour gérer plusieurs réseaux au même endroit.\n\nL'avantage : tu crées **en lot** (batching) une fois par semaine, et tu restes **régulier**."
+        },
+        {
+          "type": "example",
+          "title": "Le dimanche de Yanis",
+          "body": "Yanis vend des t-shirts imprimés. Chaque dimanche, en 2 heures, il :\n- crée 5 posts et 3 vidéos courtes\n- écrit les légendes\n- les programme du lundi au samedi\n\nLe reste de la semaine, il ne fait que **répondre aux commentaires**."
+        },
+        {
+          "type": "warning",
+          "body": "Programmer ne veut pas dire disparaître. Les **commentaires** et **messages** demandent une présence humaine. Et vérifie ton planning avant un événement sensible (actu grave, bad buzz) : un post joyeux au mauvais moment fait mauvaise impression."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l06-e01",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage de programmer ses posts ?",
+          "choices": [
+            "Les posts programmés sont toujours plus vus",
+            "Tu n'as plus besoin de répondre aux commentaires",
+            "Rester régulier en créant tes contenus en une seule session",
+            "Les réseaux t'offrent de la pub gratuite"
+          ],
+          "answer": 2,
+          "explanation": "La programmation sert surtout la **régularité** et l'organisation. Elle ne garantit pas plus de vues, et ne remplace pas l'interaction."
+        },
+        {
+          "id": "m26-l06-e02",
+          "type": "calc",
+          "context": "Créer et publier un post au jour le jour te prend **35 minutes** (dont 10 min juste pour « se mettre dedans »). En lot, chaque post ne prend que **25 minutes**. Tu publies **6 posts** par semaine.",
+          "prompt": "Combien de minutes gagnes-tu par semaine en travaillant en lot ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "Au jour le jour : 6 × 35 = 210 min. En lot : 6 × 25 = 150 min. Gain : **60 minutes** par semaine."
+        },
+        {
+          "id": "m26-l06-e03",
+          "type": "true_false",
+          "statement": "Une fois tes posts programmés, tu peux ignorer les commentaires toute la semaine.",
+          "answer": false,
+          "explanation": "Les réseaux sont **sociaux** : répondre aux commentaires et messages crée la relation (et peut aider la visibilité). Ça, ça ne se programme pas."
+        },
+        {
+          "id": "m26-l06-e04",
+          "type": "scenario",
+          "context": "Un événement tragique fait la une de l'actualité ce matin. Ton post « Soldes de folie, on fait la fête ! 🎉 » est programmé à midi.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu le laisses partir, c'est automatique",
+            "Tu mets en pause ou décales tes publications du jour",
+            "Tu ajoutes un hashtag lié à l'actualité",
+            "Tu publies deux fois pour compenser"
+          ],
+          "answer": 1,
+          "explanation": "Garde la main sur ton planning : **mettre en pause** un post décalé évite un bad buzz. L'automatisation ne remplace pas le bon sens."
+        },
+        {
+          "id": "m26-l06-e05",
+          "type": "fill_blank",
+          "prompt": "Créer plusieurs contenus d'un coup, en une seule session, s'appelle le ___.",
+          "choices": ["batching", "scraping", "ghosting", "spamming"],
+          "answer": 0,
+          "explanation": "Le **batching** (travail en lot) : tu restes concentré sur une seule tâche, donc tu vas plus vite."
+        },
+        {
+          "id": "m26-l06-e06",
+          "type": "order",
+          "prompt": "Range les étapes d'une session de programmation hebdomadaire.",
+          "items": [
+            "Choisir les thèmes de la semaine",
+            "Créer les visuels et vidéos",
+            "Écrire les légendes",
+            "Programmer aux bons créneaux",
+            "Répondre aux commentaires au fil de la semaine"
+          ],
+          "explanation": "On planifie, on crée, on écrit, on **programme**… puis on reste présent pour la partie humaine."
+        },
+        {
+          "id": "m26-l06-e07",
+          "type": "match",
+          "prompt": "Associe chaque situation au bon réflexe.",
+          "pairs": [
+            ["6 posts à publier dans la semaine", "Les programmer en lot le dimanche"],
+            ["Un client mécontent commente", "Lui répondre toi-même, vite"],
+            ["Un post de blog à partager sur 3 réseaux", "Le republier automatiquement"],
+            ["Une actu grave éclate", "Mettre en pause le planning du jour"]
+          ],
+          "explanation": "Le **mécanique** s'automatise (programmation, republication). Le **relationnel** et le **sensible** restent humains."
+        },
+        {
+          "id": "m26-l06-e08",
+          "type": "calc",
+          "context": "Tu programmes **3 posts** par semaine sur **2 réseaux** différents, pendant **4 semaines**.",
+          "prompt": "Combien de publications sont programmées au total ?",
+          "answer": 24,
+          "tolerance": 0,
+          "unit": "publications",
+          "explanation": "3 × 2 × 4 = **24 publications**. Programmées en 4 sessions, au lieu de 24 connexions séparées."
+        },
+        {
+          "id": "m26-l06-e09",
+          "type": "mcq",
+          "prompt": "Comment choisir les heures de publication ?",
+          "choices": [
+            "Toujours à minuit pile",
+            "Au hasard, ça n'a aucune importance",
+            "Exactement comme ton concurrent",
+            "En regardant les statistiques de ton audience (quand elle est en ligne)"
+          ],
+          "answer": 3,
+          "explanation": "Tes **statistiques** montrent quand ton audience est active. C'est plus fiable que les « meilleures heures » génériques trouvées en ligne."
+        }
+      ]
+    },
+    {
+      "id": "m26-l07",
+      "title": "Automatiser le reporting",
+      "summary": "Recevoir tes chiffres clés chaque semaine, sans ouvrir dix onglets.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le rapport qui arrive tout seul",
+          "body": "Au lieu d'aller chercher tes chiffres dans ta boutique, ton outil pub et ton e-mailing, une automatisation peut :\n1. **Collecter** les données à heure fixe (ex. lundi 8 h)\n2. Les **regrouper** dans un tableur ou un tableau de bord\n3. T'**envoyer** un résumé par e-mail ou messagerie\n\nLe déclencheur ici n'est pas un événement, mais une **heure** : on parle de déclencheur **planifié**."
+        },
+        {
+          "type": "example",
+          "title": "Le lundi de Fatou",
+          "body": "Chaque lundi à 8 h, Fatou reçoit :\n\n« **Semaine 48** : 6 240 € de CA (+12 %), 156 commandes, panier moyen 40 €. Pub : 1 300 € dépensés, ROAS 4,8. Produit star : le plaid en laine. 3 avis négatifs à lire. »\n\nCinq lignes. Elle sait quoi faire de sa semaine."
+        },
+        {
+          "type": "tip",
+          "body": "Un bon rapport contient **peu** de chiffres, mais les bons : chiffre d'affaires, nombre de commandes, panier moyen, dépense pub et ROAS, et l'évolution par rapport à la semaine précédente. Trop de chiffres = rapport jamais lu."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l07-e01",
+          "type": "mcq",
+          "prompt": "Quel type de déclencheur utilise un rapport envoyé chaque lundi à 8 h ?",
+          "choices": [
+            "Un déclencheur planifié (basé sur l'heure)",
+            "Un déclencheur « nouvelle commande »",
+            "Un déclencheur « nouvel abonné »",
+            "Un filtre"
+          ],
+          "answer": 0,
+          "explanation": "C'est un déclencheur **planifié** : il se lance à une date et une heure fixes, pas sur un événement."
+        },
+        {
+          "id": "m26-l07-e02",
+          "type": "calc",
+          "context": "Ton rapport indique **6 240 €** de chiffre d'affaires pour **156 commandes**.",
+          "prompt": "Quel est le panier moyen ?",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Panier moyen = CA ÷ commandes = 6 240 ÷ 156 = **40 €**."
+        },
+        {
+          "id": "m26-l07-e03",
+          "type": "calc",
+          "context": "Semaine dernière : **5 000 €** de CA. Cette semaine : **5 600 €**.",
+          "prompt": "Quelle est l'évolution en pourcentage ?",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "(5 600 − 5 000) ÷ 5 000 × 100 = 600 ÷ 5 000 × 100 = **+12 %**."
+        },
+        {
+          "id": "m26-l07-e04",
+          "type": "calc",
+          "context": "Ton rapport indique **1 300 €** de dépense pub et **6 240 €** de ventes attribuées à la pub.",
+          "prompt": "Quel est le ROAS ?",
+          "answer": 4.8,
+          "tolerance": 0.05,
+          "unit": "",
+          "explanation": "ROAS = ventes ÷ dépense = 6 240 ÷ 1 300 = **4,8**."
+        },
+        {
+          "id": "m26-l07-e05",
+          "type": "order",
+          "prompt": "Range les étapes d'un reporting automatisé.",
+          "items": [
+            "Le déclencheur planifié se lance (lundi 8 h)",
+            "Collecte des données (boutique, pub, e-mailing)",
+            "Regroupement dans un tableur",
+            "Envoi du résumé par e-mail"
+          ],
+          "explanation": "Déclencher, **collecter**, **regrouper**, **envoyer**. Toi, tu n'as plus qu'à lire et décider."
+        },
+        {
+          "id": "m26-l07-e06",
+          "type": "scenario",
+          "context": "Ton rapport hebdo contient 45 indicateurs différents sur 3 pages. Tu ne le lis plus depuis un mois.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu ajoutes encore des indicateurs",
+            "Tu supprimes le rapport",
+            "Tu le réduis à 5 ou 6 chiffres clés avec leur évolution",
+            "Tu l'envoies à 6 h du matin pour le lire plus tôt"
+          ],
+          "answer": 2,
+          "explanation": "Un rapport n'est utile que s'il est **lu**. Garde les chiffres qui guident tes décisions, avec leur évolution."
+        },
+        {
+          "id": "m26-l07-e07",
+          "type": "true_false",
+          "statement": "Comparer tes chiffres à la semaine précédente aide à repérer vite une hausse ou une baisse anormale.",
+          "answer": true,
+          "explanation": "Un chiffre seul ne dit pas grand-chose. L'**évolution** (+12 %, −30 %) attire ton attention sur ce qui change."
+        },
+        {
+          "id": "m26-l07-e08",
+          "type": "fill_blank",
+          "prompt": "Le chiffre d'affaires divisé par le nombre de commandes donne le ___.",
+          "choices": ["ROAS", "taux de clic", "coût par achat", "panier moyen"],
+          "answer": 3,
+          "explanation": "Le **panier moyen** : combien dépense un client en moyenne par commande."
+        },
+        {
+          "id": "m26-l07-e09",
+          "type": "match",
+          "prompt": "Associe chaque source à la donnée qu'elle fournit au rapport.",
+          "pairs": [
+            ["Boutique en ligne", "Chiffre d'affaires et commandes"],
+            ["Régie publicitaire", "Dépense pub"],
+            ["Outil d'e-mailing", "Ventes générées par les e-mails"],
+            ["Plateforme d'avis", "Nouveaux avis négatifs"]
+          ],
+          "explanation": "Le reporting automatisé **rassemble** des données éparpillées. C'est ce qui te fait gagner le plus de temps."
+        }
+      ]
+    },
+    {
+      "id": "m26-l08",
+      "title": "Automatisation + IA",
+      "summary": "Ajouter une étape d'IA dans un scénario pour trier, résumer ou rédiger.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "L'IA comme une étape du scénario",
+          "body": "La plupart des outils d'automatisation permettent d'ajouter une **étape IA** au milieu d'un scénario. Elle peut :\n- **Classer** un message (livraison, retour, réclamation)\n- **Résumer** des avis ou un long e-mail\n- **Rédiger** un brouillon de réponse ou une description\n- **Extraire** des infos (n° de commande, taille…) d'un texte"
+        },
+        {
+          "type": "example",
+          "title": "Le tri des e-mails de Bilal",
+          "body": "**Déclencheur** : nouvel e-mail au service client.\n**Étape IA** : classer en « livraison », « retour », « réclamation » ou « autre », et extraire le n° de commande.\n**Branchement** :\n- Livraison → réponse brouillon avec le suivi\n- Réclamation → alerte à Bilal\n- Autre → boîte « à traiter »"
+        },
+        {
+          "type": "concept",
+          "title": "Automatisation ou agent ?",
+          "body": "**Automatisation** : un chemin **fixe** que tu as dessiné. Prévisible, fiable.\n\n**Agent IA** : il **décide lui-même** des étapes. Flexible, mais moins prévisible.\n\nPour une tâche qui suit toujours le même chemin, préfère l'automatisation (avec une étape IA si besoin)."
+        },
+        {
+          "type": "warning",
+          "body": "L'IA peut se tromper de catégorie ou inventer un détail. Pour tout ce qui part vers un client, commence par des **brouillons** à valider, et prévois une catégorie « incertain » qui va à un humain."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l08-e01",
+          "type": "mcq",
+          "prompt": "Dans un scénario, que peut faire une étape IA ?",
+          "choices": [
+            "Expédier physiquement un colis",
+            "Classer un message, le résumer ou rédiger un brouillon",
+            "Remplacer ta plateforme e-commerce",
+            "Garantir zéro erreur"
+          ],
+          "answer": 1,
+          "explanation": "L'IA est forte pour **comprendre et produire du texte** : classer, résumer, extraire, rédiger. Mais elle n'est pas infaillible."
+        },
+        {
+          "id": "m26-l08-e02",
+          "type": "order",
+          "prompt": "Range les étapes de ce scénario de tri d'e-mails.",
+          "items": [
+            "Un nouvel e-mail arrive",
+            "L'IA classe le message et extrait le n° de commande",
+            "Le scénario suit la branche selon la catégorie",
+            "Un brouillon de réponse est créé pour validation"
+          ],
+          "explanation": "Déclencheur, **étape IA**, **branchement**, action. L'IA s'insère comme n'importe quelle autre étape."
+        },
+        {
+          "id": "m26-l08-e03",
+          "type": "scenario",
+          "context": "Chaque commande doit être copiée dans un tableur puis envoyée à l'atelier. Toujours les mêmes étapes, aucune décision à prendre.",
+          "prompt": "Quelle solution choisir ?",
+          "choices": [
+            "Un agent IA qui décide quoi faire de chaque commande",
+            "Une étape IA pour reformuler chaque commande",
+            "Une automatisation simple, sans IA",
+            "Faire ça à la main"
+          ],
+          "answer": 2,
+          "explanation": "Chemin fixe, pas de texte à interpréter : une **automatisation classique** est plus simple, moins chère et plus fiable. L'IA n'apporterait rien."
+        },
+        {
+          "id": "m26-l08-e04",
+          "type": "calc",
+          "context": "Tu reçois **600 e-mails** par mois. L'étape IA coûte environ **0,005 €** par e-mail classé.",
+          "prompt": "Combien coûte l'étape IA par mois ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "600 × 0,005 = **3 €** par mois. Souvent peu cher, mais vérifie le coût réel avec ton outil et ton volume."
+        },
+        {
+          "id": "m26-l08-e05",
+          "type": "calc",
+          "context": "Trier un e-mail à la main te prend **1 minute**. L'IA en trie correctement **90 %** sur **600 e-mails** par mois ; tu tries le reste à la main.",
+          "prompt": "Combien de minutes gagnes-tu par mois ?",
+          "answer": 540,
+          "tolerance": 0,
+          "unit": "min",
+          "explanation": "600 × 0,9 = 540 e-mails triés par l'IA. 540 × 1 min = **540 minutes**, soit 9 heures par mois."
+        },
+        {
+          "id": "m26-l08-e06",
+          "type": "true_false",
+          "statement": "Il est prudent de prévoir une catégorie « incertain » qui envoie les cas douteux à un humain.",
+          "answer": true,
+          "explanation": "Une **porte de sortie** vers l'humain évite qu'une erreur de l'IA parte directement chez un client."
+        },
+        {
+          "id": "m26-l08-e07",
+          "type": "match",
+          "prompt": "Associe chaque besoin à l'étape IA adaptée.",
+          "pairs": [
+            ["Savoir si un e-mail parle d'un retour", "Classer"],
+            ["Lire 200 avis en 2 minutes", "Résumer"],
+            ["Récupérer le n° de commande dans un message", "Extraire"],
+            ["Préparer une réponse à valider", "Rédiger un brouillon"]
+          ],
+          "explanation": "Classer, résumer, extraire, rédiger : les 4 super-pouvoirs de l'IA dans un scénario."
+        },
+        {
+          "id": "m26-l08-e08",
+          "type": "fill_blank",
+          "prompt": "Pour une tâche qui suit toujours le même chemin, une ___ est plus prévisible qu'un agent IA.",
+          "choices": ["intuition", "automatisation", "improvisation", "réunion"],
+          "answer": 1,
+          "explanation": "L'**automatisation** suit le chemin que tu as dessiné. L'agent décide lui-même, utile quand le chemin varie, mais moins prévisible."
+        },
+        {
+          "id": "m26-l08-e09",
+          "type": "scenario",
+          "context": "Ton scénario envoie directement au client la réponse rédigée par l'IA. Un client reçoit : « Votre remboursement de 250 € est validé. » Tu n'as rien validé.",
+          "prompt": "Quelle correction apporter ?",
+          "choices": [
+            "Passer en mode brouillon à valider, et interdire à l'IA de promettre des remboursements",
+            "Changer de modèle d'IA et continuer l'envoi direct",
+            "Rembourser tous les clients pour être tranquille",
+            "Supprimer le service client"
+          ],
+          "answer": 0,
+          "explanation": "Ce qui part vers un client et engage ton argent doit être **validé par un humain**. Les instructions doivent aussi interdire ce type de promesse."
+        }
+      ]
+    },
+    {
+      "id": "m26-l09",
+      "title": "Bonnes pratiques et erreurs à éviter",
+      "summary": "Tester, documenter, surveiller : des automatisations qui tiennent dans le temps.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les erreurs classiques",
+          "body": "- **La boucle infinie** : le scénario A déclenche B, qui redéclenche A…\n- **Les doublons** : le même client ajouté 3 fois, le même e-mail envoyé 2 fois.\n- **La panne silencieuse** : une connexion expire, plus rien ne marche, et personne ne s'en rend compte.\n- **L'usine à gaz** : 40 scénarios que plus personne ne comprend."
+        },
+        {
+          "type": "concept",
+          "title": "Les bonnes pratiques",
+          "body": "- **Tester** avec des données fictives avant d'activer.\n- **Nommer** clairement : « Commande payée → Tableur + SMS atelier ».\n- Activer les **alertes d'erreur** de ton outil.\n- **Documenter** : une ligne par scénario dans un tableau (rôle, déclencheur, apps).\n- **Vérifier** régulièrement que tout tourne."
+        },
+        {
+          "type": "warning",
+          "body": "Les automatisations manipulent des **données clients** et des **accès** à tes comptes. Utilise des mots de passe solides, la double authentification, et ne donne à chaque connexion que les droits nécessaires. Supprime les scénarios et connexions que tu n'utilises plus."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m26-l09-e01",
+          "type": "scenario",
+          "context": "Scénario A : « Quand un contact est modifié dans le tableur → mettre à jour l'outil e-mailing. » Scénario B : « Quand un contact est modifié dans l'outil e-mailing → mettre à jour le tableur. »",
+          "prompt": "Quel risque vois-tu ?",
+          "choices": [
+            "Aucun risque, c'est bien synchronisé",
+            "Les e-mails partiront en retard",
+            "Le tableur sera supprimé",
+            "Une boucle infinie : A déclenche B, qui redéclenche A"
+          ],
+          "answer": 3,
+          "explanation": "Chaque mise à jour en provoque une autre, sans fin : **boucle infinie**, qui peut aussi vider ton quota. Ajoute une condition ou synchronise dans un seul sens."
+        },
+        {
+          "id": "m26-l09-e02",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'une « panne silencieuse » ?",
+          "choices": [
+            "Une automatisation qui fait du bruit en tournant",
+            "Un scénario qui s'arrête sans que personne ne soit prévenu",
+            "Un e-mail envoyé sans objet",
+            "Une notification sans son"
+          ],
+          "answer": 1,
+          "explanation": "Le scénario plante (connexion expirée, mot de passe changé…) et **rien ne te prévient**. D'où l'importance des alertes d'erreur."
+        },
+        {
+          "id": "m26-l09-e03",
+          "type": "order",
+          "prompt": "Range les étapes pour lancer une automatisation proprement.",
+          "items": [
+            "Dessiner le scénario sur papier",
+            "Le construire dans l'outil",
+            "Le tester avec des données fictives",
+            "Activer les alertes d'erreur",
+            "L'activer et le documenter"
+          ],
+          "explanation": "Penser, construire, **tester**, sécuriser, activer. Les 5 minutes de test évitent des heures de réparation."
+        },
+        {
+          "id": "m26-l09-e04",
+          "type": "calc",
+          "context": "Ton scénario a planté il y a **5 jours** sans alerte. Il devait envoyer le lien de suivi à **30 clients** par jour.",
+          "prompt": "Combien de clients n'ont pas reçu leur suivi ?",
+          "answer": 150,
+          "tolerance": 0,
+          "unit": "clients",
+          "explanation": "30 × 5 = **150 clients** sans suivi, et probablement beaucoup de messages « Où est mon colis ? ». Active les alertes d'erreur !"
+        },
+        {
+          "id": "m26-l09-e05",
+          "type": "calc",
+          "context": "Une boucle infinie a tourné pendant **2 heures**, à raison de **40 exécutions par minute**. Chaque exécution consomme **2 opérations**.",
+          "prompt": "Combien d'opérations ont été consommées ?",
+          "answer": 9600,
+          "tolerance": 0,
+          "unit": "opérations",
+          "explanation": "2 h = 120 min. 120 × 40 = 4 800 exécutions. × 2 = **9 600 opérations**. De quoi épuiser un quota mensuel en une matinée."
+        },
+        {
+          "id": "m26-l09-e06",
+          "type": "true_false",
+          "statement": "Nommer ses scénarios « Scénario 1 », « Scénario 2 », « Test final v3 » est une bonne pratique.",
+          "answer": false,
+          "explanation": "Dans 3 mois, tu ne sauras plus qui fait quoi. Un nom clair (« Commande payée → Tableur + SMS ») te fait gagner du temps à chaque dépannage."
+        },
+        {
+          "id": "m26-l09-e07",
+          "type": "match",
+          "prompt": "Associe chaque erreur à sa solution.",
+          "pairs": [
+            ["Boucle infinie", "Synchroniser dans un seul sens ou ajouter une condition"],
+            ["Doublons de contacts", "Chercher si le contact existe avant de le créer"],
+            ["Panne silencieuse", "Activer les alertes d'erreur"],
+            ["Usine à gaz", "Documenter et supprimer ce qui ne sert plus"]
+          ],
+          "explanation": "Chaque piège a sa parade simple. Les connaître, c'est déjà éviter la plupart des catastrophes."
+        },
+        {
+          "id": "m26-l09-e08",
+          "type": "fill_blank",
+          "prompt": "Avant d'activer un scénario, on le teste avec des données ___.",
+          "choices": ["fictives", "de vrais clients sans prévenir", "supprimées", "aléatoires du web"],
+          "answer": 0,
+          "explanation": "Des données **fictives** (une fausse commande, ton propre e-mail) permettent de tester sans risquer d'envoyer n'importe quoi à de vrais clients."
+        },
+        {
+          "id": "m26-l09-e09",
+          "type": "scenario",
+          "context": "Tu as quitté ton ancien outil d'e-mailing il y a 6 mois. Il est toujours connecté à ton outil d'automatisation, avec accès à ta liste clients.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu laisses, ça peut toujours servir",
+            "Tu changes juste son nom",
+            "Tu supprimes la connexion et les scénarios associés",
+            "Tu lui donnes encore plus de droits"
+          ],
+          "answer": 2,
+          "explanation": "Une connexion inutile est une **porte ouverte** sur tes données. Fais le ménage régulièrement : moins d'accès, moins de risques."
+        },
+        {
+          "id": "m26-l09-e10",
+          "type": "mcq",
+          "prompt": "Comment éviter d'ajouter trois fois le même client dans ton outil d'e-mailing ?",
+          "choices": [
+            "Lancer le scénario moins souvent",
+            "Ajouter une étape « chercher si le contact existe » avant de le créer",
+            "Supprimer tous les contacts chaque semaine",
+            "Ne jamais automatiser l'ajout de contacts"
+          ],
+          "answer": 1,
+          "explanation": "« **Chercher, puis créer seulement s'il n'existe pas** » (ou mettre à jour) : c'est la parade classique contre les doublons."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m26-g01",
+      "type": "builder",
+      "title": "Construis ton scénario",
+      "intro": "Quand ceci arrive, fais cela : assemble un scénario de commande qui tourne tout seul, sans faire de bêtises.",
+      "afterLesson": 2,
+      "xp": 20,
+      "context": "Objectif : à chaque commande, ton fournisseur reçoit les infos d'expédition et ton client un petit merci. Assemble le scénario, du déclencheur au plan B.",
+      "slots": [
+        {
+          "label": "Déclencheur (quand…)",
+          "options": [
+            "Tous les jours à minuit, quoi qu'il arrive.",
+            "Quand une nouvelle commande est payée.",
+            "Quand un visiteur ajoute un produit au panier."
+          ],
+          "answer": 1,
+          "why": "Le bon déclencheur, c'est l'événement exact : une commande **payée**. Un panier, ce n'est pas encore une vente !"
+        },
+        {
+          "label": "Condition (seulement si…)",
+          "options": [
+            "Seulement si la commande contient un produit du fournisseur.",
+            "Seulement si le montant dépasse 1 000 €.",
+            "Aucune, même pour les produits que tu expédies toi-même."
+          ],
+          "answer": 0,
+          "why": "Le filtre évite d'envoyer au fournisseur des commandes qu'il ne gère pas. Une condition bien choisie, c'est moins d'erreurs."
+        },
+        {
+          "label": "Action 1",
+          "options": [
+            "Envoyer au fournisseur tout ton fichier clients.",
+            "Envoyer au fournisseur l'adresse et les produits commandés.",
+            "Envoyer au fournisseur « Nouvelle commande ! » sans détail."
+          ],
+          "answer": 1,
+          "why": "Juste les données utiles, ni plus ni moins. Partager tout ton fichier clients, c'est un vrai problème de données personnelles."
+        },
+        {
+          "label": "Action 2",
+          "options": [
+            "Envoyer au client un e-mail de merci avec le délai estimé.",
+            "Envoyer au client un code -50 % à chaque commande.",
+            "Envoyer au client 3 e-mails le même jour, pour être sûr."
+          ],
+          "answer": 0,
+          "why": "Un merci + le délai, ça rassure et ça évite les « Où est ma commande ? ». Trois e-mails d'un coup, c'est le spam assuré."
+        },
+        {
+          "label": "Si ça plante",
+          "options": [
+            "Rien, ça finira bien par repartir.",
+            "Supprimer la commande automatiquement.",
+            "T'envoyer une alerte pour vérifier à la main."
+          ],
+          "answer": 2,
+          "why": "Une automatisation peut casser en silence. Une alerte en cas d'erreur, c'est ta ceinture de sécurité."
+        }
+      ]
+    },
+    {
+      "id": "m26-g02",
+      "type": "simulator",
+      "title": "Combien d'heures tu récupères ?",
+      "intro": "Choisis la tâche à automatiser et le temps de mise en place. Objectif : récupérer au moins 20 h en 3 mois.",
+      "afterLesson": 4,
+      "xp": 20,
+      "context": "Une automatisation se paie d'avance : des **heures de mise en place**, puis ~**15 min/semaine** de vérification. Sur 3 mois (13 semaines), elle doit te rendre plus de temps qu'elle n'en prend. Vise **20 h** gagnées.",
+      "variables": [
+        {
+          "id": "frequence",
+          "label": "Fréquence de la tâche",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "default": 2,
+          "unit": "fois/semaine"
+        },
+        {
+          "id": "minutes",
+          "label": "Durée de la tâche à la main",
+          "min": 2,
+          "max": 30,
+          "step": 1,
+          "default": 5,
+          "unit": "min"
+        },
+        {
+          "id": "setup",
+          "label": "Mise en place",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 6,
+          "unit": "h"
+        }
+      ],
+      "formula": "frequence * minutes * 13 / 60 - setup - 3.25",
+      "resultLabel": "Heures nettes gagnées en 3 mois",
+      "resultUnit": "h",
+      "target": {
+        "min": 20,
+        "max": 1000
+      },
+      "successText": "Voilà la règle d'or : automatise d'abord ce qui est **fréquent** et **répétitif**. Une tâche rare de 5 min ne rembourse jamais tes heures de mise en place.",
+      "hint": "Une tâche faite 2 fois par semaine rapporte peu. Cherche celle qui revient tous les jours, voire plusieurs fois."
+    },
+    {
+      "id": "m26-g03",
+      "type": "spot_error",
+      "title": "Panier abandonné… et raté",
+      "intro": "Ton e-mail de relance part tout seul depuis des mois. Un client t'écrit, agacé. Trouve les 3 problèmes !",
+      "afterLesson": 5,
+      "xp": 25,
+      "context": "Voici l'e-mail « panier abandonné » de ta boutique de bougies, avec ses réglages d'envoi. Personne ne l'a relu depuis sa création. Nous sommes en décembre 2026.",
+      "mock": "email",
+      "blocks": [
+        {
+          "id": "objet",
+          "role": "meta",
+          "text": "De : Bougies Lumen · Objet : Tu as oublié quelque chose ✨"
+        },
+        {
+          "id": "salut",
+          "role": "title",
+          "text": "Bonjour {{first_name}} !"
+        },
+        {
+          "id": "photo",
+          "role": "image",
+          "text": "Photo de la bougie Figue & Cèdre laissée dans le panier, flamme allumée"
+        },
+        {
+          "id": "rappel",
+          "role": "text",
+          "text": "Ta bougie Figue & Cèdre t'attend toujours dans ton panier."
+        },
+        {
+          "id": "promo",
+          "role": "text",
+          "text": "Avec le code RETOUR10, profite de -10 %… valable jusqu'au 31 mars 2024."
+        },
+        {
+          "id": "bouton",
+          "role": "button",
+          "text": "Finaliser ma commande"
+        },
+        {
+          "id": "reglages",
+          "role": "meta",
+          "text": "Envoi : 1 h après l'abandon · Condition : aucune (part même si le client a commandé depuis)"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "salut",
+          "why": "La variable du prénom n'est pas remplacée : mauvais nom de champ ou prénom vide. Teste l'e-mail et prévois un repli comme « Bonjour ! »."
+        },
+        {
+          "blockId": "promo",
+          "why": "Code expiré depuis 2024 ! Le client clique, le code ne marche pas, il est frustré. Une automatisation, ça se relit régulièrement."
+        },
+        {
+          "blockId": "reglages",
+          "why": "Sans la condition « n'a pas encore commandé », tu relances des gens qui ont déjà acheté. C'est exactement ce qui agace ton client."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m26-q01",
+        "type": "match",
+        "prompt": "Associe chaque terme à sa définition.",
+        "pairs": [
+          ["Déclencheur", "L'événement qui lance le scénario"],
+          ["Action", "Ce que le scénario fait"],
+          ["Filtre", "Continuer seulement si une condition est remplie"],
+          ["Branchement", "Prendre un chemin différent selon une condition"]
+        ],
+        "explanation": "Le vocabulaire de base de toute automatisation, quel que soit l'outil."
+      },
+      {
+        "id": "m26-q02",
+        "type": "calc",
+        "context": "Une tâche te prend **4 minutes**, **20 fois par jour**, **25 jours** par mois.",
+        "prompt": "Combien d'heures par mois l'automatiser te ferait-il gagner ?",
+        "answer": 33.3,
+        "tolerance": 0.1,
+        "unit": "h",
+        "explanation": "4 × 20 × 25 = 2 000 min. 2 000 ÷ 60 ≈ **33,3 heures** par mois."
+      },
+      {
+        "id": "m26-q03",
+        "type": "mcq",
+        "prompt": "Quel outil est open source et peut être installé sur ton propre serveur ?",
+        "choices": ["Zapier", "Make", "n8n", "Aucun des trois"],
+        "answer": 2,
+        "explanation": "**n8n** est open source et auto-hébergeable. Zapier et Make sont des services en ligne."
+      },
+      {
+        "id": "m26-q04",
+        "type": "scenario",
+        "context": "Un client reçoit ton e-mail « Tu as oublié ton panier ! » alors qu'il a acheté hier.",
+        "prompt": "Que manque-t-il à ton flow ?",
+        "choices": [
+          "Un e-mail supplémentaire",
+          "Une condition de sortie : arrêter le flow quand le client achète",
+          "Un code promo plus gros",
+          "Un envoi plus rapide"
+        ],
+        "answer": 1,
+        "explanation": "Un flow doit **s'arrêter** dès que son objectif est atteint. Sinon, il agace le client."
+      },
+      {
+        "id": "m26-q05",
+        "type": "calc",
+        "context": "**500 paniers** abandonnés par mois. Ton flow en récupère **8 %**. Panier moyen : **50 €**.",
+        "prompt": "Quel chiffre d'affaires est récupéré ?",
+        "answer": 2000,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "500 × 0,08 = 40 paniers. 40 × 50 = **2 000 €** par mois."
+      },
+      {
+        "id": "m26-q06",
+        "type": "true_false",
+        "statement": "Programmer tes posts te dispense de répondre aux commentaires.",
+        "answer": false,
+        "explanation": "La publication s'automatise, la **relation** non. Les commentaires et messages demandent une présence humaine."
+      },
+      {
+        "id": "m26-q07",
+        "type": "fill_blank",
+        "prompt": "Un rapport envoyé chaque lundi à 8 h utilise un déclencheur ___.",
+        "choices": ["d'événement", "manuel", "aléatoire", "planifié"],
+        "answer": 3,
+        "explanation": "Un déclencheur **planifié** se lance à heure fixe, sans attendre un événement."
+      },
+      {
+        "id": "m26-q08",
+        "type": "scenario",
+        "context": "Tu veux trier automatiquement les e-mails clients (livraison, retour, réclamation) et préparer des réponses.",
+        "prompt": "Quelle approche est la plus sûre ?",
+        "choices": [
+          "IA qui classe, brouillons à valider, cas « incertains » envoyés à un humain",
+          "Envoyer directement toutes les réponses IA aux clients",
+          "Tout faire à la main pour toujours",
+          "Supprimer les réclamations automatiquement"
+        ],
+        "answer": 0,
+        "explanation": "L'IA classe et rédige, l'humain **valide** ce qui part chez le client, et les cas douteux lui reviennent. Efficace et sûr."
+      },
+      {
+        "id": "m26-q09",
+        "type": "order",
+        "prompt": "Range les e-mails d'un flow post-achat.",
+        "items": [
+          "Juste après l'achat : merci et récap de commande",
+          "À la livraison : conseils d'utilisation",
+          "Quelques jours après : demande d'avis",
+          "2 à 3 semaines après : produits complémentaires"
+        ],
+        "explanation": "On remercie, on **accompagne**, on demande un avis une fois le produit testé, puis on propose la suite. Chaque e-mail au bon moment."
+      },
+      {
+        "id": "m26-q10",
+        "type": "calc",
+        "context": "Tu vends **6 unités par jour**. Ton fournisseur livre en **5 jours**. Tu veux **10 unités** de marge.",
+        "prompt": "À quel seuil régler ton alerte stock ?",
+        "answer": 40,
+        "tolerance": 0,
+        "unit": "unités",
+        "explanation": "6 × 5 = 30 unités vendues pendant la livraison. 30 + 10 = **40 unités**."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Maître des robots du dimanche",
+    "description": "Ta boutique tourne toute seule pendant que tu dors : déclencheurs, flows et rapports n'ont plus de secret pour toi."
+  },
+  "toVerify": [
+    "Positionnement actuel de Zapier, Make et n8n (simplicité, nombre d'intégrations, éditeur visuel, open source et auto-hébergement de n8n)",
+    "Modes de facturation et quotas des outils d'automatisation (tâches, opérations/crédits, exécutions) et existence d'offres gratuites",
+    "Automatisations natives proposées par les principales plateformes e-commerce et outils d'e-mailing (panier abandonné, e-mails transactionnels)",
+    "Règles RGPD / recommandations CNIL applicables aux e-mails de panier abandonné et au consentement marketing (exception « soft opt-in » pour les clients existants, base légale du lien de désinscription : CPCE/LCEN plutôt que RGPD seul)",
+    "Outils de programmation natifs des réseaux sociaux (Meta, TikTok, YouTube) et possibilités de programmation via outils tiers",
+    "Ordre de grandeur du coût d'une étape IA dans un scénario (exemple utilisé : 0,005 € par e-mail classé)",
+    "Taux de récupération typiques des flows panier abandonné et de conversion des flows de bienvenue (exemples : 8–10 %, 6 %)"
+  ],
+  "lastReviewed": "2026-12"
+}

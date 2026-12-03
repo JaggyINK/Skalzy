@@ -1,0 +1,1604 @@
+{
+  "id": "m17-marketing-organique",
+  "order": 17,
+  "parcours": "vendre",
+  "title": "Le marketing organique",
+  "emoji": "🌱",
+  "description": "Attire des clients sans payer la pub : contenus qui accrochent, régularité, communauté et SEO. Le temps devient ton meilleur investissement.",
+  "objectives": [
+    "Choisir entre organique et payant selon ta situation",
+    "Construire une stratégie de contenu autour de 3 à 5 piliers",
+    "Écrire des hooks qui retiennent l'attention dès les premières secondes",
+    "Comprendre les grands principes des algorithmes et organiser un calendrier tenable",
+    "Fédérer une communauté, profiter du SEO et recycler chaque contenu sur plusieurs plateformes"
+  ],
+  "lessons": [
+    {
+      "id": "m17-l01",
+      "title": "Organique vs payant",
+      "summary": "Deux façons d'attirer du monde, deux rythmes différents.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "L'organique, c'est quoi ?",
+          "body": "Le **marketing organique**, c'est tout ce qui attire des clients **sans payer la diffusion** : posts, vidéos, articles de blog, SEO, newsletter, bouche-à-oreille. Tu paies avec ton **temps** et ta créativité, pas avec un budget pub."
+        },
+        {
+          "type": "concept",
+          "title": "Le match",
+          "body": "- **Organique** : lent à démarrer, gratuit en budget, construit la confiance, effet cumulatif (tes anciens contenus continuent de travailler)\n- **Payant** : rapide, prévisible, ciblé, mais s'arrête dès que tu coupes le budget\nLes meilleurs business combinent souvent les deux."
+        },
+        {
+          "type": "example",
+          "title": "Le tremplin de Jade",
+          "body": "Jade vend des carnets illustrés. Pendant 4 mois, elle poste 4 vidéos par semaine sur TikTok et Instagram : 0 € de pub. Une vidéo « comment je relie mes carnets » fait 300 000 vues. Elle sait maintenant **quel message plaît**… et pourra le réutiliser en pub."
+        },
+        {
+          "type": "tip",
+          "body": "L'organique est un super **laboratoire gratuit** : les contenus qui cartonnent naturellement font souvent de très bonnes pubs ensuite."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l01-e01",
+          "type": "mcq",
+          "prompt": "Lequel de ces exemples est du marketing organique ?",
+          "choices": [
+            "Une pub Instagram sponsorisée",
+            "Une annonce Google Ads",
+            "Un article de blog qui se positionne sur Google",
+            "Une bannière payée sur un site d'actualité"
+          ],
+          "answer": 2,
+          "explanation": "Un article qui ranke sur Google t'amène des visiteurs **sans payer la diffusion**. Les trois autres sont payants."
+        },
+        {
+          "id": "m17-l01-e02",
+          "type": "match",
+          "prompt": "Associe chaque caractéristique au bon type de marketing.",
+          "pairs": [
+            [
+              "Résultats rapides dès le lancement",
+              "Payant"
+            ],
+            [
+              "S'arrête quand le budget s'arrête",
+              "Payant"
+            ],
+            [
+              "Effet cumulatif dans le temps",
+              "Organique"
+            ],
+            [
+              "Coûte surtout du temps",
+              "Organique"
+            ]
+          ],
+          "explanation": "Le payant achète de la vitesse. L'organique construit un actif qui grandit avec le temps."
+        },
+        {
+          "id": "m17-l01-e03",
+          "type": "true_false",
+          "statement": "Le marketing organique est totalement gratuit : il ne coûte ni argent ni temps.",
+          "answer": false,
+          "explanation": "Pas de budget pub, d'accord. Mais créer du contenu régulier prend des heures chaque semaine. Ton temps a de la valeur !"
+        },
+        {
+          "id": "m17-l01-e04",
+          "type": "scenario",
+          "context": "Mehdi lance sa marque de sauces piquantes. Il a **0 € de budget pub** mais 6 h par semaine et adore se filmer en cuisine.",
+          "prompt": "Quelle stratégie lui conseilles-tu ?",
+          "choices": [
+            "Miser sur l'organique : vidéos courtes de recettes, régulièrement",
+            "Emprunter 5 000 € pour faire de la pub tout de suite",
+            "Attendre d'avoir de l'argent avant de communiquer",
+            "Acheter des abonnés pour paraître plus crédible"
+          ],
+          "answer": 0,
+          "explanation": "Pas de budget, mais du temps et un vrai talent pour la vidéo : l'organique est taillé pour lui. Acheter des abonnés, en revanche, ne crée aucun client."
+        },
+        {
+          "id": "m17-l01-e05",
+          "type": "calc",
+          "context": "Ta vidéo organique a fait **50 000 vues**. Pour obtenir le même nombre de vues en pub, tu aurais payé environ **8 €** pour 1 000 vues.",
+          "prompt": "Combien aurait coûté cette visibilité en pub ?",
+          "answer": 400,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 000 ÷ 1 000 = 50 paquets de 1 000 vues. 50 × 8 € = **400 €**. C'est la valeur « économisée » grâce à l'organique (dans cet exemple)."
+        },
+        {
+          "id": "m17-l01-e06",
+          "type": "fill_blank",
+          "prompt": "En organique, tu paies surtout avec ton ___.",
+          "choices": [
+            "temps",
+            "budget pub",
+            "stock",
+            "loyer"
+          ],
+          "answer": 0,
+          "explanation": "Le **temps** est la vraie monnaie de l'organique : idées, tournage, montage, réponses aux commentaires."
+        },
+        {
+          "id": "m17-l01-e07",
+          "type": "true_false",
+          "statement": "Un contenu organique qui marche très bien peut servir de base pour une future publicité.",
+          "answer": true,
+          "explanation": "Oui ! Il a déjà prouvé qu'il accroche ton public. C'est un excellent point de départ pour une pub."
+        },
+        {
+          "id": "m17-l01-e08",
+          "type": "scenario",
+          "context": "Clara a une boutique de déco. Elle a besoin de 20 ventes **d'ici 10 jours** pour payer un stock, et elle n'a jamais publié de contenu.",
+          "prompt": "Sur quoi compter en priorité pour cet objectif urgent ?",
+          "choices": [
+            "Uniquement le SEO de son blog, qui démarrera dans quelques mois",
+            "Uniquement des posts organiques sur un compte à 0 abonné",
+            "Des leviers rapides : pub ciblée, email à ses contacts, entourage",
+            "Ne rien faire et espérer"
+          ],
+          "answer": 2,
+          "explanation": "L'organique prend du temps à décoller. Pour un besoin urgent, les leviers rapides (pub, contacts existants) sont plus adaptés. L'organique, lui, se prépare pour la suite."
+        },
+        {
+          "id": "m17-l01-e09",
+          "type": "mcq",
+          "prompt": "Que veut dire « effet cumulatif » de l'organique ?",
+          "choices": [
+            "Chaque post coûte plus cher que le précédent",
+            "Tes anciens contenus continuent de t'apporter du monde",
+            "Il faut supprimer les vieux posts",
+            "Les résultats baissent avec le temps"
+          ],
+          "answer": 1,
+          "explanation": "Une vidéo, une épingle ou un article peuvent être découverts des mois plus tard. Plus tu publies, plus ton « stock » de contenus travaille pour toi."
+        }
+      ]
+    },
+    {
+      "id": "m17-l02",
+      "title": "Stratégie de contenu et piliers",
+      "summary": "Savoir de quoi parler, pour qui, et pourquoi.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une stratégie, pas des posts au hasard",
+          "body": "Une **stratégie de contenu** répond à 3 questions :\n- **Pour qui** ? Ton client idéal\n- **Pour quoi** ? Faire connaître, convaincre, fidéliser\n- **De quoi parler** ? Tes **piliers de contenu**\nSans ça, tu postes au hasard et ton audience ne sait pas pourquoi te suivre."
+        },
+        {
+          "type": "concept",
+          "title": "Les piliers de contenu",
+          "body": "Les **piliers** sont 3 à 5 grands thèmes que tu reprends sans cesse. Un classique :\n- **Éduquer** : conseils, tutos\n- **Inspirer** : avant/après, résultats\n- **Divertir** : humour, tendances\n- **Coulisses** : fabrication, ton quotidien\n- **Vendre** : produit, offre, avis clients"
+        },
+        {
+          "type": "example",
+          "title": "Les piliers de Mehdi",
+          "body": "Sauces piquantes :\n- **Recettes** express avec ses sauces (éduquer)\n- **Défis piquants** entre amis (divertir)\n- **Fabrication** : du piment au flacon (coulisses)\n- **Avis clients** et nouveautés (vendre)\nChaque idée de vidéo rentre dans une case."
+        },
+        {
+          "type": "tip",
+          "body": "Ne vends pas dans chaque post. Une bonne partie de ton contenu doit **apporter de la valeur** sans rien demander. Les gens suivent un compte utile ou amusant, pas une vitrine de pubs."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l02-e01",
+          "type": "mcq",
+          "prompt": "Que sont les piliers de contenu ?",
+          "choices": [
+            "Les réseaux sociaux sur lesquels tu publies",
+            "Le nombre d'abonnés à atteindre",
+            "Les horaires de publication",
+            "Les 3 à 5 grands thèmes que tu reprends régulièrement"
+          ],
+          "answer": 3,
+          "explanation": "Les piliers sont tes **thèmes récurrents**. Ils donnent une ligne claire à ton compte et t'évitent la page blanche."
+        },
+        {
+          "id": "m17-l02-e02",
+          "type": "match",
+          "prompt": "Associe chaque idée de post au pilier correspondant (marque de bougies).",
+          "pairs": [
+            [
+              "« 3 erreurs qui font creuser ta bougie »",
+              "Éduquer"
+            ],
+            [
+              "Le coulage de la cire en atelier",
+              "Coulisses"
+            ],
+            [
+              "« Moi quand je rallume ma bougie à 8 h du mat »",
+              "Divertir"
+            ],
+            [
+              "Lancement de la collection d'hiver",
+              "Vendre"
+            ]
+          ],
+          "explanation": "Un même sujet (les bougies) peut nourrir des piliers très différents. C'est ce qui rend un compte varié sans perdre sa ligne."
+        },
+        {
+          "id": "m17-l02-e03",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la construction d'une stratégie de contenu.",
+          "items": [
+            "Définir ton client idéal",
+            "Fixer ton objectif (notoriété, ventes, fidélité)",
+            "Choisir 3 à 5 piliers de contenu",
+            "Lister des idées de posts pour chaque pilier",
+            "Publier, mesurer, ajuster"
+          ],
+          "explanation": "On part de la cible et de l'objectif, puis on choisit les thèmes, et seulement ensuite les idées concrètes."
+        },
+        {
+          "id": "m17-l02-e04",
+          "type": "true_false",
+          "statement": "Pour vendre plus, il faut que chaque post parle du produit et de son prix.",
+          "answer": false,
+          "explanation": "Un compte qui ne fait que vendre lasse vite. Le contenu utile ou divertissant attire et fidélise ; les posts « vente » viennent ensuite convertir."
+        },
+        {
+          "id": "m17-l02-e05",
+          "type": "calc",
+          "context": "Tu prévois **20 posts** ce mois-ci. Tu veux que **40 %** soient éducatifs.",
+          "prompt": "Combien de posts éducatifs dois-tu préparer ?",
+          "answer": 8,
+          "tolerance": 0,
+          "unit": "posts",
+          "explanation": "20 × 40 % = 20 × 0,4 = **8 posts** éducatifs."
+        },
+        {
+          "id": "m17-l02-e06",
+          "type": "scenario",
+          "context": "Le compte d'Emma (bijoux en argent) poste un jour un mème sur les chats, le lendemain un avis politique, puis une photo de vacances. Ses abonnés stagnent.",
+          "prompt": "Quel est le problème principal ?",
+          "choices": [
+            "Elle ne poste pas assez de mèmes",
+            "Elle devrait parler encore plus de politique",
+            "Son compte n'a pas de ligne claire : pas de piliers liés à sa marque",
+            "Les bijoux ne marchent pas sur les réseaux"
+          ],
+          "answer": 2,
+          "explanation": "Sans piliers, personne ne comprend pourquoi s'abonner. Des thèmes liés aux bijoux (style, entretien, fabrication, clientes) donneraient une raison claire de la suivre."
+        },
+        {
+          "id": "m17-l02-e07",
+          "type": "fill_blank",
+          "prompt": "La première question d'une stratégie de contenu : pour ___ je crée ce contenu ?",
+          "choices": [
+            "combien",
+            "qui",
+            "quand",
+            "quel prix"
+          ],
+          "answer": 1,
+          "explanation": "Tout part de **qui** : ton client idéal. Ses problèmes, ses envies et son humour guident tout le reste."
+        },
+        {
+          "id": "m17-l02-e08",
+          "type": "mcq",
+          "prompt": "Quel pilier correspond à une vidéo « de la graine au piment, comment on fabrique nos sauces » ?",
+          "choices": [
+            "Vendre",
+            "Divertir",
+            "Inspirer",
+            "Coulisses"
+          ],
+          "answer": 3,
+          "explanation": "Montrer la fabrication, c'est ouvrir les **coulisses**. Ça crée de la confiance et rend la marque humaine."
+        },
+        {
+          "id": "m17-l02-e09",
+          "type": "true_false",
+          "statement": "Avoir des piliers de contenu aide à trouver des idées plus facilement.",
+          "answer": true,
+          "explanation": "Au lieu de te demander « je poste quoi ? », tu te demandes « quelle idée pour mon pilier Éduquer cette semaine ? ». C'est beaucoup plus simple."
+        }
+      ]
+    },
+    {
+      "id": "m17-l03",
+      "title": "Les formats qui marchent",
+      "summary": "Vidéo courte, carrousel, live : chaque format a son rôle.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois formats stars",
+          "body": "- **Vidéo courte** (Reels, TikTok, Shorts) : idéale pour être **découvert** par de nouvelles personnes\n- **Carrousel** (plusieurs images à faire défiler) : parfait pour **éduquer** et être enregistré\n- **Live** : vidéo en direct pour **créer du lien** et répondre aux questions en temps réel"
+        },
+        {
+          "type": "example",
+          "title": "Un sujet, trois formats",
+          "body": "Sujet : « bien entretenir ses bijoux en argent ».\n- **Vidéo courte** : 20 s, le bijou noirci qui redevient brillant\n- **Carrousel** : 6 slides « 5 gestes pour éviter que ton argent noircisse »\n- **Live** : 30 min de questions-réponses sur l'entretien"
+        },
+        {
+          "type": "tip",
+          "body": "Choisis le format selon ton **objectif** : te faire découvrir (vidéo courte), apporter un contenu qu'on garde (carrousel), renforcer le lien et vendre en direct (live)."
+        },
+        {
+          "type": "warning",
+          "body": "Les formats mis en avant par chaque plateforme changent souvent (durée des vidéos, nombre de slides…). Garde le principe, et vérifie les limites actuelles directement dans l'appli."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l03-e01",
+          "type": "match",
+          "prompt": "Associe chaque format à son point fort.",
+          "pairs": [
+            [
+              "Vidéo courte",
+              "Toucher de nouvelles personnes"
+            ],
+            [
+              "Carrousel",
+              "Éduquer, être enregistré"
+            ],
+            [
+              "Live",
+              "Échanger en direct avec ta communauté"
+            ]
+          ],
+          "explanation": "Chaque format sert un objectif. Mixer les trois, c'est couvrir découverte, valeur et lien."
+        },
+        {
+          "id": "m17-l03-e02",
+          "type": "scenario",
+          "context": "Tu veux partager « les 7 erreurs à éviter quand on choisit un tapis de yoga » sous une forme que les gens vont **enregistrer** pour la relire plus tard.",
+          "prompt": "Quel format choisis-tu ?",
+          "choices": [
+            "Un carrousel avec une erreur par slide",
+            "Une story qui disparaît en 24 h",
+            "Un live de 2 heures",
+            "Une photo du tapis sans texte"
+          ],
+          "answer": 0,
+          "explanation": "Le carrousel est idéal pour une liste de conseils : on le fait défiler, et on l'enregistre pour plus tard."
+        },
+        {
+          "id": "m17-l03-e03",
+          "type": "true_false",
+          "statement": "La vidéo courte est souvent le format le plus adapté pour être découvert par des gens qui ne te suivent pas encore.",
+          "answer": true,
+          "explanation": "Les plateformes poussent beaucoup les vidéos courtes vers des non-abonnés. C'est un bon format de découverte."
+        },
+        {
+          "id": "m17-l03-e04",
+          "type": "mcq",
+          "prompt": "Quel est l'atout principal d'un live ?",
+          "choices": [
+            "Il reste en tête des résultats Google pendant des années",
+            "Il ne demande aucune préparation",
+            "Il permet de répondre en direct et de créer un lien fort",
+            "Il est toujours vu par plus de monde qu'une vidéo courte"
+          ],
+          "answer": 2,
+          "explanation": "Le live, c'est l'échange en temps réel : questions, démonstrations, prénoms cités à l'écran. Parfait pour la proximité (même si l'audience est souvent plus petite)."
+        },
+        {
+          "id": "m17-l03-e05",
+          "type": "calc",
+          "context": "Ta vidéo courte a été vue **10 000 fois**. **4 500 personnes** l'ont regardée jusqu'au bout.",
+          "prompt": "Quel est le taux de visionnage complet ?",
+          "answer": 45,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "4 500 ÷ 10 000 × 100 = **45 %**. Plus ce taux est haut, plus la plateforme comprend que ta vidéo intéresse."
+        },
+        {
+          "id": "m17-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Un post composé de plusieurs images à faire défiler s'appelle un ___.",
+          "choices": [
+            "reel",
+            "live",
+            "carrousel",
+            "story"
+          ],
+          "answer": 2,
+          "explanation": "Le **carrousel** se lit slide après slide, comme un mini-livre. Idéal pour les tutos et les listes."
+        },
+        {
+          "id": "m17-l03-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la structure d'un carrousel efficace.",
+          "items": [
+            "Slide 1 : une promesse forte (« 5 gestes pour… »)",
+            "Slides 2 à 6 : un conseil par slide",
+            "Avant-dernière slide : un résumé",
+            "Dernière slide : un appel à l'action (enregistre, abonne-toi)"
+          ],
+          "explanation": "Accroche, contenu, résumé, action. La première slide donne envie de swiper, la dernière dit quoi faire ensuite."
+        },
+        {
+          "id": "m17-l03-e08",
+          "type": "scenario",
+          "context": "Lou vend du fil à tricoter. Elle veut lancer sa nouvelle laine et répondre aux questions de ses abonnées sur les épaisseurs et les aiguilles.",
+          "prompt": "Quel format lui permet de montrer la laine ET de répondre en direct ?",
+          "choices": [
+            "Une photo produit",
+            "Un carrousel",
+            "Un live de présentation",
+            "Une épingle Pinterest"
+          ],
+          "answer": 2,
+          "explanation": "En **live**, elle montre la laine sous tous les angles et répond aux questions au fil de l'eau. Le lien avec sa communauté en sort renforcé."
+        },
+        {
+          "id": "m17-l03-e09",
+          "type": "true_false",
+          "statement": "La durée maximale des vidéos et le nombre de slides d'un carrousel sont fixés une fois pour toutes sur chaque réseau.",
+          "answer": false,
+          "explanation": "Ces limites changent régulièrement. Garde les principes et vérifie les réglages actuels dans chaque appli."
+        }
+      ]
+    },
+    {
+      "id": "m17-l04",
+      "title": "Les hooks : 3 secondes pour accrocher",
+      "summary": "L'art de stopper le scroll.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le hook, ton arrêt sur image",
+          "body": "Le **hook** (accroche), ce sont les **premières secondes** d'une vidéo ou la **première ligne** d'un post. Son seul job : faire arrêter le pouce qui scrolle. Si le hook rate, personne ne voit le reste, même s'il est génial."
+        },
+        {
+          "type": "concept",
+          "title": "Les familles de hooks",
+          "body": "- **Curiosité** : « Personne ne parle de cette astuce… »\n- **Problème** : « Ta bougie creuse au milieu ? »\n- **Résultat** : « De 0 à 100 commandes en 30 jours »\n- **Erreur** : « Arrête de laver ta poêle comme ça »\n- **Visuel fort** : un geste surprenant dès la 1re image"
+        },
+        {
+          "type": "example",
+          "title": "Avant / après",
+          "body": "❌ « Bonjour à tous, aujourd'hui je vais vous présenter notre nouvelle sauce… »\n✅ « Cette sauce a fait pleurer mon père. (De bonheur.) »\nLe deuxième crée une question dans la tête : on veut savoir la suite."
+        },
+        {
+          "type": "tip",
+          "body": "Combine les trois couches : ce qu'on **voit** (image forte), ce qu'on **lit** (texte à l'écran) et ce qu'on **entend** (première phrase). Beaucoup regardent sans le son !"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l04-e01",
+          "type": "mcq",
+          "prompt": "Quel est le rôle principal d'un hook ?",
+          "choices": [
+            "Donner toutes les infos sur le produit",
+            "Faire arrêter le scroll dès les premières secondes",
+            "Afficher le prix",
+            "Remercier les abonnés"
+          ],
+          "answer": 1,
+          "explanation": "Le hook doit **retenir l'attention**. Le reste (infos, prix, appel à l'action) vient après, pour ceux qui sont restés."
+        },
+        {
+          "id": "m17-l04-e02",
+          "type": "scenario",
+          "context": "Tu vends un correcteur de posture. Tu hésites entre 4 débuts de vidéo.",
+          "prompt": "Lequel a le meilleur hook ?",
+          "choices": [
+            "« Salut, aujourd'hui je vous parle de notre produit. »",
+            "« Notre entreprise a été créée en 2024 à Lyon. »",
+            "« Abonnez-vous avant de regarder. »",
+            "« Tu as mal au dos après 8 h devant l'écran ? Regarde ça. »"
+          ],
+          "answer": 3,
+          "explanation": "Il nomme un **problème** que la cible vit, en la tutoyant. On se reconnaît, on reste. Les autres parlent de la marque, pas du spectateur."
+        },
+        {
+          "id": "m17-l04-e03",
+          "type": "match",
+          "prompt": "Associe chaque hook à sa famille.",
+          "pairs": [
+            [
+              "« Arrête de ranger tes épices comme ça »",
+              "Erreur"
+            ],
+            [
+              "« J'ai testé ça pendant 30 jours… »",
+              "Curiosité"
+            ],
+            [
+              "« Tes plantes jaunissent ? »",
+              "Problème"
+            ],
+            [
+              "« 2 000 € de ventes avec un post à 0 € »",
+              "Résultat"
+            ]
+          ],
+          "explanation": "Avoir ces familles en tête t'aide à varier tes accroches au lieu de toujours commencer pareil."
+        },
+        {
+          "id": "m17-l04-e04",
+          "type": "calc",
+          "context": "Ta vidéo a été affichée **20 000 fois** dans les fils. **7 000 personnes** ont regardé plus de 3 secondes.",
+          "prompt": "Quel pourcentage a dépassé les 3 premières secondes ?",
+          "answer": 35,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "7 000 ÷ 20 000 × 100 = **35 %**. Ce chiffre mesure directement la force de ton hook."
+        },
+        {
+          "id": "m17-l04-e05",
+          "type": "calc",
+          "context": "Tu testes deux hooks sur la même vidéo. Hook A : **1 200** personnes sur **4 000** restent après 3 s. Hook B : **1 800** sur **4 000**.",
+          "prompt": "De combien de points de pourcentage le hook B fait-il mieux ?",
+          "answer": 15,
+          "tolerance": 0.5,
+          "unit": "points",
+          "explanation": "A : 1 200 ÷ 4 000 = 30 %. B : 1 800 ÷ 4 000 = 45 %. Écart : 45 − 30 = **15 points**. Même vidéo, seul le début change : le hook compte énormément."
+        },
+        {
+          "id": "m17-l04-e06",
+          "type": "true_false",
+          "statement": "Ajouter un texte à l'écran dès la première seconde aide les personnes qui regardent sans le son.",
+          "answer": true,
+          "explanation": "Beaucoup de gens scrollent en silence. Un texte clair à l'écran fait passer ton hook même sans audio."
+        },
+        {
+          "id": "m17-l04-e07",
+          "type": "fill_blank",
+          "prompt": "Un bon hook crée une ___ : on veut connaître la suite.",
+          "choices": [
+            "question dans la tête",
+            "facture",
+            "pause publicitaire",
+            "liste de prix"
+          ],
+          "answer": 0,
+          "explanation": "Le cerveau déteste les questions sans réponse. Un hook qui ouvre une **question** donne envie de rester pour la réponse."
+        },
+        {
+          "id": "m17-l04-e08",
+          "type": "true_false",
+          "statement": "Un hook peut promettre n'importe quoi, même si la vidéo ne tient pas la promesse.",
+          "answer": false,
+          "explanation": "Un hook trompeur fait partir les gens déçus (et peut nuire à ta réputation). La vidéo doit **tenir** la promesse du hook."
+        },
+        {
+          "id": "m17-l04-e09",
+          "type": "scenario",
+          "context": "Tes vidéos ont un bon taux de visionnage complet chez ceux qui restent, mais **80 %** des gens partent dans les 2 premières secondes.",
+          "prompt": "Que travailles-tu en priorité ?",
+          "choices": [
+            "La musique de fin",
+            "L'appel à l'action final",
+            "La couleur du logo",
+            "Le début : image, texte et première phrase"
+          ],
+          "answer": 3,
+          "explanation": "Le contenu plaît à ceux qui restent : le problème est à l'entrée. C'est le **hook** qu'il faut retravailler."
+        }
+      ]
+    },
+    {
+      "id": "m17-l05",
+      "title": "Les algorithmes : les grands principes",
+      "summary": "Comprendre ce que les plateformes cherchent à récompenser.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le but d'un algorithme",
+          "body": "Un réseau social veut une chose : que les gens **restent** sur l'appli. Son algorithme montre donc à chacun les contenus qui ont le plus de chances de **l'intéresser**. Il teste ton contenu sur un petit groupe, regarde les réactions, puis le montre (ou non) à plus de monde."
+        },
+        {
+          "type": "concept",
+          "title": "Les signaux qui comptent souvent",
+          "body": "- **Temps de visionnage** et vidéos regardées en entier\n- **Partages** et **enregistrements** (signaux forts : « ça vaut le coup »)\n- **Commentaires** et réponses\n- **Likes**\n- **Pertinence** : le contenu correspond-il aux centres d'intérêt de la personne ?\nLe poids exact de chaque signal varie selon la plateforme et change souvent."
+        },
+        {
+          "type": "example",
+          "title": "Pourquoi cette vidéo a décollé",
+          "body": "Jade publie 2 vidéos. A : 3 % des gens la regardent jusqu'au bout, peu de partages. B : 40 % la finissent, beaucoup l'envoient à une amie. B est montrée à de plus en plus de monde ; A s'arrête vite. L'algorithme a suivi les spectateurs."
+        },
+        {
+          "type": "warning",
+          "body": "Méfie-toi des « secrets de l'algorithme » vendus en ligne (heures magiques, nombre exact de hashtags…). Les plateformes ne publient pas tout et changent leurs réglages. La règle durable : **fais des contenus que ta cible a envie de regarder et de partager**."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l05-e01",
+          "type": "mcq",
+          "prompt": "Quel est l'objectif principal d'un algorithme de réseau social ?",
+          "choices": [
+            "Montrer les contenus par ordre chronologique strict",
+            "Garder les utilisateurs sur l'appli avec des contenus qui les intéressent",
+            "Favoriser uniquement les comptes qui paient",
+            "Montrer les posts des marques en priorité"
+          ],
+          "answer": 1,
+          "explanation": "La plateforme gagne de l'argent quand les gens restent. Son algorithme sélectionne ce qui a le plus de chances de les retenir."
+        },
+        {
+          "id": "m17-l05-e02",
+          "type": "true_false",
+          "statement": "Les partages et les enregistrements sont souvent considérés comme des signaux forts d'intérêt.",
+          "answer": true,
+          "explanation": "Partager ou enregistrer demande plus d'effort qu'un like : ça montre que le contenu a vraiment de la valeur pour la personne."
+        },
+        {
+          "id": "m17-l05-e03",
+          "type": "calc",
+          "context": "Ta vidéo a **5 000 vues**, **200 likes**, **30 commentaires**, **20 partages** et **50 enregistrements**.",
+          "prompt": "Quel est le taux d'engagement (interactions ÷ vues) ?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "Interactions = 200 + 30 + 20 + 50 = 300. 300 ÷ 5 000 × 100 = **6 %**. (Il existe d'autres façons de calculer l'engagement ; garde toujours la même pour comparer.)"
+        },
+        {
+          "id": "m17-l05-e04",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le parcours typique d'un nouveau contenu.",
+          "items": [
+            "Tu publies ta vidéo",
+            "L'algorithme la montre à un petit groupe test",
+            "Il observe les réactions (visionnage, partages…)",
+            "Si les signaux sont bons, il la montre à plus de monde"
+          ],
+          "explanation": "C'est le principe général : tester petit, mesurer, élargir si ça plaît. Le détail varie selon les plateformes."
+        },
+        {
+          "id": "m17-l05-e05",
+          "type": "scenario",
+          "context": "Un « expert » te vend une formation à 297 € : « La seule heure magique pour poster et le nombre exact de hashtags pour exploser ».",
+          "prompt": "Quelle est la réaction la plus sage ?",
+          "choices": [
+            "Acheter tout de suite, c'est le secret",
+            "Supprimer tous tes anciens posts",
+            "Poster uniquement à cette heure-là pour toujours",
+            "Rester prudent : aucune recette fixe ne garantit la portée, mieux vaut tester toi-même"
+          ],
+          "answer": 3,
+          "explanation": "Les algorithmes changent et ne sont pas publics dans le détail. Tes propres statistiques valent mieux qu'une « recette magique »."
+        },
+        {
+          "id": "m17-l05-e06",
+          "type": "fill_blank",
+          "prompt": "Une vidéo regardée jusqu'au bout envoie un bon signal de ___.",
+          "choices": [
+            "temps de visionnage",
+            "prix",
+            "stock",
+            "livraison"
+          ],
+          "answer": 0,
+          "explanation": "Le **temps de visionnage** montre que ta vidéo retient vraiment les gens. C'est un des signaux les plus regardés sur les plateformes vidéo."
+        },
+        {
+          "id": "m17-l05-e07",
+          "type": "calc",
+          "context": "Vidéo A : **12 000 vues** et **60 partages**. Vidéo B : **3 000 vues** et **90 partages**.",
+          "prompt": "Quel est le taux de partage de la vidéo B (partages ÷ vues) ?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "B : 90 ÷ 3 000 × 100 = **3 %**, contre 0,5 % pour A (60 ÷ 12 000). B a moins de vues mais touche bien plus fort : c'est une piste à creuser !"
+        },
+        {
+          "id": "m17-l05-e08",
+          "type": "true_false",
+          "statement": "Le poids exact de chaque signal est le même sur tous les réseaux et ne change jamais.",
+          "answer": false,
+          "explanation": "Chaque plateforme a ses propres réglages, qui évoluent souvent. Seul le principe général reste : récompenser ce qui intéresse les gens."
+        },
+        {
+          "id": "m17-l05-e09",
+          "type": "mcq",
+          "prompt": "Quelle stratégie reste la plus durable face aux changements d'algorithme ?",
+          "choices": [
+            "Copier exactement la dernière astuce virale",
+            "Acheter des likes pour tromper le système",
+            "Poster 20 fois par jour n'importe quoi",
+            "Créer des contenus que ta cible a envie de regarder et partager"
+          ],
+          "answer": 3,
+          "explanation": "Les réglages bougent, mais le but des plateformes reste le même : retenir les gens. Un contenu vraiment utile ou divertissant gagne sur la durée."
+        }
+      ]
+    },
+    {
+      "id": "m17-l06",
+      "title": "Calendrier éditorial et régularité",
+      "summary": "Publier régulièrement sans s'épuiser.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le calendrier éditorial",
+          "body": "Un **calendrier éditorial**, c'est un planning de tes contenus : quoi, où, quand. Un simple tableau suffit : date, réseau, pilier, idée, statut (idée / tourné / publié). Fini le « je poste quoi aujourd'hui ? » à 22 h."
+        },
+        {
+          "type": "concept",
+          "title": "Régularité > intensité",
+          "body": "Mieux vaut **3 posts par semaine pendant 6 mois** que 3 posts par jour pendant 2 semaines puis plus rien. La régularité t'aide à progresser, habitue ton audience et te donne assez de données pour voir ce qui marche."
+        },
+        {
+          "type": "example",
+          "title": "La méthode du batch",
+          "body": "Le dimanche, Mehdi tourne **6 vidéos d'un coup** en 2 h (même décor, même lumière). Il les monte le lundi soir et les programme pour 2 semaines. Résultat : 3 vidéos par semaine, sans stress quotidien."
+        },
+        {
+          "type": "tip",
+          "body": "Pense aux **temps forts** de l'année : fêtes des mères et des pères, rentrée, Black Friday, Noël, soldes… Note-les dans ton calendrier pour préparer tes contenus à l'avance."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l06-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un calendrier éditorial ?",
+          "choices": [
+            "Le planning de tes livraisons",
+            "Un planning de tes contenus : quoi, où et quand",
+            "La liste de tes fournisseurs",
+            "Le calendrier des soldes officielles uniquement"
+          ],
+          "answer": 1,
+          "explanation": "Il organise tes publications à l'avance. Tu sais toujours quoi poster et tu gardes un bon équilibre entre tes piliers."
+        },
+        {
+          "id": "m17-l06-e02",
+          "type": "scenario",
+          "context": "Anaïs a posté 3 fois par jour pendant 2 semaines, puis s'est épuisée et n'a plus rien publié pendant 2 mois. Elle recommence.",
+          "prompt": "Quel rythme lui conseilles-tu ?",
+          "choices": [
+            "5 posts par jour pour rattraper le retard",
+            "Un post par an, mais parfait",
+            "Un rythme tenable sur la durée, par exemple 3 posts par semaine",
+            "Arrêter définitivement les réseaux"
+          ],
+          "answer": 2,
+          "explanation": "La clé, c'est la **régularité tenable**. Un rythme modeste mais constant bat les sprints suivis de longues pauses."
+        },
+        {
+          "id": "m17-l06-e03",
+          "type": "calc",
+          "context": "Tu publies **3 vidéos par semaine**. Chaque vidéo te prend **1 h 30** (idée, tournage, montage).",
+          "prompt": "Combien d'heures par mois (4 semaines) cela représente-t-il ?",
+          "answer": 18,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "3 × 4 = 12 vidéos par mois. 12 × 1,5 h = **18 h**. Bien estimer ce temps t'aide à choisir un rythme réaliste."
+        },
+        {
+          "id": "m17-l06-e04",
+          "type": "true_false",
+          "statement": "Tourner plusieurs contenus d'un coup (le « batch ») fait souvent gagner du temps.",
+          "answer": true,
+          "explanation": "Installer le décor, la lumière et se mettre « en mode tournage » une seule fois pour plusieurs vidéos, c'est beaucoup plus efficace."
+        },
+        {
+          "id": "m17-l06-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une semaine de création organisée.",
+          "items": [
+            "Lister les idées de la semaine selon tes piliers",
+            "Écrire les hooks et les mini-scripts",
+            "Tourner toutes les vidéos d'un coup",
+            "Monter et programmer les publications",
+            "Analyser les résultats de la semaine"
+          ],
+          "explanation": "Planifier, écrire, tourner, programmer, analyser. Le dernier point nourrit les idées de la semaine suivante."
+        },
+        {
+          "id": "m17-l06-e06",
+          "type": "fill_blank",
+          "prompt": "En contenu, la ___ compte plus qu'un gros effort ponctuel.",
+          "choices": [
+            "régularité",
+            "chance",
+            "musique",
+            "longueur"
+          ],
+          "answer": 0,
+          "explanation": "La **régularité** te fait progresser, fidélise ton audience et te donne des données pour t'améliorer."
+        },
+        {
+          "id": "m17-l06-e07",
+          "type": "match",
+          "prompt": "Associe chaque temps fort à un exemple de contenu.",
+          "pairs": [
+            [
+              "Fête des mères",
+              "« 5 idées cadeaux qu'elle va vraiment utiliser »"
+            ],
+            [
+              "Rentrée",
+              "« Organise ton bureau en 10 minutes »"
+            ],
+            [
+              "Black Friday",
+              "Annonce de ton offre à l'avance à ta communauté"
+            ],
+            [
+              "Noël",
+              "Guide cadeaux par budget"
+            ]
+          ],
+          "explanation": "Les temps forts donnent des sujets tout trouvés. Prévois-les quelques semaines à l'avance dans ton calendrier."
+        },
+        {
+          "id": "m17-l06-e08",
+          "type": "calc",
+          "context": "Le mois dernier, tu as publié **12 contenus**. Tu en avais prévu **16** dans ton calendrier.",
+          "prompt": "Quel pourcentage de ton plan as-tu réalisé ?",
+          "answer": 75,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "12 ÷ 16 × 100 = **75 %**. Si tu tombes souvent sous ton plan, ce n'est pas un échec : c'est le signe qu'il faut un rythme plus réaliste."
+        },
+        {
+          "id": "m17-l06-e09",
+          "type": "true_false",
+          "statement": "Pour être régulier, il faut absolument publier tous les jours.",
+          "answer": false,
+          "explanation": "Régulier ne veut pas dire quotidien. 2 ou 3 fois par semaine, tenu sur des mois, c'est déjà très bien."
+        }
+      ]
+    },
+    {
+      "id": "m17-l07",
+      "title": "Créer une communauté",
+      "summary": "Passer d'abonnés silencieux à fans qui recommandent.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Audience ≠ communauté",
+          "body": "Une **audience**, ce sont des gens qui te regardent. Une **communauté**, ce sont des gens qui **interagissent** : avec toi, et entre eux. Ils commentent, posent des questions, partagent leurs photos, défendent ta marque. 1 000 fans engagés valent souvent plus que 50 000 abonnés passifs."
+        },
+        {
+          "type": "concept",
+          "title": "Comment la faire grandir",
+          "body": "- **Réponds** aux commentaires et messages, vite et avec ta personnalité\n- **Pose des questions** et implique les gens dans tes choix (couleurs, noms)\n- **Mets en avant** tes clients (partage leurs photos, avec leur accord)\n- Donne-leur un **espace** : groupe privé, newsletter, serveur Discord…"
+        },
+        {
+          "type": "example",
+          "title": "Le vote de Lou",
+          "body": "Lou hésite entre 3 couleurs pour sa nouvelle laine. Elle fait voter sa communauté en story. 1 200 votes ! La couleur gagnante est nommée par une abonnée. Au lancement, les votantes se sentent impliquées… et achètent."
+        },
+        {
+          "type": "tip",
+          "body": "Fais passer tes abonnés vers un canal que **tu possèdes** (ta newsletter, par exemple). Si un réseau change ses règles, tu gardes le contact avec ta communauté."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l07-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qui distingue une communauté d'une simple audience ?",
+          "choices": [
+            "Le nombre d'abonnés",
+            "Les interactions : les membres échangent avec toi et entre eux",
+            "Le réseau social utilisé",
+            "Le prix des produits"
+          ],
+          "answer": 1,
+          "explanation": "Une communauté **participe**. Une audience regarde. Les deux sont utiles, mais une communauté fidélise et recommande."
+        },
+        {
+          "id": "m17-l07-e02",
+          "type": "scenario",
+          "context": "Une abonnée commente : « J'adore votre bougie mais elle a coulé de travers, c'est normal ? » Le commentaire est visible de tous.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu supprimes le commentaire pour protéger ton image",
+            "Tu l'ignores, ça passera",
+            "Tu lui réponds publiquement avec bienveillance et une solution",
+            "Tu lui réponds qu'elle s'en sert mal"
+          ],
+          "answer": 2,
+          "explanation": "Une réponse rapide et bienveillante montre à tous que tu prends soin de tes clients. Un problème bien géré peut même renforcer la confiance."
+        },
+        {
+          "id": "m17-l07-e03",
+          "type": "true_false",
+          "statement": "Faire voter ta communauté sur un nouveau produit peut augmenter son envie de l'acheter.",
+          "answer": true,
+          "explanation": "Quand on a participé à un choix, on se sent impliqué. C'est un moteur puissant au moment du lancement."
+        },
+        {
+          "id": "m17-l07-e04",
+          "type": "calc",
+          "context": "Tu as **2 000 abonnés** sur Instagram. Tu proposes un guide gratuit contre l'email, et **5 %** de tes abonnés s'inscrivent.",
+          "prompt": "Combien de nouveaux inscrits à ta newsletter ?",
+          "answer": 100,
+          "tolerance": 0,
+          "unit": "inscrits",
+          "explanation": "2 000 × 5 % = **100 inscrits**. Ces contacts t'appartiennent, même si Instagram change ses règles demain."
+        },
+        {
+          "id": "m17-l07-e05",
+          "type": "match",
+          "prompt": "Associe chaque action à son effet sur la communauté.",
+          "pairs": [
+            [
+              "Répondre aux commentaires",
+              "Les gens se sentent écoutés"
+            ],
+            [
+              "Repartager les photos de clients",
+              "Les clients deviennent des ambassadeurs"
+            ],
+            [
+              "Créer un groupe privé",
+              "Les membres échangent entre eux"
+            ],
+            [
+              "Faire voter un nom de produit",
+              "La communauté se sent impliquée"
+            ]
+          ],
+          "explanation": "Chaque action transforme un spectateur en participant. C'est ça, construire une communauté."
+        },
+        {
+          "id": "m17-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Pour ne pas dépendre d'un réseau, fais passer tes abonnés vers un canal que tu ___.",
+          "choices": [
+            "possèdes",
+            "loues",
+            "partages",
+            "supprimes"
+          ],
+          "answer": 0,
+          "explanation": "Une liste email ou un groupe que tu gères t'appartient. Un compte sur un réseau, c'est un peu comme un terrain loué."
+        },
+        {
+          "id": "m17-l07-e07",
+          "type": "scenario",
+          "context": "Compte A : 40 000 abonnés, environ 15 commentaires par post. Compte B : 3 000 abonnés, environ 80 commentaires par post, des clientes qui se répondent entre elles.",
+          "prompt": "Lequel a la communauté la plus forte ?",
+          "choices": [
+            "A, grâce au nombre d'abonnés",
+            "Impossible à dire",
+            "Les deux sont pareils",
+            "B, parce que les membres interagissent beaucoup"
+          ],
+          "answer": 3,
+          "explanation": "B a moins d'abonnés mais bien plus d'échanges, et ses membres se parlent entre eux. C'est le signe d'une vraie communauté."
+        },
+        {
+          "id": "m17-l07-e08",
+          "type": "true_false",
+          "statement": "Tu peux repartager la photo d'une cliente sans lui demander, du moment qu'elle t'a identifié.",
+          "answer": false,
+          "explanation": "Demande toujours l'**accord** avant de réutiliser la photo de quelqu'un, surtout dans un cadre commercial. C'est plus respectueux et plus sûr juridiquement."
+        },
+        {
+          "id": "m17-l07-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'évolution d'une personne dans ta communauté.",
+          "items": [
+            "Elle découvre une de tes vidéos",
+            "Elle s'abonne",
+            "Elle commente et pose des questions",
+            "Elle achète",
+            "Elle recommande ta marque autour d'elle"
+          ],
+          "explanation": "De la découverte à la recommandation : ton job est d'aider chaque personne à passer à l'étape suivante."
+        }
+      ]
+    },
+    {
+      "id": "m17-l08",
+      "title": "SEO et blog",
+      "summary": "Écrire des articles que Google montre pendant des années.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi un blog ?",
+          "body": "Un réseau social montre ton post quelques jours. Un **article de blog** bien référencé peut être trouvé sur Google pendant **des années**. Il répond à une question que ta cible tape, et l'amène vers ta boutique. C'est l'organique à long terme par excellence."
+        },
+        {
+          "type": "concept",
+          "title": "Les bases d'un article qui ranke",
+          "body": "- Un **mot-clé** précis : ce que les gens tapent vraiment\n- Un **titre** clair qui contient ce mot-clé\n- Une **structure** avec intertitres\n- Une réponse **complète et utile**, mieux que les concurrents\n- Des **liens** vers tes produits et tes autres articles"
+        },
+        {
+          "type": "example",
+          "title": "La longue traîne",
+          "body": "« Thé » : énormément de concurrence. « Comment préparer un matcha sans fouet » : bien moins de recherches, mais des lecteurs très ciblés et peu de concurrents. Ces requêtes longues et précises, c'est la **longue traîne**. Idéal pour démarrer."
+        },
+        {
+          "type": "tip",
+          "body": "Pour trouver des sujets, tape ton thème dans Google et regarde les **suggestions** et les questions posées par les internautes. Ce sont des questions réelles de tes futurs clients."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l08-e01",
+          "type": "mcq",
+          "prompt": "Quel est le grand avantage d'un article de blog bien référencé ?",
+          "choices": [
+            "Il disparaît en 24 h comme une story",
+            "Il peut amener des visiteurs depuis Google pendant longtemps",
+            "Il garantit des ventes dès sa publication",
+            "Il remplace complètement ta fiche produit"
+          ],
+          "answer": 1,
+          "explanation": "Un article qui ranke travaille pour toi des mois, voire des années. C'est l'effet cumulatif de l'organique."
+        },
+        {
+          "id": "m17-l08-e02",
+          "type": "scenario",
+          "context": "Tu vends du matcha et démarres ton blog. Tu hésites entre 3 sujets : « Le thé », « Les boissons chaudes » et « Comment préparer un matcha sans fouet ».",
+          "prompt": "Lequel choisir pour ton premier article ?",
+          "choices": [
+            "« Comment préparer un matcha sans fouet »",
+            "« Le thé »",
+            "« Les boissons chaudes »",
+            "Aucun, un blog ne sert à rien"
+          ],
+          "answer": 0,
+          "explanation": "C'est une requête de **longue traîne** : précise, moins concurrentielle, et qui attire exactement ta cible. Les sujets trop larges sont dominés par de gros sites."
+        },
+        {
+          "id": "m17-l08-e03",
+          "type": "calc",
+          "context": "Ton article « Comment entretenir un tapis de yoga » attire **1 500 visiteurs** par mois. **2 %** s'inscrivent à ta newsletter.",
+          "prompt": "Combien de nouveaux inscrits par mois grâce à cet article ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "inscrits",
+          "explanation": "1 500 × 2 % = **30 inscrits** chaque mois, sans payer de pub. Sur un an, ça fait 360 contacts !"
+        },
+        {
+          "id": "m17-l08-e04",
+          "type": "calc",
+          "context": "Ton blog reçoit **3 000 visiteurs** par mois. **4 %** cliquent vers une fiche produit, et **5 %** de ces cliqueurs achètent.",
+          "prompt": "Combien de ventes par mois ton blog génère-t-il ?",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "3 000 × 4 % = 120 clics vers les produits. 120 × 5 % = **6 ventes**. Un blog convertit souvent moins qu'une pub ciblée, mais il fonctionne sans payer chaque visite."
+        },
+        {
+          "id": "m17-l08-e05",
+          "type": "fill_blank",
+          "prompt": "Les recherches longues et précises, avec peu de concurrence, forment la ___.",
+          "choices": [
+            "haute traîne",
+            "bulle de filtre",
+            "page blanche",
+            "longue traîne"
+          ],
+          "answer": 3,
+          "explanation": "La **longue traîne** regroupe des requêtes précises (« matcha sans fouet »). Prises une par une, elles ont peu de volume ; ensemble, elles pèsent lourd."
+        },
+        {
+          "id": "m17-l08-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'écriture d'un article SEO.",
+          "items": [
+            "Choisir une question précise que ta cible se pose",
+            "Regarder ce que proposent les premiers résultats Google",
+            "Écrire un plan avec des intertitres clairs",
+            "Rédiger une réponse plus utile que les concurrents",
+            "Ajouter des liens vers tes produits et autres articles"
+          ],
+          "explanation": "On part de la question, on étudie la concurrence, on structure, on rédige mieux, et on relie l'article au reste du site."
+        },
+        {
+          "id": "m17-l08-e07",
+          "type": "true_false",
+          "statement": "Un article de blog doit avant tout répondre utilement à la question du lecteur.",
+          "answer": true,
+          "explanation": "Google cherche à satisfaire l'internaute. Un article vraiment utile a plus de chances d'être bien classé… et de convaincre le lecteur."
+        },
+        {
+          "id": "m17-l08-e08",
+          "type": "true_false",
+          "statement": "Répéter le mot-clé dans chaque phrase est la meilleure façon de monter sur Google.",
+          "answer": false,
+          "explanation": "Le bourrage de mots-clés rend le texte illisible et peut être pénalisé. Utilise ton mot-clé naturellement, dans le titre et quelques intertitres."
+        },
+        {
+          "id": "m17-l08-e09",
+          "type": "mcq",
+          "prompt": "Où trouver des idées d'articles basées sur de vraies questions ?",
+          "choices": [
+            "Dans les suggestions et questions affichées par Google",
+            "Dans ton relevé bancaire",
+            "Dans la liste de tes fournisseurs",
+            "En inventant des sujets que personne ne cherche"
+          ],
+          "answer": 0,
+          "explanation": "Les **suggestions** de recherche et les questions fréquentes montrent ce que les gens tapent vraiment. Ce sont d'excellentes idées de sujets."
+        }
+      ]
+    },
+    {
+      "id": "m17-l09",
+      "title": "Recycler et décliner son contenu",
+      "summary": "Une idée, dix contenus, plusieurs plateformes.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Créer une fois, diffuser partout",
+          "body": "Le **recyclage de contenu**, c'est transformer une seule idée en plusieurs formats, pour plusieurs plateformes. Tu gagnes un temps fou, et ton message touche des gens qui n'étaient pas là la première fois."
+        },
+        {
+          "type": "example",
+          "title": "La pyramide de Jade",
+          "body": "Jade tourne **1 vidéo YouTube** de 12 min : « Comment je fabrique un carnet ». Elle en tire :\n- 4 vidéos courtes (TikTok, Reels, Shorts)\n- 1 carrousel « les 5 étapes »\n- 1 article de blog\n- 1 newsletter\n- 3 épingles Pinterest\nUne journée de tournage = 11 contenus (la vidéo + 10 déclinaisons)."
+        },
+        {
+          "type": "tip",
+          "body": "Décliner ≠ copier-coller. Adapte à chaque plateforme : format (vertical, carré), durée, ton, texte à l'écran. Et retire les filigranes d'une autre appli : certaines plateformes les apprécient peu."
+        },
+        {
+          "type": "concept",
+          "title": "Republier tes meilleurs contenus",
+          "body": "Un contenu qui a cartonné il y a 6 mois ? La plupart de tes abonnés actuels ne l'ont jamais vu. Tu peux le **republier**, le mettre à jour ou le refaire avec un nouveau hook. Tes « hits » méritent une deuxième vie."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m17-l09-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce que le recyclage de contenu ?",
+          "choices": [
+            "Supprimer tes anciens posts",
+            "Copier le contenu d'un concurrent",
+            "Décliner une même idée en plusieurs formats et plateformes",
+            "Publier la même photo tous les jours"
+          ],
+          "answer": 2,
+          "explanation": "Recycler, c'est **réutiliser intelligemment** ton propre contenu : une idée, plusieurs formats adaptés. Copier un concurrent, c'est autre chose (et c'est à éviter)."
+        },
+        {
+          "id": "m17-l09-e02",
+          "type": "calc",
+          "context": "D'une vidéo longue, tu tires **4 vidéos courtes**, **1 carrousel**, **1 article**, **1 newsletter** et **3 épingles**.",
+          "prompt": "Combien de contenus obtiens-tu au total, en comptant la vidéo d'origine ?",
+          "answer": 11,
+          "tolerance": 0,
+          "unit": "contenus",
+          "explanation": "4 + 1 + 1 + 1 + 3 = 10 déclinaisons, + 1 vidéo d'origine = **11 contenus** à partir d'un seul tournage."
+        },
+        {
+          "id": "m17-l09-e03",
+          "type": "calc",
+          "context": "Créer un contenu de zéro te prend **2 h**. Décliner un contenu existant te prend **30 min**. Tu as besoin de **8 contenus** : 1 créé de zéro, 7 déclinés.",
+          "prompt": "Combien d'heures cela te prend-il au total ?",
+          "answer": 5.5,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "2 h + 7 × 0,5 h = 2 + 3,5 = **5,5 h**. Tout créer de zéro aurait pris 8 × 2 = 16 h !"
+        },
+        {
+          "id": "m17-l09-e04",
+          "type": "match",
+          "prompt": "Associe chaque déclinaison à sa plateforme la plus adaptée.",
+          "pairs": [
+            [
+              "Vidéo verticale de 30 s",
+              "TikTok / Reels / Shorts"
+            ],
+            [
+              "Visuel vertical inspirant avec lien",
+              "Pinterest"
+            ],
+            [
+              "Article détaillé optimisé pour Google",
+              "Blog"
+            ],
+            [
+              "Récit personnel + lien vers la boutique",
+              "Newsletter"
+            ]
+          ],
+          "explanation": "Chaque plateforme a son format idéal. Adapter la forme, c'est donner toutes ses chances à ton idée."
+        },
+        {
+          "id": "m17-l09-e05",
+          "type": "true_false",
+          "statement": "Décliner un contenu, c'est publier exactement le même fichier partout sans rien changer.",
+          "answer": false,
+          "explanation": "Il faut adapter : format, durée, texte, ton. Un copier-coller brut fonctionne souvent moins bien qu'un contenu pensé pour chaque plateforme."
+        },
+        {
+          "id": "m17-l09-e06",
+          "type": "scenario",
+          "context": "Il y a 8 mois, ta vidéo « 3 erreurs avec une plante grasse » a fait 200 000 vues. Depuis, ton compte est passé de 1 000 à 9 000 abonnés.",
+          "prompt": "Que peux-tu faire de cette vidéo ?",
+          "choices": [
+            "La supprimer, elle est trop vieille",
+            "La republier avec un nouveau hook pour tes nouveaux abonnés",
+            "N'en parler plus jamais",
+            "La vendre à un concurrent"
+          ],
+          "answer": 1,
+          "explanation": "Un contenu qui a marché a prouvé que le sujet plaît. Tes 8 000 nouveaux abonnés ne l'ont probablement pas vu : une nouvelle version a de bonnes chances de marcher."
+        },
+        {
+          "id": "m17-l09-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une routine de recyclage efficace.",
+          "items": [
+            "Créer un contenu « pilier » riche (vidéo longue ou article)",
+            "Repérer les meilleurs passages et idées",
+            "Les transformer en formats courts adaptés à chaque plateforme",
+            "Programmer les publications sur plusieurs semaines",
+            "Noter les déclinaisons qui marchent le mieux"
+          ],
+          "explanation": "On part d'un contenu riche, on extrait, on adapte, on étale dans le temps, puis on apprend de ce qui a marché."
+        },
+        {
+          "id": "m17-l09-e08",
+          "type": "fill_blank",
+          "prompt": "Avant de publier une vidéo TikTok sur une autre plateforme, pense à retirer le ___.",
+          "choices": [
+            "son",
+            "hook",
+            "filigrane",
+            "sous-titre"
+          ],
+          "answer": 2,
+          "explanation": "Le **filigrane** d'une autre appli fait « contenu recyclé » et certaines plateformes semblent moins le mettre en avant. Exporte une version propre."
+        },
+        {
+          "id": "m17-l09-e09",
+          "type": "mcq",
+          "prompt": "Quel est le principal bénéfice du recyclage pour un débutant qui manque de temps ?",
+          "choices": [
+            "Il évite d'avoir à trouver des idées pour toujours",
+            "Il garantit la viralité",
+            "Il remplace l'analyse des statistiques",
+            "Il permet d'être présent sur plusieurs plateformes sans tout créer de zéro"
+          ],
+          "answer": 3,
+          "explanation": "Tu multiplies ta présence en partant d'une seule création. Il faudra quand même de nouvelles idées et analyser tes résultats !"
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m17-q01",
+        "type": "mcq",
+        "prompt": "Quel est le principal « coût » du marketing organique ?",
+        "choices": [
+          "Le budget pub",
+          "Le temps",
+          "Les frais de livraison",
+          "Le loyer"
+        ],
+        "answer": 1,
+        "explanation": "L'organique ne demande pas de budget de diffusion, mais beaucoup de **temps** : idées, création, interactions."
+      },
+      {
+        "id": "m17-q02",
+        "type": "match",
+        "prompt": "Associe chaque idée de post à son pilier.",
+        "pairs": [
+          [
+            "Tuto « bien doser sa sauce »",
+            "Éduquer"
+          ],
+          [
+            "Visite de l'atelier",
+            "Coulisses"
+          ],
+          [
+            "Avis clients + offre de lancement",
+            "Vendre"
+          ]
+        ],
+        "explanation": "Des piliers variés rendent ton compte utile, humain et vendeur à la fois."
+      },
+      {
+        "id": "m17-q03",
+        "type": "scenario",
+        "context": "Tu veux qu'un maximum de personnes qui ne te connaissent pas découvrent ta marque de lunettes en bois.",
+        "prompt": "Quel format privilégies-tu ?",
+        "choices": [
+          "Un live réservé à tes abonnés",
+          "Un email à ta liste",
+          "Des vidéos courtes",
+          "Un PDF à télécharger"
+        ],
+        "answer": 2,
+        "explanation": "Les **vidéos courtes** sont souvent poussées vers des non-abonnés : c'est un format de découverte."
+      },
+      {
+        "id": "m17-q04",
+        "type": "calc",
+        "context": "Ta vidéo est affichée **16 000 fois**. **4 800 personnes** dépassent les 3 premières secondes.",
+        "prompt": "Quel pourcentage dépasse les 3 secondes ?",
+        "answer": 30,
+        "tolerance": 0.5,
+        "unit": "%",
+        "explanation": "4 800 ÷ 16 000 × 100 = **30 %**. C'est un bon indicateur de la force de ton hook."
+      },
+      {
+        "id": "m17-q05",
+        "type": "true_false",
+        "statement": "Les algorithmes cherchent globalement à montrer aux gens les contenus qui ont le plus de chances de les intéresser.",
+        "answer": true,
+        "explanation": "C'est le principe durable : garder les utilisateurs intéressés. Les détails changent, ce but reste."
+      },
+      {
+        "id": "m17-q06",
+        "type": "calc",
+        "context": "Ton post : **4 000 vues**, **150 likes**, **20 commentaires**, **10 partages**, **20 enregistrements**.",
+        "prompt": "Quel est son taux d'engagement (interactions ÷ vues) ?",
+        "answer": 5,
+        "tolerance": 0.05,
+        "unit": "%",
+        "explanation": "150 + 20 + 10 + 20 = 200 interactions. 200 ÷ 4 000 × 100 = **5 %**."
+      },
+      {
+        "id": "m17-q07",
+        "type": "fill_blank",
+        "prompt": "Mieux vaut 3 posts par semaine pendant 6 mois : la ___ prime sur l'intensité.",
+        "choices": [
+          "viralité",
+          "chance",
+          "régularité",
+          "longueur"
+        ],
+        "answer": 2,
+        "explanation": "La **régularité** te fait progresser et fidélise ton audience, sans t'épuiser."
+      },
+      {
+        "id": "m17-q08",
+        "type": "scenario",
+        "context": "Un client mécontent laisse un commentaire public sous ton dernier post : sa commande est arrivée abîmée.",
+        "prompt": "Quelle est la meilleure réaction ?",
+        "choices": [
+          "Lui répondre publiquement avec empathie et proposer une solution",
+          "Supprimer le commentaire",
+          "Bloquer le client",
+          "Ne rien faire"
+        ],
+        "answer": 0,
+        "explanation": "Une réponse publique bienveillante montre à tous que tu prends soin de tes clients. C'est bon pour la confiance de toute ta communauté."
+      },
+      {
+        "id": "m17-q09",
+        "type": "mcq",
+        "prompt": "Pour un premier article de blog, quel sujet a le plus de chances de bien se positionner ?",
+        "choices": [
+          "« Les vêtements »",
+          "« La mode »",
+          "« Le shopping »",
+          "« Comment laver un pull en laine mérinos sans le feutrer »"
+        ],
+        "answer": 3,
+        "explanation": "Une requête de **longue traîne**, précise et moins concurrentielle, est bien plus accessible qu'un mot générique dominé par de gros sites."
+      },
+      {
+        "id": "m17-q10",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le recyclage d'un contenu.",
+        "items": [
+          "Créer un contenu riche (vidéo longue)",
+          "Extraire les meilleurs moments",
+          "Les adapter à chaque plateforme",
+          "Programmer et mesurer les résultats"
+        ],
+        "explanation": "Une création riche, plusieurs déclinaisons adaptées, puis l'analyse de ce qui marche."
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "m17-g01",
+      "type": "swipe",
+      "title": "Stop le scroll !",
+      "intro": "Ce hook arrête le pouce… ou le fait filer ? Glisse à gauche les hooks mous, à droite ceux qui accrochent.",
+      "afterLesson": 4,
+      "xp": 15,
+      "leftLabel": "Hook mou 😴",
+      "rightLabel": "Hook qui accroche 🪝",
+      "cards": [
+        {
+          "text": "Salut tout le monde, bienvenue sur mon compte !",
+          "side": "left",
+          "why": "Rien ne donne envie de rester : pas de problème, pas de question, pas de promesse. Le pouce file."
+        },
+        {
+          "text": "Ton jean se détend après 2 heures ? Voilà pourquoi.",
+          "side": "right",
+          "why": "Hook **problème** : la personne se reconnaît et veut la réponse."
+        },
+        {
+          "text": "Arrête de ranger tes pulls comme ça.",
+          "side": "right",
+          "why": "Hook **erreur** : on se demande aussitôt si on fait la bêtise. Curiosité garantie."
+        },
+        {
+          "text": "Petite vidéo pour vous montrer nos produits",
+          "side": "left",
+          "why": "Ça annonce une pub, sans aucune raison de regarder. Le spectateur n'y gagne rien."
+        },
+        {
+          "text": "J'ai testé 12 gourdes. Une seule a survécu au lave-vaisselle.",
+          "side": "right",
+          "why": "Hook **curiosité** + résultat : on veut savoir laquelle. La question est posée dans la tête."
+        },
+        {
+          "text": "N'oubliez pas de vous abonner et de liker !",
+          "side": "left",
+          "why": "Demander avant d'avoir donné quoi que ce soit : le pire début possible."
+        },
+        {
+          "text": "Voici notre collection automne-hiver, disponible sur le site",
+          "side": "left",
+          "why": "C'est un catalogue, pas une accroche. Aucune tension, aucune question."
+        },
+        {
+          "text": "Ce carnet a mis 6 heures à naître. Regarde.",
+          "side": "right",
+          "why": "Curiosité + promesse d'un **visuel fort** : on reste pour voir la fabrication."
+        },
+        {
+          "text": "Bon, je sais pas trop par où commencer…",
+          "side": "left",
+          "why": "Si toi tu ne sais pas où tu vas, le spectateur ne va pas t'attendre !"
+        },
+        {
+          "text": "Cette sauce a fait pleurer mon père. (De bonheur.)",
+          "side": "right",
+          "why": "Une petite histoire inattendue : le cerveau veut connaître la suite."
+        }
+      ]
+    },
+    {
+      "id": "m17-g02",
+      "type": "builder",
+      "title": "La semaine de Lou",
+      "intro": "Lou vend de la laine teinte à la main. Remplis son calendrier éditorial : bon contenu, bon rythme, bonne organisation.",
+      "afterLesson": 6,
+      "xp": 20,
+      "context": "Lou poste sur Instagram et TikTok. Ses piliers : **éduquer** (tutos tricot), **coulisses** (teinture à l'atelier) et **vendre** (nouveaux coloris, avis). Elle a un job à côté : son temps est compté.",
+      "slots": [
+        {
+          "label": "Lundi · pilier Éduquer",
+          "options": [
+            "Promo -20 % sur toute la boutique",
+            "Tuto : rattraper une maille filée en 30 secondes",
+            "Une photo du chat de l'atelier, sans texte"
+          ],
+          "answer": 1,
+          "why": "**Éduquer**, c'est apporter de la valeur sans rien demander : un tuto court et utile, qu'on a envie d'enregistrer."
+        },
+        {
+          "label": "Mercredi · pilier Coulisses",
+          "options": [
+            "Un avis client 5 étoiles en capture d'écran",
+            "Un mème sans rapport avec le tricot",
+            "La teinture d'un écheveau en accéléré, de la cuve au séchage"
+          ],
+          "answer": 2,
+          "why": "Les **coulisses** montrent la fabrication : ça crée du lien et ça justifie le prix d'un produit fait main."
+        },
+        {
+          "label": "Vendredi · pilier Vendre",
+          "options": [
+            "Le nouveau coloris tricoté, des avis clientes et le lien boutique",
+            "« Achetez ! Achetez ! Achetez ! » en boucle pendant 15 s",
+            "Une vidéo floue du stock dans les cartons"
+          ],
+          "answer": 0,
+          "why": "On peut vendre sans crier : montrer le produit porté, ajouter de la preuve (avis) et un chemin clair vers la boutique."
+        },
+        {
+          "label": "Le rythme",
+          "options": [
+            "3 posts par jour pendant 2 semaines, puis on verra",
+            "3 posts par semaine, tenus pendant des mois",
+            "Un post quand l'inspiration arrive"
+          ],
+          "answer": 1,
+          "why": "**Régularité > intensité** : un rythme tenable habitue ton audience et te donne assez de données pour progresser."
+        },
+        {
+          "label": "L'organisation",
+          "options": [
+            "Tourner chaque vidéo le soir même, vers 22 h",
+            "Attendre d'avoir une caméra pro pour commencer",
+            "Batcher : tourner plusieurs vidéos d'un coup le week-end"
+          ],
+          "answer": 2,
+          "why": "Le **batch** : même décor, même lumière, plusieurs vidéos en une session. Lou programme ensuite et respire en semaine."
+        }
+      ]
+    },
+    {
+      "id": "m17-g03",
+      "type": "speed_round",
+      "title": "Chrono organique",
+      "intro": "Vrai ou faux ? Réponds le plus vite possible pour réviser tout le marketing organique. Prêt ? Partez !",
+      "afterLesson": 9,
+      "xp": 25,
+      "durationSec": 75,
+      "statements": [
+        {
+          "text": "L'organique, c'est attirer des clients sans payer la diffusion.",
+          "answer": true
+        },
+        {
+          "text": "Une pub continue de tourner quand tu coupes le budget.",
+          "answer": false
+        },
+        {
+          "text": "Un pilier de contenu, c'est un grand thème que tu reprends souvent.",
+          "answer": true
+        },
+        {
+          "text": "Pour bien faire, chaque post doit vendre ton produit.",
+          "answer": false
+        },
+        {
+          "text": "Le carrousel est idéal pour éduquer et être enregistré.",
+          "answer": true
+        },
+        {
+          "text": "Le hook, c'est la dernière phrase de ta vidéo.",
+          "answer": false
+        },
+        {
+          "text": "Beaucoup de gens regardent les vidéos sans le son.",
+          "answer": true
+        },
+        {
+          "text": "Partages et enregistrements sont souvent des signaux forts.",
+          "answer": true
+        },
+        {
+          "text": "Il existe une heure magique qui garantit de devenir viral.",
+          "answer": false
+        },
+        {
+          "text": "Mieux vaut 3 posts par semaine pendant 6 mois que 3 par jour pendant 2 semaines.",
+          "answer": true
+        },
+        {
+          "text": "Audience et communauté, c'est exactement la même chose.",
+          "answer": false
+        },
+        {
+          "text": "La longue traîne, ce sont des requêtes courtes et très disputées.",
+          "answer": false
+        },
+        {
+          "text": "Un bon article de blog peut être trouvé sur Google pendant des années.",
+          "answer": true
+        },
+        {
+          "text": "Décliner un contenu, c'est le copier-coller tel quel partout.",
+          "answer": false
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "name": "Jardinier de l'algo",
+    "description": "Tu sèmes du contenu régulier, tu arroses ta communauté et tu récoltes sans payer la pub."
+  },
+  "toVerify": [
+    "Formats mis en avant par chaque plateforme (vidéos courtes, carrousels, lives) et leurs limites actuelles (durée, nombre de slides)",
+    "Signaux pris en compte par les algorithmes (temps de visionnage, partages, enregistrements…) : principes généraux uniquement, poids variables selon les plateformes",
+    "Traitement des vidéos portant le filigrane d'une autre application selon les plateformes",
+    "Ordre de grandeur du coût pour 1 000 vues en publicité (8 € utilisé comme exemple fictif)",
+    "Règles de droit à l'image et de réutilisation des contenus de clients (UGC) à des fins commerciales"
+  ],
+  "lastReviewed": "2026-12"
+}

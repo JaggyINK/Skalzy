@@ -1,0 +1,1455 @@
+{
+  "id": "m11-hebergement",
+  "order": 11,
+  "parcours": "construire",
+  "title": "Héberger son site",
+  "emoji": "🌐",
+  "description": "Domaine, DNS, hébergement, HTTPS, emails pro : comprends enfin ce qui se passe quand quelqu'un tape l'adresse de ta boutique.",
+  "objectives": [
+    "Distinguer nom de domaine, hébergement et DNS",
+    "Choisir et acheter un bon nom de domaine",
+    "Choisir entre plateforme hébergée et auto-hébergement, et entre mutualisé, VPS et cloud",
+    "Relier un domaine à ta boutique et activer le HTTPS",
+    "Créer des emails professionnels qui arrivent en boîte de réception",
+    "Garder un site rapide, sauvegardé et sécurisé"
+  ],
+  "lessons": [
+    {
+      "id": "m11-l01",
+      "title": "Domaine, hébergement, DNS",
+      "summary": "Les trois briques qui font qu'un site s'affiche quand on tape son adresse.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La métaphore de la maison",
+          "body": "- **Nom de domaine** = l'adresse postale (lumea.fr)\n- **Hébergement** = le terrain et la maison où vivent les fichiers du site\n- **DNS** = l'annuaire qui dit « l'adresse lumea.fr correspond à telle maison »\n\nSans adresse, personne ne te trouve. Sans maison, il n'y a rien à voir. Sans annuaire, l'adresse ne mène nulle part."
+        },
+        {
+          "type": "example",
+          "title": "Ce qui se passe en une seconde",
+          "body": "Tu tapes **lumea.fr** :\n1. Ton navigateur demande au DNS : « où est lumea.fr ? »\n2. Le DNS répond avec l'**adresse IP** du serveur (ex. 203.0.113.10)\n3. Le navigateur contacte ce serveur\n4. Le serveur envoie la page\n5. La page s'affiche. Tout ça en un clin d'œil."
+        },
+        {
+          "type": "tip",
+          "body": "Le domaine et l'hébergement peuvent être achetés **chez deux prestataires différents**. Le DNS sert justement à les relier."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l01-e01",
+          "type": "match",
+          "prompt": "Associe chaque brique à sa métaphore.",
+          "pairs": [
+            [
+              "Nom de domaine",
+              "L'adresse postale"
+            ],
+            [
+              "Hébergement",
+              "La maison où vivent les fichiers"
+            ],
+            [
+              "DNS",
+              "L'annuaire qui relie l'adresse à la maison"
+            ],
+            [
+              "Adresse IP",
+              "Les coordonnées GPS du serveur"
+            ]
+          ],
+          "explanation": "Domaine, hébergement et DNS travaillent ensemble. Si l'un manque, le site ne s'affiche pas."
+        },
+        {
+          "id": "m11-l01-e02",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un nom de domaine ?",
+          "choices": [
+            "Le logiciel qui crée ton site",
+            "L'ordinateur qui stocke ton site",
+            "L'adresse lisible de ton site, comme lumea.fr",
+            "Le mot de passe de ton site"
+          ],
+          "answer": 2,
+          "explanation": "Le **nom de domaine** est l'adresse que tes clients tapent. Les fichiers, eux, sont stockés chez l'hébergeur."
+        },
+        {
+          "id": "m11-l01-e03",
+          "type": "true_false",
+          "statement": "Le DNS traduit un nom de domaine en adresse IP.",
+          "answer": true,
+          "explanation": "Les ordinateurs se parlent avec des **adresses IP**. Le DNS fait la traduction pour que les humains n'aient qu'à retenir un nom."
+        },
+        {
+          "id": "m11-l01-e04",
+          "type": "order",
+          "prompt": "Remets dans l'ordre ce qui se passe quand tu tapes une adresse.",
+          "items": [
+            "Tu tapes lumea.fr dans le navigateur",
+            "Le navigateur interroge le DNS",
+            "Le DNS renvoie l'adresse IP du serveur",
+            "Le navigateur contacte le serveur",
+            "La page s'affiche"
+          ],
+          "explanation": "Annuaire d'abord, maison ensuite. Ce trajet prend en général une fraction de seconde."
+        },
+        {
+          "id": "m11-l01-e05",
+          "type": "fill_blank",
+          "prompt": "L'___ est le service qui stocke les fichiers de ton site sur un serveur allumé 24 h/24.",
+          "choices": [
+            "hébergement",
+            "extension",
+            "navigateur",
+            "antivirus"
+          ],
+          "answer": 0,
+          "explanation": "L'**hébergement**, c'est un serveur toujours connecté qui envoie ton site à chaque visiteur."
+        },
+        {
+          "id": "m11-l01-e06",
+          "type": "scenario",
+          "context": "Nadia a acheté le domaine nadia-ceramique.fr il y a un mois. Quand elle le tape, elle voit une page « domaine parqué » au lieu de sa boutique.",
+          "prompt": "Que lui manque-t-il probablement ?",
+          "choices": [
+            "Un nouveau nom de domaine",
+            "Un logo plus grand",
+            "Un abonnement à un réseau social",
+            "Relier son domaine à son site via les réglages DNS"
+          ],
+          "answer": 3,
+          "explanation": "Elle a l'**adresse**, mais le DNS ne pointe pas encore vers sa boutique. Il faut configurer les enregistrements DNS."
+        },
+        {
+          "id": "m11-l01-e07",
+          "type": "true_false",
+          "statement": "Le domaine et l'hébergement doivent obligatoirement être achetés chez le même prestataire.",
+          "answer": false,
+          "explanation": "Pas du tout ! Tu peux acheter le domaine chez un registraire et héberger ailleurs. Le **DNS** fait le lien."
+        },
+        {
+          "id": "m11-l01-e08",
+          "type": "mcq",
+          "prompt": "Dans « boutique.lumea.fr », que représente « boutique » ?",
+          "choices": [
+            "L'extension",
+            "Un sous-domaine",
+            "L'adresse IP",
+            "Le nom de l'hébergeur"
+          ],
+          "answer": 1,
+          "explanation": "C'est un **sous-domaine** de lumea.fr. Pratique pour séparer un blog, une boutique ou un espace client."
+        },
+        {
+          "id": "m11-l01-e09",
+          "type": "match",
+          "prompt": "Associe chaque partie de l'adresse « https://www.lumea.fr » à son nom.",
+          "pairs": [
+            [
+              "https",
+              "Le protocole sécurisé"
+            ],
+            [
+              "www",
+              "Un sous-domaine"
+            ],
+            [
+              "lumea",
+              "Le nom choisi"
+            ],
+            [
+              ".fr",
+              "L'extension"
+            ]
+          ],
+          "explanation": "Une adresse web se décompose toujours ainsi. Le nom + l'extension forment ton **nom de domaine**."
+        }
+      ]
+    },
+    {
+      "id": "m11-l02",
+      "title": "Choisir son nom de domaine",
+      "summary": "Court, mémorisable, disponible : les règles d'un bon nom… et comment l'acheter.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un bon nom de domaine",
+          "body": "- **Court** et facile à épeler à l'oral\n- **Sans tirets ni chiffres** si possible\n- Cohérent avec ta **marque**\n- Une **extension** adaptée : .fr pour un public français, .com pour l'international\n- Libre aussi sur les **réseaux sociaux**, idéalement\n\nTest ultime : tu le dis au téléphone, la personne l'écrit du premier coup ?"
+        },
+        {
+          "type": "example",
+          "title": "Acheter son domaine",
+          "body": "On achète un domaine chez un **registraire** (bureau d'enregistrement) ou directement via sa plateforme e-commerce. On ne l'achète pas à vie : on le **loue**, en général à l'année.\n\nAttention : le prix de la **1re année** est souvent promo, le **renouvellement** peut coûter plus cher. Regarde les deux."
+        },
+        {
+          "type": "warning",
+          "body": "Active le **renouvellement automatique** et garde une carte bancaire valide. Si ton domaine expire, ta boutique et tes emails s'arrêtent… et quelqu'un d'autre peut le racheter."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel nom de domaine est le meilleur pour une boutique de thé française ?",
+          "choices": [
+            "les-thes-de-marie-2024-shop.net",
+            "th3-mar1e.biz",
+            "theiere-marie.fr",
+            "lesmeilleursthesdumondeentierlivresrapidement.com"
+          ],
+          "answer": 2,
+          "explanation": "Court, lisible, sans chiffres, extension **.fr** pour un public français. Facile à dire et à retenir."
+        },
+        {
+          "id": "m11-l02-e02",
+          "type": "true_false",
+          "statement": "Quand tu achètes un nom de domaine, il t'appartient pour toujours.",
+          "answer": false,
+          "explanation": "Tu le **loues**, en général par période d'un an ou plus. Sans renouvellement, il expire et redevient disponible pour d'autres."
+        },
+        {
+          "id": "m11-l02-e03",
+          "type": "calc",
+          "context": "Un registraire propose un domaine à **2 €** la 1re année, puis **15 €/an** au renouvellement (prix fictifs).",
+          "prompt": "Combien paieras-tu au total sur 3 ans ?",
+          "answer": 32,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "2 + 15 + 15 = **32 €**. Le prix d'appel ne dit pas tout : compare toujours le prix de **renouvellement**."
+        },
+        {
+          "id": "m11-l02-e04",
+          "type": "fill_blank",
+          "prompt": "Le prestataire qui enregistre ton nom de domaine s'appelle un ___.",
+          "choices": [
+            "hébergeur mutualisé",
+            "registraire",
+            "webmaster",
+            "navigateur"
+          ],
+          "answer": 1,
+          "explanation": "Le **registraire** (ou bureau d'enregistrement) réserve le domaine à ton nom auprès du registre de l'extension."
+        },
+        {
+          "id": "m11-l02-e05",
+          "type": "scenario",
+          "context": "Lucas hésite entre « kalm.fr » et « kalm-shop.fr ». En le testant à l'oral, ses amis écrivent souvent « calme.fr ».",
+          "prompt": "Que devrait-il faire ?",
+          "choices": [
+            "Prendre kalm-shop.fr, les tirets aident à la mémorisation",
+            "Abandonner l'idée d'avoir un site",
+            "Prendre un nom avec des chiffres pour être unique",
+            "Prendre kalm.fr et aussi calme.fr si disponible, puis rediriger l'un vers l'autre"
+          ],
+          "answer": 3,
+          "explanation": "Acheter la **variante mal orthographiée** courante et la rediriger évite de perdre des visiteurs. Les tirets, eux, compliquent l'oral."
+        },
+        {
+          "id": "m11-l02-e06",
+          "type": "match",
+          "prompt": "Associe chaque extension à son usage le plus courant.",
+          "pairs": [
+            [
+              ".fr",
+              "Public principalement français"
+            ],
+            [
+              ".com",
+              "Usage international et généraliste"
+            ],
+            [
+              ".be",
+              "Public belge"
+            ],
+            [
+              ".ch",
+              "Public suisse"
+            ]
+          ],
+          "explanation": "Les extensions pays inspirent confiance localement. Certaines ont des conditions d'éligibilité : vérifie-les avant d'acheter."
+        },
+        {
+          "id": "m11-l02-e07",
+          "type": "true_false",
+          "statement": "Activer le renouvellement automatique de ton domaine est une bonne pratique.",
+          "answer": true,
+          "explanation": "Un domaine expiré = site et emails coupés. Le **renouvellement auto** t'évite ce drame bête."
+        },
+        {
+          "id": "m11-l02-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre l'achat d'un nom de domaine.",
+          "items": [
+            "Lister plusieurs idées de noms",
+            "Vérifier leur disponibilité (domaine et réseaux sociaux)",
+            "Comparer prix de 1re année et de renouvellement",
+            "Acheter le domaine à ton nom",
+            "Activer le renouvellement automatique"
+          ],
+          "explanation": "On cherche, on vérifie, on compare, on achète… et on sécurise tout de suite le renouvellement."
+        },
+        {
+          "id": "m11-l02-e09",
+          "type": "mcq",
+          "prompt": "Au nom de qui le domaine de ta boutique doit-il être enregistré ?",
+          "choices": [
+            "Au nom du freelance qui a créé le site",
+            "Au nom d'un ami qui s'y connaît",
+            "À ton nom ou au nom de ton entreprise",
+            "Peu importe"
+          ],
+          "answer": 2,
+          "explanation": "Le domaine est un **actif** de ta marque. S'il est au nom de quelqu'un d'autre, tu pourrais avoir du mal à le récupérer."
+        }
+      ]
+    },
+    {
+      "id": "m11-l03",
+      "title": "Plateforme hébergée ou auto-hébergement ?",
+      "summary": "Laisser la plateforme tout gérer, ou garder les clés de la maison ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux philosophies",
+          "body": "**Plateforme hébergée (SaaS)** : Shopify, Wix… L'hébergement, la sécurité et les mises à jour sont inclus dans l'abonnement. Tu loues un appartement meublé.\n\n**Auto-hébergement** : WordPress + WooCommerce chez un hébergeur. Tu installes, tu mets à jour, tu sécurises. Tu es propriétaire… et tu fais le ménage."
+        },
+        {
+          "type": "example",
+          "title": "Comparer en vrai",
+          "body": "- **SaaS** : simple, support inclus, peu de maintenance. Mais abonnement mensuel, frais éventuels et moins de liberté.\n- **Auto-hébergé** : liberté totale, logiciel souvent gratuit. Mais hébergement, extensions, sécurité et sauvegardes à gérer toi-même."
+        },
+        {
+          "type": "tip",
+          "body": "Pour un **premier projet** e-commerce sans compétences techniques, une plateforme hébergée est généralement le choix le plus serein. Ton temps vaut de l'argent : mets-le dans tes produits et ton marketing."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l03-e01",
+          "type": "mcq",
+          "prompt": "Que signifie « SaaS » ?",
+          "choices": [
+            "Un logiciel que tu installes sur ton ordinateur",
+            "Un type de nom de domaine",
+            "Un certificat de sécurité",
+            "Un logiciel utilisé en ligne par abonnement, hébergé par l'éditeur"
+          ],
+          "answer": 3,
+          "explanation": "**SaaS** = Software as a Service. Tu utilises le logiciel en ligne, l'éditeur s'occupe des serveurs et des mises à jour."
+        },
+        {
+          "id": "m11-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque caractéristique au bon modèle.",
+          "pairs": [
+            [
+              "Mises à jour gérées pour toi",
+              "Plateforme hébergée"
+            ],
+            [
+              "Liberté totale sur le code",
+              "Auto-hébergement"
+            ],
+            [
+              "Sauvegardes à organiser toi-même",
+              "Auto-hébergement"
+            ],
+            [
+              "Support technique inclus",
+              "Plateforme hébergée"
+            ]
+          ],
+          "explanation": "Le SaaS échange de la **liberté** contre de la **tranquillité**. L'auto-hébergement fait l'inverse."
+        },
+        {
+          "id": "m11-l03-e03",
+          "type": "scenario",
+          "context": "Aïcha lance sa marque de maillots de bain. Elle n'a aucune compétence technique et veut passer son temps sur ses produits et Instagram.",
+          "prompt": "Quel modèle lui conseilles-tu ?",
+          "choices": [
+            "Une plateforme hébergée (SaaS)",
+            "Un serveur VPS qu'elle configure elle-même",
+            "Un serveur installé dans son salon",
+            "WordPress auto-hébergé avec 25 extensions"
+          ],
+          "answer": 0,
+          "explanation": "Sans compétences techniques et avec peu de temps, le **SaaS** lui évite maintenance, mises à jour et soucis de sécurité."
+        },
+        {
+          "id": "m11-l03-e04",
+          "type": "true_false",
+          "statement": "WooCommerce étant gratuit, une boutique auto-hébergée ne coûte rien.",
+          "answer": false,
+          "explanation": "Il faut payer l'**hébergement**, le domaine, souvent un thème et des extensions premium… et du temps de maintenance."
+        },
+        {
+          "id": "m11-l03-e05",
+          "type": "calc",
+          "context": "Option SaaS : **39 €/mois**. Option auto-hébergée : hébergement **15 €/mois** + extensions **120 €/an** + **2 h/mois** de maintenance que tu valorises à **20 €/h**. (Prix fictifs.)",
+          "prompt": "Quel est le coût annuel de l'option auto-hébergée ?",
+          "answer": 780,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "15 × 12 = 180 €, + 120 € d'extensions, + 2 × 20 × 12 = 480 € de temps. Total **780 €**, contre 468 € pour le SaaS (39 × 12)."
+        },
+        {
+          "id": "m11-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Avec une plateforme hébergée, la ___ du serveur est gérée par l'éditeur.",
+          "choices": [
+            "décoration",
+            "sécurité",
+            "fiche produit",
+            "stratégie marketing"
+          ],
+          "answer": 1,
+          "explanation": "Sécurité, mises à jour, disponibilité : c'est le gros avantage du SaaS. Toi, tu gères ta boutique, pas les serveurs."
+        },
+        {
+          "id": "m11-l03-e07",
+          "type": "scenario",
+          "context": "Julien est développeur web. Il veut une boutique avec un configurateur de produit très spécial et refuse de dépendre des règles d'une plateforme.",
+          "prompt": "Quel modèle lui correspond le mieux ?",
+          "choices": [
+            "Une plateforme hébergée avec un thème gratuit",
+            "Vendre uniquement sur une marketplace",
+            "Un site vitrine sans paiement",
+            "L'auto-hébergement, qu'il peut personnaliser librement"
+          ],
+          "answer": 3,
+          "explanation": "Compétences techniques + besoin très spécifique + envie de contrôle = l'**auto-hébergement** prend tout son sens."
+        },
+        {
+          "id": "m11-l03-e08",
+          "type": "true_false",
+          "statement": "Sur une plateforme hébergée, tu dépends des conditions et des tarifs fixés par la plateforme.",
+          "answer": true,
+          "explanation": "C'est le revers de la médaille : la plateforme peut faire évoluer ses prix ou ses règles. Lis bien les conditions."
+        },
+        {
+          "id": "m11-l03-e09",
+          "type": "mcq",
+          "prompt": "Lequel de ces exemples est une plateforme hébergée ?",
+          "choices": [
+            "WordPress installé chez un hébergeur",
+            "Un serveur VPS",
+            "Shopify",
+            "Un disque dur externe"
+          ],
+          "answer": 2,
+          "explanation": "**Shopify** héberge ta boutique pour toi. WordPress installé chez un hébergeur, c'est de l'auto-hébergement."
+        }
+      ]
+    },
+    {
+      "id": "m11-l04",
+      "title": "Mutualisé, VPS ou cloud ?",
+      "summary": "Si tu t'héberges toi-même, il faut choisir la bonne taille de maison.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois types d'hébergement",
+          "body": "- **Mutualisé** : ton site partage un serveur avec beaucoup d'autres. Pas cher, simple, mais ressources limitées. Une colocation.\n- **VPS** : une part réservée d'un serveur, avec tes propres ressources. Plus puissant, plus technique. Un appartement.\n- **Cloud** : des ressources qui s'adaptent à la demande. Flexible, facturation variable. Un hôtel qui ajoute des chambres."
+        },
+        {
+          "type": "example",
+          "title": "Qui prend quoi ?",
+          "body": "- Le blog-boutique de Marie (300 visites/jour) : **mutualisé**, largement suffisant.\n- La boutique WooCommerce de Ben (5 000 visites/jour, gros catalogue) : **VPS** ou offre WordPress managée.\n- Une marque qui fait des pics énormes lors des soldes : **cloud**, pour absorber les pics."
+        },
+        {
+          "type": "tip",
+          "body": "Il existe aussi des hébergements **WordPress managés** : l'hébergeur s'occupe des mises à jour, du cache et des sauvegardes. Plus cher que le mutualisé, mais beaucoup moins de prise de tête."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l04-e01",
+          "type": "match",
+          "prompt": "Associe chaque hébergement à sa métaphore.",
+          "pairs": [
+            [
+              "Mutualisé",
+              "Une colocation"
+            ],
+            [
+              "VPS",
+              "Un appartement à toi dans un immeuble"
+            ],
+            [
+              "Cloud",
+              "Un hôtel qui ajoute des chambres à la demande"
+            ],
+            [
+              "Serveur dédié",
+              "Une maison entière rien que pour toi"
+            ]
+          ],
+          "explanation": "Plus tu montes en gamme, plus tu as de ressources… et plus c'est cher ou technique."
+        },
+        {
+          "id": "m11-l04-e02",
+          "type": "mcq",
+          "prompt": "Quel est le principal inconvénient du mutualisé ?",
+          "choices": [
+            "Les ressources sont partagées et limitées",
+            "Il est très cher",
+            "Il est impossible d'y installer WordPress",
+            "Il n'accepte pas les noms de domaine"
+          ],
+          "answer": 0,
+          "explanation": "Sur un **mutualisé**, tu partages le serveur. Si un voisin consomme beaucoup ou si ton trafic explose, ton site peut ralentir."
+        },
+        {
+          "id": "m11-l04-e03",
+          "type": "scenario",
+          "context": "Marie a un petit site WordPress avec une dizaine de produits et environ 300 visites par jour. Elle a peu de budget.",
+          "prompt": "Quel hébergement est le plus adapté ?",
+          "choices": [
+            "Un serveur dédié",
+            "Une infrastructure cloud multi-régions",
+            "Un hébergement mutualisé de qualité",
+            "Un VPS haute performance non managé"
+          ],
+          "answer": 2,
+          "explanation": "Pour un petit trafic, le **mutualisé** suffit largement. Inutile de payer pour une puissance qu'elle n'utilisera pas."
+        },
+        {
+          "id": "m11-l04-e04",
+          "type": "true_false",
+          "statement": "Un VPS demande en général plus de compétences techniques qu'un hébergement mutualisé.",
+          "answer": true,
+          "explanation": "Sur un VPS non managé, tu configures souvent toi-même le serveur, les mises à jour et la sécurité. Sauf si tu choisis une offre **managée**."
+        },
+        {
+          "id": "m11-l04-e05",
+          "type": "fill_blank",
+          "prompt": "L'hébergement ___ ajuste les ressources selon le trafic, idéal pour absorber les pics.",
+          "choices": [
+            "mutualisé",
+            "cloud",
+            "dédié",
+            "local"
+          ],
+          "answer": 1,
+          "explanation": "Le **cloud** est élastique : plus de visiteurs, plus de ressources. La facture, elle aussi, peut varier."
+        },
+        {
+          "id": "m11-l04-e06",
+          "type": "calc",
+          "context": "Ton site WooCommerce reçoit **150 000 visites** par mois. (On compte 30 jours.)",
+          "prompt": "Combien de visites par jour en moyenne ?",
+          "answer": 5000,
+          "tolerance": 0,
+          "unit": "visites",
+          "explanation": "150 000 ÷ 30 = **5 000 visites/jour**. À ce niveau, un mutualisé d'entrée de gamme risque d'être juste : pense VPS ou managé."
+        },
+        {
+          "id": "m11-l04-e07",
+          "type": "scenario",
+          "context": "Pendant le Black Friday, la boutique WooCommerce de Ben passe de 2 000 à 40 000 visites en une journée. Son mutualisé affiche des erreurs.",
+          "prompt": "Quelle solution répond le mieux à ces pics ?",
+          "choices": [
+            "Supprimer les photos produit",
+            "Fermer la boutique le jour du Black Friday",
+            "Changer de nom de domaine",
+            "Passer sur un hébergement capable de monter en charge (cloud ou managé)"
+          ],
+          "answer": 3,
+          "explanation": "Les **pics de trafic** demandent des ressources extensibles. Perdre le Black Friday à cause du serveur, c'est rageant."
+        },
+        {
+          "id": "m11-l04-e08",
+          "type": "order",
+          "prompt": "La boutique WooCommerce de Marie grandit. Remets dans l'ordre l'évolution logique de son hébergement.",
+          "items": [
+            "Démarrer sur un hébergement mutualisé",
+            "Surveiller la vitesse et le trafic du site",
+            "Constater que le site ralentit aux heures de pointe",
+            "Passer à un VPS ou à une offre WordPress managée"
+          ],
+          "explanation": "On commence petit et on monte en gamme **quand le trafic le justifie**. Pas avant."
+        },
+        {
+          "id": "m11-l04-e09",
+          "type": "true_false",
+          "statement": "Si tu utilises Shopify ou Wix, tu dois quand même louer un VPS pour héberger ta boutique.",
+          "answer": false,
+          "explanation": "Non : avec une plateforme hébergée, l'hébergement est **inclus**. Ce choix ne concerne que l'auto-hébergement."
+        }
+      ]
+    },
+    {
+      "id": "m11-l05",
+      "title": "Relier ton domaine à ta boutique",
+      "summary": "Les enregistrements DNS A et CNAME, sans paniquer.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les enregistrements DNS",
+          "body": "Dans l'espace DNS de ton domaine, tu ajoutes des **enregistrements** :\n- **A** : relie le domaine à une adresse IP\n- **CNAME** : relie un sous-domaine (ex. www) à un autre nom de domaine\n- **MX** : indique où arrivent tes emails\n- **TXT** : sert aux vérifications (propriété, sécurité des emails)"
+        },
+        {
+          "type": "example",
+          "title": "Brancher une boutique",
+          "body": "Ta plateforme te donne des valeurs à copier, par exemple :\n- un enregistrement **A** pour « @ » (le domaine nu) vers une IP\n- un **CNAME** pour « www » vers une adresse fournie par la plateforme\n\nTu les colles chez ton registraire, tu valides, et tu attends la **propagation**."
+        },
+        {
+          "type": "warning",
+          "body": "Utilise **toujours** les valeurs indiquées dans l'aide officielle de ta plateforme : elles peuvent changer. Et ne supprime pas tes enregistrements **MX** sans savoir ce qu'ils font : tu couperais tes emails."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l05-e01",
+          "type": "match",
+          "prompt": "Associe chaque enregistrement DNS à son rôle.",
+          "pairs": [
+            [
+              "A",
+              "Relie le domaine à une adresse IP"
+            ],
+            [
+              "CNAME",
+              "Relie un sous-domaine à un autre nom"
+            ],
+            [
+              "MX",
+              "Dirige les emails"
+            ],
+            [
+              "TXT",
+              "Vérifications et sécurité"
+            ]
+          ],
+          "explanation": "Pas besoin de tout retenir par cœur : sache juste les reconnaître quand ta plateforme te demande de les ajouter."
+        },
+        {
+          "id": "m11-l05-e02",
+          "type": "true_false",
+          "statement": "Après un changement DNS, il peut falloir quelques heures (parfois jusqu'à 48 h) pour que tout le monde voie la nouvelle configuration.",
+          "answer": true,
+          "explanation": "C'est la **propagation** : les serveurs DNS du monde entier mettent à jour leur mémoire. Souvent rapide, parfois plus long."
+        },
+        {
+          "id": "m11-l05-e03",
+          "type": "mcq",
+          "prompt": "Quel enregistrement sert le plus souvent à relier « www » à ta boutique ?",
+          "choices": [
+            "MX",
+            "CNAME",
+            "TXT",
+            "SPF"
+          ],
+          "answer": 1,
+          "explanation": "Le **CNAME** fait pointer « www.tondomaine.fr » vers l'adresse fournie par ta plateforme."
+        },
+        {
+          "id": "m11-l05-e04",
+          "type": "scenario",
+          "context": "Sarah vient de modifier ses DNS pour relier son domaine à sa boutique. 10 minutes plus tard, elle voit encore l'ancienne page et panique.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Tout supprimer et racheter un domaine",
+            "Changer les DNS toutes les 5 minutes",
+            "Vérifier que les valeurs sont correctes, puis patienter le temps de la propagation",
+            "Annuler l'achat du domaine auprès de sa banque"
+          ],
+          "answer": 2,
+          "explanation": "Si les valeurs sont bonnes, il suffit d'**attendre**. Modifier sans arrêt relance le délai et complique le diagnostic."
+        },
+        {
+          "id": "m11-l05-e05",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la connexion d'un domaine à une boutique.",
+          "items": [
+            "Ajouter le domaine dans les réglages de ta plateforme",
+            "Copier les valeurs DNS qu'elle indique",
+            "Les coller dans l'espace DNS de ton registraire",
+            "Attendre la propagation",
+            "Vérifier le site et définir le domaine principal"
+          ],
+          "explanation": "Plateforme → registraire → patience → vérification. La plupart des plateformes guident chaque étape."
+        },
+        {
+          "id": "m11-l05-e06",
+          "type": "fill_blank",
+          "prompt": "Le symbole « @ » dans une zone DNS désigne le domaine ___, sans sous-domaine.",
+          "choices": [
+            "nu (racine)",
+            "de secours",
+            "étranger",
+            "temporaire"
+          ],
+          "answer": 0,
+          "explanation": "« @ » = **lumea.fr** tout court. « www » = www.lumea.fr. Deux entrées différentes à configurer."
+        },
+        {
+          "id": "m11-l05-e07",
+          "type": "true_false",
+          "statement": "Supprimer les enregistrements MX n'a aucun impact sur ta boutique ni sur tes emails.",
+          "answer": false,
+          "explanation": "Les **MX** dirigent tes emails. Les supprimer peut couper la réception de tous tes messages, y compris ceux des clients."
+        },
+        {
+          "id": "m11-l05-e08",
+          "type": "calc",
+          "context": "Le **TTL** d'un enregistrement DNS (durée de mémorisation) est de **3 600 secondes**.",
+          "prompt": "Combien d'heures cela représente-t-il ?",
+          "answer": 1,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "3 600 ÷ 60 ÷ 60 = **1 heure**. Plus le TTL est court, plus un changement est pris en compte vite."
+        },
+        {
+          "id": "m11-l05-e09",
+          "type": "scenario",
+          "context": "Thomas a relié son domaine : « www.thomasbijoux.fr » fonctionne, mais « thomasbijoux.fr » (sans www) affiche une erreur.",
+          "prompt": "Que lui manque-t-il sans doute ?",
+          "choices": [
+            "Un enregistrement MX",
+            "Un deuxième nom de domaine",
+            "Une nouvelle carte bancaire",
+            "L'enregistrement pour le domaine racine (@), souvent un A"
+          ],
+          "answer": 3,
+          "explanation": "« www » et la racine « @ » sont **deux entrées distinctes**. Il doit configurer celle de la racine selon les consignes de sa plateforme."
+        }
+      ]
+    },
+    {
+      "id": "m11-l06",
+      "title": "SSL et HTTPS",
+      "summary": "Le petit cadenas qui protège tes clients et rassure tout le monde.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le cadenas",
+          "body": "Le **HTTPS** chiffre les échanges entre le navigateur et le site. Personne ne peut lire en route les mots de passe ou les adresses saisies.\n\nIl repose sur un **certificat SSL/TLS**. Sans lui, les navigateurs affichent un avertissement « Non sécurisé »… et tes clients fuient."
+        },
+        {
+          "type": "example",
+          "title": "Souvent gratuit et automatique",
+          "body": "Sur les plateformes hébergées, le certificat est généralement **inclus et activé automatiquement** une fois le domaine relié.\n\nChez la plupart des hébergeurs, un certificat gratuit (par exemple via **Let's Encrypt**) s'active en un clic. Pas besoin de payer pour une petite boutique."
+        },
+        {
+          "type": "warning",
+          "body": "Le cadenas prouve que la connexion est **chiffrée**, pas que le site est honnête. Les arnaqueurs ont aussi des cadenas. Pour tes clients, la confiance vient aussi de tes avis, pages légales et contacts."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l06-e01",
+          "type": "mcq",
+          "prompt": "À quoi sert le HTTPS ?",
+          "choices": [
+            "À accélérer l'affichage des images",
+            "À améliorer le design du site",
+            "À envoyer des emails",
+            "À chiffrer les données échangées entre le visiteur et le site"
+          ],
+          "answer": 3,
+          "explanation": "Le **HTTPS** chiffre les échanges : mots de passe, adresses et infos de paiement ne circulent pas en clair."
+        },
+        {
+          "id": "m11-l06-e02",
+          "type": "true_false",
+          "statement": "Le cadenas HTTPS garantit que le site n'est pas une arnaque.",
+          "answer": false,
+          "explanation": "Il garantit que la connexion est **chiffrée**, pas que le vendeur est fiable. Un site frauduleux peut avoir un certificat."
+        },
+        {
+          "id": "m11-l06-e03",
+          "type": "scenario",
+          "context": "Le navigateur affiche « Non sécurisé » sur la boutique WordPress auto-hébergée de Malik. Il perd des ventes.",
+          "prompt": "Quelle est la première chose à faire ?",
+          "choices": [
+            "Activer un certificat SSL chez son hébergeur et forcer le HTTPS",
+            "Changer de logo",
+            "Ajouter plus de produits",
+            "Écrire « site sécurisé » en gros sur l'accueil"
+          ],
+          "answer": 0,
+          "explanation": "Il faut un **certificat SSL** actif, puis rediriger toutes les pages vers HTTPS. Écrire « sécurisé » ne trompe pas le navigateur."
+        },
+        {
+          "id": "m11-l06-e04",
+          "type": "fill_blank",
+          "prompt": "Let's Encrypt est une autorité qui fournit des certificats SSL ___.",
+          "choices": [
+            "gratuits",
+            "à 500 € par an",
+            "uniquement pour les banques",
+            "réservés aux sites gouvernementaux"
+          ],
+          "answer": 0,
+          "explanation": "**Let's Encrypt** délivre des certificats gratuits, renouvelés automatiquement par la plupart des hébergeurs."
+        },
+        {
+          "id": "m11-l06-e05",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "HTTP",
+              "Connexion non chiffrée"
+            ],
+            [
+              "HTTPS",
+              "Connexion chiffrée"
+            ],
+            [
+              "Certificat SSL/TLS",
+              "Fichier qui permet le chiffrement"
+            ],
+            [
+              "Redirection HTTPS",
+              "Envoie toutes les visites vers la version sécurisée"
+            ]
+          ],
+          "explanation": "Avoir un certificat ne suffit pas toujours : il faut aussi **rediriger** le HTTP vers le HTTPS."
+        },
+        {
+          "id": "m11-l06-e06",
+          "type": "true_false",
+          "statement": "Sur la plupart des plateformes hébergées, le certificat SSL est inclus et activé automatiquement.",
+          "answer": true,
+          "explanation": "C'est l'un des avantages du SaaS. Une fois ton domaine relié, le certificat est en général généré tout seul. Vérifie-le dans tes réglages."
+        },
+        {
+          "id": "m11-l06-e07",
+          "type": "mcq",
+          "prompt": "Pourquoi le HTTPS est-il indispensable pour une boutique ?",
+          "choices": [
+            "Parce que les clients saisissent des données personnelles et de paiement",
+            "Parce qu'il rend les produits moins chers",
+            "Parce qu'il remplace les CGV",
+            "Parce qu'il est obligatoire pour avoir un logo"
+          ],
+          "answer": 0,
+          "explanation": "Adresse, email, paiement : ces données doivent circuler **chiffrées**. Sans HTTPS, ni les navigateurs ni les clients ne te font confiance."
+        },
+        {
+          "id": "m11-l06-e08",
+          "type": "calc",
+          "context": "Ton site a **1 200 visiteurs** par jour. Avec l'alerte « Non sécurisé », **25 %** d'entre eux partent immédiatement.",
+          "prompt": "Combien de visiteurs perds-tu chaque jour ?",
+          "answer": 300,
+          "tolerance": 0,
+          "unit": "visiteurs",
+          "explanation": "1 200 × 25 % = **300 visiteurs** par jour. Sur un mois, ça fait environ 9 000 clients potentiels envolés (chiffres d'exemple)."
+        },
+        {
+          "id": "m11-l06-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la mise en place du HTTPS sur un site auto-hébergé.",
+          "items": [
+            "Relier le domaine à l'hébergement",
+            "Activer le certificat SSL dans l'espace hébergeur",
+            "Forcer la redirection de HTTP vers HTTPS",
+            "Vérifier que le cadenas apparaît sur toutes les pages"
+          ],
+          "explanation": "Le certificat ne peut être délivré qu'une fois le domaine bien relié. Ensuite on redirige, puis on contrôle."
+        }
+      ]
+    },
+    {
+      "id": "m11-l07",
+      "title": "Des emails pro avec ton domaine",
+      "summary": "contact@tamarque.fr, ça inspire plus confiance que tamarque2026@gmail.com.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi un email pro ?",
+          "body": "Une adresse **contact@lumea.fr** :\n- fait sérieux et rassure les clients\n- renforce ta marque à chaque message\n- reste à toi même si tu changes de fournisseur email\n\nTu passes par un service de messagerie (une suite bureautique en ligne, ton registraire, ton hébergeur…) et tu ajoutes des enregistrements **MX** dans ton DNS."
+        },
+        {
+          "type": "concept",
+          "title": "SPF, DKIM, DMARC",
+          "body": "Trois enregistrements DNS qui prouvent que tes emails viennent vraiment de toi :\n- **SPF** : liste des serveurs autorisés à envoyer pour ton domaine\n- **DKIM** : signature numérique de tes emails\n- **DMARC** : consigne en cas d'échec des contrôles\n\nSans eux, tes emails risquent de finir en **spam**. Les grandes messageries sont de plus en plus strictes."
+        },
+        {
+          "type": "tip",
+          "body": "Crée des adresses par **rôle** (contact@, commandes@, sav@) plutôt qu'à ton prénom. Le jour où tu recrutes, tu transmets l'adresse, pas ta boîte perso."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l07-e01",
+          "type": "mcq",
+          "prompt": "Quelle adresse inspire le plus confiance pour une boutique ?",
+          "choices": [
+            "lumea.bougies.officiel2026@gmail.com",
+            "contact@lumea.fr",
+            "lea_du_35@hotmail.fr",
+            "noreply-boutique-123@yahoo.com"
+          ],
+          "answer": 1,
+          "explanation": "Une adresse sur **ton domaine** montre que tu es une vraie marque. Les adresses gratuites à rallonge font amateur, voire arnaque."
+        },
+        {
+          "id": "m11-l07-e02",
+          "type": "match",
+          "prompt": "Associe chaque enregistrement à son rôle.",
+          "pairs": [
+            [
+              "MX",
+              "Indique où recevoir les emails"
+            ],
+            [
+              "SPF",
+              "Liste les serveurs autorisés à envoyer"
+            ],
+            [
+              "DKIM",
+              "Signe numériquement les emails"
+            ],
+            [
+              "DMARC",
+              "Dit quoi faire si les contrôles échouent"
+            ]
+          ],
+          "explanation": "MX pour **recevoir**, SPF/DKIM/DMARC pour que tes envois soient jugés **fiables**."
+        },
+        {
+          "id": "m11-l07-e03",
+          "type": "scenario",
+          "context": "Les emails de confirmation de commande de Zoé arrivent souvent dans les spams de ses clients. Elle n'a jamais configuré SPF ni DKIM.",
+          "prompt": "Que doit-elle faire en priorité ?",
+          "choices": [
+            "Écrire ses emails en majuscules",
+            "Ajouter plus d'emojis dans l'objet",
+            "Configurer SPF, DKIM et DMARC dans ses DNS",
+            "Changer de nom de domaine"
+          ],
+          "answer": 2,
+          "explanation": "Sans **authentification**, les messageries se méfient de ses emails. Ces enregistrements prouvent que c'est bien elle qui envoie."
+        },
+        {
+          "id": "m11-l07-e04",
+          "type": "true_false",
+          "statement": "Avoir un nom de domaine suffit pour recevoir des emails, sans rien configurer.",
+          "answer": false,
+          "explanation": "Il faut un **service de messagerie** et des enregistrements **MX** qui pointent vers lui. Sinon, les emails ne savent pas où aller."
+        },
+        {
+          "id": "m11-l07-e05",
+          "type": "fill_blank",
+          "prompt": "L'enregistrement ___ indique au monde entier quel serveur reçoit les emails de ton domaine.",
+          "choices": [
+            "CNAME",
+            "MX",
+            "A",
+            "TTL"
+          ],
+          "answer": 1,
+          "explanation": "**MX** = Mail eXchange. C'est l'adresse de la boîte aux lettres de ton domaine."
+        },
+        {
+          "id": "m11-l07-e06",
+          "type": "calc",
+          "context": "Un service de messagerie pro coûte **6 € par adresse et par mois** (prix fictif). Tu veux 3 adresses : contact@, commandes@ et sav@.",
+          "prompt": "Combien cela coûte-t-il par an ?",
+          "answer": 216,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "3 × 6 × 12 = **216 €/an**. Astuce : selon le service, des **alias** (plusieurs adresses vers une même boîte) peuvent réduire la facture."
+        },
+        {
+          "id": "m11-l07-e07",
+          "type": "mcq",
+          "prompt": "Pourquoi préférer « sav@tamarque.fr » à « julie@tamarque.fr » pour le service client ?",
+          "choices": [
+            "Parce que les prénoms sont interdits dans les adresses email",
+            "Parce que c'est plus court à taper",
+            "Parce que les emails nominatifs vont toujours en spam",
+            "Parce que l'adresse reste valable même si une autre personne gère le SAV"
+          ],
+          "answer": 3,
+          "explanation": "Une adresse **par rôle** survit aux changements d'équipe. Le client garde le même contact, quoi qu'il arrive."
+        },
+        {
+          "id": "m11-l07-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'un email pro.",
+          "items": [
+            "Choisir un service de messagerie",
+            "Ajouter ton domaine dans ce service",
+            "Ajouter les enregistrements MX dans ton DNS",
+            "Configurer SPF, DKIM et DMARC",
+            "Envoyer un email test vers une autre messagerie"
+          ],
+          "explanation": "Recevoir d'abord (MX), puis sécuriser l'envoi (SPF, DKIM, DMARC), puis tester que tout arrive bien en boîte de réception."
+        },
+        {
+          "id": "m11-l07-e09",
+          "type": "true_false",
+          "statement": "SPF, DKIM et DMARC aident tes emails à ne pas être confondus avec des tentatives d'usurpation.",
+          "answer": true,
+          "explanation": "Ils permettent aux messageries de vérifier que l'email vient bien de ton domaine. Ça protège ta **réputation** et tes clients contre le phishing."
+        }
+      ]
+    },
+    {
+      "id": "m11-l08",
+      "title": "Vitesse, sauvegardes et sécurité",
+      "summary": "Un site rapide, sauvegardé et protégé : les trois réflexes d'un e-commerçant serein.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La vitesse, ça se vend",
+          "body": "Chaque seconde de chargement en plus fait partir des visiteurs, surtout sur mobile. Les leviers principaux :\n- **images** compressées et bien dimensionnées\n- peu d'apps et de scripts inutiles\n- un thème léger\n- un **CDN** (réseau qui sert ton site depuis des serveurs proches du visiteur)\n- du **cache** sur un site auto-hébergé"
+        },
+        {
+          "type": "concept",
+          "title": "Sauvegardes et sécurité",
+          "body": "- **Sauvegardes** automatiques et régulières, stockées **hors** du serveur, et testées\n- **Mises à jour** du CMS, du thème et des extensions\n- **Mots de passe** uniques + gestionnaire de mots de passe\n- **Double authentification (2FA)** sur la boutique, le registraire et l'email\n- Accès admin limités au strict nécessaire"
+        },
+        {
+          "type": "warning",
+          "body": "Même sur une plateforme hébergée, **ton compte** reste ta responsabilité. Un mot de passe faible et pas de 2FA, et quelqu'un peut vider ta boutique ou détourner tes paiements."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m11-l08-e01",
+          "type": "mcq",
+          "prompt": "Quelle action accélère le plus souvent une boutique lente ?",
+          "choices": [
+            "Ajouter une vidéo en fond d'écran",
+            "Installer 10 apps de plus",
+            "Compresser et redimensionner les images",
+            "Mettre plus de texte sur l'accueil"
+          ],
+          "answer": 2,
+          "explanation": "Les **images** sont souvent les éléments les plus lourds d'une page. Les alléger est le gain le plus rapide."
+        },
+        {
+          "id": "m11-l08-e02",
+          "type": "true_false",
+          "statement": "Une sauvegarde stockée uniquement sur le même serveur que le site est suffisante.",
+          "answer": false,
+          "explanation": "Si le serveur tombe ou est piraté, la sauvegarde disparaît avec. Garde une copie **ailleurs** (autre service, cloud, disque externe)."
+        },
+        {
+          "id": "m11-l08-e03",
+          "type": "match",
+          "prompt": "Associe chaque outil à son rôle.",
+          "pairs": [
+            [
+              "CDN",
+              "Servir le site depuis des serveurs proches du visiteur"
+            ],
+            [
+              "Cache",
+              "Garder des pages prêtes pour les servir plus vite"
+            ],
+            [
+              "2FA",
+              "Ajouter un second code à la connexion"
+            ],
+            [
+              "Gestionnaire de mots de passe",
+              "Créer et retenir des mots de passe uniques"
+            ]
+          ],
+          "explanation": "Deux outils pour la **vitesse**, deux pour la **sécurité**. Tous simples à mettre en place."
+        },
+        {
+          "id": "m11-l08-e04",
+          "type": "scenario",
+          "context": "Sur la boutique WordPress de Hugo, 14 extensions affichent « mise à jour disponible » depuis 6 mois. Il n'a pas de sauvegarde récente.",
+          "prompt": "Que doit-il faire, et dans quel ordre ?",
+          "choices": [
+            "Tout mettre à jour d'un coup sans sauvegarde",
+            "Ignorer, ça marche encore",
+            "Supprimer WordPress",
+            "Faire une sauvegarde complète, puis mettre à jour et vérifier le site"
+          ],
+          "answer": 3,
+          "explanation": "Les extensions pas à jour sont une porte d'entrée classique pour les pirates. Mais une mise à jour peut casser : **sauvegarde d'abord**."
+        },
+        {
+          "id": "m11-l08-e05",
+          "type": "calc",
+          "context": "Ta page produit pèse **6 Mo**. Les images en représentent **80 %**. Tu divises le poids des images par **4**.",
+          "prompt": "Quel est le nouveau poids de la page ?",
+          "answer": 2.4,
+          "tolerance": 0.01,
+          "unit": "Mo",
+          "explanation": "Images : 6 × 80 % = 4,8 Mo → 4,8 ÷ 4 = 1,2 Mo. Reste : 1,2 Mo. Total : 1,2 + 1,2 = **2,4 Mo**. Une page bien plus légère !"
+        },
+        {
+          "id": "m11-l08-e06",
+          "type": "fill_blank",
+          "prompt": "La ___ ajoute un code temporaire en plus du mot de passe pour se connecter.",
+          "choices": [
+            "compression",
+            "double authentification",
+            "propagation",
+            "redirection"
+          ],
+          "answer": 1,
+          "explanation": "Avec la **double authentification**, un mot de passe volé ne suffit plus. Active-la partout : boutique, registraire, email, banque."
+        },
+        {
+          "id": "m11-l08-e07",
+          "type": "true_false",
+          "statement": "Même sur Shopify ou Wix, activer la double authentification sur ton compte est utile.",
+          "answer": true,
+          "explanation": "La plateforme sécurise ses serveurs, mais **ton compte** dépend de toi. La 2FA protège ta boutique si ton mot de passe fuite."
+        },
+        {
+          "id": "m11-l08-e08",
+          "type": "calc",
+          "context": "Ta boutique fait **900 €** de chiffre d'affaires par jour, réparti sur 24 h. Un piratage la met hors ligne **36 heures**.",
+          "prompt": "Combien de chiffre d'affaires perds-tu (environ) ?",
+          "answer": 1350,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "900 ÷ 24 = 37,5 €/h. 37,5 × 36 = **1 350 €**. Sans compter la confiance perdue. Une sauvegarde et la 2FA coûtent bien moins cher."
+        },
+        {
+          "id": "m11-l08-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une routine de maintenance mensuelle.",
+          "items": [
+            "Vérifier qu'une sauvegarde récente existe",
+            "Faire les mises à jour en attente",
+            "Tester le parcours d'achat complet",
+            "Corriger ce qui a cassé ou restaurer la sauvegarde"
+          ],
+          "explanation": "Sauvegarde avant tout, puis mises à jour, puis contrôle du parcours. Si quelque chose casse, ta sauvegarde te sauve. 30 minutes par mois pour dormir tranquille."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m11-g01",
+      "type": "swipe",
+      "title": "Annuaire ou maison ?",
+      "intro": "Le DNS, c'est l'annuaire. L'hébergement, c'est la maison. Glisse chaque tâche du bon côté !",
+      "afterLesson": 5,
+      "xp": 15,
+      "leftLabel": "DNS (l'annuaire)",
+      "rightLabel": "Hébergement (la maison)",
+      "cards": [
+        {
+          "text": "Dire que lumea.fr correspond à l'adresse IP 203.0.113.10",
+          "side": "left",
+          "why": "Traduire un nom en adresse IP, c'est LE boulot du DNS (enregistrement A)."
+        },
+        {
+          "text": "Stocker les photos et les fichiers du site",
+          "side": "right",
+          "why": "Les fichiers vivent sur un serveur : c'est la maison, donc l'hébergement."
+        },
+        {
+          "text": "Indiquer où arrivent tes emails",
+          "side": "left",
+          "why": "C'est un enregistrement **MX**, rangé dans le DNS de ton domaine."
+        },
+        {
+          "text": "Faire tourner WordPress et WooCommerce",
+          "side": "right",
+          "why": "Le logiciel s'exécute sur le serveur de ton hébergeur."
+        },
+        {
+          "text": "Relier « www » à l'adresse fournie par ta plateforme",
+          "side": "left",
+          "why": "C'est un **CNAME** : un enregistrement DNS qui renvoie un sous-domaine vers un autre nom."
+        },
+        {
+          "text": "Envoyer la page au navigateur qui la demande",
+          "side": "right",
+          "why": "Une fois trouvé grâce au DNS, c'est le serveur d'hébergement qui envoie la page."
+        },
+        {
+          "text": "Prouver à une plateforme que le domaine est bien à toi",
+          "side": "left",
+          "why": "On ajoute un enregistrement **TXT** de vérification dans le DNS."
+        },
+        {
+          "text": "Encaisser un énorme pic de trafic pendant les soldes",
+          "side": "right",
+          "why": "C'est une question de ressources serveur : un hébergement cloud s'adapte à la demande."
+        },
+        {
+          "text": "Garder la base de données des commandes",
+          "side": "right",
+          "why": "La base de données tourne sur le serveur, donc chez l'hébergeur (ou ta plateforme hébergée)."
+        }
+      ]
+    },
+    {
+      "id": "m11-g02",
+      "type": "builder",
+      "title": "Branche Lumea sur le web",
+      "intro": "Choisis la bonne pièce à chaque étape pour mettre la boutique de Léa en ligne sur son propre domaine.",
+      "afterLesson": 7,
+      "xp": 25,
+      "context": "Léa lance **Lumea**, sa marque de bougies, sur une plateforme e-commerce hébergée. Il lui faut un domaine, le brancher à la boutique et des emails pro. À toi de jouer !",
+      "slots": [
+        {
+          "label": "Le nom de domaine",
+          "options": [
+            "lumea-bougies-artisanales-bretonnes-2026.com",
+            "lumea.fr",
+            "lu-mea4.fr"
+          ],
+          "answer": 1,
+          "why": "Court, facile à épeler au téléphone, sans tiret ni chiffre, et en **.fr** pour un public français. Pense aussi à activer le renouvellement automatique !"
+        },
+        {
+          "label": "Enregistrement pour « @ »",
+          "options": [
+            "Un MX vers l'IP de la plateforme",
+            "Un TXT qui contient le nom de la boutique",
+            "Un A vers l'IP indiquée par la plateforme"
+          ],
+          "answer": 2,
+          "why": "Le **A** relie le domaine nu à une adresse IP. Copie toujours la valeur de l'aide officielle de ta plateforme : elle peut changer."
+        },
+        {
+          "label": "Enregistrement pour « www »",
+          "options": [
+            "Un CNAME vers l'adresse fournie par la plateforme",
+            "Supprimer les MX pour faire de la place",
+            "Un A vers l'adresse email de Léa"
+          ],
+          "answer": 0,
+          "why": "Le **CNAME** relie un sous-domaine (www) à un autre nom de domaine. Et on ne supprime jamais les MX au hasard : adieu les emails !"
+        },
+        {
+          "label": "Juste après la validation",
+          "options": [
+            "Acheter un certificat SSL très cher",
+            "Attendre la propagation, puis vérifier le HTTPS",
+            "Changer de registraire pour aller plus vite"
+          ],
+          "answer": 1,
+          "why": "Les changements DNS mettent un peu de temps à se propager. Sur une plateforme hébergée, le certificat SSL est généralement inclus et activé tout seul."
+        },
+        {
+          "label": "Emails pro en contact@lumea.fr",
+          "options": [
+            "Des MX + SPF, DKIM et DMARC",
+            "Un second enregistrement A",
+            "Une adresse Gmail perso renommée « Lumea »"
+          ],
+          "answer": 0,
+          "why": "Les **MX** disent où arrivent les emails ; **SPF, DKIM et DMARC** prouvent qu'ils viennent bien de toi et t'évitent le dossier spam."
+        }
+      ]
+    },
+    {
+      "id": "m11-g03",
+      "type": "speed_round",
+      "title": "Chrono de l'hébergeur",
+      "intro": "Vrai ou faux ? Réponds le plus vite possible pour prouver que domaine, DNS et HTTPS n'ont plus de secret pour toi.",
+      "afterLesson": 8,
+      "xp": 20,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "Le DNS traduit un nom de domaine en adresse IP.",
+          "answer": true
+        },
+        {
+          "text": "On achète un nom de domaine à vie.",
+          "answer": false
+        },
+        {
+          "text": "Domaine et hébergement peuvent être chez deux prestataires différents.",
+          "answer": true
+        },
+        {
+          "text": "Un enregistrement MX indique où arrivent tes emails.",
+          "answer": true
+        },
+        {
+          "text": "Le cadenas HTTPS prouve que le site est honnête.",
+          "answer": false
+        },
+        {
+          "text": "Sur une plateforme hébergée, le SSL est généralement inclus.",
+          "answer": true
+        },
+        {
+          "text": "Un hébergement mutualisé partage un serveur avec d'autres sites.",
+          "answer": true
+        },
+        {
+          "text": "SPF, DKIM et DMARC aident tes emails à éviter le spam.",
+          "answer": true
+        },
+        {
+          "text": "Une sauvegarde stockée sur le même serveur que le site, ça suffit.",
+          "answer": false
+        },
+        {
+          "text": "Sur une plateforme hébergée, la sécurité de ton compte ne te concerne pas.",
+          "answer": false
+        },
+        {
+          "text": "Tirets et chiffres rendent un domaine plus facile à retenir.",
+          "answer": false
+        },
+        {
+          "text": "Un CDN sert ton site depuis des serveurs proches du visiteur.",
+          "answer": true
+        },
+        {
+          "text": "Le renouvellement d'un domaine coûte toujours le même prix que la 1re année.",
+          "answer": false
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m11-q01",
+        "type": "match",
+        "prompt": "Associe chaque brique à son rôle.",
+        "pairs": [
+          [
+            "Nom de domaine",
+            "L'adresse du site"
+          ],
+          [
+            "Hébergement",
+            "Le serveur qui stocke le site"
+          ],
+          [
+            "DNS",
+            "L'annuaire qui relie les deux"
+          ]
+        ],
+        "explanation": "Adresse, maison, annuaire : les trois briques de base de tout site web."
+      },
+      {
+        "id": "m11-q02",
+        "type": "true_false",
+        "statement": "Le prix de renouvellement d'un domaine est toujours identique au prix de la première année.",
+        "answer": false,
+        "explanation": "La 1re année est souvent en **promo**. Compare toujours le prix de renouvellement."
+      },
+      {
+        "id": "m11-q03",
+        "type": "mcq",
+        "prompt": "Quel est le principal avantage d'une plateforme hébergée (SaaS) pour un débutant ?",
+        "choices": [
+          "Une liberté totale sur le code",
+          "Aucun abonnement à payer",
+          "La possibilité d'installer son propre serveur",
+          "Hébergement, sécurité et mises à jour gérés pour lui"
+        ],
+        "answer": 3,
+        "explanation": "Le SaaS gère la technique pour toi : tu te concentres sur la vente."
+      },
+      {
+        "id": "m11-q04",
+        "type": "order",
+        "prompt": "Classe ces hébergements du plus partagé au plus dédié.",
+        "items": [
+          "Mutualisé",
+          "VPS",
+          "Serveur dédié"
+        ],
+        "explanation": "Colocation, appartement, maison entière : plus de ressources réservées à chaque étape."
+      },
+      {
+        "id": "m11-q05",
+        "type": "fill_blank",
+        "prompt": "Pour relier « www » à ta boutique, on utilise le plus souvent un enregistrement ___.",
+        "choices": [
+          "MX",
+          "DKIM",
+          "CNAME",
+          "DMARC"
+        ],
+        "answer": 2,
+        "explanation": "Le **CNAME** fait pointer un sous-domaine vers une autre adresse."
+      },
+      {
+        "id": "m11-q06",
+        "type": "scenario",
+        "context": "Tu viens de modifier tes DNS. Une heure plus tard, ta mère voit le nouveau site, mais toi encore l'ancien.",
+        "prompt": "Que se passe-t-il ?",
+        "choices": [
+          "Ton domaine a été piraté",
+          "La propagation DNS n'est pas terminée partout",
+          "Le site existe en deux exemplaires",
+          "Ton certificat SSL a expiré"
+        ],
+        "answer": 1,
+        "explanation": "Pendant la **propagation**, certains voient déjà la nouvelle version et d'autres pas encore. Patience."
+      },
+      {
+        "id": "m11-q07",
+        "type": "true_false",
+        "statement": "Le HTTPS chiffre les données échangées entre le visiteur et le site.",
+        "answer": true,
+        "explanation": "C'est son rôle : les données saisies ne circulent pas en clair."
+      },
+      {
+        "id": "m11-q08",
+        "type": "mcq",
+        "prompt": "Les emails de ta boutique arrivent en spam. Quels réglages DNS vérifier ?",
+        "choices": [
+          "A et CNAME",
+          "TTL et @",
+          "SPF, DKIM et DMARC",
+          "Le certificat SSL"
+        ],
+        "answer": 2,
+        "explanation": "**SPF, DKIM et DMARC** authentifient tes emails et améliorent leur délivrabilité."
+      },
+      {
+        "id": "m11-q09",
+        "type": "calc",
+        "context": "Tu crées **4 adresses email pro** à **5 € par adresse et par mois** (prix fictif).",
+        "prompt": "Combien cela coûte-t-il par an ?",
+        "answer": 240,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "4 × 5 × 12 = **240 €** par an."
+      },
+      {
+        "id": "m11-q10",
+        "type": "scenario",
+        "context": "Tu t'apprêtes à mettre à jour toutes les extensions de ta boutique WordPress.",
+        "prompt": "Que fais-tu juste avant ?",
+        "choices": [
+          "Une sauvegarde complète stockée hors du serveur",
+          "Rien, les mises à jour ne cassent jamais rien",
+          "Tu changes de nom de domaine",
+          "Tu supprimes ton certificat SSL"
+        ],
+        "answer": 0,
+        "explanation": "Une mise à jour peut casser le site. Avec une **sauvegarde**, tu reviens en arrière en quelques minutes."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Maître des DNS",
+    "description": "Domaine, hébergement, HTTPS, emails pro : plus rien ne t'effraie dans la tuyauterie du web."
+  },
+  "toVerify": [
+    "Délai de propagation DNS indicatif (quelques heures, jusqu'à 48 h)",
+    "Valeurs DNS (A, CNAME) à utiliser selon chaque plateforme : se référer à l'aide officielle",
+    "Conditions d'éligibilité des extensions .fr, .be, .ch",
+    "Inclusion et activation automatique du certificat SSL sur les plateformes hébergées",
+    "Exigences actuelles des grandes messageries sur SPF, DKIM et DMARC",
+    "Tarifs des domaines, hébergements et messageries pro (les prix cités sont fictifs, pour les calculs)"
+  ],
+  "lastReviewed": "2026-12"
+}

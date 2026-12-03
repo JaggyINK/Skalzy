@@ -1,0 +1,291 @@
+import * as Haptics from "expo-haptics";
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
+
+import { Button } from "../../../components/Button";
+import { Markdown } from "../../../components/Markdown";
+import { Txt } from "../../../components/Txt";
+import { fonts, radius, space } from "../../../theme/tokens";
+import { useColors } from "../../../theme/useTheme";
+import type { MockBlock, MockKind, SpotErrorGame } from "../../../types/content";
+import { ContextCard } from "../../lesson/exercises/ContextCard";
+import { type BlockVerdict, gradeSpotError, type SpotErrorResult } from "../engine/spotError";
+import type { GameProps } from "./types";
+
+const MOCK_CHROME: Record<MockKind, { icon: string; label: string }> = {
+  product_page: { icon: "🛍️", label: "boutique.fr" },
+  landing: { icon: "🌐", label: "ma-landing.fr" },
+  ad: { icon: "📣", label: "Sponsorisé" },
+  email: { icon: "✉️", label: "Boîte de réception" },
+  post: { icon: "📱", label: "Publication" },
+};
+
+/** Trouve l'erreur : toucher les blocs fautifs d'une maquette, puis révélation. */
+export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) {
+  const c = useColors();
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [result, setResult] = useState<SpotErrorResult | null>(null);
+  const whyById = useMemo(() => new Map(game.errors.map((e) => [e.blockId, e.why])), [game.errors]);
+  const chrome = MOCK_CHROME[game.mock] ?? MOCK_CHROME.landing;
+
+  const toggle = (id: string) => {
+    if (result) return;
+    void Haptics.selectionAsync();
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const validate = () => {
+    const graded = gradeSpotError(game, selected);
+    void Haptics.notificationAsync(
+      graded.perfect ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning,
+    );
+    setResult(graded);
+  };
+
+  const finish = () => {
+    if (!result) return;
+    const score = Math.max(0, (result.found - result.wrong * 0.5) / Math.max(1, result.total));
+    onFinish({ score, summary: `${result.found} / ${result.total} erreur${result.total > 1 ? "s" : ""} trouvée${result.found > 1 ? "s" : ""}` });
+  };
+
+  const n = game.errors.length;
+
+  return (
+    <View style={styles.root}>
+      <ContextCard text={game.context} />
+      <Txt variant="caption" muted center>
+        {result
+          ? "Voici le verdict 👇"
+          : `Touche ${n > 1 ? `les ${n} éléments fautifs` : "l'élément fautif"} (${selected.size} sélectionné${selected.size > 1 ? "s" : ""})`}
+      </Txt>
+
+      <View style={[styles.mock, { borderColor: c.line, backgroundColor: "#FFFFFF" }]}>
+        <View style={[styles.chrome, { backgroundColor: c.surface, borderBottomColor: c.line }]}>
+          <Txt variant="caption" muted numberOfLines={1}>
+            {chrome.icon} {chrome.label}
+          </Txt>
+        </View>
+        <View style={styles.blocks}>
+          {game.blocks.map((block) => (
+            <BlockView
+              key={block.id}
+              block={block}
+              selected={selected.has(block.id)}
+              verdict={result?.verdicts[block.id]}
+              onPress={() => toggle(block.id)}
+            />
+          ))}
+        </View>
+      </View>
+
+      {result ? (
+        <Animated.View entering={FadeInDown.springify().damping(15)} style={styles.reveal}>
+          <Txt variant="heading" color={result.perfect ? c.accent : c.errorDark}>
+            {result.perfect ? "Œil de lynx ! 🦅" : `${result.found} / ${result.total} trouvée${result.found > 1 ? "s" : ""}`}
+          </Txt>
+          {game.errors.map((error) => {
+            const block = game.blocks.find((b) => b.id === error.blockId);
+            const found = result.verdicts[error.blockId] === "found";
+            return (
+              <View
+                key={error.blockId}
+                style={[styles.why, { backgroundColor: found ? c.tint : c.errorTint, borderColor: found ? c.progress : c.error }]}
+              >
+                <Txt variant="label" color={found ? c.accent : c.errorDark}>
+                  {found ? "✓ Trouvée" : "✗ Manquée"} · {block?.text.slice(0, 40)}
+                  {block && block.text.length > 40 ? "…" : ""}
+                </Txt>
+                <Markdown variant="caption">{error.why}</Markdown>
+              </View>
+            );
+          })}
+          {result.wrong > 0 && (
+            <Txt variant="caption" muted>
+              Les éléments en rouge barré étaient corrects.
+            </Txt>
+          )}
+          <Button label="Terminer" onPress={finish} />
+        </Animated.View>
+      ) : (
+        <Button label="Valider" onPress={validate} disabled={selected.size === 0} />
+      )}
+    </View>
+  );
+}
+
+interface BlockViewProps {
+  block: MockBlock;
+  selected: boolean;
+  verdict?: BlockVerdict;
+  onPress: () => void;
+}
+
+function BlockView({ block, selected, verdict, onPress }: BlockViewProps) {
+  const c = useColors();
+  const ring =
+    verdict === "found"
+      ? c.progress
+      : verdict === "missed"
+        ? c.streak
+        : verdict === "wrong"
+          ? c.error
+          : selected
+            ? c.primary
+            : "transparent";
+  const verdictLabel =
+    verdict === "found" ? ", erreur trouvée" : verdict === "missed" ? ", erreur manquée" : verdict === "wrong" ? ", cet élément était correct" : "";
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      accessibilityLabel={`${ROLE_LABEL[block.role]} : ${block.text}${verdictLabel}`}
+      accessibilityHint={verdict ? undefined : "Marque cet élément comme fautif"}
+      style={[styles.block, { borderColor: ring, borderStyle: verdict === "missed" ? "dashed" : "solid" }]}
+    >
+      <BlockContent block={block} strike={verdict === "wrong"} />
+      {verdict && verdict !== "neutral" && (
+        <Animated.View
+          entering={ZoomIn.springify()}
+          style={[styles.verdict, { backgroundColor: ring }]}
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Txt style={styles.verdictText} color="#FFFFFF">
+            {verdict === "found" ? "✓" : verdict === "missed" ? "!" : "✗"}
+          </Txt>
+        </Animated.View>
+      )}
+    </Pressable>
+  );
+}
+
+const ROLE_LABEL: Record<MockBlock["role"], string> = {
+  title: "Titre",
+  subtitle: "Sous-titre",
+  image: "Image",
+  price: "Prix",
+  badge: "Badge",
+  text: "Texte",
+  button: "Bouton",
+  review: "Avis",
+  meta: "Info",
+};
+
+/** Rendu d'un bloc selon son rôle (couleurs neutres, comme une vraie page). */
+function BlockContent({ block, strike }: { block: MockBlock; strike: boolean }) {
+  const deco = strike ? { textDecorationLine: "line-through" as const } : null;
+  switch (block.role) {
+    case "image":
+      return (
+        <View style={styles.image}>
+          <Txt style={styles.imageIcon}>🖼️</Txt>
+          <Txt variant="caption" center color="#5B5B66" style={[styles.imageText, deco]}>
+            {block.text}
+          </Txt>
+        </View>
+      );
+    case "title":
+      return (
+        <Txt style={[styles.mockTitle, deco]} color="#15151A">
+          {block.text}
+        </Txt>
+      );
+    case "subtitle":
+      return (
+        <Txt style={[styles.mockSubtitle, deco]} color="#3A3A44">
+          {block.text}
+        </Txt>
+      );
+    case "price":
+      return (
+        <Txt style={[styles.mockPrice, deco]} color="#15151A">
+          {block.text}
+        </Txt>
+      );
+    case "badge":
+      return (
+        <View style={styles.badge}>
+          <Txt style={[styles.badgeText, deco]} color="#7A4B00">
+            {block.text}
+          </Txt>
+        </View>
+      );
+    case "button":
+      return (
+        <View style={styles.cta}>
+          <Txt style={[styles.ctaText, deco]} color="#FFFFFF">
+            {block.text}
+          </Txt>
+        </View>
+      );
+    case "review":
+      return (
+        <View style={styles.review}>
+          <Txt variant="caption" color="#3A3A44" style={deco}>
+            {block.text}
+          </Txt>
+        </View>
+      );
+    case "meta":
+      return (
+        <Txt variant="caption" color="#7A7A85" style={deco}>
+          {block.text}
+        </Txt>
+      );
+    case "text":
+    default:
+      return (
+        <Txt variant="caption" color="#2A2A33" style={[styles.mockText, deco]}>
+          {block.text}
+        </Txt>
+      );
+  }
+}
+
+const styles = StyleSheet.create({
+  root: { gap: space.lg },
+  mock: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
+  chrome: { paddingHorizontal: space.md, paddingVertical: 8, borderBottomWidth: 1 },
+  blocks: { padding: space.md, gap: 6 },
+  block: { borderWidth: 3, borderRadius: 12, padding: 6, minHeight: 44, justifyContent: "center" },
+  image: {
+    height: 130,
+    borderRadius: 8,
+    backgroundColor: "#ECECF1",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: space.md,
+    gap: 4,
+  },
+  imageIcon: { fontSize: 28, lineHeight: 34 },
+  imageText: { fontStyle: "italic" },
+  mockTitle: { fontFamily: fonts.extrabold, fontSize: 20, lineHeight: 25 },
+  mockSubtitle: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 21 },
+  mockPrice: { fontFamily: fonts.black, fontSize: 22, lineHeight: 28 },
+  mockText: { lineHeight: 20 },
+  badge: { alignSelf: "flex-start", backgroundColor: "#FFF1CC", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
+  badgeText: { fontFamily: fonts.extrabold, fontSize: 13 },
+  cta: { backgroundColor: "#15151A", borderRadius: 10, paddingVertical: 12, alignItems: "center" },
+  ctaText: { fontFamily: fonts.extrabold, fontSize: 15 },
+  review: { backgroundColor: "#F6F6F8", borderRadius: 8, padding: 8 },
+  verdict: {
+    position: "absolute",
+    top: -8,
+    right: -8,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  verdictText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 16 },
+  reveal: { gap: space.sm },
+  why: { borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: 4 },
+});

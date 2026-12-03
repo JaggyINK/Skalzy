@@ -1,0 +1,1704 @@
+{
+  "id": "m09-sourcing",
+  "order": 9,
+  "parcours": "trouver",
+  "title": "Le sourcing",
+  "emoji": "📦",
+  "description": "Trouver le bon fournisseur, tester, négocier, importer sans mauvaise surprise : tout ce qu'il faut pour avoir un produit à vendre.",
+  "objectives": [
+    "Choisir le modèle d'approvisionnement adapté à ton projet",
+    "Trouver, évaluer et vérifier des fournisseurs fiables",
+    "Commander et tester des échantillons, puis négocier prix, MOQ et délais",
+    "Comprendre la marque blanche, le private label et les options logistiques",
+    "Estimer le coût réel d'un produit importé (livraison, douane, TVA)",
+    "Respecter les normes de sécurité et gérer retours et qualité"
+  ],
+  "lessons": [
+    {
+      "id": "m09-l01",
+      "title": "Les modèles d'approvisionnement",
+      "summary": "Dropshipping, grossiste, fabrication, print on demand ou local : chacun ses avantages.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "5 façons d'avoir un produit",
+          "body": "- **Dropshipping** : le fournisseur expédie au client. Pas de stock.\n- **Grossiste** : tu achètes des produits existants en lot.\n- **Fabrication** : une usine produit selon tes specs.\n- **Print on demand** : un prestataire imprime ton design à chaque commande.\n- **Local / artisanal** : tu fabriques ou achètes près de chez toi."
+        },
+        {
+          "type": "example",
+          "title": "Trois débuts différents",
+          "body": "- Kenza teste des accessoires pour chats en **dropshipping** : zéro stock, mais livraison longue.\n- Romain imprime ses illustrations sur des t-shirts en **print on demand** : pas d'invendus.\n- Élodie achète 200 savons à une savonnerie **locale** : plus cher, mais livraison rapide et histoire forte 🧼"
+        },
+        {
+          "type": "tip",
+          "body": "Moins tu investis au départ (dropshipping, print on demand), plus ta marge par produit est souvent faible. Plus tu stockes, meilleure est la marge… mais plus le risque est grand."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l01-e01",
+          "type": "match",
+          "prompt": "Relie chaque modèle à sa définition.",
+          "pairs": [
+            [
+              "Dropshipping",
+              "Le fournisseur expédie directement au client"
+            ],
+            [
+              "Grossiste",
+              "Tu achètes en lot des produits existants"
+            ],
+            [
+              "Fabrication",
+              "Une usine produit selon ton cahier des charges"
+            ],
+            [
+              "Print on demand",
+              "Ton design est imprimé à chaque commande"
+            ]
+          ],
+          "explanation": "Chaque modèle change ton investissement de départ, ta marge et ton contrôle sur la qualité."
+        },
+        {
+          "id": "m09-l01-e02",
+          "type": "mcq",
+          "prompt": "Quel modèle demande le moins d'argent au départ ?",
+          "choices": [
+            "Fabrication sur mesure en usine",
+            "Achat de 1 000 pièces chez un grossiste",
+            "Dropshipping",
+            "Ouvrir son propre atelier"
+          ],
+          "answer": 2,
+          "explanation": "En dropshipping, tu ne paies le produit qu'une fois la vente faite. Pas de stock à financer."
+        },
+        {
+          "id": "m09-l01-e03",
+          "type": "true_false",
+          "statement": "En dropshipping, tu contrôles parfaitement la qualité et les délais de livraison.",
+          "answer": false,
+          "explanation": "C'est le point faible : tu dépends du fournisseur. Pourtant, c'est **toi** que le client tiendra responsable."
+        },
+        {
+          "id": "m09-l01-e04",
+          "type": "calc",
+          "context": "Tu vends un t-shirt en print on demand **25 €**. Le prestataire te facture **14 €** (impression + envoi compris).",
+          "prompt": "Quelle est ta marge brute par t-shirt ?",
+          "answer": 11,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "25 − 14 = **11 €**. Attention, il reste encore la pub, les frais de paiement et la TVA éventuelle à déduire."
+        },
+        {
+          "id": "m09-l01-e05",
+          "type": "scenario",
+          "context": "Clément veut lancer une marque de casquettes avec son propre design brodé et sa propre étiquette. Il a un budget de 3 000 € et veut une marge confortable.",
+          "prompt": "Quel modèle lui correspond le mieux ?",
+          "choices": [
+            "Fabrication (ou personnalisation) en petite série chez un fournisseur",
+            "Dropshipping de casquettes génériques",
+            "Revendre des casquettes de grandes marques",
+            "Attendre d'avoir 50 000 €"
+          ],
+          "answer": 0,
+          "explanation": "Pour un produit à sa marque avec une bonne marge, une petite série fabriquée ou personnalisée est adaptée à son budget."
+        },
+        {
+          "id": "m09-l01-e06",
+          "type": "fill_blank",
+          "prompt": "Avec le ___, ton design est imprimé seulement quand un client commande : pas d'invendus.",
+          "choices": [
+            "print on demand",
+            "grossiste",
+            "stock en entrepôt"
+          ],
+          "answer": 0,
+          "explanation": "Le print on demand évite les invendus, en échange d'un coût unitaire plus élevé."
+        },
+        {
+          "id": "m09-l01-e07",
+          "type": "calc",
+          "context": "En dropshipping, tu vends une lampe **30 €**. Le fournisseur te facture **12 €** pour le produit et **5 €** pour l'envoi.",
+          "prompt": "Quelle est ta marge brute par lampe ?",
+          "answer": 13,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "30 − 12 − 5 = **13 €**. N'oublie jamais les frais d'envoi dans ton calcul."
+        },
+        {
+          "id": "m09-l01-e08",
+          "type": "scenario",
+          "context": "Laura vend des confitures artisanales sur son site. Ses clients adorent le côté « fait dans la Drôme ». Un grossiste lui propose des confitures industrielles 3 fois moins chères.",
+          "prompt": "Quel est le principal risque si elle change ?",
+          "choices": [
+            "Aucun, moins cher c'est toujours mieux",
+            "Perdre ce qui fait sa différence : l'origine locale et artisanale",
+            "Avoir trop de stock local",
+            "Payer plus d'impôts"
+          ],
+          "answer": 1,
+          "explanation": "Son argument de vente, c'est le local. Le changer sans le dire serait trompeur ; le dire ferait fuir ses clients."
+        },
+        {
+          "id": "m09-l01-e09",
+          "type": "true_false",
+          "statement": "Plus tu achètes de stock à l'avance, plus ton coût unitaire baisse en général, mais plus ton risque augmente.",
+          "answer": true,
+          "explanation": "Commander en volume fait baisser le prix unitaire, mais si le produit ne se vend pas, tu restes avec les invendus."
+        }
+      ]
+    },
+    {
+      "id": "m09-l02",
+      "title": "Trouver des fournisseurs",
+      "summary": "Plateformes B2B, salons, fournisseurs européens : où chercher ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les grandes pistes",
+          "body": "- **Alibaba** : plateforme B2B internationale, surtout des fabricants asiatiques, pensée pour les acheteurs étrangers.\n- **1688** : plateforme chinoise destinée au marché intérieur. Prix souvent plus bas, mais en chinois, souvent via un intermédiaire.\n- **Salons professionnels** : rencontrer les fournisseurs en vrai.\n- **Fournisseurs européens** : plus chers en général, mais plus proches et plus rapides."
+        },
+        {
+          "type": "example",
+          "title": "Le sourcing d'Aya",
+          "body": "Aya cherche des gourdes en inox. Elle contacte 5 fabricants sur Alibaba et 2 fabricants européens trouvés via un annuaire professionnel.\n\nPrix asiatiques plus bas, mais délai d'environ 2 mois par bateau. En Europe, plus cher, mais livré en 1 à 2 semaines. Elle compare le **coût total**, pas juste le prix 🔍"
+        },
+        {
+          "type": "tip",
+          "body": "Contacte toujours **plusieurs fournisseurs** (au moins 3 à 5) pour comparer prix, délais et sérieux des réponses."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l02-e01",
+          "type": "match",
+          "prompt": "Relie chaque source à sa caractéristique.",
+          "pairs": [
+            [
+              "Alibaba",
+              "Plateforme B2B internationale, ouverte aux acheteurs étrangers"
+            ],
+            [
+              "1688",
+              "Plateforme chinoise pour le marché intérieur"
+            ],
+            [
+              "Salon professionnel",
+              "Rencontrer les fournisseurs en personne"
+            ],
+            [
+              "Fournisseur européen",
+              "Délais plus courts, prix souvent plus élevés"
+            ]
+          ],
+          "explanation": "Chaque source a ses forces. Beaucoup de vendeurs en combinent plusieurs."
+        },
+        {
+          "id": "m09-l02-e02",
+          "type": "mcq",
+          "prompt": "Pourquoi passe-t-on souvent par un intermédiaire (agent) pour acheter sur 1688 ?",
+          "choices": [
+            "Parce que c'est interdit aux étrangers par la loi européenne",
+            "Parce que la plateforme vise le marché chinois (langue, paiement, livraison)",
+            "Parce que les produits y sont toujours de meilleure qualité",
+            "Parce que les prix y sont plus élevés"
+          ],
+          "answer": 1,
+          "explanation": "1688 vise les acheteurs chinois : langue, moyens de paiement et livraison sont pensés pour la Chine. Un agent fait le lien."
+        },
+        {
+          "id": "m09-l02-e03",
+          "type": "true_false",
+          "statement": "Le fournisseur le moins cher est toujours le meilleur choix.",
+          "answer": false,
+          "explanation": "Il faut regarder la qualité, la fiabilité, les délais et le coût total (livraison, douane). Le moins cher peut coûter très cher en retours."
+        },
+        {
+          "id": "m09-l02-e04",
+          "type": "scenario",
+          "context": "Hugo vend des décorations de Noël. Il découvre en novembre que son fournisseur asiatique a besoin d'environ 2 mois de production et de transport par bateau.",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            "Aucun, Noël c'est dans un mois",
+            "Les décorations seront trop neuves",
+            "Il va payer moins de douane",
+            "Le stock risque d'arriver après Noël"
+          ],
+          "answer": 3,
+          "explanation": "Avec environ 2 mois de délai, une commande en novembre arrive en janvier. Pour un produit saisonnier, il faut commander très tôt (ou choisir un fournisseur plus proche)."
+        },
+        {
+          "id": "m09-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Contacte au moins ___ fournisseurs pour pouvoir comparer.",
+          "choices": [
+            "3 à 5",
+            "un seul",
+            "50"
+          ],
+          "answer": 0,
+          "explanation": "Avec 3 à 5 devis, tu vois les prix du marché et tu repères vite les fournisseurs sérieux."
+        },
+        {
+          "id": "m09-l02-e06",
+          "type": "scenario",
+          "context": "Manon vend des bijoux fantaisie et veut voir les matières en vrai, toucher les produits et rencontrer plusieurs fabricants en un seul jour.",
+          "prompt": "Quelle option lui convient le mieux ?",
+          "choices": [
+            "Commander au hasard sur une marketplace grand public",
+            "Envoyer un seul email à un fournisseur",
+            "Un salon professionnel de son secteur",
+            "Attendre qu'un fournisseur la contacte"
+          ],
+          "answer": 2,
+          "explanation": "Les salons permettent de voir, toucher, comparer et créer une relation directe. Idéal pour les produits où la qualité se juge à l'œil."
+        },
+        {
+          "id": "m09-l02-e07",
+          "type": "true_false",
+          "statement": "Un fournisseur européen peut être plus intéressant qu'un fournisseur asiatique même si son prix unitaire est plus élevé.",
+          "answer": true,
+          "explanation": "Délais courts, moins de stock immobilisé, communication plus simple, souvent moins de frais d'import : le coût total peut être compétitif."
+        },
+        {
+          "id": "m09-l02-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre ta recherche de fournisseurs.",
+          "items": [
+            "Définir précisément ton produit (matière, taille, quantité)",
+            "Lister des fournisseurs sur plusieurs sources",
+            "Envoyer la même demande de devis à chacun",
+            "Comparer prix, délais et qualité des réponses"
+          ],
+          "explanation": "Une demande précise et identique pour tous permet de comparer des choses comparables."
+        },
+        {
+          "id": "m09-l02-e09",
+          "type": "mcq",
+          "prompt": "Que doit contenir ta première demande à un fournisseur ?",
+          "choices": [
+            "Juste « Price? »",
+            "Ton numéro de carte bancaire",
+            "La liste de tes concurrents",
+            "Le produit précis, la quantité, la destination et tes questions (prix, MOQ, délais)"
+          ],
+          "answer": 3,
+          "explanation": "Une demande claire et professionnelle obtient des réponses plus précises et te fait passer pour un acheteur sérieux."
+        }
+      ]
+    },
+    {
+      "id": "m09-l03",
+      "title": "Évaluer et vérifier un fournisseur",
+      "summary": "Fabricant ou revendeur ? Fiable ou arnaque ? Apprends à vérifier.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les points à vérifier",
+          "body": "- **Ancienneté** et existence légale de l'entreprise\n- **Fabricant ou intermédiaire** ?\n- **Avis** et historique de transactions\n- **Certifications** et rapports de tests\n- **Réactivité** et clarté des réponses\n- **Moyens de paiement** protégés\n\nSur les plateformes B2B, des badges de vérification existent : utiles, mais pas une garantie absolue."
+        },
+        {
+          "type": "example",
+          "title": "Le signal d'alarme",
+          "body": "Un fournisseur propose à Samir des écouteurs « haut de gamme » à 2 € la paire, sans échantillon, avec paiement uniquement par virement sur un compte personnel.\n\nTrois drapeaux rouges d'un coup 🚩🚩🚩 Samir passe son chemin."
+        },
+        {
+          "type": "warning",
+          "body": "Privilégie les paiements protégés (proposés par certaines plateformes) et méfie-toi des demandes de paiement sur un compte personnel ou de changements soudains de coordonnées bancaires."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l03-e01",
+          "type": "mcq",
+          "prompt": "Lequel est un **drapeau rouge** chez un fournisseur ?",
+          "choices": [
+            "Il refuse d'envoyer un échantillon et exige un virement sur un compte personnel",
+            "Il demande des précisions sur ton produit",
+            "Il propose un paiement via la protection de la plateforme",
+            "Il fournit des photos de son usine"
+          ],
+          "answer": 0,
+          "explanation": "Refus d'échantillon + paiement non protégé sur compte personnel = risque d'arnaque élevé."
+        },
+        {
+          "id": "m09-l03-e02",
+          "type": "true_false",
+          "statement": "Un badge « fournisseur vérifié » sur une plateforme garantit à 100 % la qualité des produits.",
+          "answer": false,
+          "explanation": "Un badge indique en général que certaines infos ont été contrôlées. Il ne remplace pas tes propres vérifications et tes échantillons."
+        },
+        {
+          "id": "m09-l03-e03",
+          "type": "match",
+          "prompt": "Relie chaque vérification à ce qu'elle t'apprend.",
+          "pairs": [
+            [
+              "Ancienneté de l'entreprise",
+              "Sa stabilité dans le temps"
+            ],
+            [
+              "Avis d'autres acheteurs",
+              "Son sérieux en pratique"
+            ],
+            [
+              "Rapports de tests",
+              "La conformité du produit"
+            ],
+            [
+              "Délai de réponse",
+              "Sa réactivité en cas de problème"
+            ]
+          ],
+          "explanation": "Aucune vérification ne suffit seule. C'est l'ensemble qui te donne confiance."
+        },
+        {
+          "id": "m09-l03-e04",
+          "type": "scenario",
+          "context": "Deux fournisseurs de sacs : A est fabricant depuis 9 ans, répond en 24 h, envoie des photos de son atelier. B existe depuis 4 mois, prix 15 % plus bas, réponses vagues.",
+          "prompt": "Lequel choisir pour tester en priorité ?",
+          "choices": [
+            "B, car il est moins cher",
+            "Aucun des deux, il faut abandonner",
+            "A, car il présente plus de garanties de sérieux",
+            "B, car il est plus récent donc plus moderne"
+          ],
+          "answer": 2,
+          "explanation": "15 % d'économie ne compense pas le risque d'un fournisseur peu fiable. Commence par A, quitte à renégocier."
+        },
+        {
+          "id": "m09-l03-e05",
+          "type": "fill_blank",
+          "prompt": "Un ___ fabrique lui-même, alors qu'un intermédiaire revend la production d'un autre.",
+          "choices": [
+            "transporteur",
+            "fabricant",
+            "client"
+          ],
+          "answer": 1,
+          "explanation": "Traiter avec le fabricant donne souvent de meilleurs prix et plus de contrôle. Un intermédiaire peut toutefois simplifier les choses."
+        },
+        {
+          "id": "m09-l03-e06",
+          "type": "true_false",
+          "statement": "Un fournisseur qui pose des questions précises sur ton produit est plutôt bon signe.",
+          "answer": true,
+          "explanation": "Ça montre qu'il comprend ton besoin et veut bien faire. Un fournisseur qui dit oui à tout sans rien demander est plus inquiétant."
+        },
+        {
+          "id": "m09-l03-e07",
+          "type": "scenario",
+          "context": "En cours de commande, Lina reçoit un email de son fournisseur : « Nous avons changé de banque, merci de payer sur ce nouveau compte. » L'adresse email diffère d'une lettre.",
+          "prompt": "Que doit faire Lina ?",
+          "choices": [
+            "Payer vite pour ne pas retarder la commande",
+            "Répondre à l'email en demandant confirmation",
+            "Vérifier par un autre canal connu (appel, messagerie de la plateforme) avant tout paiement",
+            "Payer la moitié seulement"
+          ],
+          "answer": 2,
+          "explanation": "C'est une arnaque classique (usurpation d'email). On vérifie toujours par un canal déjà connu, jamais en répondant au mail suspect."
+        },
+        {
+          "id": "m09-l03-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la vérification d'un fournisseur.",
+          "items": [
+            "Vérifier l'existence et l'ancienneté de l'entreprise",
+            "Lire les avis et demander des références",
+            "Demander certifications et rapports de tests",
+            "Commander un échantillon"
+          ],
+          "explanation": "On vérifie l'entreprise, sa réputation, sa conformité, puis le produit lui-même."
+        },
+        {
+          "id": "m09-l03-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi privilégier un paiement protégé ?",
+          "choices": [
+            "Pour avoir un recours si la marchandise n'est pas conforme ou n'arrive pas",
+            "Pour payer moins de douane",
+            "Pour livrer plus vite",
+            "Pour éviter la TVA"
+          ],
+          "answer": 0,
+          "explanation": "Un paiement protégé te donne une possibilité de litige ou de remboursement selon les conditions du service. Vérifie-les avant de payer."
+        }
+      ]
+    },
+    {
+      "id": "m09-l04",
+      "title": "Demander et tester des échantillons",
+      "summary": "Ne commande jamais 500 pièces sans en avoir tenu une dans tes mains.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi l'échantillon est sacré",
+          "body": "Un **échantillon** te permet de vérifier :\n- La qualité réelle (matière, finitions, odeur…)\n- La conformité à la description\n- Le packaging\n- Le délai et la qualité de l'envoi\n\nIl est souvent payant (produit + port). C'est l'argent le mieux dépensé de ton projet."
+        },
+        {
+          "type": "example",
+          "title": "Le test de Jade",
+          "body": "Jade commande des échantillons de serviettes microfibre chez 3 fournisseurs. Elle les lave 10 fois chacune.\n\nRésultat : la n°1 bouloche, la n°2 perd sa couleur, la n°3 tient parfaitement. Elle choisit la n°3, même si elle est 0,50 € plus chère. Ses futurs clients la remercieront 🏖️"
+        },
+        {
+          "type": "tip",
+          "body": "Teste ton échantillon comme le ferait ton client : utilise-le vraiment, plusieurs jours. Et fais-le tester par 2-3 personnes de ta cible."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l04-e01",
+          "type": "true_false",
+          "statement": "Si les photos du fournisseur sont belles, l'échantillon est inutile.",
+          "answer": false,
+          "explanation": "Les photos peuvent être retouchées, ou montrer un autre produit. Seul l'objet en main dit la vérité."
+        },
+        {
+          "id": "m09-l04-e02",
+          "type": "mcq",
+          "prompt": "Que vérifies-tu en priorité sur un échantillon de sac à dos ?",
+          "choices": [
+            "La police d'écriture de l'email du fournisseur",
+            "Uniquement la couleur",
+            "Rien, tu le ranges directement",
+            "Les coutures, les fermetures, la matière et le confort en le portant chargé"
+          ],
+          "answer": 3,
+          "explanation": "On teste comme un client : charge, port, solidité. Les défauts apparaissent à l'usage, pas sur une étagère."
+        },
+        {
+          "id": "m09-l04-e03",
+          "type": "calc",
+          "context": "Tu commandes des échantillons chez **3** fournisseurs. Chaque échantillon coûte **15 €** et l'envoi **25 €** par fournisseur.",
+          "prompt": "Combien dépenses-tu au total ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "3 × (15 + 25) = 3 × 40 = **120 €**. Peu cher comparé au coût d'un mauvais stock de 500 pièces."
+        },
+        {
+          "id": "m09-l04-e04",
+          "type": "scenario",
+          "context": "L'échantillon de Victor (une lampe en bois) est superbe, mais l'interrupteur grésille un peu. Le fournisseur dit : « Ce n'est rien, ce sera parfait en production. »",
+          "prompt": "Que devrait faire Victor ?",
+          "choices": [
+            "Lui faire confiance et commander 1 000 pièces",
+            "Exiger la correction et demander un nouvel échantillon avant de commander",
+            "Commander quand même et vendre en l'état",
+            "Ne rien dire pour ne pas froisser le fournisseur"
+          ],
+          "answer": 1,
+          "explanation": "Un défaut électrique peut poser un problème de sécurité. On exige un nouvel échantillon corrigé : c'est ta référence de qualité."
+        },
+        {
+          "id": "m09-l04-e05",
+          "type": "fill_blank",
+          "prompt": "L'échantillon validé devient la ___ de qualité pour toute la production.",
+          "choices": [
+            "facture",
+            "référence",
+            "publicité"
+          ],
+          "answer": 1,
+          "explanation": "Garde ton échantillon validé (et des photos) : en cas de litige, tu pourras comparer la production avec lui."
+        },
+        {
+          "id": "m09-l04-e06",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le test d'échantillons.",
+          "items": [
+            "Commander des échantillons chez plusieurs fournisseurs",
+            "Les tester en conditions réelles",
+            "Les faire essayer à quelques personnes de ta cible",
+            "Choisir et garder l'échantillon validé comme référence"
+          ],
+          "explanation": "Comparer, tester, faire tester, puis figer la référence. Simple, mais ça évite des catastrophes."
+        },
+        {
+          "id": "m09-l04-e07",
+          "type": "scenario",
+          "context": "Pour ses tasses imprimées, Zoé reçoit un échantillon parfait. Mais elle remarque que le colis a mis 25 jours et que la tasse était seulement emballée dans du papier.",
+          "prompt": "Quelle info utile en tire-t-elle ?",
+          "choices": [
+            "Aucune, seul le produit compte",
+            "Elle doit vendre ses tasses sans emballage",
+            "Le fournisseur est forcément une arnaque",
+            "Elle doit prévoir des délais longs et exiger un emballage protecteur pour éviter la casse"
+          ],
+          "answer": 3,
+          "explanation": "L'échantillon teste aussi l'expédition. Une tasse mal emballée = casse = retours et clients mécontents."
+        },
+        {
+          "id": "m09-l04-e08",
+          "type": "true_false",
+          "statement": "Faire tester ton échantillon par des personnes de ta cible peut révéler des défauts que tu n'aurais pas vus.",
+          "answer": true,
+          "explanation": "Tu es trop proche de ton projet. Un regard extérieur repère vite ce qui gêne vraiment."
+        },
+        {
+          "id": "m09-l04-e09",
+          "type": "calc",
+          "context": "Jade a choisi la serviette n°3, plus chère de **0,50 €** par pièce. Elle en commande **400**.",
+          "prompt": "Combien lui coûte ce choix de qualité en plus ?",
+          "answer": 200,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "400 × 0,50 € = **200 €** de plus. Bien moins que les remboursements et avis négatifs qu'aurait causés une serviette qui bouloche."
+        }
+      ]
+    },
+    {
+      "id": "m09-l05",
+      "title": "Négocier prix, MOQ et délais",
+      "summary": "Le premier prix n'est presque jamais le dernier. Négocie, poliment.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 leviers",
+          "body": "- **Prix unitaire** : il baisse souvent avec la quantité (paliers).\n- **MOQ** (quantité minimum de commande) : souvent négociable pour une première commande, parfois avec un prix un peu plus haut.\n- **Délais** et **conditions** : délai de production, acompte, emballage, échantillon offert…"
+        },
+        {
+          "type": "example",
+          "title": "La négo de Malik",
+          "body": "Fournisseur de bouteilles isothermes : MOQ 1 000, prix 5 €. Malik n'a que 3 000 € de budget.\n\nIl propose : « 500 pièces à 5,40 € pour tester, et une commande plus grosse si ça marche. » Accepté ! Il paie 2 700 € : un peu plus cher à l'unité, mais sans risquer 1 000 pièces 🤝"
+        },
+        {
+          "type": "tip",
+          "body": "Montre que tu es un partenaire sérieux et durable : un fournisseur fait plus d'efforts pour un client qui reviendra. Reste toujours poli, même quand c'est non."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l05-e01",
+          "type": "mcq",
+          "prompt": "Que signifie MOQ ?",
+          "choices": [
+            "La quantité minimum de commande exigée par le fournisseur",
+            "Le prix maximum d'un produit",
+            "Le délai de livraison maximum",
+            "Un mode de paiement sécurisé"
+          ],
+          "answer": 0,
+          "explanation": "MOQ = Minimum Order Quantity : en dessous, le fournisseur ne lance pas la production (sauf négociation)."
+        },
+        {
+          "id": "m09-l05-e02",
+          "type": "calc",
+          "context": "Un fournisseur fixe un MOQ de **500** pièces à **3,20 €** l'unité.",
+          "prompt": "Quel est le montant minimum de ta commande ?",
+          "answer": 1600,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "500 × 3,20 € = **1 600 €**, hors livraison et frais d'import."
+        },
+        {
+          "id": "m09-l05-e03",
+          "type": "calc",
+          "context": "Tu négocies un prix de **4,50 €** au lieu de **5 €** pour une commande de **1 000** pièces.",
+          "prompt": "Combien économises-tu ?",
+          "answer": 500,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "(5 − 4,50) × 1 000 = **500 €**. 50 centimes par pièce, ça finit par compter !"
+        },
+        {
+          "id": "m09-l05-e04",
+          "type": "scenario",
+          "context": "Le fournisseur de Lou impose un MOQ de 2 000 coques de téléphone. Lou veut juste tester le marché avec 300 pièces.",
+          "prompt": "Quelle proposition a le plus de chances d'aboutir ?",
+          "choices": [
+            "« 300 pièces au même prix unitaire, sinon je pars »",
+            "« Donnez-moi 300 pièces gratuites »",
+            "« 300 pièces pour tester, un peu plus cher l'unité, et plus si ça marche »",
+            "Ne rien demander et commander 2 000 pièces"
+          ],
+          "answer": 2,
+          "explanation": "Accepter un prix unitaire un peu plus élevé et montrer une perspective de relation durable rend un MOQ réduit acceptable pour le fournisseur."
+        },
+        {
+          "id": "m09-l05-e05",
+          "type": "true_false",
+          "statement": "Le prix unitaire baisse souvent quand la quantité commandée augmente.",
+          "answer": true,
+          "explanation": "C'est le principe des paliers : les frais fixes de production sont répartis sur plus de pièces."
+        },
+        {
+          "id": "m09-l05-e06",
+          "type": "match",
+          "prompt": "Relie chaque levier de négociation à un exemple.",
+          "pairs": [
+            [
+              "Prix",
+              "4,80 € au lieu de 5 € à partir de 1 000 pièces"
+            ],
+            [
+              "MOQ",
+              "300 pièces au lieu de 1 000 pour la première commande"
+            ],
+            [
+              "Délai",
+              "Production en 20 jours au lieu de 30"
+            ],
+            [
+              "Conditions",
+              "30 % d'acompte et le solde avant expédition"
+            ]
+          ],
+          "explanation": "Négocier ne veut pas dire seulement baisser le prix : délais, quantités et conditions de paiement comptent aussi."
+        },
+        {
+          "id": "m09-l05-e07",
+          "type": "fill_blank",
+          "prompt": "Pour obtenir des efforts, montre que tu es un partenaire ___.",
+          "choices": [
+            "durable",
+            "pressé",
+            "menaçant"
+          ],
+          "answer": 0,
+          "explanation": "Un fournisseur investit plus volontiers dans une relation qui a de l'avenir."
+        },
+        {
+          "id": "m09-l05-e08",
+          "type": "calc",
+          "context": "Palier 1 : **500** pièces à **6 €**. Palier 2 : **1 000** pièces à **5 €**.",
+          "prompt": "De combien augmente le montant total de la commande si tu passes du palier 1 au palier 2 ?",
+          "answer": 2000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Palier 1 : 500 × 6 = 3 000 €. Palier 2 : 1 000 × 5 = 5 000 €. Soit **2 000 €** de plus à sortir pour un prix unitaire plus bas. Ça ne vaut le coup que si tu vends tout."
+        },
+        {
+          "id": "m09-l05-e09",
+          "type": "scenario",
+          "context": "Le fournisseur refuse poliment de baisser son prix. Il propose à la place d'offrir un emballage personnalisé avec ton logo.",
+          "prompt": "Comment réagir ?",
+          "choices": [
+            "L'étudier : un emballage à ton logo peut valoir plus qu'une petite remise",
+            "Couper le contact, c'est un non",
+            "Insister jusqu'à ce qu'il baisse le prix",
+            "Accepter puis demander quand même une baisse"
+          ],
+          "answer": 0,
+          "explanation": "Une négociation réussie, ce n'est pas que le prix. Un packaging de marque a une vraie valeur pour toi."
+        }
+      ]
+    },
+    {
+      "id": "m09-l06",
+      "title": "Marque blanche et private label",
+      "summary": "Vendre un produit existant sous ta propre marque.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux notions proches",
+          "body": "- **Marque blanche** (white label) : un produit standard, vendu par plusieurs marques, sur lequel tu mets ton nom. Peu ou pas de modifications.\n- **Private label** : un produit fabriqué **pour ta marque**, avec des modifications (formule, design, matière, packaging).\n\nLes deux termes sont souvent mélangés dans la pratique : précise toujours ce que tu veux au fournisseur."
+        },
+        {
+          "type": "example",
+          "title": "Les bougies de Sarah",
+          "body": "- **Marque blanche** : Sarah prend une bougie de catalogue et colle son étiquette. Rapide, mais d'autres vendent la même.\n- **Private label** : elle choisit un parfum exclusif, un pot ambré et une boîte à son image. Plus long et plus cher, mais unique 🕯️"
+        },
+        {
+          "type": "warning",
+          "body": "Mettre ta marque sur un produit fait souvent de toi le responsable de sa conformité aux yeux de la loi. Vérifie les normes **avant** de mettre ton logo dessus."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l06-e01",
+          "type": "match",
+          "prompt": "Marque blanche ou private label ?",
+          "pairs": [
+            [
+              "Produit de catalogue avec ton étiquette",
+              "Marque blanche"
+            ],
+            [
+              "Formule de crème adaptée à ta demande",
+              "Private label"
+            ],
+            [
+              "Le même produit vendu par 20 marques",
+              "Marque blanche"
+            ],
+            [
+              "Design et packaging exclusifs",
+              "Private label"
+            ]
+          ],
+          "explanation": "Marque blanche = produit standard rebrandé. Private label = produit adapté spécialement pour ta marque."
+        },
+        {
+          "id": "m09-l06-e02",
+          "type": "mcq",
+          "prompt": "Quel est le principal avantage de la marque blanche ?",
+          "choices": [
+            "Un produit totalement unique",
+            "Aucune concurrence possible",
+            "Un lancement rapide, avec peu de développement",
+            "Aucune responsabilité légale"
+          ],
+          "answer": 2,
+          "explanation": "Le produit existe déjà : tu peux lancer vite. Le revers : d'autres vendent exactement le même."
+        },
+        {
+          "id": "m09-l06-e03",
+          "type": "true_false",
+          "statement": "En private label, tu peux faire modifier le produit (matière, couleur, formule) pour qu'il corresponde à ta marque.",
+          "answer": true,
+          "explanation": "C'est tout l'intérêt : un produit différencié, à ton image. En échange, souvent un MOQ et un délai plus importants."
+        },
+        {
+          "id": "m09-l06-e04",
+          "type": "scenario",
+          "context": "Nora vend une brosse nettoyante pour le visage en marque blanche. Elle découvre que 15 boutiques vendent la même, parfois 30 % moins cher.",
+          "prompt": "Quelle stratégie l'aiderait à se démarquer ?",
+          "choices": [
+            "Baisser son prix de 40 %",
+            "Passer en private label : design différent, packaging soigné, guide d'utilisation",
+            "Dire que sa brosse est unique alors qu'elle ne l'est pas",
+            "Ne rien changer"
+          ],
+          "answer": 1,
+          "explanation": "Rendre le produit vraiment différent évite la guerre des prix. Mentir sur l'unicité, en revanche, est une pratique trompeuse."
+        },
+        {
+          "id": "m09-l06-e05",
+          "type": "fill_blank",
+          "prompt": "En mettant ta marque sur un produit, tu deviens souvent ___ de sa conformité.",
+          "choices": [
+            "dispensé",
+            "spectateur",
+            "responsable"
+          ],
+          "answer": 2,
+          "explanation": "Pour la loi, celui qui présente un produit sous son nom en porte souvent la responsabilité. D'où l'importance de vérifier les normes."
+        },
+        {
+          "id": "m09-l06-e06",
+          "type": "calc",
+          "context": "Un produit en marque blanche coûte **6 €**. En private label (design exclusif), il coûte **8 €**, mais tu peux le vendre **35 €** au lieu de **25 €**.",
+          "prompt": "Combien de marge brute gagnes-tu en plus par unité avec le private label ?",
+          "answer": 8,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Marque blanche : 25 − 6 = 19 €. Private label : 35 − 8 = 27 €. Différence : **8 €** par unité, si le marché accepte ce prix."
+        },
+        {
+          "id": "m09-l06-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre un projet de private label.",
+          "items": [
+            "Définir ce qui rendra ton produit unique",
+            "Rédiger un cahier des charges précis",
+            "Valider un échantillon personnalisé",
+            "Lancer la production"
+          ],
+          "explanation": "Plus le cahier des charges est précis, moins il y a de mauvaises surprises à la production."
+        },
+        {
+          "id": "m09-l06-e08",
+          "type": "true_false",
+          "statement": "Les termes « marque blanche » et « private label » sont toujours utilisés de la même manière par tous les fournisseurs.",
+          "answer": false,
+          "explanation": "Ils sont souvent mélangés. Décris toujours précisément ce que tu veux modifier, au lieu de compter sur le seul mot."
+        },
+        {
+          "id": "m09-l06-e09",
+          "type": "mcq",
+          "prompt": "Quel est l'inconvénient le plus fréquent du private label par rapport à la marque blanche ?",
+          "choices": [
+            "Un MOQ, un délai et un budget de départ souvent plus élevés",
+            "Le produit est identique aux concurrents",
+            "Tu ne peux pas mettre ton logo",
+            "Les clients ne peuvent pas l'acheter en ligne"
+          ],
+          "answer": 0,
+          "explanation": "La personnalisation demande du développement, donc plus de temps et d'argent au départ."
+        }
+      ]
+    },
+    {
+      "id": "m09-l07",
+      "title": "Logistique : stocker, préparer, expédier",
+      "summary": "Ton salon, un entrepôt ou un 3PL : qui fait les colis ?",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 options",
+          "body": "- **Toi-même** : stock chez toi, tu prépares les colis. Pas cher, mais chronophage.\n- **Stockage loué** : un local ou un box, tu gères toujours les colis.\n- **3PL** (logisticien) : il stocke, prépare et expédie à ta place. Tu paies au colis et au stockage.\n\nPréparer un colis = **picking** (prendre) + **packing** (emballer)."
+        },
+        {
+          "type": "example",
+          "title": "Quand Max a craqué",
+          "body": "Max préparait 10 colis par jour dans son salon. Pratique. À 80 colis par jour, il y passait ses soirées et ses week-ends.\n\nIl passe à un 3PL : chaque colis lui coûte quelques euros, mais il récupère 30 heures par semaine pour développer sa marque 📦"
+        },
+        {
+          "type": "tip",
+          "body": "Calcule le coût de **ton temps**. Si préparer les colis t'empêche de faire du marketing, un 3PL peut être rentable plus tôt que tu ne le penses."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l07-e01",
+          "type": "mcq",
+          "prompt": "Que fait un 3PL ?",
+          "choices": [
+            "Il fabrique tes produits",
+            "Il crée tes publicités",
+            "Il gère ta comptabilité",
+            "Il stocke, prépare et expédie tes commandes à ta place"
+          ],
+          "answer": 3,
+          "explanation": "3PL = third-party logistics, un prestataire logistique. Il gère la partie physique des commandes."
+        },
+        {
+          "id": "m09-l07-e02",
+          "type": "match",
+          "prompt": "Relie chaque terme à sa définition.",
+          "pairs": [
+            [
+              "Picking",
+              "Prélever les articles dans le stock"
+            ],
+            [
+              "Packing",
+              "Emballer la commande"
+            ],
+            [
+              "Expédition",
+              "Remettre le colis au transporteur"
+            ],
+            [
+              "Stockage",
+              "Garder les produits jusqu'à la vente"
+            ]
+          ],
+          "explanation": "Ce sont les étapes de base de la logistique e-commerce, que tu les fasses toi-même ou non."
+        },
+        {
+          "id": "m09-l07-e03",
+          "type": "calc",
+          "context": "Ton 3PL facture **2,50 €** de préparation par commande. Ce mois-ci, tu as **300** commandes.",
+          "prompt": "Combien te coûte la préparation ce mois-ci ?",
+          "answer": 750,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "300 × 2,50 € = **750 €**, hors stockage et frais de port. Pense à l'ajouter dans ton coût par commande."
+        },
+        {
+          "id": "m09-l07-e04",
+          "type": "calc",
+          "context": "Tu prépares toi-même tes colis : **6 minutes** par commande, **200** commandes par mois.",
+          "prompt": "Combien d'heures y passes-tu chaque mois ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "200 × 6 = 1 200 minutes, soit 1 200 ÷ 60 = **20 heures** par mois. À toi de juger si ce temps serait mieux utilisé ailleurs."
+        },
+        {
+          "id": "m09-l07-e05",
+          "type": "scenario",
+          "context": "Inès débute et a 5 commandes par semaine. Un 3PL lui propose ses services, avec un minimum de facturation mensuel.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Signer tout de suite, c'est plus pro",
+            "Préparer ses colis elle-même pour l'instant, et y repenser quand le volume grimpe",
+            "Arrêter de vendre",
+            "Louer un entrepôt de 500 m²"
+          ],
+          "answer": 1,
+          "explanation": "Avec 5 commandes par semaine, un 3PL avec minimum mensuel coûte souvent trop cher. Il devient intéressant quand le volume grimpe."
+        },
+        {
+          "id": "m09-l07-e06",
+          "type": "true_false",
+          "statement": "Avec un 3PL, tu n'as plus besoin de surveiller ton stock.",
+          "answer": false,
+          "explanation": "Le 3PL gère le physique, mais c'est toi qui anticipes les réassorts. Une rupture de stock reste ton problème !"
+        },
+        {
+          "id": "m09-l07-e07",
+          "type": "fill_blank",
+          "prompt": "Préparer une commande, c'est d'abord le ___ puis le packing.",
+          "choices": [
+            "marketing",
+            "picking",
+            "sourcing"
+          ],
+          "answer": 1,
+          "explanation": "Picking = prélever les bons articles. Packing = les emballer correctement."
+        },
+        {
+          "id": "m09-l07-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le trajet d'une commande chez un 3PL.",
+          "items": [
+            "Le client passe commande sur ton site",
+            "La commande est transmise au 3PL",
+            "Le 3PL prélève et emballe les articles",
+            "Le colis est remis au transporteur"
+          ],
+          "explanation": "Ton site et le 3PL sont généralement connectés : la commande part automatiquement en préparation."
+        },
+        {
+          "id": "m09-l07-e09",
+          "type": "scenario",
+          "context": "Max compare : préparer lui-même lui prend 30 h par mois. Le 3PL coûterait 600 € par mois. Il estime qu'une heure de marketing lui rapporte environ 40 € de marge.",
+          "prompt": "Que lui dit ce calcul ?",
+          "choices": [
+            "Il doit garder ses colis, c'est gratuit",
+            "Le calcul ne sert à rien",
+            "Il doit embaucher 5 personnes",
+            "Le 3PL est rentable : 30 h × 40 € = 1 200 € de valeur, contre 600 € de coût"
+          ],
+          "answer": 3,
+          "explanation": "Son temps vaut potentiellement 1 200 € s'il le passe au marketing. Payer 600 € pour le libérer est rentable, si son estimation est juste."
+        }
+      ]
+    },
+    {
+      "id": "m09-l08",
+      "title": "Livraison, douane et TVA à l'import",
+      "summary": "Le vrai coût d'un produit importé, c'est bien plus que son prix d'achat.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le coût de revient complet",
+          "body": "**Coût de revient** = prix d'achat + transport + droits de douane + autres frais (dédouanement, assurance…).\n\nLa **TVA à l'import** s'ajoute aussi. Si tu factures la TVA, tu peux en général la récupérer. En **franchise en base**, non : elle fait partie de ton coût.\n\nLes droits de douane dépendent du **code douanier** du produit et de son origine."
+        },
+        {
+          "type": "example",
+          "title": "Bateau ou avion ?",
+          "body": "Pour 500 lampes venant d'Asie :\n- **Bateau** : moins cher, mais compte souvent 4 à 8 semaines de transport.\n- **Avion** : bien plus rapide (quelques jours), mais nettement plus cher.\n- **Train** : parfois une option intermédiaire depuis la Chine.\n\nLes prix du fret varient beaucoup : demande toujours un devis à jour ✈️🚢"
+        },
+        {
+          "type": "warning",
+          "body": "Les règles sur les petits colis, les seuils et les droits de douane changent régulièrement, en France comme dans l'UE. Vérifie toujours sur le site officiel des douanes ou auprès d'un transitaire avant d'importer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l08-e01",
+          "type": "calc",
+          "context": "Une lampe coûte **4 €** à l'achat. Le transport revient à **1,50 €** par pièce et les droits de douane à **0,40 €** par pièce.",
+          "prompt": "Quel est le coût de revient par lampe (hors TVA) ?",
+          "answer": 5.9,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "4 + 1,50 + 0,40 = **5,90 €**. Presque 50 % de plus que le prix d'achat ! C'est ce chiffre qui compte pour fixer ton prix."
+        },
+        {
+          "id": "m09-l08-e02",
+          "type": "calc",
+          "context": "Production : **20 jours**. Transport en bateau : **35 jours**. Dédouanement et livraison à ton entrepôt : **5 jours**.",
+          "prompt": "Combien de jours entre ta commande et la réception ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "jours",
+          "explanation": "20 + 35 + 5 = **60 jours**, soit environ 2 mois. À prévoir dans ton calendrier de réassort."
+        },
+        {
+          "id": "m09-l08-e03",
+          "type": "mcq",
+          "prompt": "De quoi dépendent principalement les droits de douane d'un produit ?",
+          "choices": [
+            "De son code douanier (sa catégorie) et de son pays d'origine",
+            "De la couleur du produit",
+            "Du nombre d'abonnés de ta boutique",
+            "Du jour de la semaine"
+          ],
+          "answer": 0,
+          "explanation": "Chaque produit a un code de classification douanière. Le taux applicable dépend de ce code et de l'origine du produit."
+        },
+        {
+          "id": "m09-l08-e04",
+          "type": "true_false",
+          "statement": "Une entreprise assujettie à la TVA peut en général récupérer la TVA payée à l'import.",
+          "answer": true,
+          "explanation": "En général oui, via sa déclaration de TVA (en France, souvent par autoliquidation, donc sans l'avancer). En franchise en base, en revanche, tu la paies sans pouvoir la récupérer. Fais valider ta situation par un comptable."
+        },
+        {
+          "id": "m09-l08-e05",
+          "type": "calc",
+          "context": "En simplifiant : valeur des marchandises **1 000 €**, transport jusqu'à l'UE **200 €**, droits de douane **120 €**. La TVA à l'import (taux de **20 %**) se calcule sur la somme des trois.",
+          "prompt": "Quel est le montant de la TVA à l'import ?",
+          "answer": 264,
+          "tolerance": 0.01,
+          "unit": "€",
+          "explanation": "Base : 1 000 + 200 + 120 = 1 320 €. TVA : 1 320 × 20 % = **264 €**. Récupérable si ton entreprise facture la TVA ; en franchise en base, c'est un coût en plus."
+        },
+        {
+          "id": "m09-l08-e06",
+          "type": "scenario",
+          "context": "Thomas lance des coussins de voyage et a besoin de stock pour une campagne dans 10 jours. Son fournisseur est en Asie.",
+          "prompt": "Quel mode de transport est le plus réaliste ?",
+          "choices": [
+            "Le bateau, le moins cher",
+            "Attendre la prochaine saison",
+            "L'avion (ou l'express), plus cher mais assez rapide",
+            "Le transport le plus lent pour économiser"
+          ],
+          "answer": 2,
+          "explanation": "En 10 jours, le bateau est impossible. L'avion coûte plus cher, mais respecte le délai. Mieux vaut anticiper la prochaine fois !"
+        },
+        {
+          "id": "m09-l08-e07",
+          "type": "match",
+          "prompt": "Relie chaque élément à sa définition.",
+          "pairs": [
+            [
+              "Droits de douane",
+              "Taxe sur certains produits importés"
+            ],
+            [
+              "TVA à l'import",
+              "Taxe sur la consommation, payée à l'entrée"
+            ],
+            [
+              "Transitaire",
+              "Professionnel qui organise transport et formalités"
+            ],
+            [
+              "Coût de revient",
+              "Tout ce que coûte le produit jusqu'à ton stock"
+            ]
+          ],
+          "explanation": "Ces notions reviennent dans chaque import. Un transitaire peut t'aider à les gérer."
+        },
+        {
+          "id": "m09-l08-e08",
+          "type": "fill_blank",
+          "prompt": "Le transport par ___ est en général le moins cher, mais le plus lent.",
+          "choices": [
+            "bateau",
+            "avion",
+            "coursier express"
+          ],
+          "answer": 0,
+          "explanation": "Le fret maritime convient aux gros volumes non urgents. L'avion, aux petites quantités pressées."
+        },
+        {
+          "id": "m09-l08-e09",
+          "type": "true_false",
+          "statement": "Les seuils et règles de douane pour les petits colis sont fixés une fois pour toutes et ne changent jamais.",
+          "answer": false,
+          "explanation": "Ces règles évoluent régulièrement, au niveau national et européen. Vérifie toujours les règles en vigueur avant d'importer."
+        },
+        {
+          "id": "m09-l08-e10",
+          "type": "scenario",
+          "context": "Pour fixer son prix de vente, Julie ne prend en compte que le prix d'achat de son produit chez le fournisseur : 3 €.",
+          "prompt": "Quel est le risque ?",
+          "choices": [
+            "Sous-estimer ses coûts et vendre à perte sans le savoir",
+            "Vendre trop cher",
+            "Payer trop peu de douane",
+            "Aucun risque"
+          ],
+          "answer": 0,
+          "explanation": "Transport, douane, frais de dédouanement… peuvent faire grimper fortement le coût réel. Calcule toujours le coût de revient complet."
+        }
+      ]
+    },
+    {
+      "id": "m09-l09",
+      "title": "Normes et conformité",
+      "summary": "Un produit dangereux ou non conforme, c'est retiré de la vente. Et parfois bien pire.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les bases à connaître",
+          "body": "Dans l'UE, un produit doit être **sûr**. Certaines catégories exigent en plus le **marquage CE** : jouets, appareils électriques, équipements de protection…\n\nLe CE n'est pas un label de qualité : c'est une déclaration que le produit respecte les règles européennes qui le concernent.\n\nCosmétiques, alimentaire et produits pour enfants ont aussi leurs règles propres."
+        },
+        {
+          "type": "example",
+          "title": "Le jouet sans papiers",
+          "body": "Kevin importe des peluches à 1,50 €. Le fournisseur affiche « CE » sur la photo, mais ne fournit ni déclaration de conformité ni rapport de test.\n\nRisque : produit non conforme, retrait de la vente, sanctions. Kevin demande les documents **avant** de commander 🧸"
+        },
+        {
+          "type": "warning",
+          "body": "Un logo CE imprimé ne prouve rien. Demande la **déclaration de conformité** et les **rapports de tests** d'un laboratoire reconnu. Les obligations (étiquetage, responsable dans l'UE…) évoluent : fais-toi accompagner si besoin."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l09-e01",
+          "type": "mcq",
+          "prompt": "Que signifie le marquage CE ?",
+          "choices": [
+            "Que le produit a été fabriqué en Europe",
+            "Que le produit est de qualité supérieure",
+            "Que le fabricant déclare le produit conforme aux exigences européennes qui le concernent",
+            "Que le produit est bio"
+          ],
+          "answer": 2,
+          "explanation": "CE n'indique ni l'origine ni la qualité. C'est une déclaration de conformité aux règles européennes applicables."
+        },
+        {
+          "id": "m09-l09-e02",
+          "type": "true_false",
+          "statement": "Un logo CE sur la photo d'un fournisseur suffit à prouver que le produit est conforme.",
+          "answer": false,
+          "explanation": "N'importe qui peut imprimer un logo. Il faut des documents : déclaration de conformité et rapports de tests."
+        },
+        {
+          "id": "m09-l09-e03",
+          "type": "match",
+          "prompt": "Relie chaque produit à une exigence typique.",
+          "pairs": [
+            [
+              "Jouet pour enfant",
+              "Marquage CE et tests de sécurité"
+            ],
+            [
+              "Chargeur électrique",
+              "Marquage CE et sécurité électrique"
+            ],
+            [
+              "Crème pour le visage",
+              "Règles spécifiques aux cosmétiques"
+            ],
+            [
+              "Tous les produits",
+              "Obligation générale de sécurité"
+            ]
+          ],
+          "explanation": "Chaque catégorie a ses règles. Avant de sourcer, renseigne-toi sur celles de ton produit."
+        },
+        {
+          "id": "m09-l09-e04",
+          "type": "scenario",
+          "context": "Un fournisseur propose à Sonia des veilleuses pour bébé très bon marché. Quand elle demande les rapports de tests, il répond : « Pas besoin, tout le monde vend sans. »",
+          "prompt": "Que doit faire Sonia ?",
+          "choices": [
+            "Commander, puisque tout le monde le fait",
+            "Exiger les documents de conformité, ou refuser : c'est un produit électrique pour bébé",
+            "Commander et ajouter elle-même un logo CE",
+            "Vendre uniquement à l'étranger"
+          ],
+          "answer": 1,
+          "explanation": "Produit électrique + bébé = règles strictes. Ajouter soi-même un logo CE sans preuve serait illégal et dangereux."
+        },
+        {
+          "id": "m09-l09-e05",
+          "type": "fill_blank",
+          "prompt": "Pour prouver la conformité, demande la déclaration de conformité et les ___ de tests.",
+          "choices": [
+            "publicités",
+            "photos retouchées",
+            "rapports"
+          ],
+          "answer": 2,
+          "explanation": "Les rapports d'un laboratoire reconnu montrent que le produit a vraiment été testé."
+        },
+        {
+          "id": "m09-l09-e06",
+          "type": "true_false",
+          "statement": "Le marquage CE indique que le produit a été fabriqué dans l'Union européenne.",
+          "answer": false,
+          "explanation": "Un produit fabriqué en Asie peut porter le CE s'il respecte les règles européennes. CE ≠ « Made in Europe »."
+        },
+        {
+          "id": "m09-l09-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une démarche de conformité.",
+          "items": [
+            "Identifier les règles qui s'appliquent à ton produit",
+            "Demander documents et rapports de tests au fournisseur",
+            "Faire vérifier si besoin par un laboratoire ou un expert",
+            "Préparer étiquetage et notices conformes"
+          ],
+          "explanation": "On commence par savoir ce qui s'applique, puis on rassemble les preuves, on vérifie, et on étiquette correctement."
+        },
+        {
+          "id": "m09-l09-e08",
+          "type": "scenario",
+          "context": "Paul vend des bougies parfumées sous sa marque. Un client lui demande s'il y a des avertissements de sécurité sur l'étiquette.",
+          "prompt": "Que comprend Paul ?",
+          "choices": [
+            "Qu'en tant que marque, il doit vérifier l'étiquetage et les avertissements requis",
+            "Que ce n'est pas son problème, c'est celui du fournisseur",
+            "Qu'il peut ignorer la question",
+            "Qu'il suffit d'écrire « fait avec amour »"
+          ],
+          "answer": 0,
+          "explanation": "Celui qui vend sous sa marque est souvent responsable de la conformité, y compris l'étiquetage. Paul doit se renseigner sur les règles des bougies."
+        },
+        {
+          "id": "m09-l09-e09",
+          "type": "mcq",
+          "prompt": "Quelle catégorie de produits demande le plus de vigilance en conformité ?",
+          "choices": [
+            "Des carnets en papier",
+            "Des cartes postales",
+            "Des marque-pages",
+            "Des jouets électroniques pour enfants"
+          ],
+          "answer": 3,
+          "explanation": "Enfants + électronique = deux sources de risques (sécurité électrique, petites pièces, batteries). Les règles sont strictes."
+        }
+      ]
+    },
+    {
+      "id": "m09-l10",
+      "title": "Gérer les retours et la qualité",
+      "summary": "Contrôler avant l'envoi, gérer les retours après : la qualité se joue des deux côtés.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Avant et après",
+          "body": "**Avant** : contrôle qualité. Inspection de la production (par toi, un agent ou une société d'inspection) avant expédition.\n\n**Après** : gestion des retours. Une politique claire, le suivi du **taux de retour** et de ses causes.\n\nEn vente en ligne dans l'UE, le client a en général un **droit de rétractation** (souvent 14 jours)."
+        },
+        {
+          "type": "example",
+          "title": "La boutique de Nadia",
+          "body": "Nadia vend des robes. Taux de retour : 18 %. En lisant les motifs, elle voit que 70 % des retours disent « taille trop petite ».\n\nElle ajoute un guide des tailles précis et une mention « taille petit ». Le mois suivant, les retours baissent nettement 👗"
+        },
+        {
+          "type": "tip",
+          "body": "Chaque retour est une info : note toujours le **motif**. Les mêmes causes qui reviennent montrent ce qu'il faut corriger (produit, fiche produit ou fournisseur)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m09-l10-e01",
+          "type": "calc",
+          "context": "Sur **600** commandes ce trimestre, tu as reçu **30** retours.",
+          "prompt": "Quel est ton taux de retour ?",
+          "answer": 5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "30 ÷ 600 = 0,05, soit **5 %**. Suis ce chiffre chaque mois pour repérer un problème vite."
+        },
+        {
+          "id": "m09-l10-e02",
+          "type": "calc",
+          "context": "Lors d'une inspection, on contrôle **80** pièces au hasard dans ta production. **4** ont un défaut.",
+          "prompt": "Quel est le taux de défaut constaté ?",
+          "answer": 5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "4 ÷ 80 = 0,05, soit **5 %**. Compare ce chiffre au seuil de défauts acceptable fixé à l'avance avec ton fournisseur."
+        },
+        {
+          "id": "m09-l10-e03",
+          "type": "mcq",
+          "prompt": "Quand vaut-il mieux faire une inspection de la production ?",
+          "choices": [
+            "Après la livraison chez tes clients",
+            "Avant l'expédition depuis le fournisseur",
+            "Jamais, c'est trop cher",
+            "Seulement après un an de ventes"
+          ],
+          "answer": 1,
+          "explanation": "Avant l'expédition, le fournisseur peut encore corriger. Une fois la marchandise chez toi, c'est beaucoup plus compliqué."
+        },
+        {
+          "id": "m09-l10-e04",
+          "type": "true_false",
+          "statement": "Noter le motif de chaque retour aide à améliorer ton produit ou ta fiche produit.",
+          "answer": true,
+          "explanation": "Les motifs révèlent les vrais problèmes : taille, qualité, photo trompeuse… Ce sont des pistes d'amélioration gratuites."
+        },
+        {
+          "id": "m09-l10-e05",
+          "type": "scenario",
+          "context": "Les retours de Hugo sur des écouteurs passent de 3 % à 12 % en un mois. La plupart disent : « l'écouteur gauche ne marche plus après une semaine ».",
+          "prompt": "Que doit-il faire en priorité ?",
+          "choices": [
+            "Ignorer, ça va passer",
+            "Alerter le fournisseur avec preuves, bloquer le lot et faire inspecter la suite",
+            "Supprimer les avis négatifs",
+            "Baisser son prix"
+          ],
+          "answer": 1,
+          "explanation": "Un pic soudain signale souvent un lot défectueux. On documente, on agit avec le fournisseur, et on renforce le contrôle."
+        },
+        {
+          "id": "m09-l10-e06",
+          "type": "fill_blank",
+          "prompt": "En vente en ligne dans l'UE, le client dispose en général d'un droit de ___.",
+          "choices": [
+            "rétractation",
+            "fabrication",
+            "dédouanement"
+          ],
+          "answer": 0,
+          "explanation": "Il peut en général renvoyer le produit dans un délai légal (souvent 14 jours). Vérifie les conditions et exceptions applicables."
+        },
+        {
+          "id": "m09-l10-e07",
+          "type": "match",
+          "prompt": "Relie chaque motif de retour à l'action corrective.",
+          "pairs": [
+            [
+              "« Taille trop petite »",
+              "Améliorer le guide des tailles"
+            ],
+            [
+              "« Couleur différente de la photo »",
+              "Refaire des photos fidèles"
+            ],
+            [
+              "« Arrivé cassé »",
+              "Renforcer l'emballage"
+            ],
+            [
+              "« Ne fonctionne plus après une semaine »",
+              "Agir avec le fournisseur sur la qualité"
+            ]
+          ],
+          "explanation": "Chaque motif pointe vers une cause précise. Corrige la cause, et le retour disparaît."
+        },
+        {
+          "id": "m09-l10-e08",
+          "type": "calc",
+          "context": "Chaque retour te coûte environ **8 €** (frais de port retour + traitement). Tu en reçois **50** par mois.",
+          "prompt": "Combien te coûtent les retours chaque mois ?",
+          "answer": 400,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "50 × 8 € = **400 €** par mois, sans compter les produits invendables. Réduire les retours fait directement grimper ta marge."
+        },
+        {
+          "id": "m09-l10-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une bonne gestion des retours.",
+          "items": [
+            "Afficher une politique de retour claire",
+            "Recevoir le retour et noter le motif",
+            "Rembourser ou échanger dans les délais",
+            "Analyser les motifs chaque mois et corriger les causes"
+          ],
+          "explanation": "Clarté pour le client, traçabilité pour toi, rapidité pour la confiance, et amélioration continue."
+        },
+        {
+          "id": "m09-l10-e10",
+          "type": "true_false",
+          "statement": "Une politique de retour claire et simple peut rassurer les clients et les aider à acheter.",
+          "answer": true,
+          "explanation": "Elle lève l'objection « et si ça ne me va pas ? ». Beaucoup de clients la consultent avant de commander."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m09-q01",
+        "type": "match",
+        "prompt": "Relie chaque modèle d'approvisionnement à sa caractéristique.",
+        "pairs": [
+          [
+            "Dropshipping",
+            "Pas de stock, le fournisseur expédie"
+          ],
+          [
+            "Print on demand",
+            "Impression à chaque commande"
+          ],
+          [
+            "Fabrication",
+            "Produit selon ton cahier des charges"
+          ],
+          [
+            "Local / artisanal",
+            "Production proche, histoire forte"
+          ]
+        ],
+        "explanation": "Chaque modèle a ses compromis entre investissement, marge, contrôle et délais."
+      },
+      {
+        "id": "m09-q02",
+        "type": "calc",
+        "context": "Prix d'achat **7 €**, transport **2 €**, droits de douane **0,80 €** par pièce.",
+        "prompt": "Quel est le coût de revient par pièce (hors TVA) ?",
+        "answer": 9.8,
+        "tolerance": 0.01,
+        "unit": "€",
+        "explanation": "7 + 2 + 0,80 = **9,80 €**. C'est ce chiffre qui sert de base à ton prix de vente."
+      },
+      {
+        "id": "m09-q03",
+        "type": "scenario",
+        "context": "Un fournisseur inconnu propose des montres « de luxe » à 3 €, refuse les échantillons et veut un paiement par virement sur un compte personnel.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu passes ton chemin : trop de signaux d'arnaque",
+          "Tu commandes 1 000 pièces, l'affaire est belle",
+          "Tu paies la moitié pour tester",
+          "Tu demandes une remise supplémentaire"
+        ],
+        "answer": 0,
+        "explanation": "Prix irréaliste, refus d'échantillon, paiement non protégé : trois drapeaux rouges. On s'abstient."
+      },
+      {
+        "id": "m09-q04",
+        "type": "true_false",
+        "statement": "Le MOQ peut souvent se négocier pour une première commande, parfois contre un prix unitaire un peu plus élevé.",
+        "answer": true,
+        "explanation": "Beaucoup de fournisseurs acceptent un MOQ réduit pour démarrer une relation, en ajustant le prix."
+      },
+      {
+        "id": "m09-q05",
+        "type": "mcq",
+        "prompt": "Quelle est la différence clé entre marque blanche et private label ?",
+        "choices": [
+          "Il n'y en a aucune",
+          "La marque blanche est toujours plus chère",
+          "Le private label implique des modifications du produit pour ta marque",
+          "Le private label interdit de mettre ton logo"
+        ],
+        "answer": 2,
+        "explanation": "Marque blanche = produit standard rebrandé. Private label = produit adapté (formule, design, packaging) pour ta marque."
+      },
+      {
+        "id": "m09-q06",
+        "type": "calc",
+        "context": "Ton 3PL facture **3 €** par commande préparée et **150 €** de stockage par mois. Tu as **200** commandes ce mois-ci.",
+        "prompt": "Quelle est ta facture logistique totale du mois ?",
+        "answer": 750,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "200 × 3 € = 600 €, plus 150 € de stockage = **750 €** (hors frais de port)."
+      },
+      {
+        "id": "m09-q07",
+        "type": "fill_blank",
+        "prompt": "Le marquage CE est une déclaration de ___ aux règles européennes, pas un label de qualité.",
+        "choices": [
+          "conformité",
+          "fabrication en Europe",
+          "luxe"
+        ],
+        "answer": 0,
+        "explanation": "CE = le produit est déclaré conforme aux exigences européennes applicables. Ni origine, ni gage de qualité."
+      },
+      {
+        "id": "m09-q08",
+        "type": "order",
+        "prompt": "Remets dans l'ordre les grandes étapes du sourcing.",
+        "items": [
+          "Choisir ton modèle d'approvisionnement",
+          "Trouver et vérifier des fournisseurs",
+          "Tester des échantillons",
+          "Négocier et passer commande",
+          "Contrôler la qualité avant expédition"
+        ],
+        "explanation": "Du choix du modèle au contrôle qualité : chaque étape réduit le risque de mauvaise surprise."
+      },
+      {
+        "id": "m09-q09",
+        "type": "scenario",
+        "context": "Ton stock de maillots de bain doit être en vente début mai. Ton fournisseur en Asie annonce environ 30 jours de production, puis tu prévois le bateau.",
+        "prompt": "Vers quand passer commande ?",
+        "choices": [
+          "Vers début février, pour avoir de la marge",
+          "Fin avril",
+          "Début mai",
+          "En juillet"
+        ],
+        "answer": 0,
+        "explanation": "30 jours de production + plusieurs semaines de bateau + dédouanement ≈ 2 à 3 mois. Commander vers février laisse une marge en cas de retard."
+      },
+      {
+        "id": "m09-q10",
+        "type": "calc",
+        "context": "Sur **400** commandes, tu as **36** retours.",
+        "prompt": "Quel est ton taux de retour ?",
+        "answer": 9,
+        "tolerance": 0.01,
+        "unit": "%",
+        "explanation": "36 ÷ 400 = 0,09, soit **9 %**. Analyse les motifs pour savoir quoi corriger en priorité."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Maître des cargos",
+    "description": "Fournisseurs, échantillons, douane et retours : tu pilotes ton approvisionnement comme un capitaine de porte-conteneurs 🚢"
+  },
+  "toVerify": [
+    "Fonctionnement d'Alibaba et 1688 (accès pour les acheteurs étrangers, badges de vérification, paiements protégés et leurs conditions)",
+    "Délais indicatifs de transport (bateau, avion, train depuis l'Asie) et ordre de grandeur des coûts de fret",
+    "Règles douanières de l'UE pour les petits colis et seuils d'exonération de droits : en cours d'évolution, à vérifier sur le site des douanes",
+    "Règles de TVA à l'import (base de calcul, autoliquidation, guichet IOSS pour les ventes à distance) et récupération par une entreprise assujettie",
+    "Obligations de sécurité produit dans l'UE (règlement sur la sécurité générale des produits, opérateur responsable dans l'UE, étiquetage) et catégories soumises au marquage CE",
+    "Droit de rétractation en vente à distance (durée, exceptions) dans l'UE et dans les pays francophones hors UE (Suisse, Canada…)"
+  ],
+  "lastReviewed": "2026-12",
+  "games": [
+    {
+      "id": "m09-g01",
+      "type": "spot_error",
+      "title": "Ce fournisseur est trop beau",
+      "intro": "Tu as demandé un devis pour des écouteurs sans fil. Voici la réponse. Touche les drapeaux rouges avant de perdre ton argent.",
+      "afterLesson": 3,
+      "xp": 20,
+      "context": "Sur le papier, l'offre est incroyable. Justement. Trois éléments de cet email devraient te faire passer ton chemin.",
+      "mock": "email",
+      "blocks": [
+        {
+          "id": "b1",
+          "role": "meta",
+          "text": "De : Tony – Golden Star Trading · À : toi"
+        },
+        {
+          "id": "b2",
+          "role": "title",
+          "text": "Objet : Écouteurs sans fil « haut de gamme » à 1,90 € la paire !!!"
+        },
+        {
+          "id": "b3",
+          "role": "text",
+          "text": "Société enregistrée depuis 9 ans, plus de 300 transactions notées sur la plateforme."
+        },
+        {
+          "id": "b4",
+          "role": "text",
+          "text": "Un échantillon ? Pas la peine, nos photos montrent tout. Commandez directement 1 000 pièces."
+        },
+        {
+          "id": "b5",
+          "role": "text",
+          "text": "Délai de production : environ 25 jours. Emballage neutre inclus."
+        },
+        {
+          "id": "b6",
+          "role": "text",
+          "text": "Paiement uniquement par virement sur mon compte personnel, c'est plus rapide."
+        },
+        {
+          "id": "b7",
+          "role": "button",
+          "text": "Répondre"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "b2",
+          "why": "Des écouteurs « haut de gamme » à moins de 2 € : prix irréaliste. Soit la qualité est catastrophique, soit le produit n'existe pas."
+        },
+        {
+          "blockId": "b4",
+          "why": "Un fournisseur sérieux accepte d'envoyer un échantillon (souvent payant). Refuser et pousser à commander 1 000 pièces, c'est un énorme signal d'alarme."
+        },
+        {
+          "blockId": "b6",
+          "why": "Un virement sur un compte **personnel**, c'est zéro protection. Privilégie les paiements protégés et méfie-toi de ce genre de demande."
+        }
+      ]
+    },
+    {
+      "id": "m09-g02",
+      "type": "builder",
+      "title": "Écris au fabricant comme un pro",
+      "intro": "Tu veux faire fabriquer des gourdes isothermes avec ton logo. Compose ton premier message au fabricant, pièce par pièce.",
+      "afterLesson": 5,
+      "xp": 25,
+      "context": "Un fournisseur reçoit des dizaines de demandes par jour. Les messages clairs, précis et sérieux reçoivent les meilleures réponses… et les meilleurs prix.",
+      "slots": [
+        {
+          "label": "Présentation",
+          "options": [
+            "Bonjour, je lance une marque de gourdes en France et je cherche un partenaire durable.",
+            "Hi, price ?",
+            "Je suis sûrement le plus gros client que vous aurez jamais."
+          ],
+          "answer": 0,
+          "why": "Tu te présentes et tu montres que tu cherches une relation durable. Un fournisseur fait plus d'efforts pour un client qui reviendra."
+        },
+        {
+          "label": "Le produit",
+          "options": [
+            "Des gourdes, vous voyez le genre.",
+            "Votre meilleur produit, au prix le plus bas possible.",
+            "Gourde inox 500 ml, double paroi, logo gravé, 2 coloris."
+          ],
+          "answer": 2,
+          "why": "Des specs précises = un devis précis. Sinon, chaque fournisseur chiffre autre chose et tu ne peux rien comparer."
+        },
+        {
+          "label": "La quantité",
+          "options": [
+            "10 000 pièces tout de suite, on verra bien.",
+            "Une 1re commande de 300 à 500 pièces, puis plus si ça marche.",
+            "Combien vous voulez, je m'adapte."
+          ],
+          "answer": 1,
+          "why": "Une petite 1re commande limite ton risque, et annoncer la suite aide à négocier le MOQ, quitte à payer un peu plus cher à l'unité."
+        },
+        {
+          "label": "Tes questions",
+          "options": [
+            "Vous êtes fiable, promis ?",
+            "Prix par palier, MOQ, délai de production et certificats de tests ?",
+            "Vous pouvez baisser de 80 % ?"
+          ],
+          "answer": 1,
+          "why": "Les paliers de prix, le MOQ, les délais et les documents de conformité : tout ce qu'il faut pour comparer 3 à 5 fournisseurs sérieusement."
+        },
+        {
+          "label": "La suite",
+          "options": [
+            "Pouvez-vous m'envoyer un échantillon avec mon logo ? Je le paie.",
+            "Je vous vire tout d'avance, sans échantillon.",
+            "Envoyez directement la commande, je vous fais confiance."
+          ],
+          "answer": 0,
+          "why": "Ne commande jamais en volume sans avoir tenu le produit en main. Un échantillon payant, c'est l'argent le mieux dépensé de ton projet."
+        }
+      ]
+    },
+    {
+      "id": "m09-g03",
+      "type": "simulator",
+      "title": "Le vrai prix de ta lampe",
+      "intro": "Prix d'achat 8 €… mais combien te coûte vraiment ta lampe une fois arrivée ? Choisis transport et quantité pour descendre à 12,50 € max.",
+      "afterLesson": 8,
+      "xp": 30,
+      "context": "Lampes à **8 € HT** pièce (chiffres d'exemple). Transport : de **1 €** (bateau) à **4 €** (avion) par lampe. Douane : **5 %** de (produit + transport). Frais fixes de dédouanement : **500 €** par envoi. Tu revends **25 € HT** : vise un coût de revient de **12,50 € max**.",
+      "variables": [
+        {
+          "id": "quantite",
+          "label": "Lampes commandées",
+          "min": 100,
+          "max": 1000,
+          "step": 100,
+          "default": 100,
+          "unit": ""
+        },
+        {
+          "id": "transport",
+          "label": "Transport par lampe",
+          "min": 1,
+          "max": 4,
+          "step": 0.5,
+          "default": 4,
+          "unit": "€"
+        }
+      ],
+      "formula": "8 + transport + (8 + transport) * 5 / 100 + 500 / quantite",
+      "resultLabel": "Coût de revient par lampe",
+      "resultUnit": "€",
+      "target": {
+        "min": 0,
+        "max": 12.5
+      },
+      "successText": "Transport, douane et frais fixes pèsent lourd ! Mais plus de stock = plus de risque, et le bateau prend souvent des semaines : anticipe tes commandes.",
+      "hint": "Les 500 € de frais fixes se partagent entre toutes tes lampes. Et l'avion, c'est rapide… mais cher."
+    }
+  ]
+}

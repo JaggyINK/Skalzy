@@ -1,0 +1,1695 @@
+{
+  "id": "m10-site-no-code",
+  "order": 10,
+  "parcours": "construire",
+  "title": "Créer un site no-code",
+  "emoji": "🖥️",
+  "description": "Monte ta boutique en ligne sans écrire une ligne de code : plateforme, thème, fiches produit, pages légales, mobile, SEO et conversion.",
+  "objectives": [
+    "Comprendre ce que le no-code permet (et ne permet pas)",
+    "Choisir la plateforme adaptée à ton projet et ton budget",
+    "Construire une structure de boutique claire, de l'accueil au checkout",
+    "Rédiger une fiche produit et des visuels qui donnent envie d'acheter",
+    "Mettre en place les pages légales indispensables",
+    "Optimiser ton site pour le mobile, le SEO et la conversion"
+  ],
+  "lessons": [
+    {
+      "id": "m10-l01",
+      "title": "Le no-code, c'est quoi ?",
+      "summary": "Construire un site avec des blocs visuels, sans coder… et connaître ses limites.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Des Lego pour le web",
+          "body": "Le **no-code**, c'est créer un site ou une app avec une interface visuelle : tu glisses des blocs, tu tapes ton texte, tu cliques sur « publier ». Le code existe toujours, mais c'est la plateforme qui l'écrit pour toi.\n\nRésultat : une boutique en ligne en quelques jours au lieu de quelques mois, et sans payer un développeur."
+        },
+        {
+          "type": "example",
+          "title": "Léa et ses bougies",
+          "body": "Léa fabrique des bougies parfumées. Un week-end, elle choisit une plateforme e-commerce, installe un thème gratuit, ajoute 6 produits et connecte le paiement.\n\nLe lundi, sa boutique est en ligne. Coût de départ : un abonnement mensuel et un nom de domaine. Aucun développeur."
+        },
+        {
+          "type": "warning",
+          "body": "Le no-code a des **limites** :\n- tu dépends de la plateforme (prix, règles, fonctionnalités)\n- les besoins très spécifiques demandent des apps payantes ou du code\n- migrer ailleurs plus tard peut être pénible\n\nPour démarrer, c'est presque toujours le bon choix."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l01-e01",
+          "type": "mcq",
+          "prompt": "Que signifie « no-code » ?",
+          "choices": [
+            "Un site qui ne contient aucun code",
+            "Créer un site avec une interface visuelle, sans écrire le code soi-même",
+            "Un site gratuit sans abonnement",
+            "Un site hébergé sur ton propre ordinateur"
+          ],
+          "answer": 1,
+          "explanation": "Le code existe toujours en coulisses : c'est la **plateforme** qui l'écrit pour toi pendant que tu glisses des blocs."
+        },
+        {
+          "id": "m10-l01-e02",
+          "type": "true_false",
+          "statement": "Avec un outil no-code, tu peux lancer une boutique en ligne en quelques jours.",
+          "answer": true,
+          "explanation": "Oui ! Thème, produits, paiement : tout se configure en quelques clics. C'est l'énorme avantage du no-code pour un débutant."
+        },
+        {
+          "id": "m10-l01-e03",
+          "type": "mcq",
+          "prompt": "Lequel de ces points est une vraie limite du no-code ?",
+          "choices": [
+            "Les sites no-code ne peuvent pas accepter de paiements",
+            "Les sites no-code ne s'affichent pas sur mobile",
+            "Tu dépends des règles et des prix de la plateforme",
+            "Google refuse d'indexer les sites no-code"
+          ],
+          "answer": 2,
+          "explanation": "La vraie limite, c'est la **dépendance** : si la plateforme change ses prix ou ses règles, tu dois suivre. Paiement, mobile et SEO fonctionnent très bien en no-code."
+        },
+        {
+          "id": "m10-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Pour un besoin très spécifique, une boutique no-code peut nécessiter une ___ payante ou un peu de code.",
+          "choices": [
+            "application",
+            "imprimante",
+            "licence Windows",
+            "carte SIM"
+          ],
+          "answer": 0,
+          "explanation": "Les plateformes no-code ont des **boutiques d'apps** (extensions) pour ajouter des fonctionnalités : avis clients, upsell, traduction…"
+        },
+        {
+          "id": "m10-l01-e05",
+          "type": "scenario",
+          "context": "Karim veut vendre des t-shirts imprimés. Il a 500 € de budget, aucune compétence technique, et veut tester son idée en moins d'un mois.",
+          "prompt": "Quelle est la meilleure option pour lui ?",
+          "choices": [
+            "Payer une agence pour un site sur mesure",
+            "Apprendre à coder pendant 6 mois avant de lancer",
+            "Attendre d'avoir 10 000 € pour bien faire les choses",
+            "Utiliser une plateforme e-commerce no-code avec un thème prêt à l'emploi"
+          ],
+          "answer": 3,
+          "explanation": "Petit budget + pas de compétences + besoin de tester vite = **no-code**. Un site sur mesure coûterait bien plus que 500 € et prendrait des semaines."
+        },
+        {
+          "id": "m10-l01-e06",
+          "type": "match",
+          "prompt": "Associe chaque situation à la bonne approche.",
+          "pairs": [
+            [
+              "Tester une idée vite et pas cher",
+              "Plateforme no-code"
+            ],
+            [
+              "Fonctionnalité unique au monde",
+              "Développement sur mesure"
+            ],
+            [
+              "Ajouter des avis clients",
+              "Application de la plateforme"
+            ],
+            [
+              "Changer la couleur des boutons",
+              "Éditeur de thème"
+            ]
+          ],
+          "explanation": "Le no-code couvre 90 % des besoins d'une boutique. Le sur-mesure ne devient utile que pour des besoins vraiment spécifiques."
+        },
+        {
+          "id": "m10-l01-e07",
+          "type": "true_false",
+          "statement": "Changer de plateforme no-code plus tard est toujours simple et instantané.",
+          "answer": false,
+          "explanation": "Une migration demande de transférer produits, clients, pages et redirections. C'est faisable, mais rarement en un clic. D'où l'intérêt de bien choisir au départ."
+        },
+        {
+          "id": "m10-l01-e08",
+          "type": "calc",
+          "context": "Option A : une agence facture **4 800 €** un site sur mesure. Option B : une plateforme no-code à **40 €/mois** (prix fictif pour l'exercice).",
+          "prompt": "Combien de mois d'abonnement B pourrais-tu payer avec le prix de l'option A ?",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "mois",
+          "explanation": "4 800 ÷ 40 = **120 mois**, soit 10 ans d'abonnement. De quoi tester ton idée très, très longtemps !"
+        },
+        {
+          "id": "m10-l01-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes de création d'une boutique no-code.",
+          "items": [
+            "Choisir une plateforme",
+            "Installer un thème",
+            "Ajouter les produits",
+            "Configurer le paiement et la livraison",
+            "Publier la boutique"
+          ],
+          "explanation": "On choisit l'outil, on habille la boutique, on la remplit, on branche l'argent et la livraison… puis on ouvre les portes !"
+        }
+      ]
+    },
+    {
+      "id": "m10-l02",
+      "title": "Choisir sa plateforme",
+      "summary": "Shopify, Wix, Webflow, WooCommerce, Framer : à chacun son profil.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le grand panorama",
+          "body": "- **Shopify** : 100 % pensé pour l'e-commerce, très complet\n- **WooCommerce** : extension e-commerce de WordPress, flexible mais plus technique\n- **Wix** : facile, idéal pour un petit catalogue ou une vitrine\n- **Webflow** : design très libre, plus exigeant\n- **Framer** : superbe pour les sites vitrines et landing pages, e-commerce limité"
+        },
+        {
+          "type": "example",
+          "title": "Trois profils, trois choix",
+          "body": "- Sofia veut vendre 200 cosmétiques et grandir vite : **Shopify**.\n- Tom a déjà un blog WordPress avec du trafic : **WooCommerce**.\n- Inès lance une page de présentation pour son app : **Framer** ou **Webflow**."
+        },
+        {
+          "type": "tip",
+          "body": "Compare toujours : **coût total** (abonnement + apps + frais de transaction), facilité, fonctionnalités e-commerce et support en français. Les tarifs changent souvent : vérifie-les sur le site officiel avant de choisir, et profite des essais gratuits."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l02-e01",
+          "type": "mcq",
+          "prompt": "Quelle plateforme est entièrement conçue pour l'e-commerce ?",
+          "choices": [
+            "Framer",
+            "Shopify",
+            "Webflow",
+            "Notion"
+          ],
+          "answer": 1,
+          "explanation": "**Shopify** est né pour vendre en ligne : catalogue, paiement, livraison, stock… tout est prévu dès le départ."
+        },
+        {
+          "id": "m10-l02-e02",
+          "type": "match",
+          "prompt": "Associe chaque plateforme à son point fort.",
+          "pairs": [
+            [
+              "Shopify",
+              "E-commerce complet clé en main"
+            ],
+            [
+              "WooCommerce",
+              "Boutique ajoutée à un site WordPress"
+            ],
+            [
+              "Webflow",
+              "Grande liberté de design"
+            ],
+            [
+              "Framer",
+              "Sites vitrines et landing pages soignés"
+            ]
+          ],
+          "explanation": "Chaque outil a sa spécialité. Le bon choix dépend de ton projet, pas de la mode du moment."
+        },
+        {
+          "id": "m10-l02-e03",
+          "type": "scenario",
+          "context": "Tom tient un blog de recettes sur WordPress depuis 3 ans, avec 20 000 visiteurs par mois. Il veut vendre ses e-books et ses tabliers.",
+          "prompt": "Quelle option est la plus logique ?",
+          "choices": [
+            "Tout recréer sur Framer",
+            "Ajouter WooCommerce à son site WordPress",
+            "Ouvrir une boutique séparée sans lien avec le blog",
+            "Vendre uniquement par messages privés"
+          ],
+          "answer": 1,
+          "explanation": "Son trafic est déjà sur WordPress. **WooCommerce** s'y ajoute directement : il garde son SEO et ses lecteurs au même endroit."
+        },
+        {
+          "id": "m10-l02-e04",
+          "type": "true_false",
+          "statement": "Le prix de l'abonnement mensuel est le seul coût à prendre en compte pour choisir sa plateforme.",
+          "answer": false,
+          "explanation": "Il faut aussi compter les **apps payantes**, le thème, les **frais de transaction** et parfois l'hébergement (WooCommerce). Raisonne en coût total."
+        },
+        {
+          "id": "m10-l02-e05",
+          "type": "calc",
+          "context": "Hypothèse : plateforme à **39 €/mois**, 2 apps à **10 €/mois** chacune, et un thème payant à **240 €** (paiement unique).",
+          "prompt": "Quel est le coût total la première année ?",
+          "answer": 948,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "(39 + 10 + 10) × 12 = 708 €, + 240 € de thème = **948 €**. Les petites apps mensuelles finissent par peser lourd !"
+        },
+        {
+          "id": "m10-l02-e06",
+          "type": "fill_blank",
+          "prompt": "WooCommerce est une extension qui ajoute l'e-commerce à ___.",
+          "choices": [
+            "Wix",
+            "Shopify",
+            "Instagram",
+            "WordPress"
+          ],
+          "answer": 3,
+          "explanation": "WooCommerce s'installe sur **WordPress**. Il est gratuit à la base, mais tu dois gérer toi-même l'hébergement et les mises à jour."
+        },
+        {
+          "id": "m10-l02-e07",
+          "type": "scenario",
+          "context": "Inès lance une app de méditation. Elle a seulement besoin d'une belle page de présentation avec un bouton de téléchargement. Pas de produits physiques.",
+          "prompt": "Quel outil lui convient le mieux ?",
+          "choices": [
+            "Une plateforme orientée sites vitrines comme Framer",
+            "Une boutique Shopify avec 50 apps",
+            "WooCommerce avec un hébergement dédié",
+            "Une marketplace comme Amazon"
+          ],
+          "answer": 0,
+          "explanation": "Pas de catalogue, pas de panier : un outil de **site vitrine** comme Framer ou Webflow suffit, et il sera plus beau et plus simple."
+        },
+        {
+          "id": "m10-l02-e08",
+          "type": "mcq",
+          "prompt": "Quel est le meilleur réflexe avant de t'engager sur une plateforme ?",
+          "choices": [
+            "Choisir celle qu'utilise ton influenceur préféré",
+            "Payer directement un an pour avoir une réduction",
+            "Prendre la plus chère, c'est forcément la meilleure",
+            "Tester avec l'essai gratuit et vérifier les tarifs à jour"
+          ],
+          "answer": 3,
+          "explanation": "La plupart des plateformes proposent un **essai**. Teste l'interface, ajoute un produit, et vérifie les tarifs actuels sur le site officiel."
+        },
+        {
+          "id": "m10-l02-e09",
+          "type": "true_false",
+          "statement": "Wix permet aussi de vendre en ligne, en plus de créer des sites vitrines.",
+          "answer": true,
+          "explanation": "Oui, Wix propose des fonctions e-commerce. C'est pratique pour un petit catalogue, même si Shopify reste plus complet pour grandir."
+        }
+      ]
+    },
+    {
+      "id": "m10-l03",
+      "title": "L'anatomie d'une boutique",
+      "summary": "Accueil, collection, fiche produit, panier, checkout : le chemin de l'acheteur.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le tunnel d'achat",
+          "body": "Une boutique, c'est un chemin :\n- **Accueil** : on comprend ce que tu vends\n- **Collection** : on parcourt une catégorie\n- **Fiche produit** : on découvre un article\n- **Panier** : on récapitule\n- **Checkout** : on paie\n\nÀ chaque étape, des visiteurs partent. Ton job : rendre le chemin simple."
+        },
+        {
+          "type": "example",
+          "title": "La boutique de Léa",
+          "body": "Accueil : « Bougies naturelles coulées à la main en Bretagne » + 3 best-sellers.\nCollections : Bois, Fruité, Floral.\nFiche : photo, prix 24 €, notes olfactives, durée 40 h.\nPanier : récap + frais de port.\nCheckout : adresse, livraison, paiement."
+        },
+        {
+          "type": "tip",
+          "body": "Le **menu** doit tenir en 4 à 6 entrées maximum. Si ton visiteur doit réfléchir pour trouver un produit, il s'en va."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l03-e01",
+          "type": "order",
+          "prompt": "Remets les pages dans l'ordre du parcours d'achat classique.",
+          "items": [
+            "Accueil",
+            "Collection",
+            "Fiche produit",
+            "Panier",
+            "Checkout"
+          ],
+          "explanation": "C'est le **tunnel d'achat** : de la découverte au paiement. Chaque étape doit pousser naturellement vers la suivante."
+        },
+        {
+          "id": "m10-l03-e02",
+          "type": "match",
+          "prompt": "Associe chaque page à son rôle.",
+          "pairs": [
+            [
+              "Accueil",
+              "Comprendre ce que vend la boutique"
+            ],
+            [
+              "Collection",
+              "Parcourir une catégorie de produits"
+            ],
+            [
+              "Fiche produit",
+              "Convaincre d'acheter un article"
+            ],
+            [
+              "Checkout",
+              "Saisir adresse et paiement"
+            ]
+          ],
+          "explanation": "Chaque page a **une mission**. Quand une page essaie de tout faire, elle ne fait rien bien."
+        },
+        {
+          "id": "m10-l03-e03",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'une « collection » ?",
+          "choices": [
+            "La page qui regroupe des produits d'une même catégorie",
+            "La liste de tes clients",
+            "Le récapitulatif avant paiement",
+            "La page des mentions légales"
+          ],
+          "answer": 0,
+          "explanation": "Une **collection** regroupe des produits (ex. « Bougies boisées »). Elle aide le visiteur à trouver vite ce qu'il cherche."
+        },
+        {
+          "id": "m10-l03-e04",
+          "type": "calc",
+          "context": "Sur 1 000 visiteurs : 400 voient une fiche produit, 80 ajoutent au panier, 40 commencent le checkout et 20 paient.",
+          "prompt": "Quel pourcentage des visiteurs ont acheté ?",
+          "answer": 2,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "20 ÷ 1 000 × 100 = **2 %**. C'est ton taux de conversion. On voit aussi qu'on perd beaucoup entre la fiche produit et le panier."
+        },
+        {
+          "id": "m10-l03-e05",
+          "type": "calc",
+          "context": "Toujours sur ces chiffres : 80 personnes ont ajouté au panier, 40 ont commencé le checkout.",
+          "prompt": "Quel pourcentage des ajouts au panier a commencé le checkout ?",
+          "answer": 50,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "40 ÷ 80 × 100 = **50 %**. La moitié abandonne au panier : frais de port surprises ? Mesurer chaque étape t'aide à trouver où ça coince."
+        },
+        {
+          "id": "m10-l03-e06",
+          "type": "true_false",
+          "statement": "Un menu avec 15 entrées aide le visiteur à mieux s'orienter.",
+          "answer": false,
+          "explanation": "Trop de choix tue le choix. Un menu de **4 à 6 entrées** claires est bien plus efficace."
+        },
+        {
+          "id": "m10-l03-e07",
+          "type": "scenario",
+          "context": "Sur la page d'accueil de Nico, il y a un long texte sur son enfance, puis une vidéo, puis… ses produits tout en bas, après 5 scrolls.",
+          "prompt": "Quel est le problème principal ?",
+          "choices": [
+            "La vidéo devrait être en noir et blanc",
+            "Le visiteur ne comprend pas vite ce qui est vendu",
+            "Il manque une page de mentions légales",
+            "Le texte n'est pas assez long"
+          ],
+          "answer": 1,
+          "explanation": "L'accueil doit dire **en quelques secondes** ce que tu vends et pour qui. L'histoire perso peut aller sur la page « À propos »."
+        },
+        {
+          "id": "m10-l03-e08",
+          "type": "fill_blank",
+          "prompt": "Le ___ est la dernière étape, où le client saisit son adresse et paie.",
+          "choices": [
+            "menu",
+            "footer",
+            "checkout",
+            "blog"
+          ],
+          "answer": 2,
+          "explanation": "Le **checkout**, c'est la caisse. Plus il est court et rassurant, moins tu perds de clients au dernier moment."
+        },
+        {
+          "id": "m10-l03-e09",
+          "type": "mcq",
+          "prompt": "Sur la page d'accueil, que faut-il voir en premier ?",
+          "choices": [
+            "Les conditions générales de vente",
+            "La liste complète des 300 produits",
+            "Ton numéro de SIRET",
+            "Ce que tu vends, pour qui, et un bouton pour découvrir les produits"
+          ],
+          "answer": 3,
+          "explanation": "Le haut de l'accueil doit répondre à « C'est quoi ? Pour qui ? Je clique où ? ». Le reste vient après."
+        }
+      ]
+    },
+    {
+      "id": "m10-l04",
+      "title": "Choisir et personnaliser un thème",
+      "summary": "Le thème, c'est l'habillage de ta boutique. Choisis-le avec la tête.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le thème, c'est la déco",
+          "body": "Un **thème** (ou template) définit l'apparence de ta boutique : mise en page, typographies, couleurs, sections. Il en existe des gratuits et des payants.\n\nOn choisit un thème pour sa **structure** (adaptée à ton nombre de produits, à ton type de visuels), pas seulement pour ses jolies photos de démo."
+        },
+        {
+          "type": "example",
+          "title": "Personnaliser sans tout casser",
+          "body": "Léa garde son thème gratuit et change seulement :\n- le logo et 2 couleurs de marque (beige + vert sauge)\n- 2 polices maximum\n- ses propres photos\n- l'ordre des sections de l'accueil\n\nRésultat : une boutique cohérente en un après-midi."
+        },
+        {
+          "type": "warning",
+          "body": "Les photos de démo d'un thème sont faites par des pros. Avec tes photos, le rendu sera différent. Teste le thème **avec tes vrais visuels** avant de l'acheter."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l04-e01",
+          "type": "mcq",
+          "prompt": "Quel critère compte le plus pour choisir un thème ?",
+          "choices": [
+            "Les photos de la démo sont magnifiques",
+            "Le thème est le plus cher de la boutique",
+            "Sa structure est adaptée à ton catalogue et il est rapide sur mobile",
+            "Il a beaucoup d'animations"
+          ],
+          "answer": 2,
+          "explanation": "Un bon thème colle à **ton catalogue** (3 produits ou 300 ?) et reste rapide sur mobile. Les photos de démo, elles, ne viendront pas avec toi."
+        },
+        {
+          "id": "m10-l04-e02",
+          "type": "true_false",
+          "statement": "Un thème gratuit peut suffire largement pour lancer une boutique.",
+          "answer": true,
+          "explanation": "Les thèmes gratuits officiels sont souvent rapides et bien maintenus. Tu pourras passer à un payant plus tard si un vrai besoin apparaît."
+        },
+        {
+          "id": "m10-l04-e03",
+          "type": "fill_blank",
+          "prompt": "Pour une identité cohérente, limite-toi à ___ polices de caractères.",
+          "choices": [
+            "2",
+            "5",
+            "8",
+            "12"
+          ],
+          "answer": 0,
+          "explanation": "**2 polices** (une pour les titres, une pour le texte) suffisent. Au-delà, ta boutique ressemble vite à une affiche de kermesse."
+        },
+        {
+          "id": "m10-l04-e04",
+          "type": "scenario",
+          "context": "Hugo vend 4 sacs en cuir haut de gamme. Il hésite entre un thème pensé pour 1 000 produits avec filtres partout, et un thème minimaliste qui met en avant de grandes photos.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Le thème avec filtres, au cas où",
+            "Le thème minimaliste avec grandes photos",
+            "Prendre les deux et alterner chaque semaine",
+            "Aucun thème, une page blanche"
+          ],
+          "answer": 1,
+          "explanation": "Avec 4 produits premium, les filtres sont inutiles. Un thème qui **met en valeur les photos** colle à son positionnement haut de gamme."
+        },
+        {
+          "id": "m10-l04-e05",
+          "type": "match",
+          "prompt": "Associe chaque élément à ce qu'on personnalise.",
+          "pairs": [
+            [
+              "Logo",
+              "L'identité visuelle de la marque"
+            ],
+            [
+              "Couleurs",
+              "Ambiance et boutons d'action"
+            ],
+            [
+              "Typographie",
+              "Lisibilité et caractère des textes"
+            ],
+            [
+              "Sections de l'accueil",
+              "Ordre des contenus mis en avant"
+            ]
+          ],
+          "explanation": "Ces 4 réglages suffisent pour qu'un thème standard devienne **ta** boutique."
+        },
+        {
+          "id": "m10-l04-e06",
+          "type": "true_false",
+          "statement": "Avant d'acheter un thème, il vaut mieux le tester avec tes propres photos.",
+          "answer": true,
+          "explanation": "La plupart des plateformes permettent de **prévisualiser** un thème. Tes photos et ta charte peuvent changer complètement le rendu."
+        },
+        {
+          "id": "m10-l04-e07",
+          "type": "mcq",
+          "prompt": "Pourquoi éviter un thème bourré d'animations et d'effets ?",
+          "choices": [
+            "Parce que c'est interdit par la loi",
+            "Parce que ça peut ralentir le site, surtout sur mobile",
+            "Parce que Google n'affiche pas les sites animés",
+            "Parce que les clients ne voient pas les animations"
+          ],
+          "answer": 1,
+          "explanation": "Les effets lourds **ralentissent** le chargement. Et un site lent fait fuir les visiteurs bien avant qu'ils voient tes animations."
+        },
+        {
+          "id": "m10-l04-e08",
+          "type": "calc",
+          "context": "Un thème payant coûte **300 €**. Ta marge moyenne est de **15 €** par commande.",
+          "prompt": "Combien de commandes faut-il pour rembourser le thème ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "commandes",
+          "explanation": "300 ÷ 15 = **20 commandes**. Au lancement, mieux vaut souvent garder cet argent pour tes photos ou ta pub, et commencer gratuit."
+        },
+        {
+          "id": "m10-l04-e09",
+          "type": "order",
+          "prompt": "Dans quel ordre personnaliser ton thème ?",
+          "items": [
+            "Choisir un thème adapté à ton catalogue",
+            "Ajouter logo, couleurs et polices",
+            "Remplacer les images de démo par les tiennes",
+            "Réorganiser les sections de l'accueil",
+            "Vérifier le rendu sur mobile"
+          ],
+          "explanation": "D'abord la structure, puis l'identité, puis le contenu, et on termine toujours par un **test mobile**."
+        }
+      ]
+    },
+    {
+      "id": "m10-l05",
+      "title": "La fiche produit qui convertit",
+      "summary": "Titre, prix, bénéfices, réassurance : tout ce qui fait cliquer « Ajouter au panier ».",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les ingrédients",
+          "body": "Une bonne fiche produit contient :\n- un **titre** clair\n- des **photos** de qualité\n- le **prix** bien visible\n- les **bénéfices** (ce que ça change pour le client)\n- les **caractéristiques** (taille, matière…)\n- des **avis** clients\n- la **réassurance** : livraison, retours, paiement sécurisé\n- un bouton d'achat bien visible"
+        },
+        {
+          "type": "example",
+          "title": "Caractéristique vs bénéfice",
+          "body": "❌ « Gourde inox double paroi 500 ml. »\n✅ « Ton eau reste fraîche **24 h**, même en plein soleil. Inox double paroi, 500 ml, se glisse dans tous les sacs. »\n\nLa caractéristique dit ce que c'est. Le **bénéfice** dit ce que ça t'apporte."
+        },
+        {
+          "type": "tip",
+          "body": "Réponds dans la fiche aux questions que tes clients posent par message : délai de livraison, entretien, guide des tailles. Chaque question sans réponse est une raison de partir."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l05-e01",
+          "type": "mcq",
+          "prompt": "Laquelle de ces phrases est un bénéfice ?",
+          "choices": [
+            "Coton bio 180 g/m²",
+            "Taille M, coupe droite",
+            "Un t-shirt si doux que tu oublies que tu le portes",
+            "Lavable à 30 °C"
+          ],
+          "answer": 2,
+          "explanation": "Le **bénéfice** parle de ce que le client ressent ou gagne. Les autres choix sont des caractéristiques, utiles aussi, mais moins vendeuses."
+        },
+        {
+          "id": "m10-l05-e02",
+          "type": "match",
+          "prompt": "Associe chaque élément de la fiche produit à son rôle.",
+          "pairs": [
+            [
+              "Photos",
+              "Montrer le produit sous tous les angles"
+            ],
+            [
+              "Avis clients",
+              "Rassurer grâce à l'expérience des autres"
+            ],
+            [
+              "Guide des tailles",
+              "Éviter les erreurs et les retours"
+            ],
+            [
+              "Infos livraison",
+              "Répondre à « Je le reçois quand ? »"
+            ]
+          ],
+          "explanation": "Chaque bloc lève **un doute**. Moins le client a de doutes, plus il achète."
+        },
+        {
+          "id": "m10-l05-e03",
+          "type": "true_false",
+          "statement": "Copier la description du fournisseur mot pour mot est une bonne pratique.",
+          "answer": false,
+          "explanation": "Ces textes sont souvent mal traduits et déjà utilisés par des dizaines de boutiques. Rédige **ta** description : meilleure pour la conversion et pour le SEO."
+        },
+        {
+          "id": "m10-l05-e04",
+          "type": "scenario",
+          "context": "Mila vend une lampe de bureau à 59 €. Sa fiche : 1 photo floue, le titre « Lampe LED X-200 », le prix, et c'est tout. Beaucoup de visites, presque aucune vente.",
+          "prompt": "Quelle amélioration aura le plus d'impact ?",
+          "choices": [
+            "Baisser le prix à 19 €",
+            "Changer la couleur du logo",
+            "Ajouter une musique de fond",
+            "Ajouter de bonnes photos, des bénéfices clairs et des infos de livraison"
+          ],
+          "answer": 3,
+          "explanation": "Le problème n'est pas forcément le prix : la fiche ne donne **aucune raison** d'acheter. Photos, bénéfices et réassurance d'abord."
+        },
+        {
+          "id": "m10-l05-e05",
+          "type": "fill_blank",
+          "prompt": "Les mentions « livraison offerte dès 50 € » et « retours sous 30 jours » sont des éléments de ___.",
+          "choices": [
+            "réassurance",
+            "navigation",
+            "référencement payant",
+            "comptabilité"
+          ],
+          "answer": 0,
+          "explanation": "La **réassurance** répond aux peurs du client : « et si ça ne me va pas ? », « et si je ne reçois rien ? »."
+        },
+        {
+          "id": "m10-l05-e06",
+          "type": "calc",
+          "context": "Ta fiche produit reçoit **2 500 visites** par mois et convertit à **1,2 %**. Après refonte, elle passe à **2 %**.",
+          "prompt": "Combien de ventes en plus par mois ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "Avant : 2 500 × 1,2 % = 30. Après : 2 500 × 2 % = 50. Soit **20 ventes en plus**, sans un euro de pub supplémentaire."
+        },
+        {
+          "id": "m10-l05-e07",
+          "type": "mcq",
+          "prompt": "Quel titre de fiche produit est le meilleur ?",
+          "choices": [
+            "PRODUIT 2025 NEW HOT SALE !!!",
+            "Gourde isotherme 500 ml – Inox, garde au frais 24 h",
+            "Gourde",
+            "Article ref. 88213-B"
+          ],
+          "answer": 1,
+          "explanation": "Un bon titre dit **ce que c'est** et son atout principal, sans majuscules criardes. C'est aussi ce que Google et les clients lisent en premier."
+        },
+        {
+          "id": "m10-l05-e08",
+          "type": "order",
+          "prompt": "Classe ces éléments du haut vers le bas d'une fiche produit classique.",
+          "items": [
+            "Titre et photos",
+            "Prix et bouton « Ajouter au panier »",
+            "Bénéfices clés",
+            "Caractéristiques détaillées",
+            "Avis clients"
+          ],
+          "explanation": "L'essentiel (quoi, combien, acheter) d'abord, puis on rassure et on détaille pour ceux qui scrollent."
+        },
+        {
+          "id": "m10-l05-e09",
+          "type": "true_false",
+          "statement": "Le bouton « Ajouter au panier » doit être visible sans avoir à chercher, même sur mobile.",
+          "answer": true,
+          "explanation": "Si le client doit chercher comment acheter, tu perds des ventes. Bouton **contrasté**, bien placé, toujours accessible."
+        }
+      ]
+    },
+    {
+      "id": "m10-l06",
+      "title": "Photos et visuels produit",
+      "summary": "On achète d'abord avec les yeux. Tes photos font une grosse partie du travail.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 3 types de photos",
+          "body": "- **Packshot** : produit seul sur fond uni (blanc ou neutre), net et bien éclairé\n- **Photo d'ambiance (lifestyle)** : le produit en situation réelle\n- **Détails** : textures, coutures, dimensions avec un objet repère\n\nAjoute si possible une **courte vidéo** : elle montre le produit en mouvement."
+        },
+        {
+          "type": "example",
+          "title": "Le kit à moins de 50 €",
+          "body": "Pas besoin d'un studio :\n- ton smartphone récent\n- une fenêtre avec lumière naturelle (pas de soleil direct)\n- un grand carton blanc comme réflecteur\n- un trépied de téléphone\n\nLéa photographie ses 6 bougies en une matinée, pour le prix d'un trépied."
+        },
+        {
+          "type": "tip",
+          "body": "Garde le **même format** (ex. carré) et le même fond pour toutes tes photos de packshot. Ta boutique paraîtra tout de suite plus pro. Et compresse tes images avant de les mettre en ligne."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l06-e01",
+          "type": "match",
+          "prompt": "Associe chaque type de photo à sa description.",
+          "pairs": [
+            [
+              "Packshot",
+              "Produit seul sur fond uni"
+            ],
+            [
+              "Lifestyle",
+              "Produit utilisé en situation réelle"
+            ],
+            [
+              "Détail",
+              "Gros plan sur la matière ou les finitions"
+            ],
+            [
+              "Échelle",
+              "Produit à côté d'un objet repère"
+            ]
+          ],
+          "explanation": "Combiner ces photos permet au client de **se projeter** et de comprendre le produit comme s'il l'avait en main."
+        },
+        {
+          "id": "m10-l06-e02",
+          "type": "mcq",
+          "prompt": "Quelle lumière est la plus simple pour de belles photos maison ?",
+          "choices": [
+            "Le flash du téléphone en pleine nuit",
+            "La lumière naturelle près d'une fenêtre, sans soleil direct",
+            "Le plafonnier jaune de la cuisine",
+            "Le soleil de midi en plein extérieur"
+          ],
+          "answer": 1,
+          "explanation": "La **lumière naturelle diffuse** est douce et gratuite. Le flash et le soleil direct créent des reflets et des ombres dures."
+        },
+        {
+          "id": "m10-l06-e03",
+          "type": "true_false",
+          "statement": "Une seule photo par produit suffit si elle est jolie.",
+          "answer": false,
+          "explanation": "En ligne, le client ne peut ni toucher ni essayer. Plusieurs angles, des détails et une photo en situation remplacent le magasin."
+        },
+        {
+          "id": "m10-l06-e04",
+          "type": "scenario",
+          "context": "Yanis vend des sacs à dos. Plusieurs clients ont renvoyé leur sac en disant : « Il est plus petit que ce que je pensais. »",
+          "prompt": "Quelle photo devrait-il ajouter en priorité ?",
+          "choices": [
+            "Un gros plan sur le logo",
+            "Une photo du carton d'expédition",
+            "Une photo du sac en noir et blanc",
+            "Le sac porté par une personne, avec les dimensions indiquées"
+          ],
+          "answer": 3,
+          "explanation": "Une photo **portée** + les dimensions donnent l'échelle réelle. Moins de mauvaises surprises, donc moins de retours."
+        },
+        {
+          "id": "m10-l06-e05",
+          "type": "calc",
+          "context": "Ta page produit affiche **8 photos** de **2,5 Mo** chacune. Après compression, chacune pèse **250 Ko** (1 Mo = 1 000 Ko).",
+          "prompt": "Combien de Mo économises-tu au total ?",
+          "answer": 18,
+          "tolerance": 0,
+          "unit": "Mo",
+          "explanation": "Avant : 8 × 2,5 = 20 Mo. Après : 8 × 0,25 = 2 Mo. Tu économises **18 Mo**, et ta page charge beaucoup plus vite sur mobile."
+        },
+        {
+          "id": "m10-l06-e06",
+          "type": "fill_blank",
+          "prompt": "Une photo qui montre le produit utilisé dans la vraie vie s'appelle une photo ___.",
+          "choices": [
+            "packshot",
+            "lifestyle",
+            "macro",
+            "panoramique"
+          ],
+          "answer": 1,
+          "explanation": "La photo **lifestyle** aide le client à s'imaginer avec le produit. C'est souvent elle qui crée l'envie."
+        },
+        {
+          "id": "m10-l06-e07",
+          "type": "true_false",
+          "statement": "Utiliser les photos d'un autre site sans autorisation est sans risque si tu cites la source.",
+          "answer": false,
+          "explanation": "Les photos sont protégées par le **droit d'auteur**. Sans autorisation écrite, c'est interdit, même en citant la source. Fais les tiennes ou demande au fournisseur."
+        },
+        {
+          "id": "m10-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une séance photo maison.",
+          "items": [
+            "Nettoyer et préparer le produit",
+            "Installer le fond près d'une fenêtre",
+            "Fixer le téléphone sur un trépied",
+            "Prendre packshots, détails et ambiance",
+            "Recadrer, retoucher et compresser"
+          ],
+          "explanation": "Un produit propre, une bonne lumière, un appareil stable : 80 % du résultat se joue **avant** d'appuyer sur le bouton."
+        },
+        {
+          "id": "m10-l06-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi garder le même fond et le même format pour tous tes packshots ?",
+          "choices": [
+            "Pour que la boutique paraisse cohérente et professionnelle",
+            "Parce que les plateformes refusent les formats différents",
+            "Pour payer moins cher l'hébergement",
+            "Pour que Google les classe en premier"
+          ],
+          "answer": 0,
+          "explanation": "Des photos homogènes donnent une collection **propre et pro**. Des fonds différents donnent un effet vide-grenier."
+        }
+      ]
+    },
+    {
+      "id": "m10-l07",
+      "title": "Les pages indispensables",
+      "summary": "À propos, contact, FAQ… et les pages légales que la loi impose.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les pages qui rassurent",
+          "body": "- **À propos** : qui tu es, pourquoi cette marque\n- **Contact** : email, formulaire, délai de réponse\n- **FAQ** : livraison, retours, tailles, entretien\n\nCes pages montrent qu'il y a un vrai humain derrière la boutique. Et un humain, on lui fait confiance."
+        },
+        {
+          "type": "concept",
+          "title": "Les pages obligatoires",
+          "body": "En France, une boutique en ligne doit notamment afficher :\n- les **mentions légales** (qui édite le site, qui l'héberge)\n- les **CGV** (prix, livraison, paiement, droit de rétractation, garanties)\n- une **politique de confidentialité** (données personnelles, RGPD)\n- une gestion des **cookies** conforme\n\nLes règles évoluent : fais vérifier par un pro ou une source officielle."
+        },
+        {
+          "type": "warning",
+          "body": "Ne copie pas les CGV d'une autre boutique : elles ne collent pas à ton activité, et c'est leur texte. Utilise un générateur sérieux ou un juriste, puis adapte-les à tes délais et à tes conditions réels."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l07-e01",
+          "type": "mcq",
+          "prompt": "Quelle page explique les conditions de vente, de livraison et de retour ?",
+          "choices": [
+            "Les mentions légales",
+            "Les CGV",
+            "La page À propos",
+            "Le blog"
+          ],
+          "answer": 1,
+          "explanation": "Les **CGV** (conditions générales de vente) encadrent la relation avec ton client : prix, paiement, livraison, rétractation, garanties."
+        },
+        {
+          "id": "m10-l07-e02",
+          "type": "match",
+          "prompt": "Associe chaque page à son contenu principal.",
+          "pairs": [
+            [
+              "Mentions légales",
+              "Identité de l'éditeur et de l'hébergeur"
+            ],
+            [
+              "CGV",
+              "Règles de vente, livraison et rétractation"
+            ],
+            [
+              "Politique de confidentialité",
+              "Usage des données personnelles"
+            ],
+            [
+              "FAQ",
+              "Réponses aux questions fréquentes"
+            ]
+          ],
+          "explanation": "Les trois premières sont des obligations légales en France. La FAQ, elle, est ton meilleur outil pour réduire les messages au SAV."
+        },
+        {
+          "id": "m10-l07-e03",
+          "type": "true_false",
+          "statement": "Dans l'Union européenne, un client qui achète en ligne dispose en général d'un délai de rétractation de 14 jours.",
+          "answer": true,
+          "explanation": "C'est la règle générale pour la vente à distance aux particuliers, avec des exceptions (produits personnalisés, périssables…). Indique-la clairement dans tes CGV."
+        },
+        {
+          "id": "m10-l07-e04",
+          "type": "scenario",
+          "context": "Emma lance sa boutique de bijoux. Elle a copié-collé les CGV d'une grande marque de mode, y compris « livraison en 24 h » alors qu'elle expédie en 5 jours.",
+          "prompt": "Que devrait-elle faire ?",
+          "choices": [
+            "Rien, personne ne lit les CGV",
+            "Supprimer ses CGV, c'est plus simple",
+            "Promettre 24 h et espérer que ça passe",
+            "Rédiger des CGV adaptées à son activité, avec ses vrais délais"
+          ],
+          "answer": 3,
+          "explanation": "Ses CGV l'engagent : promettre 24 h, c'est s'exposer à des litiges. Et copier un texte protégé pose aussi problème. Des CGV **à elle**, fidèles à la réalité."
+        },
+        {
+          "id": "m10-l07-e05",
+          "type": "fill_blank",
+          "prompt": "La politique de confidentialité explique comment tu traites les données personnelles, conformément au ___.",
+          "choices": [
+            "Code de la route",
+            "RGPD",
+            "SEO",
+            "CRO"
+          ],
+          "answer": 1,
+          "explanation": "Le **RGPD** est le règlement européen sur la protection des données. Il s'applique dès que tu collectes un email ou une adresse."
+        },
+        {
+          "id": "m10-l07-e06",
+          "type": "mcq",
+          "prompt": "Pourquoi une page « À propos » aide-t-elle à vendre ?",
+          "choices": [
+            "Elle est obligatoire pour pouvoir encaisser",
+            "Elle améliore automatiquement la vitesse du site",
+            "Elle montre l'humain derrière la marque et crée la confiance",
+            "Elle remplace les CGV"
+          ],
+          "answer": 2,
+          "explanation": "Les gens achètent à des gens. Ta photo, ton histoire, ta mission : la page **À propos** rassure, surtout pour une petite marque inconnue."
+        },
+        {
+          "id": "m10-l07-e07",
+          "type": "calc",
+          "context": "Ton SAV reçoit **60 messages** par semaine. **45** portent sur la livraison et les retours. Une FAQ bien faite en évite **les deux tiers**.",
+          "prompt": "Combien de messages en moins par semaine ?",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "messages",
+          "explanation": "45 × 2/3 = **30 messages** évités chaque semaine. La FAQ, c'est du temps gagné… et des clients rassurés avant l'achat."
+        },
+        {
+          "id": "m10-l07-e08",
+          "type": "true_false",
+          "statement": "Les mentions légales doivent indiquer qui héberge le site.",
+          "answer": true,
+          "explanation": "Oui, en France les mentions légales identifient l'éditeur du site **et** l'hébergeur (nom, adresse, contact). Les plateformes no-code indiquent leurs coordonnées dans leur documentation."
+        },
+        {
+          "id": "m10-l07-e09",
+          "type": "mcq",
+          "prompt": "Où place-t-on généralement les liens vers les pages légales ?",
+          "choices": [
+            "Dans le pied de page (footer), sur toutes les pages",
+            "Cachés dans une page secrète",
+            "Uniquement dans l'email de confirmation",
+            "Dans le titre de chaque fiche produit"
+          ],
+          "answer": 0,
+          "explanation": "Le **footer** est l'endroit attendu : accessible partout, sans encombrer la navigation principale."
+        }
+      ]
+    },
+    {
+      "id": "m10-l08",
+      "title": "Pense mobile d'abord",
+      "summary": "La majorité de tes visiteurs arrive sur smartphone. Ton site doit être parfait sur un petit écran.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Mobile first",
+          "body": "En e-commerce, une grande partie du trafic (souvent la majorité) vient du **mobile**, surtout si tu fais de la pub sur TikTok ou Instagram.\n\n**Mobile first** = tu conçois et vérifies d'abord la version mobile, puis l'ordinateur. Pas l'inverse."
+        },
+        {
+          "type": "example",
+          "title": "La check-list du pouce",
+          "body": "- Textes lisibles sans zoomer\n- Boutons assez gros pour le pouce\n- Bouton d'achat visible vite\n- Pas de pop-up qui couvre tout l'écran\n- Images légères, page rapide\n- Formulaire de paiement court, avec saisie auto"
+        },
+        {
+          "type": "tip",
+          "body": "Teste ta boutique **sur ton vrai téléphone**, en 4G, pas seulement dans l'aperçu mobile de l'éditeur. Demande aussi à un proche de passer une commande test et observe où il bloque."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l08-e01",
+          "type": "true_false",
+          "statement": "Pour une boutique qui fait de la pub sur TikTok, la version mobile est secondaire.",
+          "answer": false,
+          "explanation": "C'est l'inverse : les gens qui viennent de TikTok sont **sur leur téléphone**. Si la version mobile est ratée, ta pub est gâchée."
+        },
+        {
+          "id": "m10-l08-e02",
+          "type": "mcq",
+          "prompt": "Que signifie « mobile first » ?",
+          "choices": [
+            "Créer une app avant le site",
+            "Concevoir et tester d'abord la version mobile",
+            "Interdire l'accès depuis un ordinateur",
+            "Vendre uniquement des téléphones"
+          ],
+          "answer": 1,
+          "explanation": "**Mobile first** : on part du petit écran, le plus contraignant, puis on adapte au grand. Ça force à garder l'essentiel."
+        },
+        {
+          "id": "m10-l08-e03",
+          "type": "scenario",
+          "context": "Sur mobile, dès l'arrivée sur le site de Paul, une pop-up « -10 % » couvre tout l'écran. La croix pour la fermer est minuscule.",
+          "prompt": "Quel est le risque principal ?",
+          "choices": [
+            "Les visiteurs commandent deux fois",
+            "Google affiche le site en premier",
+            "Aucun, les pop-ups ne s'affichent pas sur mobile",
+            "Les visiteurs s'énervent et quittent le site"
+          ],
+          "answer": 3,
+          "explanation": "Une pop-up envahissante et impossible à fermer fait **fuir**. Sur mobile, préfère un bandeau discret ou une pop-up qui se ferme facilement."
+        },
+        {
+          "id": "m10-l08-e04",
+          "type": "calc",
+          "context": "Le mois dernier : **5 000 visiteurs**, dont **72 %** sur mobile.",
+          "prompt": "Combien de visiteurs sont venus sur mobile ?",
+          "answer": 3600,
+          "tolerance": 0,
+          "unit": "visiteurs",
+          "explanation": "5 000 × 0,72 = **3 600 visiteurs**. Près de 3 sur 4 ont découvert ta boutique sur un petit écran."
+        },
+        {
+          "id": "m10-l08-e05",
+          "type": "calc",
+          "context": "Sur ordinateur, ta boutique convertit à **3 %**. Sur mobile, à **1,5 %**. Tu as **3 600 visiteurs** mobiles par mois.",
+          "prompt": "Combien de commandes mobiles en plus si le mobile convertissait aussi bien que l'ordinateur ?",
+          "answer": 54,
+          "tolerance": 0,
+          "unit": "commandes",
+          "explanation": "Actuel : 3 600 × 1,5 % = 54. Objectif : 3 600 × 3 % = 108. Soit **54 commandes** de plus par mois. Le mobile vaut le coup d'être soigné !"
+        },
+        {
+          "id": "m10-l08-e06",
+          "type": "match",
+          "prompt": "Associe chaque problème mobile à sa solution.",
+          "pairs": [
+            [
+              "Texte trop petit",
+              "Augmenter la taille de police"
+            ],
+            [
+              "Bouton difficile à toucher",
+              "Agrandir la zone cliquable"
+            ],
+            [
+              "Page lente",
+              "Compresser les images"
+            ],
+            [
+              "Formulaire interminable",
+              "Supprimer les champs inutiles"
+            ]
+          ],
+          "explanation": "Chaque friction sur mobile coûte des ventes. Ces corrections simples font souvent une grosse différence."
+        },
+        {
+          "id": "m10-l08-e07",
+          "type": "fill_blank",
+          "prompt": "Le meilleur test mobile, c'est sur ton ___, en conditions réelles.",
+          "choices": [
+            "vrai téléphone",
+            "écran de télé",
+            "imprimante",
+            "ordinateur en plein écran"
+          ],
+          "answer": 0,
+          "explanation": "L'aperçu de l'éditeur ne montre pas tout : lenteur en 4G, clavier qui cache un champ… Rien ne remplace ton **vrai téléphone**."
+        },
+        {
+          "id": "m10-l08-e08",
+          "type": "true_false",
+          "statement": "Proposer des paiements rapides (wallets type Apple Pay ou Google Pay) peut faciliter l'achat sur mobile.",
+          "answer": true,
+          "explanation": "Taper son numéro de carte sur un petit écran, c'est pénible. Les **wallets** permettent de payer en quelques secondes. Vérifie lesquels ta plateforme propose."
+        },
+        {
+          "id": "m10-l08-e09",
+          "type": "order",
+          "prompt": "Classe ces vérifications mobiles dans un ordre logique de test.",
+          "items": [
+            "Ouvrir la page d'accueil sur ton téléphone",
+            "Naviguer jusqu'à une fiche produit",
+            "Ajouter au panier",
+            "Remplir le checkout",
+            "Valider une commande test"
+          ],
+          "explanation": "Refais le **parcours complet** d'un client, étape par étape. C'est comme ça qu'on trouve les vrais points de blocage."
+        }
+      ]
+    },
+    {
+      "id": "m10-l09",
+      "title": "Les bases du SEO e-commerce",
+      "summary": "Apparaître sur Google sans payer : titres, descriptions, URL et contenu utile.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le SEO en une phrase",
+          "body": "Le **SEO** (référencement naturel), c'est l'art d'apparaître dans les résultats de Google sans payer de pub.\n\nGoogle veut montrer la page la plus **utile** pour une recherche. Ton travail : lui expliquer clairement de quoi parle chaque page, et être réellement utile."
+        },
+        {
+          "type": "example",
+          "title": "Les réglages de base",
+          "body": "Pour la fiche « Bougie Cèdre & Vanille » :\n- **Balise title** : Bougie parfumée Cèdre & Vanille – cire de soja | Lumea\n- **Méta-description** : 40 h de combustion, coulée à la main en Bretagne. Livraison offerte dès 49 €.\n- **URL** : /bougie-cedre-vanille\n- **Texte alternatif** de la photo : bougie cèdre vanille dans un pot en verre ambré"
+        },
+        {
+          "type": "tip",
+          "body": "Le SEO est **lent** : compte souvent plusieurs mois avant de voir des résultats. C'est un investissement long terme, complémentaire des réseaux sociaux et de la pub."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l09-e01",
+          "type": "mcq",
+          "prompt": "Que veut dire SEO ?",
+          "choices": [
+            "Le référencement naturel sur les moteurs de recherche",
+            "La publicité payante sur Google",
+            "Un logiciel de comptabilité",
+            "Le service client en ligne"
+          ],
+          "answer": 0,
+          "explanation": "**SEO** = Search Engine Optimization, le référencement naturel. La pub payante sur Google, c'est le SEA."
+        },
+        {
+          "id": "m10-l09-e02",
+          "type": "match",
+          "prompt": "Associe chaque élément SEO à sa définition.",
+          "pairs": [
+            [
+              "Balise title",
+              "Titre cliquable affiché dans Google"
+            ],
+            [
+              "Méta-description",
+              "Petit texte sous le titre dans Google"
+            ],
+            [
+              "URL",
+              "Adresse de la page"
+            ],
+            [
+              "Texte alternatif",
+              "Description d'une image pour Google et l'accessibilité"
+            ]
+          ],
+          "explanation": "Ces 4 réglages existent sur toutes les plateformes no-code. 10 minutes par fiche, et Google comprend mieux tes pages."
+        },
+        {
+          "id": "m10-l09-e03",
+          "type": "mcq",
+          "prompt": "Quelle URL est la meilleure pour une fiche produit ?",
+          "choices": [
+            "/products/item-48291-x?ref=new",
+            "/bougie-cedre-vanille",
+            "/PRODUIT_BOUGIE_CEDRE_VANILLE_NEW_2025_PROMO",
+            "/page3"
+          ],
+          "answer": 1,
+          "explanation": "Une URL **courte, lisible**, en minuscules avec des tirets, qui contient le mot-clé principal. Simple pour Google, simple pour les humains."
+        },
+        {
+          "id": "m10-l09-e04",
+          "type": "true_false",
+          "statement": "Le SEO donne en général des résultats dès le lendemain de la mise en ligne.",
+          "answer": false,
+          "explanation": "Google met du temps à découvrir et classer les pages. Compte plutôt **des mois**. Pour des ventes rapides, combine avec les réseaux et la pub."
+        },
+        {
+          "id": "m10-l09-e05",
+          "type": "scenario",
+          "context": "Chloé vend des tapis de yoga. Toutes ses fiches ont la même description copiée du fournisseur, que 40 autres boutiques utilisent aussi.",
+          "prompt": "Quel est le problème pour son SEO ?",
+          "choices": [
+            "Aucun, Google adore les textes répétés",
+            "Google va supprimer sa boutique d'internet",
+            "Ses images vont disparaître",
+            "Le contenu dupliqué n'apporte rien d'unique, Google a peu de raisons de la mettre en avant"
+          ],
+          "answer": 3,
+          "explanation": "Le **contenu dupliqué** ne la distingue de personne. Des descriptions originales et utiles lui donnent une vraie chance de ressortir."
+        },
+        {
+          "id": "m10-l09-e06",
+          "type": "fill_blank",
+          "prompt": "Le ___ d'une image la décrit pour Google et pour les personnes malvoyantes.",
+          "choices": [
+            "poids",
+            "texte alternatif",
+            "format",
+            "filtre"
+          ],
+          "answer": 1,
+          "explanation": "Le **texte alternatif** (alt) aide Google à comprendre l'image et le lecteur d'écran à la décrire. Double bénéfice."
+        },
+        {
+          "id": "m10-l09-e07",
+          "type": "calc",
+          "context": "Ta page apparaît **8 000 fois** dans Google en un mois et reçoit **240 clics**.",
+          "prompt": "Quel est son taux de clic (CTR) ?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "240 ÷ 8 000 × 100 = **3 %**. Un meilleur titre et une méta-description plus engageante peuvent faire grimper ce chiffre."
+        },
+        {
+          "id": "m10-l09-e08",
+          "type": "mcq",
+          "prompt": "Quel mot-clé cibler en priorité pour une petite boutique de bougies artisanales ?",
+          "choices": [
+            "bougie",
+            "décoration",
+            "bougie parfumée artisanale cire de soja",
+            "maison"
+          ],
+          "answer": 2,
+          "explanation": "Les mots-clés **précis** (longue traîne) ont moins de concurrence et attirent des gens qui savent ce qu'ils veulent. « Bougie » seul, c'est la jungle."
+        },
+        {
+          "id": "m10-l09-e09",
+          "type": "true_false",
+          "statement": "Un site rapide et agréable sur mobile aide aussi ton référencement.",
+          "answer": true,
+          "explanation": "Google tient compte de l'**expérience utilisateur**, dont la vitesse et la version mobile. Ce qui est bon pour tes clients est bon pour ton SEO."
+        }
+      ]
+    },
+    {
+      "id": "m10-l10",
+      "title": "Taux de conversion et CRO",
+      "summary": "Transformer plus de visiteurs en clients, sans payer plus de pub.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le chiffre qui change tout",
+          "body": "**Taux de conversion** = commandes ÷ visiteurs × 100.\n\nEn e-commerce, il tourne souvent autour de **1 à 3 %**, selon le secteur et la source de trafic.\n\nLe **CRO** (Conversion Rate Optimization), c'est l'art d'améliorer ce taux : même trafic, plus de ventes."
+        },
+        {
+          "type": "example",
+          "title": "Le pouvoir d'un petit pourcent",
+          "body": "Léa : 4 000 visiteurs/mois, 1,5 % de conversion, panier moyen 40 €.\n→ 60 commandes = 2 400 €.\n\nElle ajoute des avis, clarifie la livraison et simplifie le checkout : 2,5 %.\n→ 100 commandes = **4 000 €**. Même trafic, +67 % de chiffre d'affaires."
+        },
+        {
+          "type": "tip",
+          "body": "Change **une seule chose à la fois** et mesure pendant assez longtemps (au moins quelques semaines, ou plusieurs centaines de visites). Sinon tu ne sais pas ce qui a vraiment marché."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m10-l10-e01",
+          "type": "calc",
+          "context": "Ce mois-ci, ta boutique a reçu **3 200 visiteurs** et **48 commandes**.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 1.5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "48 ÷ 3 200 × 100 = **1,5 %**. Un résultat dans la moyenne de l'e-commerce, avec de la marge pour progresser."
+        },
+        {
+          "id": "m10-l10-e02",
+          "type": "calc",
+          "context": "Tu as **5 000 visiteurs** par mois, un taux de conversion de **2 %** et un panier moyen de **35 €**.",
+          "prompt": "Quel est ton chiffre d'affaires mensuel ?",
+          "answer": 3500,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "5 000 × 2 % = 100 commandes. 100 × 35 € = **3 500 €**. Trois leviers : trafic, conversion, panier moyen."
+        },
+        {
+          "id": "m10-l10-e03",
+          "type": "mcq",
+          "prompt": "Que signifie CRO ?",
+          "choices": [
+            "Optimisation du taux de conversion",
+            "Coût de revient d'une commande",
+            "Création de réseaux en ligne",
+            "Contrôle des retours obligatoires"
+          ],
+          "answer": 0,
+          "explanation": "**CRO** = Conversion Rate Optimization. Le but : plus de ventes avec le même nombre de visiteurs."
+        },
+        {
+          "id": "m10-l10-e04",
+          "type": "scenario",
+          "context": "Beaucoup de clients de Sam ajoutent au panier mais partent au checkout. Il découvre que les frais de port (7,90 €) n'apparaissent qu'à la toute dernière étape.",
+          "prompt": "Que devrait-il tester en premier ?",
+          "choices": [
+            "Doubler son budget pub",
+            "Changer le nom de sa marque",
+            "Supprimer le panier",
+            "Afficher les frais de port dès la fiche produit ou proposer un seuil de livraison offerte"
+          ],
+          "answer": 3,
+          "explanation": "Les **frais surprises** sont une cause classique d'abandon de panier. Les annoncer tôt, ou offrir la livraison dès un montant, rassure."
+        },
+        {
+          "id": "m10-l10-e05",
+          "type": "true_false",
+          "statement": "Pour savoir ce qui améliore ta conversion, il vaut mieux changer 10 choses en même temps.",
+          "answer": false,
+          "explanation": "Si tu changes tout d'un coup, impossible de savoir ce qui a marché (ou ce qui a cassé). **Une modification à la fois**, puis on mesure."
+        },
+        {
+          "id": "m10-l10-e06",
+          "type": "match",
+          "prompt": "Associe chaque frein à l'action CRO qui le réduit.",
+          "pairs": [
+            [
+              "« Est-ce que c'est fiable ? »",
+              "Avis clients et badges de paiement sécurisé"
+            ],
+            [
+              "« Je le reçois quand ? »",
+              "Délai de livraison affiché sur la fiche"
+            ],
+            [
+              "« Et si ça ne me va pas ? »",
+              "Politique de retour claire"
+            ],
+            [
+              "« Le paiement est trop long »",
+              "Checkout simplifié et wallets"
+            ]
+          ],
+          "explanation": "Le CRO, c'est surtout **lever les doutes** au bon moment du parcours."
+        },
+        {
+          "id": "m10-l10-e07",
+          "type": "fill_blank",
+          "prompt": "Comparer deux versions d'une page pour voir laquelle convertit le mieux, c'est un test ___.",
+          "choices": [
+            "de vitesse",
+            "A/B",
+            "de charge",
+            "de solvabilité"
+          ],
+          "answer": 1,
+          "explanation": "Le **test A/B** montre la version A à une moitié des visiteurs et la B à l'autre. On garde celle qui convertit le mieux."
+        },
+        {
+          "id": "m10-l10-e08",
+          "type": "calc",
+          "context": "Tu as **4 000 visiteurs** par mois et un panier moyen de **40 €**. Ton taux de conversion passe de **1,5 %** à **2 %**.",
+          "prompt": "Combien de chiffre d'affaires gagnes-tu en plus par mois ?",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Avant : 4 000 × 1,5 % = 60 commandes. Après : 80 commandes. 20 × 40 € = **800 €** de plus par mois, à budget pub identique."
+        },
+        {
+          "id": "m10-l10-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une démarche CRO.",
+          "items": [
+            "Mesurer le taux de conversion actuel",
+            "Repérer l'étape où les visiteurs partent",
+            "Formuler une hypothèse d'amélioration",
+            "Tester une seule modification",
+            "Comparer les résultats et garder la meilleure version"
+          ],
+          "explanation": "Mesurer, diagnostiquer, tester, comparer… et recommencer. Le CRO est une **boucle**, pas un coup unique."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m10-g01",
+      "type": "spot_error",
+      "title": "La fiche produit qui fait fuir",
+      "intro": "Cette fiche produit perd des ventes. Touche les 3 éléments qui posent problème.",
+      "afterLesson": 5,
+      "xp": 20,
+      "context": "Malo vend une gourde isotherme **bleu nuit** à 24,90 €. Il a beaucoup de visites… et presque aucune vente. Aide-le à trouver ce qui cloche.",
+      "mock": "product_page",
+      "blocks": [
+        {
+          "id": "titre",
+          "role": "title",
+          "text": "Gourde isotherme inox 500 ml – Bleu nuit"
+        },
+        {
+          "id": "photo",
+          "role": "image",
+          "text": "Photo floue d'une gourde rouge, avec le filigrane du site du fournisseur en plein milieu"
+        },
+        {
+          "id": "prix",
+          "role": "price",
+          "text": "24,90 €"
+        },
+        {
+          "id": "desc",
+          "role": "text",
+          "text": "Gourde inox double paroi. Contenance 500 ml. Bouchon vissé. Acier 18/8."
+        },
+        {
+          "id": "rassure",
+          "role": "badge",
+          "text": "Livraison offerte dès 39 € · Retours 30 jours · Paiement sécurisé"
+        },
+        {
+          "id": "avis",
+          "role": "review",
+          "text": "★★★★★ « Mon café reste chaud toute la matinée au bureau ! » – Karim, achat vérifié"
+        },
+        {
+          "id": "bouton",
+          "role": "button",
+          "text": "Contacte-nous pour commander (petit lien gris en bas de page)"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "photo",
+          "why": "Floue, de la mauvaise couleur et avec le filigrane du fournisseur : le client ne sait pas ce qu'il va recevoir. Il faut un packshot net du **vrai** produit."
+        },
+        {
+          "blockId": "desc",
+          "why": "Que des caractéristiques, zéro bénéfice. Dis ce que ça change : « Ton eau reste fraîche 24 h, même en plein soleil. »"
+        },
+        {
+          "blockId": "bouton",
+          "why": "Pas de vrai bouton d'achat ! Il doit être gros, visible vite et dire clairement « Ajouter au panier »."
+        }
+      ]
+    },
+    {
+      "id": "m10-g02",
+      "type": "swipe",
+      "title": "Obligatoire ou bonus ?",
+      "intro": "Glisse chaque page à gauche si la loi l'exige pour une boutique en France, à droite si elle est recommandée mais optionnelle.",
+      "afterLesson": 7,
+      "xp": 15,
+      "leftLabel": "Obligatoire",
+      "rightLabel": "Recommandée",
+      "cards": [
+        {
+          "text": "Mentions légales",
+          "side": "left",
+          "why": "Elles disent qui édite le site et qui l'héberge. Une boutique en ligne doit les afficher."
+        },
+        {
+          "text": "Conditions générales de vente (CGV)",
+          "side": "left",
+          "why": "Prix, livraison, paiement, rétractation, garanties : le contrat entre toi et ton client."
+        },
+        {
+          "text": "Politique de confidentialité",
+          "side": "left",
+          "why": "Tu collectes des données personnelles (noms, adresses) : le RGPD t'oblige à expliquer ce que tu en fais."
+        },
+        {
+          "text": "Gestion des cookies",
+          "side": "left",
+          "why": "Les cookies non essentiels (pub, statistiques) demandent en principe un consentement conforme."
+        },
+        {
+          "text": "Page À propos",
+          "side": "right",
+          "why": "Pas obligatoire, mais elle montre qu'il y a un vrai humain derrière la boutique. Très rassurant !"
+        },
+        {
+          "text": "FAQ livraison et retours",
+          "side": "right",
+          "why": "Optionnelle, mais elle répond aux questions avant qu'on les pose. Moins de messages, plus de ventes."
+        },
+        {
+          "text": "Blog de conseils",
+          "side": "right",
+          "why": "Super pour le SEO et la confiance, mais aucune loi ne t'oblige à bloguer."
+        },
+        {
+          "text": "Galerie Instagram de tes clients",
+          "side": "right",
+          "why": "Belle preuve sociale, mais 100 % optionnelle."
+        }
+      ]
+    },
+    {
+      "id": "m10-g03",
+      "type": "simulator",
+      "title": "Double ton CA sans un visiteur de plus",
+      "intro": "Joue sur la conversion et le panier moyen pour faire passer la boutique de Léa à au moins 5 000 € par mois.",
+      "afterLesson": 10,
+      "xp": 25,
+      "context": "La boutique de bougies de Léa reçoit **4 000 visiteurs par mois**. Pas de budget pub en plus : il faut faire mieux avec le même trafic. Rappel : en e-commerce, la conversion tourne souvent autour de **1 à 3 %**.",
+      "variables": [
+        {
+          "id": "conv",
+          "label": "Taux de conversion",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.5,
+          "unit": "%"
+        },
+        {
+          "id": "panier",
+          "label": "Panier moyen",
+          "min": 30,
+          "max": 50,
+          "step": 1,
+          "default": 40,
+          "unit": "€"
+        }
+      ],
+      "formula": "4000 * conv / 100 * panier",
+      "resultLabel": "Chiffre d'affaires mensuel",
+      "resultUnit": "€",
+      "target": {
+        "min": 5000,
+        "max": 100000
+      },
+      "successText": "Bravo ! Avis clients, livraison claire et checkout simple (conversion) + bundles et suggestions (panier) : même trafic, CA doublé. C'est tout l'intérêt du **CRO**.",
+      "hint": "Même à 3 % de conversion, le panier actuel ne suffit pas : il faut aussi faire grimper le panier moyen."
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m10-q01",
+        "type": "mcq",
+        "prompt": "Quelle est la principale limite du no-code ?",
+        "choices": [
+          "Impossible d'accepter des paiements",
+          "La dépendance à la plateforme (prix, règles, fonctionnalités)",
+          "Les sites ne fonctionnent pas sur mobile",
+          "Google ne les référence pas"
+        ],
+        "answer": 1,
+        "explanation": "Le no-code fait presque tout, mais tu restes **dépendant** de la plateforme choisie."
+      },
+      {
+        "id": "m10-q02",
+        "type": "match",
+        "prompt": "Associe chaque projet à la plateforme la plus adaptée.",
+        "pairs": [
+          [
+            "Boutique de 200 produits qui veut grandir",
+            "Shopify"
+          ],
+          [
+            "Blog WordPress qui veut vendre",
+            "WooCommerce"
+          ],
+          [
+            "Landing page pour une app",
+            "Framer"
+          ]
+        ],
+        "explanation": "Le bon outil dépend du projet : e-commerce pur, site existant ou simple vitrine."
+      },
+      {
+        "id": "m10-q03",
+        "type": "order",
+        "prompt": "Remets le parcours d'achat dans l'ordre.",
+        "items": [
+          "Accueil",
+          "Collection",
+          "Fiche produit",
+          "Panier",
+          "Checkout"
+        ],
+        "explanation": "C'est le tunnel d'achat : chaque étape doit mener simplement à la suivante."
+      },
+      {
+        "id": "m10-q04",
+        "type": "scenario",
+        "context": "Ta fiche produit dit : « Sac en polyester 600D, 30 L. » Les visites sont bonnes, les ventes faibles.",
+        "prompt": "Quelle réécriture est la plus vendeuse ?",
+        "choices": [
+          "Sac polyester 600D 30 L – NEW !!!",
+          "Sac. 30 litres.",
+          "Ref. SAC-600D-30",
+          "Tout ton week-end tient dedans, et il résiste à la pluie. Polyester 600D, 30 L."
+        ],
+        "answer": 3,
+        "explanation": "On commence par le **bénéfice** (ce que ça change pour le client), puis on donne les caractéristiques."
+      },
+      {
+        "id": "m10-q05",
+        "type": "true_false",
+        "statement": "Une photo « lifestyle » montre le produit seul sur fond blanc.",
+        "answer": false,
+        "explanation": "Ça, c'est un **packshot**. La photo lifestyle montre le produit en situation réelle."
+      },
+      {
+        "id": "m10-q06",
+        "type": "mcq",
+        "prompt": "Laquelle de ces pages est une obligation légale pour une boutique en ligne en France ?",
+        "choices": [
+          "Le blog",
+          "La page À propos",
+          "La page Best-sellers",
+          "Les mentions légales"
+        ],
+        "answer": 3,
+        "explanation": "Les **mentions légales** (avec les CGV et la politique de confidentialité) font partie des obligations. Le reste est recommandé, pas obligatoire."
+      },
+      {
+        "id": "m10-q07",
+        "type": "calc",
+        "context": "Ta boutique : **6 000 visiteurs**, **90 commandes** ce mois-ci.",
+        "prompt": "Quel est ton taux de conversion ?",
+        "answer": 1.5,
+        "tolerance": 0.01,
+        "unit": "%",
+        "explanation": "90 ÷ 6 000 × 100 = **1,5 %**."
+      },
+      {
+        "id": "m10-q08",
+        "type": "fill_blank",
+        "prompt": "« Mobile first » signifie qu'on conçoit d'abord la version ___ du site.",
+        "choices": [
+          "ordinateur",
+          "imprimée",
+          "mobile",
+          "télévision"
+        ],
+        "answer": 2,
+        "explanation": "La majorité des visiteurs arrive souvent sur smartphone : on part du **mobile**."
+      },
+      {
+        "id": "m10-q09",
+        "type": "mcq",
+        "prompt": "Quel élément s'affiche comme titre cliquable dans les résultats Google ?",
+        "choices": [
+          "La méta-description",
+          "La balise title",
+          "Le texte alternatif",
+          "Le footer"
+        ],
+        "answer": 1,
+        "explanation": "La **balise title** est le titre bleu cliquable. La méta-description s'affiche souvent juste en dessous."
+      },
+      {
+        "id": "m10-q10",
+        "type": "calc",
+        "context": "**10 000 visiteurs** par mois, panier moyen **30 €**. Ta conversion passe de **1 %** à **1,5 %**.",
+        "prompt": "Combien de chiffre d'affaires en plus par mois ?",
+        "answer": 1500,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "Avant : 100 commandes. Après : 150. 50 × 30 € = **1 500 €** de plus, sans visiteur supplémentaire."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Architecte du clic",
+    "description": "Tu sais monter une boutique no-code qui inspire confiance et donne envie d'acheter."
+  },
+  "toVerify": [
+    "Positionnement et capacités e-commerce actuels de Shopify, Wix, Webflow, WooCommerce et Framer",
+    "Tarifs des abonnements, thèmes et apps (les prix cités sont fictifs, pour les calculs)",
+    "Liste exacte des mentions obligatoires (mentions légales, CGV, confidentialité, cookies) en France",
+    "Délai de rétractation de 14 jours et ses exceptions pour la vente à distance",
+    "Ordre de grandeur du taux de conversion moyen e-commerce (1 à 3 %) et part du trafic mobile",
+    "Wallets de paiement disponibles selon la plateforme"
+  ],
+  "lastReviewed": "2026-12"
+}

@@ -1,0 +1,1443 @@
+{
+  "id": "m08-persona",
+  "order": 8,
+  "parcours": "trouver",
+  "title": "Le persona visé",
+  "emoji": "🧑‍🤝‍🧑",
+  "description": "Donne un visage à ton client idéal : ce qu'il vit, ce qu'il veut, ce qui le freine. Et parle-lui enfin comme il faut.",
+  "objectives": [
+    "Expliquer ce qu'est un persona et pourquoi il guide tout ton marketing",
+    "Distinguer données démographiques et psychographiques",
+    "Identifier douleurs, désirs, objections et déclencheurs d'achat",
+    "Collecter des infos réelles via interviews, avis, sondages et réseaux",
+    "Cartographier le parcours d'achat et construire une fiche persona",
+    "Prioriser plusieurs personas et adapter messages, ciblage et ton"
+  ],
+  "lessons": [
+    {
+      "id": "m08-l01",
+      "title": "C'est quoi un persona ?",
+      "summary": "Un portrait de ton client idéal, pour arrêter de parler à « tout le monde ».",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un client idéal… avec un prénom",
+          "body": "Un **persona** est un portrait semi-fictif de ton client idéal, construit à partir de **vraies données** : âge, situation, problèmes, envies, habitudes.\n\nOn lui donne un prénom pour s'en souvenir. Il guide tes choix : produit, messages, pubs, ton."
+        },
+        {
+          "type": "example",
+          "title": "Voici Camille",
+          "body": "**Camille, 32 ans**, infirmière de nuit à Lyon. Elle dort mal le jour, a essayé les bouchons d'oreilles (ça la gêne) et cherche un masque de sommeil vraiment occultant et confortable.\n\nSi tu vends des masques de sommeil, tu sais maintenant à qui tu parles 😴"
+        },
+        {
+          "type": "warning",
+          "body": "« Ma cible, c'est tout le monde » = ta cible, c'est personne. Un message qui parle à tous ne touche vraiment personne."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l01-e01",
+          "type": "mcq",
+          "prompt": "Qu'est-ce qu'un persona ?",
+          "choices": [
+            "Un vrai client que tu dois contacter chaque semaine",
+            "Un personnage de mascotte pour ta marque",
+            "Un portrait semi-fictif de ton client idéal, basé sur de vraies données",
+            "La liste de tous tes clients"
+          ],
+          "answer": 2,
+          "explanation": "Le persona est une représentation de ton client type. Semi-fictif (prénom inventé), mais nourri de faits réels."
+        },
+        {
+          "id": "m08-l01-e02",
+          "type": "true_false",
+          "statement": "Viser « tout le monde » permet de vendre plus.",
+          "answer": false,
+          "explanation": "Un message trop large devient fade. En parlant précisément à quelqu'un, tu attires aussi d'autres personnes qui s'y reconnaissent."
+        },
+        {
+          "id": "m08-l01-e03",
+          "type": "fill_blank",
+          "prompt": "On donne un ___ au persona pour mieux s'en souvenir et en parler en équipe.",
+          "choices": [
+            "prénom",
+            "numéro de client",
+            "code promo"
+          ],
+          "answer": 0,
+          "explanation": "« Est-ce que Camille comprendrait cette pub ? » est bien plus concret que « est-ce que la cible 25-35 ans comprendrait ? »."
+        },
+        {
+          "id": "m08-l01-e04",
+          "type": "match",
+          "prompt": "Relie chaque décision à la façon dont le persona l'aide.",
+          "pairs": [
+            [
+              "Choisir les photos produit",
+              "Montrer des situations où il se reconnaît"
+            ],
+            [
+              "Écrire une pub",
+              "Utiliser ses mots et ses problèmes"
+            ],
+            [
+              "Choisir un réseau social",
+              "Aller là où il passe du temps"
+            ],
+            [
+              "Fixer un prix",
+              "Tenir compte de son budget"
+            ]
+          ],
+          "explanation": "Le persona sert de boussole pour presque toutes les décisions marketing."
+        },
+        {
+          "id": "m08-l01-e05",
+          "type": "scenario",
+          "context": "Yasmine vend des sacs à langer. Son texte de pub dit : « Un sac pratique pour tout le monde ! »",
+          "prompt": "Comment l'améliorer grâce à un persona ?",
+          "choices": [
+            "Ajouter plus de points d'exclamation",
+            "Mettre le prix en très gros",
+            "Ne rien changer, c'est clair",
+            "Viser les jeunes parents : « Biberon, couches, doudou : tout s'attrape d'une main »"
+          ],
+          "answer": 3,
+          "explanation": "En visant un persona précis (jeune parent qui a les mains prises), le message devient concret et parlant."
+        },
+        {
+          "id": "m08-l01-e06",
+          "type": "true_false",
+          "statement": "Un persona peut être inventé entièrement, sans aucune donnée réelle.",
+          "answer": false,
+          "explanation": "Un persona imaginé sans données reflète tes suppositions, pas tes clients. Il doit s'appuyer sur des avis, interviews, sondages…"
+        },
+        {
+          "id": "m08-l01-e07",
+          "type": "scenario",
+          "context": "Théo vend des claviers mécaniques. Il hésite entre deux descriptions de cible : « les gens qui utilisent un ordinateur » ou « Max, 24 ans, développeur, qui code 8 h par jour et veut un clavier silencieux pour l'open space ».",
+          "prompt": "Laquelle l'aidera le plus ?",
+          "choices": [
+            "La première, car elle est plus large",
+            "La seconde, car elle donne des besoins précis à adresser",
+            "Aucune, la cible ne sert à rien",
+            "Les deux sont équivalentes"
+          ],
+          "answer": 1,
+          "explanation": "Avec Max, Théo sait quoi mettre en avant (silence, confort sur la durée) et où le trouver."
+        },
+        {
+          "id": "m08-l01-e08",
+          "type": "mcq",
+          "prompt": "Le persona sert surtout à…",
+          "choices": [
+            "Décorer ton business plan",
+            "Prendre des décisions marketing cohérentes, centrées sur le client",
+            "Remplacer complètement les tests",
+            "Choisir le nom de domaine de ton site"
+          ],
+          "answer": 1,
+          "explanation": "C'est un outil de décision. Il ne remplace pas les tests, mais il t'aide à faire des hypothèses plus justes."
+        }
+      ]
+    },
+    {
+      "id": "m08-l02",
+      "title": "Démographique vs psychographique",
+      "summary": "Qui est ton client… et ce qui se passe dans sa tête.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les faits et l'état d'esprit",
+          "body": "- **Démographique** : les faits mesurables. Âge, genre, lieu, revenus, métier, situation familiale.\n- **Psychographique** : ce qui se passe dans la tête. Valeurs, centres d'intérêt, style de vie, peurs, ambitions.\n\nLe premier dit **qui**. Le second dit **pourquoi** il achète."
+        },
+        {
+          "type": "example",
+          "title": "Deux femmes de 35 ans",
+          "body": "Julie et Anaïs ont 35 ans, vivent à Paris, gagnent pareil. Démographie identique.\n\nJulie adore le trail et cherche la performance. Anaïs veut des produits zéro déchet et locaux.\n\nPour vendre une gourde, tu ne leur parles **pas du tout** pareil 🏃‍♀️🌿"
+        },
+        {
+          "type": "tip",
+          "body": "Les données démographiques t'aident à **cibler** (dans les pubs). Les psychographiques t'aident à **convaincre** (dans les messages)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l02-e01",
+          "type": "match",
+          "prompt": "Classe chaque info : démographique ou psychographique ?",
+          "pairs": [
+            [
+              "34 ans",
+              "Démographique"
+            ],
+            [
+              "Vit à Bordeaux",
+              "Démographique"
+            ],
+            [
+              "Passionné de randonnée",
+              "Psychographique"
+            ],
+            [
+              "Veut consommer de façon plus responsable",
+              "Psychographique"
+            ]
+          ],
+          "explanation": "Âge et lieu sont des faits mesurables (démographiques). Passions et valeurs relèvent de l'état d'esprit (psychographiques)."
+        },
+        {
+          "id": "m08-l02-e02",
+          "type": "mcq",
+          "prompt": "Laquelle de ces infos est **psychographique** ?",
+          "choices": [
+            "Revenu de 2 500 € par mois",
+            "Mère de deux enfants",
+            "Habite en zone rurale",
+            "A peur de mal faire avec son premier bébé"
+          ],
+          "answer": 3,
+          "explanation": "Une peur est un état d'esprit : c'est psychographique. Les trois autres sont des faits démographiques."
+        },
+        {
+          "id": "m08-l02-e03",
+          "type": "true_false",
+          "statement": "Deux personnes avec exactement le même profil démographique peuvent avoir des raisons d'achat très différentes.",
+          "answer": true,
+          "explanation": "C'est tout l'intérêt de la psychographie : même âge, même ville, mais des valeurs et des envies différentes."
+        },
+        {
+          "id": "m08-l02-e04",
+          "type": "fill_blank",
+          "prompt": "La démographie dit qui est ton client, la psychographie dit ___ il achète.",
+          "choices": [
+            "pourquoi",
+            "combien",
+            "quand"
+          ],
+          "answer": 0,
+          "explanation": "Les motivations profondes (valeurs, peurs, envies) expliquent le **pourquoi** de l'achat."
+        },
+        {
+          "id": "m08-l02-e05",
+          "type": "scenario",
+          "context": "Tu vends des baskets en matériaux recyclés. Ta pub cible « hommes, 25-40 ans, France ». Le message : « Des baskets ultra-légères ».",
+          "prompt": "Quel message colle mieux à la psychographie de ta cible probable ?",
+          "choices": [
+            "« Des baskets moins chères que tout le monde »",
+            "« Des baskets, c'est tout »",
+            "« Marche léger, laisse moins de traces : semelle en caoutchouc recyclé »",
+            "« Livraison en 3 jours »"
+          ],
+          "answer": 2,
+          "explanation": "Un acheteur de baskets recyclées est souvent sensible à l'impact environnemental. Le message doit toucher cette valeur."
+        },
+        {
+          "id": "m08-l02-e06",
+          "type": "scenario",
+          "context": "Tu lances une pub pour des jouets en bois. La plateforme te propose de filtrer par âge, lieu et centres d'intérêt.",
+          "prompt": "Quelles données utilises-tu ici en priorité ?",
+          "choices": [
+            "Uniquement la couleur préférée des enfants",
+            "Aucune, la plateforme se débrouille",
+            "Uniquement le revenu exact",
+            "Démographie (parents, âge, lieu) + centres d'intérêt (éducation, jouets écologiques)"
+          ],
+          "answer": 3,
+          "explanation": "Les outils pub combinent souvent démographie et centres d'intérêt. Ton persona te dit lesquels choisir."
+        },
+        {
+          "id": "m08-l02-e07",
+          "type": "true_false",
+          "statement": "« Aime cuisiner le dimanche pour toute la famille » est une info démographique.",
+          "answer": false,
+          "explanation": "C'est une habitude de vie et un centre d'intérêt : c'est psychographique."
+        },
+        {
+          "id": "m08-l02-e08",
+          "type": "mcq",
+          "prompt": "Les données psychographiques sont surtout utiles pour…",
+          "choices": [
+            "Écrire des messages qui touchent et convainquent",
+            "Calculer tes frais de port",
+            "Choisir ton statut juridique",
+            "Fixer ton stock minimum"
+          ],
+          "answer": 0,
+          "explanation": "Elles te disent ce qui compte pour ton client : c'est la matière première de tes textes et de tes visuels."
+        },
+        {
+          "id": "m08-l02-e09",
+          "type": "match",
+          "prompt": "Relie chaque type de donnée à son usage principal.",
+          "pairs": [
+            [
+              "Démographique",
+              "Cibler qui voit ta pub"
+            ],
+            [
+              "Psychographique",
+              "Choisir ce que dit ta pub"
+            ],
+            [
+              "Les deux ensemble",
+              "Un persona complet"
+            ]
+          ],
+          "explanation": "On cible avec le démographique, on convainc avec le psychographique. Ensemble, ils forment un persona solide."
+        }
+      ]
+    },
+    {
+      "id": "m08-l03",
+      "title": "Douleurs, désirs, objections, déclencheurs",
+      "summary": "Les 4 leviers qui font (ou empêchent) un achat.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les 4 leviers",
+          "body": "- **Douleur** : le problème qui l'énerve aujourd'hui.\n- **Désir** : la situation rêvée qu'il veut atteindre.\n- **Objection** : ce qui le fait hésiter (prix, doute, peur de se tromper).\n- **Déclencheur** : l'événement qui le pousse à acheter **maintenant**."
+        },
+        {
+          "type": "example",
+          "title": "Marc et sa chaise de bureau",
+          "body": "- Douleur : mal au dos après 8 h en télétravail.\n- Désir : finir la journée sans douleur.\n- Objection : « 300 €, et si elle ne me convient pas ? »\n- Déclencheur : son médecin lui parle de sa posture.\n\nTa réponse : retour gratuit 30 jours pour lever l'objection 🪑"
+        },
+        {
+          "type": "tip",
+          "body": "Chaque objection mérite une réponse sur ta fiche produit : garantie, avis, guide des tailles, livraison rapide…"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l03-e01",
+          "type": "match",
+          "prompt": "Pour un anti-moustique : relie chaque phrase à son levier.",
+          "pairs": [
+            [
+              "« Je me fais dévorer chaque soir »",
+              "Douleur"
+            ],
+            [
+              "« Je veux dîner dehors tranquille »",
+              "Désir"
+            ],
+            [
+              "« Est-ce que c'est sans danger pour mon bébé ? »",
+              "Objection"
+            ],
+            [
+              "« On part camper la semaine prochaine »",
+              "Déclencheur"
+            ]
+          ],
+          "explanation": "Le problème, l'envie, le frein, et l'événement qui fait passer à l'action."
+        },
+        {
+          "id": "m08-l03-e02",
+          "type": "mcq",
+          "prompt": "« Je ne suis pas sûr que la taille me convienne » est…",
+          "choices": [
+            "Une douleur",
+            "Un désir",
+            "Une objection",
+            "Un déclencheur"
+          ],
+          "answer": 2,
+          "explanation": "C'est un frein à l'achat : une objection. Réponse possible : un guide des tailles et un échange facile."
+        },
+        {
+          "id": "m08-l03-e03",
+          "type": "scenario",
+          "context": "Sur ta fiche produit de crème anti-rides, beaucoup de visiteuses quittent la page. En sondage, elles disent : « J'ai déjà essayé plein de crèmes, aucune ne marche ».",
+          "prompt": "Quelle est la meilleure réponse à cette objection ?",
+          "choices": [
+            "Baisser le prix de moitié",
+            "Montrer des avis vérifiés et proposer une garantie satisfaite ou remboursée",
+            "Ajouter plus de couleurs sur la page",
+            "Écrire « meilleure crème du monde » en gros"
+          ],
+          "answer": 1,
+          "explanation": "L'objection, c'est le doute sur l'efficacité. Des preuves (avis) et une garantie réduisent le risque perçu."
+        },
+        {
+          "id": "m08-l03-e04",
+          "type": "fill_blank",
+          "prompt": "Un ___ est l'événement qui pousse le client à acheter maintenant plutôt que plus tard.",
+          "choices": [
+            "désir",
+            "fournisseur",
+            "déclencheur"
+          ],
+          "answer": 2,
+          "explanation": "Déménagement, naissance, rentrée, nouvelle année… Le déclencheur crée l'urgence."
+        },
+        {
+          "id": "m08-l03-e05",
+          "type": "true_false",
+          "statement": "Le désir décrit la situation idéale que le client veut atteindre.",
+          "answer": true,
+          "explanation": "La douleur, c'est le point de départ. Le désir, c'est la destination. Ton produit est le chemin entre les deux."
+        },
+        {
+          "id": "m08-l03-e06",
+          "type": "scenario",
+          "context": "Tu vends des cartables ergonomiques pour enfants. Tu veux lancer une campagne au meilleur moment.",
+          "prompt": "Quel déclencheur saisonnier est le plus évident ?",
+          "choices": [
+            "La rentrée scolaire",
+            "Les soldes d'hiver de janvier",
+            "La fête des pères",
+            "Le 1er avril"
+          ],
+          "answer": 0,
+          "explanation": "La rentrée pousse les parents à acheter cartables et fournitures. C'est le déclencheur naturel."
+        },
+        {
+          "id": "m08-l03-e07",
+          "type": "calc",
+          "context": "Tu sondes **150** clientes potentielles. **60** citent le prix comme principale hésitation, **45** le doute sur l'efficacité, et **45** autre chose.",
+          "prompt": "Quel pourcentage cite le prix ?",
+          "answer": 40,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explanation": "60 ÷ 150 = 0,40, soit **40 %**. C'est l'objection n°1 à traiter (paiement en plusieurs fois, pack découverte…)."
+        },
+        {
+          "id": "m08-l03-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le cheminement typique du client.",
+          "items": [
+            "Il ressent une douleur",
+            "Il imagine une situation meilleure",
+            "Un déclencheur le pousse à chercher",
+            "Il surmonte ses objections et achète"
+          ],
+          "explanation": "Problème → envie → événement déclencheur → levée des freins → achat."
+        },
+        {
+          "id": "m08-l03-e09",
+          "type": "mcq",
+          "prompt": "Quel élément de ta fiche produit répond à l'objection « Et si ça ne me plaît pas ? »",
+          "choices": [
+            "Une photo du fondateur",
+            "Le nombre d'abonnés Instagram",
+            "Un fond de page coloré",
+            "Une politique de retour claire"
+          ],
+          "answer": 3,
+          "explanation": "Une politique de retour simple et visible enlève la peur de se tromper."
+        }
+      ]
+    },
+    {
+      "id": "m08-l04",
+      "title": "Où trouver les infos ?",
+      "summary": "Interviews, avis, sondages, réseaux : écoute tes clients au lieu de deviner.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "4 sources en or",
+          "body": "- **Interviews** : 5 à 10 conversations de 20 min avec ta cible.\n- **Avis clients** (les tiens ou ceux des concurrents) : les mots exacts des acheteurs.\n- **Sondages** : pour chiffrer ce que tu as entendu.\n- **Réseaux et forums** : groupes, commentaires, vidéos où ta cible parle librement."
+        },
+        {
+          "type": "example",
+          "title": "Les mots des clients",
+          "body": "Inès vend des sérums pour cheveux bouclés. En lisant 100 avis, elle voit revenir « frisottis » et « cheveux qui gonflent avec l'humidité ».\n\nSa nouvelle pub : « Fini les frisottis, même sous la pluie ». Elle parle **leur** langue ☔"
+        },
+        {
+          "type": "warning",
+          "body": "En interview, évite les questions qui orientent : « Tu achèterais mon super produit ? » Demande plutôt ce qu'ils font **aujourd'hui** : « Raconte-moi la dernière fois que tu as eu ce problème. »"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l04-e01",
+          "type": "match",
+          "prompt": "Relie chaque source à sa force principale.",
+          "pairs": [
+            [
+              "Interview",
+              "Comprendre en profondeur le pourquoi"
+            ],
+            [
+              "Sondage",
+              "Chiffrer une tendance sur beaucoup de gens"
+            ],
+            [
+              "Avis clients",
+              "Récupérer les mots exacts des acheteurs"
+            ],
+            [
+              "Forums et réseaux",
+              "Entendre la cible parler librement"
+            ]
+          ],
+          "explanation": "Les interviews creusent, les sondages mesurent, les avis et les réseaux te donnent la langue de tes clients."
+        },
+        {
+          "id": "m08-l04-e02",
+          "type": "mcq",
+          "prompt": "Quelle question d'interview est la meilleure ?",
+          "choices": [
+            "« Tu adorerais mon produit, non ? »",
+            "« Raconte-moi la dernière fois que tu as eu ce problème. »",
+            "« Combien tu paierais pour mon génial produit ? »",
+            "« Tu es d'accord que c'est une super idée ? »"
+          ],
+          "answer": 1,
+          "explanation": "Une question ouverte sur un fait passé donne des réponses honnêtes. Les autres orientent la personne vers un « oui » poli."
+        },
+        {
+          "id": "m08-l04-e03",
+          "type": "true_false",
+          "statement": "Les avis négatifs des concurrents sont une source précieuse pour ton persona.",
+          "answer": true,
+          "explanation": "Ils révèlent les frustrations et les attentes non satisfaites. Parfait pour trouver tes arguments."
+        },
+        {
+          "id": "m08-l04-e04",
+          "type": "fill_blank",
+          "prompt": "Pour démarrer, 5 à 10 ___ de 20 minutes avec ta cible suffisent souvent à voir des tendances.",
+          "choices": [
+            "publicités",
+            "interviews",
+            "factures"
+          ],
+          "answer": 1,
+          "explanation": "Après quelques conversations, les mêmes problèmes reviennent. C'est le signe que tu tiens quelque chose."
+        },
+        {
+          "id": "m08-l04-e05",
+          "type": "scenario",
+          "context": "Léo vend des accessoires pour aquarium. Il ne connaît personne qui a un aquarium et ne sait pas où trouver sa cible.",
+          "prompt": "Quelle est la piste la plus efficace ?",
+          "choices": [
+            "Demander à sa famille, même si personne n'a d'aquarium",
+            "Deviner ce que veulent les aquariophiles",
+            "Attendre d'avoir des clients pour leur parler",
+            "Rejoindre des groupes et forums d'aquariophiles, lire et poser des questions"
+          ],
+          "answer": 3,
+          "explanation": "Les passionnés se regroupent en ligne. Y lire les discussions (et participer poliment) donne énormément d'infos."
+        },
+        {
+          "id": "m08-l04-e06",
+          "type": "calc",
+          "context": "Tu envoies un sondage à **400** abonnés de ta newsletter. **15 %** y répondent.",
+          "prompt": "Combien de réponses obtiens-tu ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "réponses",
+          "explanation": "400 × 15 % = **60 réponses**. C'est déjà assez pour repérer les grandes tendances."
+        },
+        {
+          "id": "m08-l04-e07",
+          "type": "scenario",
+          "context": "Dans un sondage, Clara demande : « Quels problèmes rencontres-tu avec ton sac de sport ? » Puis elle propose une liste à cocher de 3 problèmes qu'elle a imaginés, sans case « Autre ».",
+          "prompt": "Quel est le défaut de son sondage ?",
+          "choices": [
+            "Il limite les réponses à ses propres idées, sans laisser de place aux surprises",
+            "Il est trop court",
+            "Il pose une question sur le sac",
+            "Il faudrait le faire en anglais"
+          ],
+          "answer": 0,
+          "explanation": "Sans case « Autre » ni question ouverte, elle ne découvrira jamais un problème qu'elle n'avait pas imaginé."
+        },
+        {
+          "id": "m08-l04-e08",
+          "type": "true_false",
+          "statement": "Dans une interview, il vaut mieux parler beaucoup de ton produit pour obtenir des avis précis.",
+          "answer": false,
+          "explanation": "Le but est d'écouter, pas de vendre. Plus tu parles de ton produit, plus la personne te dit ce que tu veux entendre."
+        },
+        {
+          "id": "m08-l04-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre une collecte d'infos efficace.",
+          "items": [
+            "Lire avis et forums pour repérer les thèmes",
+            "Faire quelques interviews pour creuser",
+            "Lancer un sondage pour chiffrer",
+            "Mettre à jour ta fiche persona"
+          ],
+          "explanation": "On explore (avis, forums), on approfondit (interviews), on mesure (sondage), puis on met tout dans le persona."
+        }
+      ]
+    },
+    {
+      "id": "m08-l05",
+      "title": "Le parcours d'achat",
+      "summary": "De « j'ai un problème » à « j'ai acheté » : suis ton client étape par étape.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "5 étapes",
+          "body": "1. **Prise de conscience** : il réalise qu'il a un problème.\n2. **Recherche** : il cherche des solutions.\n3. **Comparaison** : il compare les options.\n4. **Achat** : il passe commande.\n5. **Après-achat** : il utilise, juge, recommande (ou pas).\n\nÀ chaque étape, il a besoin de contenus différents."
+        },
+        {
+          "type": "example",
+          "title": "Nina et la poussette",
+          "body": "1. Enceinte, Nina réalise qu'il lui faut une poussette.\n2. Elle tape « meilleure poussette ville » et regarde des vidéos.\n3. Elle compare 3 modèles : poids, pliage, prix.\n4. Elle achète celle avec le meilleur avis sur le pliage.\n5. Elle poste une story : « Se plie d'une main, je valide ! » 👶"
+        },
+        {
+          "type": "tip",
+          "body": "Demande-toi pour chaque étape : où est mon persona ? Quelle question se pose-t-il ? Quel contenu y répond ?"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l05-e01",
+          "type": "order",
+          "prompt": "Remets les étapes du parcours d'achat dans l'ordre.",
+          "items": [
+            "Prise de conscience",
+            "Recherche",
+            "Comparaison",
+            "Achat",
+            "Après-achat"
+          ],
+          "explanation": "Le client passe du problème à la solution, puis à l'expérience. Ton marketing l'accompagne tout du long."
+        },
+        {
+          "id": "m08-l05-e02",
+          "type": "match",
+          "prompt": "Relie chaque étape au contenu le plus utile.",
+          "pairs": [
+            [
+              "Prise de conscience",
+              "Vidéo qui montre le problème du quotidien"
+            ],
+            [
+              "Comparaison",
+              "Tableau comparatif et avis clients"
+            ],
+            [
+              "Achat",
+              "Paiement simple et frais de port clairs"
+            ],
+            [
+              "Après-achat",
+              "Email avec conseils d'utilisation"
+            ]
+          ],
+          "explanation": "Chaque étape a sa question. Le bon contenu au bon moment fait avancer le client."
+        },
+        {
+          "id": "m08-l05-e03",
+          "type": "scenario",
+          "context": "Un visiteur lit un article de ton blog « 5 signes que ton chien s'ennuie ». Il ne connaît pas encore ta marque de jouets pour chiens.",
+          "prompt": "À quelle étape du parcours est-il ?",
+          "choices": [
+            "Achat",
+            "Après-achat",
+            "Prise de conscience",
+            "Comparaison"
+          ],
+          "answer": 2,
+          "explanation": "Il découvre qu'il a peut-être un problème (chien qui s'ennuie). Il n'en est pas encore à comparer des produits."
+        },
+        {
+          "id": "m08-l05-e04",
+          "type": "true_false",
+          "statement": "Le parcours d'achat s'arrête au moment du paiement.",
+          "answer": false,
+          "explanation": "L'après-achat compte énormément : expérience, avis, bouche-à-oreille, rachat. Un client content en ramène d'autres."
+        },
+        {
+          "id": "m08-l05-e05",
+          "type": "fill_blank",
+          "prompt": "À l'étape de ___, le client hésite entre plusieurs produits.",
+          "choices": [
+            "comparaison",
+            "prise de conscience",
+            "après-achat"
+          ],
+          "answer": 0,
+          "explanation": "C'est le moment des avis, des comparatifs et des garanties."
+        },
+        {
+          "id": "m08-l05-e06",
+          "type": "calc",
+          "context": "Le mois dernier, **2 500** personnes ont visité ta fiche produit et **50** ont acheté.",
+          "prompt": "Quel est ton taux de conversion ?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "50 ÷ 2 500 = 0,02, soit **2 %**. Si beaucoup partent sans acheter, cherche quelle objection n'est pas levée."
+        },
+        {
+          "id": "m08-l05-e07",
+          "type": "scenario",
+          "context": "Beaucoup de clients ajoutent ton produit au panier puis abandonnent à l'étape de livraison, en découvrant les frais de port.",
+          "prompt": "Quelle étape du parcours pose problème ?",
+          "choices": [
+            "L'achat",
+            "La prise de conscience",
+            "La recherche",
+            "L'après-achat"
+          ],
+          "answer": 0,
+          "explanation": "Le blocage arrive au moment de payer. Afficher les frais de port plus tôt ou proposer un seuil de livraison offerte peut aider."
+        },
+        {
+          "id": "m08-l05-e08",
+          "type": "mcq",
+          "prompt": "Quel contenu aide le mieux à l'étape « Recherche » ?",
+          "choices": [
+            "Un email de remerciement après commande",
+            "Une facture détaillée",
+            "Un guide ou une vidéo qui explique les solutions possibles",
+            "Un code de parrainage"
+          ],
+          "answer": 2,
+          "explanation": "En recherche, le client veut comprendre ses options. Un guide utile te place comme expert de confiance."
+        },
+        {
+          "id": "m08-l05-e09",
+          "type": "true_false",
+          "statement": "Un client satisfait qui recommande ton produit peut lancer le parcours d'achat d'une autre personne.",
+          "answer": true,
+          "explanation": "Le bouche-à-oreille crée une prise de conscience chez quelqu'un d'autre. La boucle est bouclée 🔄"
+        }
+      ]
+    },
+    {
+      "id": "m08-l06",
+      "title": "Construire ta fiche persona",
+      "summary": "Tout rassembler sur une fiche claire et utile.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les rubriques de la fiche",
+          "body": "- Prénom, photo, une phrase qui le résume\n- Démographie : âge, lieu, situation, revenus\n- Psychographie : valeurs, passions, style de vie\n- Douleurs, désirs, objections, déclencheurs\n- Où il s'informe (réseaux, sites, médias)\n- Une **citation** réelle tirée de tes recherches"
+        },
+        {
+          "type": "example",
+          "title": "Fiche express : Antoine",
+          "body": "**Antoine, 41 ans**, père de 2 enfants, Nantes. Cuisine le week-end, veut manger plus sain sans y passer des heures.\nDouleur : pas le temps en semaine. Objection : « Les box repas, c'est cher ». Déclencheur : un bilan de santé.\nCitation : « Je veux juste des recettes simples qui plaisent aux enfants. » 🥕"
+        },
+        {
+          "type": "warning",
+          "body": "Ne remplis pas ta fiche avec des détails inutiles (« aime le bleu », « a un chat ») sauf s'ils changent vraiment tes décisions marketing."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l06-e01",
+          "type": "mcq",
+          "prompt": "Quelle rubrique est la plus utile dans une fiche persona pour un vendeur de casques audio ?",
+          "choices": [
+            "Sa couleur préférée",
+            "Les moments où il écoute de la musique et ce qui le gêne avec son casque actuel",
+            "Le nom de son animal de compagnie",
+            "Son signe astrologique"
+          ],
+          "answer": 1,
+          "explanation": "Usage et frustrations guident directement tes arguments de vente. Le reste est anecdotique."
+        },
+        {
+          "id": "m08-l06-e02",
+          "type": "true_false",
+          "statement": "Une vraie citation de client rend la fiche persona plus concrète et plus utile.",
+          "answer": true,
+          "explanation": "Une citation réelle te rappelle comment ta cible parle et ce qui compte pour elle. Tu peux même t'en inspirer dans tes pubs."
+        },
+        {
+          "id": "m08-l06-e03",
+          "type": "match",
+          "prompt": "Classe chaque info d'Antoine dans la bonne rubrique.",
+          "pairs": [
+            [
+              "41 ans, Nantes",
+              "Démographie"
+            ],
+            [
+              "Veut manger plus sain",
+              "Désir"
+            ],
+            [
+              "« Les box repas, c'est cher »",
+              "Objection"
+            ],
+            [
+              "Un bilan de santé",
+              "Déclencheur"
+            ]
+          ],
+          "explanation": "Chaque info a sa place. Une fiche bien rangée se relit en 30 secondes."
+        },
+        {
+          "id": "m08-l06-e04",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'une fiche persona.",
+          "items": [
+            "Collecter des infos réelles (avis, interviews, sondage)",
+            "Repérer les points communs qui reviennent",
+            "Rédiger la fiche avec ses rubriques",
+            "La partager et la tester dans tes messages"
+          ],
+          "explanation": "Données d'abord, synthèse ensuite, puis on l'utilise et on l'ajuste."
+        },
+        {
+          "id": "m08-l06-e05",
+          "type": "fill_blank",
+          "prompt": "La fiche persona doit contenir uniquement des infos qui changent tes ___ marketing.",
+          "choices": [
+            "factures",
+            "mots de passe",
+            "décisions"
+          ],
+          "answer": 2,
+          "explanation": "Si une info ne change rien à ce que tu fais, elle encombre la fiche."
+        },
+        {
+          "id": "m08-l06-e06",
+          "type": "scenario",
+          "context": "Emma a écrit une fiche persona de 6 pages, avec la musique préférée, le plat favori et le film culte de son persona. Personne dans l'équipe ne la lit.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "La réduire à une page avec l'essentiel utile aux décisions",
+            "Ajouter encore plus de détails",
+            "La supprimer, ça ne sert à rien",
+            "L'imprimer en couleur"
+          ],
+          "answer": 0,
+          "explanation": "Une fiche courte et utile sera lue et utilisée. Une fiche trop longue finit oubliée."
+        },
+        {
+          "id": "m08-l06-e07",
+          "type": "scenario",
+          "context": "Pour sa marque de compléments pour sportifs, Bilal hésite à noter dans sa fiche : « s'informe surtout via des vidéos YouTube de musculation et des podcasts de nutrition ».",
+          "prompt": "Est-ce utile ?",
+          "choices": [
+            "Non, ça n'a rien à voir avec le marketing",
+            "Seulement s'il a une chaîne YouTube",
+            "Non, il faut seulement l'âge",
+            "Oui : ça lui dit où communiquer et quel format de contenu privilégier"
+          ],
+          "answer": 3,
+          "explanation": "Savoir où la cible s'informe t'indique les canaux et les formats où être présent."
+        },
+        {
+          "id": "m08-l06-e08",
+          "type": "true_false",
+          "statement": "Une fiche persona se remplit une fois pour toutes et ne change jamais.",
+          "answer": false,
+          "explanation": "Elle évolue avec tes ventes, tes avis et tes nouvelles interviews. Mets-la à jour régulièrement."
+        },
+        {
+          "id": "m08-l06-e09",
+          "type": "mcq",
+          "prompt": "Quelle phrase résume le mieux le persona d'Antoine ?",
+          "choices": [
+            "« Un homme qui aime manger »",
+            "« Un papa pressé qui veut nourrir sa famille plus sainement, sans y passer des heures »",
+            "« Un habitant de Nantes »",
+            "« Un client qui a un compte sur le site »"
+          ],
+          "answer": 1,
+          "explanation": "Une bonne phrase résumé combine qui il est, ce qu'il veut et sa contrainte principale."
+        }
+      ]
+    },
+    {
+      "id": "m08-l07",
+      "title": "Plusieurs personas : prioriser",
+      "summary": "Tu as 3 types de clients ? Commence par le plus prometteur.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Un persona principal d'abord",
+          "body": "Souvent, plusieurs profils achètent ton produit. Pour débuter, choisis **un persona principal**, et garde les autres pour plus tard.\n\nCritères pour choisir :\n- **Taille** : combien sont-ils ?\n- **Valeur** : combien dépensent-ils ?\n- **Urgence** : leur douleur est-elle forte ?\n- **Accessibilité** : peux-tu les atteindre facilement ?"
+        },
+        {
+          "type": "example",
+          "title": "Les tapis de jeu en mousse",
+          "body": "Trois personas possibles :\n- Jeunes parents (nombreux, urgence forte, faciles à cibler)\n- Assistantes maternelles (moins nombreuses, achat pro)\n- Crèches (gros paniers, mais achat lent et appels d'offres)\n\nPour démarrer : les **jeunes parents**. Les crèches viendront plus tard 🧸"
+        },
+        {
+          "type": "tip",
+          "body": "Note chaque persona de 1 à 5 sur chaque critère et additionne. Le meilleur score devient ton persona principal. Simple, mais ça évite de s'éparpiller."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l07-e01",
+          "type": "mcq",
+          "prompt": "Pourquoi commencer avec un seul persona principal ?",
+          "choices": [
+            "Parce que les autres n'achèteront jamais",
+            "Pour concentrer ton budget et tes messages au lieu de t'éparpiller",
+            "Parce que c'est obligatoire",
+            "Pour avoir moins de clients"
+          ],
+          "answer": 1,
+          "explanation": "Avec peu de moyens, mieux vaut convaincre un groupe à fond que tout le monde à moitié."
+        },
+        {
+          "id": "m08-l07-e02",
+          "type": "calc",
+          "context": "Tu notes le persona « jeunes parents » de 1 à 5 : taille **5**, valeur **3**, urgence **4**, accessibilité **5**.",
+          "prompt": "Quel est son score total ?",
+          "answer": 17,
+          "tolerance": 0,
+          "unit": "points",
+          "explanation": "5 + 3 + 4 + 5 = **17 points** sur 20."
+        },
+        {
+          "id": "m08-l07-e03",
+          "type": "calc",
+          "context": "Persona A : **2 000** clients potentiels, panier moyen **30 €**. Persona B : **500** clients potentiels, panier moyen **90 €**. (On suppose 1 achat par an.)",
+          "prompt": "Quelle est la valeur annuelle du persona A, en euros ?",
+          "answer": 60000,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "2 000 × 30 € = **60 000 €**. Le persona B vaut 500 × 90 € = 45 000 €. Ici, A est plus intéressant en valeur."
+        },
+        {
+          "id": "m08-l07-e04",
+          "type": "match",
+          "prompt": "Relie chaque critère à sa question.",
+          "pairs": [
+            [
+              "Taille",
+              "Combien sont-ils ?"
+            ],
+            [
+              "Valeur",
+              "Combien dépensent-ils ?"
+            ],
+            [
+              "Urgence",
+              "À quel point leur problème est-il pressant ?"
+            ],
+            [
+              "Accessibilité",
+              "Puis-je les atteindre facilement ?"
+            ]
+          ],
+          "explanation": "Ces 4 critères t'aident à choisir objectivement, pas seulement au feeling."
+        },
+        {
+          "id": "m08-l07-e05",
+          "type": "scenario",
+          "context": "Pour ses tapis de jeu, Sami hésite entre les jeunes parents (score 17/20) et les crèches (score 11/20, gros paniers mais décisions lentes).",
+          "prompt": "Que devrait-il faire pour démarrer ?",
+          "choices": [
+            "Viser les crèches, car les paniers sont plus gros",
+            "Viser les deux avec le même message",
+            "Ne viser personne",
+            "Viser d'abord les jeunes parents, et garder les crèches pour plus tard"
+          ],
+          "answer": 3,
+          "explanation": "Les jeunes parents ont le meilleur score global. Les crèches restent une piste pour la suite, avec une offre dédiée."
+        },
+        {
+          "id": "m08-l07-e06",
+          "type": "true_false",
+          "statement": "Avoir un persona principal signifie refuser de vendre aux autres profils.",
+          "answer": false,
+          "explanation": "Les autres peuvent acheter ! Tu choisis simplement à qui tu **parles en priorité** dans ton marketing."
+        },
+        {
+          "id": "m08-l07-e07",
+          "type": "fill_blank",
+          "prompt": "Pour débuter, on choisit un persona ___ et on garde les autres pour plus tard.",
+          "choices": [
+            "principal",
+            "imaginaire",
+            "secret"
+          ],
+          "answer": 0,
+          "explanation": "Un persona principal = un message clair et un budget concentré."
+        },
+        {
+          "id": "m08-l07-e08",
+          "type": "scenario",
+          "context": "Tu vends des carnets de bullet journal. Deux personas : des étudiantes (nombreuses, petit budget, très actives sur les réseaux) et des cadres (moins nombreux, gros budget, difficiles à atteindre).",
+          "prompt": "Quel critère rend les étudiantes intéressantes pour démarrer ?",
+          "choices": [
+            "Leur gros budget",
+            "Leurs achats en entreprise",
+            "Leur nombre et leur accessibilité sur les réseaux",
+            "Leur faible intérêt pour le produit"
+          ],
+          "answer": 2,
+          "explanation": "Nombreuses et faciles à atteindre, elles permettent de tester vite et pas cher. Le panier plus petit est compensé par le volume."
+        },
+        {
+          "id": "m08-l07-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la priorisation des personas.",
+          "items": [
+            "Lister les personas possibles",
+            "Les noter sur taille, valeur, urgence et accessibilité",
+            "Choisir le meilleur score comme persona principal",
+            "Revoir le choix après les premières ventes"
+          ],
+          "explanation": "On liste, on note, on choisit, puis on vérifie avec les vraies ventes."
+        }
+      ]
+    },
+    {
+      "id": "m08-l08",
+      "title": "Utiliser ton persona dans le marketing",
+      "summary": "Messages, ciblage, ton : ton persona devient ton meilleur copywriter.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Trois usages concrets",
+          "body": "- **Messages** : reprends ses douleurs et ses mots dans tes titres et pubs.\n- **Ciblage** : choisis les canaux et les critères pub qui correspondent à son profil.\n- **Ton** : parle comme lui. Tutoiement complice ou vouvoiement rassurant ? Humour ou sobriété ?"
+        },
+        {
+          "type": "example",
+          "title": "Même produit, deux tons",
+          "body": "Une crème pour mains abîmées :\n- Pour des **jardiniers passionnés** : « Tes mains bossent dur au potager. Elles méritent mieux. 🌱 »\n- Pour des **seniors élégantes** : « Retrouvez des mains douces et apaisées, jour après jour. »\n\nMême crème, persona différent, message différent."
+        },
+        {
+          "type": "tip",
+          "body": "Avant de publier, demande-toi : « Est-ce que mon persona s'arrêterait sur ce message en scrollant ? » Si la réponse est non, réécris."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m08-l08-e01",
+          "type": "match",
+          "prompt": "Relie chaque usage du persona à un exemple.",
+          "pairs": [
+            [
+              "Message",
+              "Titre « Fini les frisottis, même sous la pluie »"
+            ],
+            [
+              "Ciblage",
+              "Pub montrée aux 25-40 ans intéressés par le soin des cheveux"
+            ],
+            [
+              "Ton",
+              "Tutoiement complice avec une touche d'humour"
+            ]
+          ],
+          "explanation": "Le persona influence ce que tu dis, à qui tu le montres, et comment tu le dis."
+        },
+        {
+          "id": "m08-l08-e02",
+          "type": "scenario",
+          "context": "Ton persona : Hélène, 62 ans, retraitée, aime le jardinage, se méfie des achats en ligne. Tu vends des outils de jardin ergonomiques.",
+          "prompt": "Quel ton et quel message choisir ?",
+          "choices": [
+            "« Yo ! Ces outils sont trop stylés, fonce ! 🔥 »",
+            "« Outils. Pas cher. Achetez. »",
+            "« Le meilleur outil du monde, garanti à vie »",
+            "« Jardinez sans douleur aux poignets. Livraison soignée, retour facile sous 30 jours. »"
+          ],
+          "answer": 3,
+          "explanation": "Ton rassurant, bénéfice clair (sans douleur) et réponse à sa méfiance (retour facile). Pile ce qu'il faut pour Hélène."
+        },
+        {
+          "id": "m08-l08-e03",
+          "type": "true_false",
+          "statement": "Reprendre les mots exacts de tes clients (trouvés dans les avis) rend tes pubs plus percutantes.",
+          "answer": true,
+          "explanation": "Quand le client lit ses propres mots, il se dit « c'est exactement moi ». L'effet miroir est puissant."
+        },
+        {
+          "id": "m08-l08-e04",
+          "type": "fill_blank",
+          "prompt": "Avant de publier, demande-toi si ton persona s'___ sur ce message en scrollant.",
+          "choices": [
+            "arrêterait",
+            "abonnerait",
+            "endormirait"
+          ],
+          "answer": 0,
+          "explanation": "Le scroll est impitoyable. Si ton message ne parle pas à ton persona, il passe à la vidéo suivante."
+        },
+        {
+          "id": "m08-l08-e05",
+          "type": "scenario",
+          "context": "Ton persona principal, Lucas, 22 ans, étudiant, passe beaucoup de temps sur les vidéos courtes et presque jamais sur ses emails.",
+          "prompt": "Où concentrer tes efforts au début ?",
+          "choices": [
+            "Sur une newsletter hebdomadaire de 3 000 mots",
+            "Sur des pubs dans la presse papier",
+            "Sur des vidéos courtes adaptées aux réseaux qu'il utilise",
+            "Sur des affiches dans les maisons de retraite"
+          ],
+          "answer": 2,
+          "explanation": "Le canal suit le persona. Lucas est sur les vidéos courtes : c'est là qu'il faut être."
+        },
+        {
+          "id": "m08-l08-e06",
+          "type": "mcq",
+          "prompt": "Ton persona craint surtout de se tromper de taille. Quel message mettre en avant ?",
+          "choices": [
+            "« Nouvelle collection disponible »",
+            "« Pas la bonne taille ? L'échange est simple et rapide »",
+            "« Fabriqué avec amour »",
+            "« Plus de 50 couleurs »"
+          ],
+          "answer": 1,
+          "explanation": "Le message lève directement son objection principale. C'est souvent plus efficace qu'un argument général."
+        },
+        {
+          "id": "m08-l08-e07",
+          "type": "calc",
+          "context": "Tu testes deux pubs. Pub générique : **1 000** vues, **10** clics. Pub écrite avec les mots du persona : **1 000** vues, **25** clics.",
+          "prompt": "Quel est le taux de clic de la pub « persona », en % ?",
+          "answer": 2.5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explanation": "25 ÷ 1 000 = **2,5 %**, contre 1 % pour la pub générique. Parler au persona a multiplié les clics par 2,5."
+        },
+        {
+          "id": "m08-l08-e08",
+          "type": "true_false",
+          "statement": "Une fois le persona défini, il est inutile de tester plusieurs messages.",
+          "answer": false,
+          "explanation": "Le persona te donne de bonnes hypothèses, mais seuls les tests disent ce qui marche vraiment. Teste toujours plusieurs versions."
+        },
+        {
+          "id": "m08-l08-e09",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création d'une pub guidée par le persona.",
+          "items": [
+            "Relire la fiche persona",
+            "Choisir une douleur ou un désir à mettre en avant",
+            "Écrire le message avec ses mots et le bon ton",
+            "Diffuser sur son canal préféré et mesurer"
+          ],
+          "explanation": "Persona → angle → message → diffusion → mesure. Puis on recommence en améliorant."
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m08-q01",
+        "type": "mcq",
+        "prompt": "Un persona doit être construit à partir de…",
+        "choices": [
+          "Tes intuitions uniquement",
+          "L'avis de ta famille",
+          "Vraies données : avis, interviews, sondages, réseaux",
+          "Ce que font les influenceurs"
+        ],
+        "answer": 2,
+        "explanation": "Un persona utile repose sur des faits. Sinon, c'est juste un portrait de ce que tu imagines."
+      },
+      {
+        "id": "m08-q02",
+        "type": "match",
+        "prompt": "Démographique ou psychographique ?",
+        "pairs": [
+          [
+            "Vit en Belgique",
+            "Démographique"
+          ],
+          [
+            "Cherche à gagner du temps le matin",
+            "Psychographique"
+          ],
+          [
+            "Étudiant",
+            "Démographique"
+          ],
+          [
+            "Fan de déco scandinave",
+            "Psychographique"
+          ]
+        ],
+        "explanation": "Les faits mesurables sont démographiques, les envies et goûts sont psychographiques."
+      },
+      {
+        "id": "m08-q03",
+        "type": "scenario",
+        "context": "Un client écrit : « J'adore le concept, mais 89 € pour une lampe, j'hésite… »",
+        "prompt": "Quel levier exprime-t-il ?",
+        "choices": [
+          "Une objection",
+          "Une douleur",
+          "Un déclencheur",
+          "Un désir"
+        ],
+        "answer": 0,
+        "explanation": "Le prix le fait hésiter : c'est une objection. Pistes : paiement en plusieurs fois, garantie, mise en avant de la qualité."
+      },
+      {
+        "id": "m08-q04",
+        "type": "true_false",
+        "statement": "Un déménagement peut être un déclencheur d'achat pour des meubles ou de la déco.",
+        "answer": true,
+        "explanation": "Un événement de vie crée un besoin immédiat : c'est le principe du déclencheur."
+      },
+      {
+        "id": "m08-q05",
+        "type": "fill_blank",
+        "prompt": "En interview, pose des questions ___ sur ce que la personne a vraiment vécu.",
+        "choices": [
+          "ouvertes",
+          "fermées",
+          "orientées"
+        ],
+        "answer": 0,
+        "explanation": "Les questions ouvertes sur des faits passés donnent des réponses honnêtes et riches."
+      },
+      {
+        "id": "m08-q06",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le parcours de Léo, qui finit par acheter une gourde.",
+        "items": [
+          "Il remarque qu'il ne boit presque rien au bureau",
+          "Il tape « gourde isotherme » et regarde des vidéos",
+          "Il compare trois modèles et lit leurs avis",
+          "Il commande celle avec le retour gratuit",
+          "Il laisse un avis 5 étoiles et en parle à un collègue"
+        ],
+        "explanation": "Prise de conscience, recherche, comparaison, achat, après-achat : les 5 étapes, vécues par un vrai client. À chaque étape, Léo a besoin d'un contenu différent."
+      },
+      {
+        "id": "m08-q07",
+        "type": "calc",
+        "context": "Sondage : **80** répondants. **28** disent découvrir de nouveaux produits surtout via des vidéos courtes.",
+        "prompt": "Quel pourcentage cela représente-t-il ?",
+        "answer": 35,
+        "tolerance": 0.1,
+        "unit": "%",
+        "explanation": "28 ÷ 80 = 0,35, soit **35 %**. Un signal fort pour tester ce canal."
+      },
+      {
+        "id": "m08-q08",
+        "type": "scenario",
+        "context": "Persona A : score 18/20. Persona B : score 12/20. Persona C : score 9/20. Ton budget pub est limité.",
+        "prompt": "Que fais-tu ?",
+        "choices": [
+          "Tu répartis le budget à parts égales entre les trois",
+          "Tu te concentres sur le persona A pour démarrer",
+          "Tu choisis C, il est sûrement moins concurrentiel",
+          "Tu attends d'avoir plus de budget"
+        ],
+        "answer": 1,
+        "explanation": "Avec un budget serré, on concentre ses efforts sur le persona le plus prometteur. Les autres viendront ensuite."
+      },
+      {
+        "id": "m08-q09",
+        "type": "mcq",
+        "prompt": "Quelle info a le moins sa place dans une fiche persona pour une boutique de thé ?",
+        "choices": [
+          "Ses moments de consommation de thé",
+          "Sa marque de voiture, sans lien avec ses habitudes",
+          "Ce qui le freine à acheter en ligne",
+          "Où il s'informe sur les boissons"
+        ],
+        "answer": 1,
+        "explanation": "Une info sans lien avec tes décisions marketing encombre la fiche. Garde ce qui t'aide à vendre."
+      },
+      {
+        "id": "m08-q10",
+        "type": "true_false",
+        "statement": "Le même produit peut demander des messages et un ton différents selon le persona visé.",
+        "answer": true,
+        "explanation": "Un jardinier passionné et une senior élégante n'ont pas les mêmes mots ni les mêmes attentes. Adapte-toi à chacun."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Lecteur de pensées",
+    "description": "Tu connais ton client idéal mieux que sa propre mère. Enfin, presque 😉"
+  },
+  "toVerify": [
+    "Critères de ciblage disponibles dans les régies publicitaires (âge, centres d'intérêt, etc.) : ils évoluent régulièrement et varient selon les pays",
+    "Règles de collecte de données dans les sondages et interviews (consentement, RGPD) : à rappeler si un module juridique ne le couvre pas"
+  ],
+  "lastReviewed": "2026-12",
+  "games": [
+    {
+      "id": "m08-g01",
+      "type": "swipe",
+      "title": "Qui est-il ? Que pense-t-il ?",
+      "intro": "Tu remplis la fiche de ton client idéal. Chaque info : un fait mesurable (démographique) ou ce qui se passe dans sa tête (psychographique) ?",
+      "afterLesson": 2,
+      "xp": 15,
+      "leftLabel": "Démographique",
+      "rightLabel": "Psychographique",
+      "cards": [
+        {
+          "text": "34 ans",
+          "side": "left",
+          "why": "L'âge est un fait mesurable : démographique."
+        },
+        {
+          "text": "Vit à Bordeaux, en appartement",
+          "side": "left",
+          "why": "Le lieu et le logement sont des faits : démographique."
+        },
+        {
+          "text": "Gagne environ 2 500 € par mois",
+          "side": "left",
+          "why": "Les revenus se mesurent : démographique. Utile pour cibler, pas pour convaincre."
+        },
+        {
+          "text": "Infirmière de nuit, mère de deux enfants",
+          "side": "left",
+          "why": "Métier et situation familiale : des faits, donc démographique."
+        },
+        {
+          "text": "Veut consommer local et zéro déchet",
+          "side": "right",
+          "why": "C'est une valeur, un état d'esprit : psychographique. Ça dit **pourquoi** elle achète."
+        },
+        {
+          "text": "A peur de mal faire avec son premier bébé",
+          "side": "right",
+          "why": "Une peur se passe dans la tête : psychographique, et c'est un levier puissant."
+        },
+        {
+          "text": "Fan de trail, cherche toujours la performance",
+          "side": "right",
+          "why": "Centres d'intérêt et ambitions : psychographique."
+        },
+        {
+          "text": "Rêve de partir un an en van",
+          "side": "right",
+          "why": "Un rêve, un style de vie souhaité : psychographique."
+        }
+      ]
+    },
+    {
+      "id": "m08-g02",
+      "type": "builder",
+      "title": "Assemble la fiche persona",
+      "intro": "Tu vends des masques de sommeil occultants. Pour chaque rubrique de la fiche, choisis l'info qui t'aidera vraiment à vendre.",
+      "afterLesson": 6,
+      "xp": 25,
+      "context": "Tes recherches (interviews, avis clients, forums) t'ont donné plein d'infos. Ta fiche doit garder celles qui changent tes décisions marketing, pas les détails décoratifs.",
+      "slots": [
+        {
+          "label": "Portrait",
+          "options": [
+            "Tout le monde, de 7 à 77 ans",
+            "Camille, 32 ans, infirmière de nuit à Lyon",
+            "Une femme qui aime le bleu et qui a un chat"
+          ],
+          "answer": 1,
+          "why": "Un portrait précis, tiré de vraies données. « Tout le monde » ne guide rien, et la couleur préférée ne change aucune décision marketing."
+        },
+        {
+          "label": "Douleur",
+          "options": [
+            "Elle aime les jolis accessoires",
+            "Elle veut un masque en soie premium",
+            "Elle dort mal le jour à cause de la lumière"
+          ],
+          "answer": 2,
+          "why": "La douleur, c'est le problème qui l'énerve aujourd'hui. Le masque en soie, c'est une solution, pas un problème."
+        },
+        {
+          "label": "Objection",
+          "options": [
+            "« Les masques me serrent et glissent la nuit »",
+            "« Je travaille à l'hôpital »",
+            "« J'aime bien dormir »"
+          ],
+          "answer": 0,
+          "why": "Une objection, c'est ce qui la fait hésiter. Ta réponse sur la fiche produit : sangle réglable, avis, retours faciles."
+        },
+        {
+          "label": "Déclencheur",
+          "options": [
+            "Elle a 32 ans",
+            "Elle enchaîne un mois entier de gardes de nuit dès lundi",
+            "Elle utilise Instagram"
+          ],
+          "answer": 1,
+          "why": "Le déclencheur, c'est l'événement qui la pousse à acheter **maintenant**. Son âge ou ses réseaux ne déclenchent rien."
+        },
+        {
+          "label": "Citation",
+          "options": [
+            "« Ton produit a l'air génial ! »",
+            "« Je dors comme un bébé. »",
+            "« Même volets fermés, un rai de lumière me réveille. »"
+          ],
+          "answer": 2,
+          "why": "Une vraie phrase de ta cible, qui décrit son problème avec ses mots. Tu pourras la recycler en accroche. Un compliment poli n'apprend rien."
+        }
+      ]
+    },
+    {
+      "id": "m08-g03",
+      "type": "speed_round",
+      "title": "Chrono persona",
+      "intro": "60 secondes pour prouver que tu connais ton client par cœur. Vrai ou faux ?",
+      "afterLesson": 8,
+      "xp": 25,
+      "durationSec": 60,
+      "statements": [
+        {
+          "text": "Un persona se construit à partir de vraies données.",
+          "answer": true
+        },
+        {
+          "text": "« Ma cible, c'est tout le monde » : bonne stratégie pour vendre plus.",
+          "answer": false
+        },
+        {
+          "text": "L'âge et la ville sont des données psychographiques.",
+          "answer": false
+        },
+        {
+          "text": "Les valeurs et les peurs sont des données psychographiques.",
+          "answer": true
+        },
+        {
+          "text": "Une objection, c'est ce qui fait hésiter avant d'acheter.",
+          "answer": true
+        },
+        {
+          "text": "Le déclencheur pousse à acheter maintenant.",
+          "answer": true
+        },
+        {
+          "text": "En interview, demande : « Tu achèterais mon super produit ? »",
+          "answer": false
+        },
+        {
+          "text": "Les avis clients te donnent les mots exacts de ta cible.",
+          "answer": true
+        },
+        {
+          "text": "Le parcours d'achat s'arrête au moment du paiement.",
+          "answer": false
+        },
+        {
+          "text": "Pour débuter, vise tous tes personas en même temps.",
+          "answer": false
+        },
+        {
+          "text": "« A un chat » doit figurer sur la fiche, même si ça ne change rien.",
+          "answer": false
+        },
+        {
+          "text": "La démographie aide à cibler, la psychographie à convaincre.",
+          "answer": true
+        },
+        {
+          "text": "Même produit, persona différent : même message.",
+          "answer": false
+        }
+      ]
+    }
+  ]
+}

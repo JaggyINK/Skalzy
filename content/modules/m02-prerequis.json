@@ -1,0 +1,1537 @@
+{
+  "id": "m02-prerequis",
+  "order": 2,
+  "parcours": "demarrer",
+  "title": "Les pré-requis",
+  "emoji": "✅",
+  "description": "État d'esprit, temps, compétences, statut, obligations, banque, compta, matériel : tout ce qu'il te faut avant de te lancer.",
+  "objectives": [
+    "Adopter l'état d'esprit test → apprendre → améliorer",
+    "Planifier un temps réaliste chaque semaine pour ton projet",
+    "Comprendre les grands principes des statuts micro-entreprise, EURL et SASU",
+    "Connaître les obligations de base : SIRET, TVA, CGV, mentions légales, RGPD",
+    "Faire la différence entre chiffre d'affaires et bénéfice",
+    "Savoir de quel matériel et de quel compte bancaire tu as besoin"
+  ],
+  "lessons": [
+    {
+      "id": "m02-l01",
+      "title": "L'état d'esprit entrepreneur",
+      "summary": "Tester, apprendre, recommencer : la boucle qui fait avancer tous les entrepreneurs.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La boucle test → apprendre → améliorer",
+          "body": "Un entrepreneur ne devine pas : il **teste**.\n\n1. Tu fais une hypothèse (« ce produit va plaire aux étudiants »)\n2. Tu la testes, petit et pas cher\n3. Tu regardes les résultats\n4. Tu améliores et tu recommences\n\nCette boucle s'appelle **itérer**. Plus tu la fais tourner vite, plus tu progresses."
+        },
+        {
+          "type": "example",
+          "title": "Les trois versions de Nora",
+          "body": "Nora vend des carnets de voyage.\n- **V1** : carnet à 25 €, photo sur fond blanc. 0 vente en 2 semaines.\n- **V2** : même carnet, vidéo d'une voyageuse qui l'utilise. 4 ventes.\n- **V3** : pack carnet + stickers à 29 €. 11 ventes.\n\nElle n'a pas « échoué » en V1 : elle a appris ce qui manquait."
+        },
+        {
+          "type": "tip",
+          "body": "Change **une seule chose à la fois** entre deux tests (le prix, OU la photo, OU le titre). Sinon, impossible de savoir ce qui a fait la différence."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l01-e01",
+          "type": "order",
+          "prompt": "Remets la boucle d'itération dans l'ordre.",
+          "items": [
+            "Faire une hypothèse",
+            "La tester en petit",
+            "Regarder les résultats",
+            "Améliorer et recommencer"
+          ],
+          "explanation": "Hypothèse → test → résultats → amélioration. Puis on recommence. C'est le moteur de tout business qui progresse."
+        },
+        {
+          "id": "m02-l01-e02",
+          "type": "true_false",
+          "statement": "Un test qui ne donne aucune vente est une perte de temps totale.",
+          "answer": false,
+          "explanation": "Faux. Un test sans vente t'apprend ce qui **ne marche pas**. C'est une information précieuse pour la version suivante."
+        },
+        {
+          "id": "m02-l01-e03",
+          "type": "scenario",
+          "context": "Ibrahim vend des gourdes isothermes. Ses ventes sont faibles. Il décide de changer en même temps le prix, les photos, le titre et la description.",
+          "prompt": "Quel est le problème de sa méthode ?",
+          "choices": [
+            "Il ne saura pas quel changement a fait la différence",
+            "Il change trop peu de choses",
+            "Il aurait dû augmenter le prix de 300 %",
+            "Il n'y a aucun problème"
+          ],
+          "answer": 0,
+          "explanation": "En changeant tout d'un coup, Ibrahim ne saura jamais **ce qui a marché**. Un changement à la fois = un apprentissage clair."
+        },
+        {
+          "id": "m02-l01-e04",
+          "type": "fill_blank",
+          "prompt": "Améliorer son offre par petites versions successives, ça s'appelle ___.",
+          "choices": [
+            "procrastiner",
+            "itérer",
+            "copier",
+            "abandonner"
+          ],
+          "answer": 1,
+          "explanation": "**Itérer**, c'est avancer par versions : V1, V2, V3… Chaque version profite de ce que la précédente t'a appris."
+        },
+        {
+          "id": "m02-l01-e05",
+          "type": "calc",
+          "context": "Jade teste deux versions de sa page produit. Version A : **400 visiteurs** et **2 ventes**. Version B : **400 visiteurs** et **8 ventes**.",
+          "prompt": "Combien de fois plus de ventes la version B a-t-elle générées ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "×",
+          "explanation": "8 ÷ 2 = **4 fois plus**. Avec le même nombre de visiteurs, la version B vend mieux : le changement testé a vraiment fonctionné."
+        },
+        {
+          "id": "m02-l01-e06",
+          "type": "mcq",
+          "prompt": "Quelle attitude est la plus « entrepreneur » ?",
+          "choices": [
+            "Attendre que tout soit parfait avant de montrer son produit",
+            "Copier exactement un concurrent sans réfléchir",
+            "Lancer une version simple, écouter les retours, améliorer",
+            "Ne rien lancer tant qu'on n'est pas sûr à 100 %"
+          ],
+          "answer": 2,
+          "explanation": "On ne peut **jamais** être sûr à 100 %. Une version simple, confrontée à de vrais clients, t'apprendra plus que des mois de préparation."
+        },
+        {
+          "id": "m02-l01-e07",
+          "type": "match",
+          "prompt": "Associe chaque situation à la bonne réaction.",
+          "pairs": [
+            [
+              "Un client trouve la livraison trop lente",
+              "Chercher un fournisseur plus rapide"
+            ],
+            [
+              "Beaucoup de visiteurs, 0 vente",
+              "Retravailler la page produit ou le prix"
+            ],
+            [
+              "Peu de visiteurs",
+              "Travailler la visibilité (contenu, pub)"
+            ]
+          ],
+          "explanation": "Chaque signal pointe vers une piste précise. L'entrepreneur **lit les résultats** au lieu de tout changer au hasard."
+        },
+        {
+          "id": "m02-l01-e08",
+          "type": "true_false",
+          "statement": "Les entrepreneurs qui réussissent ont souvent connu plusieurs échecs avant.",
+          "answer": true,
+          "explanation": "Vrai. Beaucoup de business qui marchent sont nés après des projets ratés. L'échec fait partie du chemin, pas de la fin."
+        },
+        {
+          "id": "m02-l01-e09",
+          "type": "scenario",
+          "context": "Emma a lancé sa boutique de bougies il y a 10 jours. 3 ventes, toutes de proches. Elle se dit : « Ça ne marche pas, j'arrête. »",
+          "prompt": "Que devrait-elle faire en priorité ?",
+          "choices": [
+            "Arrêter, 10 jours c'est largement suffisant",
+            "Baisser son prix à 1 € pour forcer les ventes",
+            "Tout miser sur un nouveau produit totalement différent dès demain",
+            "Se fixer une période de test plus longue et tester une amélioration à la fois"
+          ],
+          "answer": 3,
+          "explanation": "10 jours, c'est très court. Emma doit se donner **un vrai temps de test** et améliorer **un élément à la fois** pour savoir ce qui débloque les ventes."
+        }
+      ]
+    },
+    {
+      "id": "m02-l02",
+      "title": "Ton temps et ton organisation",
+      "summary": "Combien de temps y consacrer, et comment le caser dans ta vie.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Combien de temps ?",
+          "body": "Il n'y a pas de chiffre magique, mais pour lancer un projet sérieux à côté d'un job ou des études, compte en général **5 à 10 heures par semaine**.\n\nMoins, ça avance très lentement. Plus, c'est super… si tu tiens sur la durée. Le plus important : un temps **régulier** et **protégé**."
+        },
+        {
+          "type": "example",
+          "title": "La semaine de Yasmine",
+          "body": "Yasmine est en alternance. Son planning projet :\n- **Lun, mer, ven** : 45 min le soir (contenu, messages clients)\n- **Samedi matin** : 3 h (photos, fiches produits, analyse)\n- **Dimanche** : off 😴\n\nTotal : un peu plus de **5 h par semaine**, sans sacrifier toute sa vie."
+        },
+        {
+          "type": "tip",
+          "body": "Bloque tes créneaux dans ton agenda comme des rendez-vous. Et commence chaque session par **la tâche qui fait avancer les ventes**, pas par changer la couleur du logo. 🎨"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l02-e01",
+          "type": "calc",
+          "context": "Yasmine travaille **45 minutes** le lundi, le mercredi et le vendredi, plus **3 heures** le samedi.",
+          "prompt": "Combien d'heures par semaine consacre-t-elle à son projet ?",
+          "answer": 5.25,
+          "tolerance": 0.01,
+          "unit": "h",
+          "explanation": "3 × 45 min = 135 min = 2,25 h. Plus 3 h le samedi : **5,25 h** (5 h 15) par semaine."
+        },
+        {
+          "id": "m02-l02-e02",
+          "type": "mcq",
+          "prompt": "Quelle tâche faire en priorité quand tu as seulement 30 minutes ?",
+          "choices": [
+            "Répondre aux clients et publier un contenu",
+            "Tester une 15e police d'écriture pour le logo",
+            "Réorganiser les dossiers de ton ordinateur",
+            "Regarder des vidéos de motivation"
+          ],
+          "answer": 0,
+          "explanation": "Avec peu de temps, privilégie ce qui **rapproche d'une vente** : clients, contenu, offre. Le reste peut attendre."
+        },
+        {
+          "id": "m02-l02-e03",
+          "type": "true_false",
+          "statement": "Pour un projet lancé à côté d'un job, quelques heures régulières par semaine valent mieux qu'un gros rush une fois par mois.",
+          "answer": true,
+          "explanation": "Vrai. La régularité garde ton projet vivant : tu réponds aux clients, tu publies, tu testes. Un rush mensuel laisse tout retomber entre deux."
+        },
+        {
+          "id": "m02-l02-e04",
+          "type": "scenario",
+          "context": "Paul a 2 heures dispo ce soir. Il hésite entre retoucher son logo pour la 5e fois ou écrire les fiches de ses 3 produits encore vides.",
+          "prompt": "Que devrait-il faire ?",
+          "choices": [
+            "Retoucher le logo, la première impression compte",
+            "Écrire les fiches produits",
+            "Regarder ce que font les concurrents toute la soirée",
+            "Ne rien faire, il est fatigué de toute façon"
+          ],
+          "answer": 1,
+          "explanation": "Sans fiche produit, impossible de vendre. Le logo peut attendre : les **tâches qui bloquent la vente** passent en premier."
+        },
+        {
+          "id": "m02-l02-e05",
+          "type": "fill_blank",
+          "prompt": "Pour protéger ton temps projet, bloque tes créneaux dans ton ___ comme de vrais rendez-vous.",
+          "choices": [
+            "agenda",
+            "panier",
+            "fil d'actu"
+          ],
+          "answer": 0,
+          "explanation": "Un créneau dans l'**agenda** est un engagement. « Quand j'aurai le temps » arrive rarement tout seul."
+        },
+        {
+          "id": "m02-l02-e06",
+          "type": "calc",
+          "context": "Tu consacres **6 heures par semaine** à ton projet pendant **12 semaines**.",
+          "prompt": "Combien d'heures au total ?",
+          "answer": 72,
+          "tolerance": 0,
+          "unit": "h",
+          "explanation": "6 × 12 = **72 heures**. Soit l'équivalent de deux semaines de travail à temps plein, sans quitter ton job !"
+        },
+        {
+          "id": "m02-l02-e07",
+          "type": "match",
+          "prompt": "Associe chaque créneau à la tâche la plus adaptée.",
+          "pairs": [
+            [
+              "15 min dans le bus",
+              "Répondre aux messages clients"
+            ],
+            [
+              "1 h le soir",
+              "Filmer et publier une vidéo"
+            ],
+            [
+              "3 h le week-end",
+              "Créer une nouvelle page produit complète"
+            ]
+          ],
+          "explanation": "Les petits créneaux pour les **tâches rapides**, les longs pour les **tâches de fond**. Comme ça, aucun moment n'est perdu."
+        },
+        {
+          "id": "m02-l02-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la méthode pour organiser ta semaine projet.",
+          "items": [
+            "Lister ce qui doit avancer cette semaine",
+            "Classer les tâches par impact sur les ventes",
+            "Bloquer des créneaux dans ton agenda",
+            "Faire le bilan en fin de semaine"
+          ],
+          "explanation": "Lister, prioriser, planifier, faire le bilan. Simple, mais redoutablement efficace."
+        },
+        {
+          "id": "m02-l02-e09",
+          "type": "scenario",
+          "context": "Clara a un job à plein temps et deux enfants. Elle veut lancer sa boutique en y passant 25 heures par semaine dès lundi.",
+          "prompt": "Quel est le principal risque ?",
+          "choices": [
+            "Aucun, plus on travaille, mieux c'est",
+            "Que son site soit trop rapide",
+            "Avoir trop de ventes d'un coup",
+            "S'épuiser et abandonner au bout de quelques semaines"
+          ],
+          "answer": 3,
+          "explanation": "Un rythme intenable mène vite à l'épuisement. Mieux vaut **5 h par semaine pendant un an** que 25 h pendant 3 semaines."
+        }
+      ]
+    },
+    {
+      "id": "m02-l03",
+      "title": "Les compétences utiles",
+      "summary": "Écrire, compter, utiliser des outils : les bases qui servent tous les jours.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le trio de base",
+          "body": "Pas besoin d'un diplôme de commerce. Trois compétences font déjà une énorme différence :\n- **Écrire** clairement : fiches produits, posts, emails\n- **Compter** : prix, marges, résultats de pub (des additions et des pourcentages, promis)\n- **Utiliser des outils** : tableur, outil de création visuelle, plateforme de boutique, IA"
+        },
+        {
+          "type": "example",
+          "title": "Avant / après une fiche produit",
+          "body": "❌ « Bougie parfumée, cire de soja, 200 g. »\n\n✅ « Ta pause cocooning du soir 🕯️ 40 h de douceur à la vanille, cire de soja naturelle, coulée à la main à Lyon. »\n\nMême produit. La deuxième version donne une **raison d'acheter**. C'est ça, savoir écrire pour vendre."
+        },
+        {
+          "type": "tip",
+          "body": "Tu n'as pas besoin d'être expert partout. Apprends les bases, et **délègue ou automatise** le reste plus tard (freelances, IA). Skalzy t'apprend justement ces bases. 😉"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l03-e01",
+          "type": "match",
+          "prompt": "Associe chaque tâche à la compétence principale qu'elle demande.",
+          "pairs": [
+            [
+              "Rédiger une fiche produit",
+              "Écrire"
+            ],
+            [
+              "Calculer sa marge",
+              "Compter"
+            ],
+            [
+              "Créer un visuel pour Instagram",
+              "Utiliser des outils"
+            ]
+          ],
+          "explanation": "Écrire, compter, utiliser des outils : le trio de base qui couvre une grande partie du quotidien d'un e-commerçant."
+        },
+        {
+          "id": "m02-l03-e02",
+          "type": "mcq",
+          "prompt": "Quelle description donne le plus envie d'acheter ?",
+          "choices": [
+            "Le mug qui garde ton café chaud pendant tout ton appel du lundi ☕",
+            "Mug blanc, céramique, 350 ml.",
+            "MUG. PAS CHER. ACHETEZ.",
+            "Produit de qualité, livraison rapide, bon prix."
+          ],
+          "answer": 0,
+          "explanation": "La bonne description parle d'une **situation concrète** du client. « Produit de qualité, bon prix » est vu partout et ne dit rien de précis."
+        },
+        {
+          "id": "m02-l03-e03",
+          "type": "calc",
+          "context": "Tu achètes un produit **8 €** et tu le revends **20 €**.",
+          "prompt": "Combien gagnes-tu par vente, avant les autres frais ?",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "20 − 8 = **12 €** par vente. C'est ta marge avant frais (livraison, pub, commissions). Tu vois : pas besoin d'être un génie des maths."
+        },
+        {
+          "id": "m02-l03-e04",
+          "type": "calc",
+          "context": "Une ristourne de **15 %** est appliquée sur un produit vendu **40 €**.",
+          "prompt": "Quel est le nouveau prix ?",
+          "answer": 34,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "15 % de 40 = 6 €. 40 − 6 = **34 €**. Savoir calculer un pourcentage te servira tous les jours : promos, marges, commissions."
+        },
+        {
+          "id": "m02-l03-e05",
+          "type": "true_false",
+          "statement": "Il faut maîtriser parfaitement toutes les compétences avant de lancer son premier projet.",
+          "answer": false,
+          "explanation": "Faux. Les bases suffisent pour démarrer. Tu apprendras le reste **en faisant**, et tu pourras déléguer ou automatiser certaines tâches."
+        },
+        {
+          "id": "m02-l03-e06",
+          "type": "fill_blank",
+          "prompt": "Un ___ (comme Google Sheets ou Excel) est l'outil idéal pour suivre tes ventes et tes dépenses.",
+          "choices": [
+            "traitement de texte",
+            "tableur",
+            "lecteur vidéo",
+            "navigateur"
+          ],
+          "answer": 1,
+          "explanation": "Le **tableur** calcule pour toi : totaux, marges, évolutions. C'est l'outil de base de tout suivi financier."
+        },
+        {
+          "id": "m02-l03-e07",
+          "type": "scenario",
+          "context": "Malik est très bon en photo mais déteste écrire. Ses fiches produits sont très courtes et ses ventes stagnent.",
+          "prompt": "Quelle est la solution la plus réaliste pour lui ?",
+          "choices": [
+            "Supprimer toutes les descriptions",
+            "Abandonner le e-commerce",
+            "Apprendre une méthode simple de rédaction et s'aider d'outils IA, puis relire",
+            "Copier-coller les descriptions d'un concurrent"
+          ],
+          "answer": 2,
+          "explanation": "Une méthode simple + l'IA pour un premier jet + **sa relecture** : Malik progresse sans y passer des heures. Copier un concurrent est risqué (droit d'auteur, contenu dupliqué)."
+        },
+        {
+          "id": "m02-l03-e08",
+          "type": "true_false",
+          "statement": "Une bonne fiche produit décrit le produit, mais aussi ce qu'il change pour le client.",
+          "answer": true,
+          "explanation": "Vrai. Le client n'achète pas « 200 g de cire », il achète **un moment cocooning**. Les caractéristiques rassurent, les bénéfices donnent envie."
+        },
+        {
+          "id": "m02-l03-e09",
+          "type": "mcq",
+          "prompt": "Que faire si une compétence te manque vraiment (ex. le montage vidéo) ?",
+          "choices": [
+            "Ne jamais faire de vidéo",
+            "Faire semblant que ce n'est pas important",
+            "Attendre de devenir expert avant de lancer",
+            "Apprendre les bases, puis déléguer si besoin"
+          ],
+          "answer": 3,
+          "explanation": "Apprendre les bases te permet de **comprendre et juger** le travail. Ensuite tu peux confier la tâche à un freelance ou un outil."
+        }
+      ]
+    },
+    {
+      "id": "m02-l04",
+      "title": "Choisir son statut",
+      "summary": "Micro-entreprise, EURL, SASU : les grands principes pour s'y retrouver.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La micro-entreprise",
+          "body": "Le statut le plus simple pour démarrer en France :\n- inscription en ligne gratuite\n- **cotisations = un pourcentage du chiffre d'affaires** (pas de CA, pas de cotisations)\n- comptabilité très allégée\n\nLimites : un **plafond de CA** à ne pas dépasser, et tes dépenses ne sont pas déduites. Les seuils et taux évoluent : vérifie-les sur **urssaf.fr**."
+        },
+        {
+          "type": "concept",
+          "title": "EURL et SASU",
+          "body": "Ce sont des **sociétés** à un seul associé :\n- **EURL** : le gérant est travailleur non salarié\n- **SASU** : le président est assimilé salarié (protection sociale proche d'un salarié, mais cotisations plus élevées)\n\nPlus de formalités et de frais (statuts, comptable), mais adaptées à un projet qui grossit ou qui a beaucoup de dépenses."
+        },
+        {
+          "type": "example",
+          "title": "Qui choisit quoi ?",
+          "body": "- **Lucie** teste une boutique de stickers à côté de ses études → **micro-entreprise**.\n- **Rayan** a une marque qui fait déjà un gros CA avec beaucoup de stock et de pub → il étudie l'**EURL ou la SASU** avec un expert-comptable.\n\nOn peut commencer en micro et changer plus tard."
+        },
+        {
+          "type": "warning",
+          "body": "Ici, on te donne les **principes**, pas un conseil personnalisé. Avant de choisir, consulte **service-public.fr**, **urssaf.fr** ou un expert-comptable : seuils et taux changent régulièrement."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l04-e01",
+          "type": "mcq",
+          "prompt": "En micro-entreprise, comment sont calculées les cotisations sociales ?",
+          "choices": [
+            "Sur le bénéfice",
+            "Sur un pourcentage du chiffre d'affaires",
+            "Un montant fixe, même sans vente",
+            "Sur la valeur du stock"
+          ],
+          "answer": 1,
+          "explanation": "En micro-entreprise, les cotisations sont **un pourcentage du CA encaissé**. Pas de CA = pas de cotisations, mais attention : tes dépenses ne sont pas déduites."
+        },
+        {
+          "id": "m02-l04-e02",
+          "type": "calc",
+          "context": "Imaginons un taux de cotisations de **12 %** (taux fictif pour l'exercice : le vrai dépend de ton activité). Ce trimestre, ton CA est de **4 000 €**.",
+          "prompt": "Combien de cotisations dois-tu payer ?",
+          "answer": 480,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "4 000 × 12 % = **480 €**. En micro, le calcul est simple : un pourcentage du CA encaissé. Vérifie le vrai taux de ton activité sur urssaf.fr."
+        },
+        {
+          "id": "m02-l04-e03",
+          "type": "calc",
+          "context": "Micro-entreprise, taux fictif de **12 %**. CA de l'année : **10 000 €**. Dépenses (stock, pub, outils) : **6 000 €**.",
+          "prompt": "Combien te reste-t-il après dépenses et cotisations ?",
+          "answer": 2800,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Cotisations : 10 000 × 12 % = 1 200 € (sur le CA, pas sur le bénéfice !). Reste : 10 000 − 6 000 − 1 200 = **2 800 €**, avant impôt sur le revenu."
+        },
+        {
+          "id": "m02-l04-e04",
+          "type": "true_false",
+          "statement": "En micro-entreprise, tes achats de stock et de pub sont déduits avant le calcul des cotisations.",
+          "answer": false,
+          "explanation": "Faux. Les cotisations portent sur le **CA**, sans déduire les dépenses. Avec beaucoup de dépenses, la micro peut devenir moins intéressante."
+        },
+        {
+          "id": "m02-l04-e05",
+          "type": "match",
+          "prompt": "Associe chaque statut à sa caractéristique.",
+          "pairs": [
+            [
+              "Micro-entreprise",
+              "Cotisations sur le CA, formalités légères"
+            ],
+            [
+              "EURL",
+              "Société à associé unique, gérant non salarié"
+            ],
+            [
+              "SASU",
+              "Société à associé unique, président assimilé salarié"
+            ]
+          ],
+          "explanation": "La micro est une entreprise individuelle simplifiée ; l'EURL et la SASU sont des **sociétés**, avec plus de formalités mais plus de flexibilité."
+        },
+        {
+          "id": "m02-l04-e06",
+          "type": "scenario",
+          "context": "Lucie veut tester une boutique de stickers à côté de ses études. Elle prévoit peu de dépenses et un petit CA la première année.",
+          "prompt": "Quel statut est le plus adapté pour démarrer ?",
+          "choices": [
+            "SASU avec un capital de 10 000 €",
+            "Micro-entreprise",
+            "Aucun, elle peut vendre sans rien déclarer",
+            "EURL avec un associé"
+          ],
+          "answer": 1,
+          "explanation": "Pour tester un petit projet, la **micro-entreprise** est simple et peu coûteuse. Vendre régulièrement sans aucune déclaration n'est pas une option."
+        },
+        {
+          "id": "m02-l04-e07",
+          "type": "scenario",
+          "context": "Rayan vend des sneakers personnalisées. Son CA grimpe vite, il achète beaucoup de stock et dépense gros en pub. Il est en micro-entreprise.",
+          "prompt": "Que devrait-il faire ?",
+          "choices": [
+            "Ne rien changer, la micro convient à tout le monde",
+            "Arrêter de vendre pour rester petit",
+            "Étudier le passage en société avec un expert-comptable",
+            "Ne plus déclarer une partie de son CA"
+          ],
+          "answer": 2,
+          "explanation": "Avec beaucoup de dépenses non déductibles et un CA qui approche des plafonds, une **société** (EURL, SASU) peut devenir plus adaptée. Un expert-comptable l'aidera à comparer."
+        },
+        {
+          "id": "m02-l04-e08",
+          "type": "fill_blank",
+          "prompt": "Les seuils et taux de la micro-entreprise évoluent : vérifie-les toujours sur ___.",
+          "choices": [
+            "un forum au hasard",
+            "urssaf.fr",
+            "une vidéo de 2019"
+          ],
+          "answer": 1,
+          "explanation": "Les sources officielles (**urssaf.fr**, service-public.fr, impots.gouv.fr) sont à jour. Un vieux forum ou une vidéo datée peuvent te donner des chiffres faux."
+        },
+        {
+          "id": "m02-l04-e09",
+          "type": "true_false",
+          "statement": "On peut démarrer en micro-entreprise puis passer en société plus tard si le projet grandit.",
+          "answer": true,
+          "explanation": "Vrai. Beaucoup d'entrepreneurs commencent en micro pour tester, puis créent une société quand le projet devient plus gros. Le statut s'adapte au projet."
+        }
+      ]
+    },
+    {
+      "id": "m02-l05",
+      "title": "SIRET et TVA",
+      "summary": "Ton numéro d'entreprise et la TVA expliqués simplement.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le SIRET",
+          "body": "Quand tu déclares ton activité (en ligne, via le guichet unique officiel), tu reçois un **numéro SIRET** de **14 chiffres**.\n\nC'est la carte d'identité de ton entreprise. Il apparaît sur tes factures, ton site, et il est demandé par les plateformes et ta banque. L'inscription est gratuite : méfie-toi des sites qui la font payer."
+        },
+        {
+          "type": "concept",
+          "title": "La TVA et la franchise en base",
+          "body": "La **TVA** est une taxe ajoutée au prix (le taux normal est de **20 %** en France). Tu la collectes pour l'État.\n\nSous un certain seuil de CA, tu peux être en **franchise en base de TVA** : tu ne factures pas de TVA, et tu ne la récupères pas sur tes achats. Tu indiques alors « TVA non applicable, art. 293 B du CGI ». Les seuils : sur **impots.gouv.fr**."
+        },
+        {
+          "type": "example",
+          "title": "HT, TTC : le calcul",
+          "body": "Prix **HT** (hors taxes) : 50 €\nTVA à 20 % : 50 × 0,20 = 10 €\nPrix **TTC** (toutes taxes comprises) : **60 €**\n\nEn franchise en base, tu vends simplement 50 € et le client paie 50 €. Pas de TVA ajoutée."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l05-e01",
+          "type": "mcq",
+          "prompt": "Combien de chiffres compte un numéro SIRET ?",
+          "choices": [
+            "9",
+            "11",
+            "14",
+            "20"
+          ],
+          "answer": 2,
+          "explanation": "Le SIRET compte **14 chiffres** : les 9 du SIREN (l'entreprise) + 5 chiffres qui identifient l'établissement."
+        },
+        {
+          "id": "m02-l05-e02",
+          "type": "calc",
+          "context": "Tu vends un sac **40 € HT**. Tu factures la TVA au taux de **20 %**.",
+          "prompt": "Quel est le prix TTC ?",
+          "answer": 48,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "TVA : 40 × 20 % = 8 €. Prix TTC : 40 + 8 = **48 €**. Ces 8 € ne sont pas à toi : tu les reverses à l'État."
+        },
+        {
+          "id": "m02-l05-e03",
+          "type": "calc",
+          "context": "Un produit est affiché **72 € TTC**, avec une TVA à **20 %**.",
+          "prompt": "Quel est son prix HT ?",
+          "answer": 60,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Pour retrouver le HT, on divise par 1,20 : 72 ÷ 1,2 = **60 € HT**. Piège classique : retirer 20 % de 72 donne 57,60 €, ce qui est faux."
+        },
+        {
+          "id": "m02-l05-e04",
+          "type": "true_false",
+          "statement": "En franchise en base de TVA, tu ne factures pas de TVA à tes clients.",
+          "answer": true,
+          "explanation": "Vrai. Tu vends sans TVA et tu ajoutes la mention « TVA non applicable, art. 293 B du CGI ». En contrepartie, tu ne récupères pas la TVA sur tes achats."
+        },
+        {
+          "id": "m02-l05-e05",
+          "type": "fill_blank",
+          "prompt": "En franchise en base, la mention à indiquer est : « TVA non applicable, art. ___ du CGI ».",
+          "choices": [
+            "293 B",
+            "1240",
+            "L121-1",
+            "42 bis"
+          ],
+          "answer": 0,
+          "explanation": "L'**article 293 B** du Code général des impôts encadre la franchise en base. Cette mention doit figurer sur tes factures."
+        },
+        {
+          "id": "m02-l05-e06",
+          "type": "scenario",
+          "context": "Un site te propose de créer ta micro-entreprise pour 89 €. Tu ne sais pas si c'est obligatoire de passer par lui.",
+          "prompt": "Que sais-tu de l'inscription officielle ?",
+          "choices": [
+            "Elle coûte forcément 89 €",
+            "Elle se fait uniquement en agence bancaire",
+            "Elle est gratuite sur le guichet unique officiel",
+            "Elle n'est possible qu'avec un avocat"
+          ],
+          "answer": 2,
+          "explanation": "La déclaration d'une micro-entreprise est **gratuite** sur le guichet unique officiel. Certains sites privés facturent un service d'accompagnement : vérifie bien avant de payer."
+        },
+        {
+          "id": "m02-l05-e07",
+          "type": "match",
+          "prompt": "Associe chaque terme à sa définition.",
+          "pairs": [
+            [
+              "HT",
+              "Prix sans la TVA"
+            ],
+            [
+              "TTC",
+              "Prix avec la TVA"
+            ],
+            [
+              "SIRET",
+              "Numéro d'identification de ton entreprise"
+            ],
+            [
+              "Franchise en base",
+              "Pas de TVA facturée sous un certain seuil de CA"
+            ]
+          ],
+          "explanation": "Ces quatre termes reviendront tout le temps dans ta vie d'e-commerçant. Les maîtriser t'évitera bien des confusions."
+        },
+        {
+          "id": "m02-l05-e08",
+          "type": "true_false",
+          "statement": "En franchise en base de TVA, tu peux récupérer la TVA payée sur tes achats de stock.",
+          "answer": false,
+          "explanation": "Faux. Pas de TVA facturée = pas de TVA récupérée sur les achats. C'est le compromis de la franchise en base."
+        },
+        {
+          "id": "m02-l05-e09",
+          "type": "scenario",
+          "context": "Ton CA grimpe fortement et tu te demandes si tu vas bientôt dépasser le seuil de la franchise en base de TVA.",
+          "prompt": "Où vérifier le seuil en vigueur ?",
+          "choices": [
+            "Dans un commentaire TikTok",
+            "Nulle part, il n'y a pas de seuil",
+            "Dans le cours que tu as acheté il y a 4 ans",
+            "Sur impots.gouv.fr ou auprès de ton service des impôts"
+          ],
+          "answer": 3,
+          "explanation": "Les seuils de franchise peuvent changer. La source fiable : **impots.gouv.fr** (ou ton service des impôts des entreprises). Anticipe : dépasser le seuil change tes prix."
+        }
+      ]
+    },
+    {
+      "id": "m02-l06",
+      "title": "CGV, mentions légales et RGPD",
+      "summary": "Les pages obligatoires de ta boutique et le respect des données de tes clients.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les pages obligatoires",
+          "body": "Un site qui vend doit afficher :\n- les **mentions légales** : qui édite le site (nom, SIRET, adresse, contact, hébergeur)\n- les **CGV** (conditions générales de vente) : prix, livraison, paiement, retours, garanties\n- une **politique de confidentialité** : quelles données tu collectes et pourquoi\n\nLes plateformes de boutique proposent des modèles, à adapter à ton activité."
+        },
+        {
+          "type": "concept",
+          "title": "Le droit de rétractation",
+          "body": "En vente à distance à un particulier, le client dispose en principe de **14 jours** pour changer d'avis, sans se justifier. Il existe des **exceptions** (produits personnalisés, contenu numérique fourni immédiatement avec son accord…).\n\nTes CGV doivent l'expliquer clairement. Détails sur **service-public.fr** et economie.gouv.fr."
+        },
+        {
+          "type": "concept",
+          "title": "Le RGPD en bref",
+          "body": "Le **RGPD** protège les données personnelles (email, adresse, téléphone…). Principes clés :\n- ne collecter que ce qui est **utile**\n- obtenir le **consentement** pour les emails marketing et la plupart des cookies\n- **protéger** les données et permettre leur suppression\n\nRessource officielle : **cnil.fr**."
+        },
+        {
+          "type": "warning",
+          "body": "Copier les CGV d'un concurrent, c'est risqué : elles ne correspondent pas à **ton** activité, et c'est son texte. Pars d'un modèle sérieux et adapte-le."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l06-e01",
+          "type": "match",
+          "prompt": "Associe chaque page à son contenu.",
+          "pairs": [
+            [
+              "Mentions légales",
+              "Qui édite le site et qui l'héberge"
+            ],
+            [
+              "CGV",
+              "Prix, livraison, paiement, retours"
+            ],
+            [
+              "Politique de confidentialité",
+              "Données collectées et leur utilisation"
+            ]
+          ],
+          "explanation": "Trois pages, trois rôles : **qui tu es**, **comment tu vends**, **ce que tu fais des données**. Les trois sont attendues sur une boutique en ligne."
+        },
+        {
+          "id": "m02-l06-e02",
+          "type": "true_false",
+          "statement": "En vente à distance, un particulier dispose en principe de 14 jours pour se rétracter.",
+          "answer": true,
+          "explanation": "Vrai, c'est le principe pour la vente à distance aux particuliers, avec certaines exceptions (produits personnalisés par exemple). Tes CGV doivent l'indiquer."
+        },
+        {
+          "id": "m02-l06-e03",
+          "type": "scenario",
+          "context": "Zoé vend des colliers gravés au prénom du client. Une cliente veut se rétracter 5 jours après réception d'un collier gravé « Manon ».",
+          "prompt": "Quelle est la situation la plus probable ?",
+          "choices": [
+            "Zoé doit toujours accepter, sans exception",
+            "Les produits personnalisés font partie des exceptions au droit de rétractation",
+            "La cliente avait seulement 24 h",
+            "Le droit de rétractation n'existe pas en ligne"
+          ],
+          "answer": 1,
+          "explanation": "Un produit **personnalisé** selon les demandes du client fait partie des exceptions prévues. Zoé doit le préciser clairement dans ses CGV, avant l'achat."
+        },
+        {
+          "id": "m02-l06-e04",
+          "type": "mcq",
+          "prompt": "Quelle information doit figurer dans les mentions légales ?",
+          "choices": [
+            "Ton chiffre d'affaires du mois",
+            "Ton nom ou ta raison sociale et ton SIRET",
+            "La liste de tes fournisseurs",
+            "Tes marges sur chaque produit"
+          ],
+          "answer": 1,
+          "explanation": "Les mentions légales indiquent **qui édite le site** : identité, SIRET, coordonnées, hébergeur. Tes chiffres et fournisseurs restent privés."
+        },
+        {
+          "id": "m02-l06-e05",
+          "type": "fill_blank",
+          "prompt": "Pour envoyer des emails marketing à un client, il faut en général son ___.",
+          "choices": [
+            "adresse IP",
+            "numéro de carte",
+            "consentement",
+            "âge exact"
+          ],
+          "answer": 2,
+          "explanation": "La prospection par email auprès des particuliers repose en général sur leur **consentement** (règles RGPD et CNIL). Une case non pré-cochée à l'inscription, par exemple."
+        },
+        {
+          "id": "m02-l06-e06",
+          "type": "true_false",
+          "statement": "Avec le RGPD, il vaut mieux collecter un maximum de données au cas où elles serviraient un jour.",
+          "answer": false,
+          "explanation": "Faux. Le principe est l'inverse : ne collecter que les données **utiles** à ce que tu fais. Moins de données = moins de risques."
+        },
+        {
+          "id": "m02-l06-e07",
+          "type": "scenario",
+          "context": "Hugo crée sa boutique. Pour gagner du temps, il veut copier-coller les CGV d'une grande marque de vêtements.",
+          "prompt": "Pourquoi est-ce une mauvaise idée ?",
+          "choices": [
+            "Les CGV ne servent à rien",
+            "C'est interdit d'avoir des CGV",
+            "Les grandes marques n'ont pas de CGV",
+            "Elles ne correspondent pas à son activité et c'est le texte d'un autre"
+          ],
+          "answer": 3,
+          "explanation": "Délais, retours, paiements : les CGV d'une grande marque décrivent **sa** façon de vendre. Hugo doit partir d'un modèle sérieux et l'adapter à **son** activité."
+        },
+        {
+          "id": "m02-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes, de la déclaration à l'ouverture de ta boutique.",
+          "items": [
+            "Déclarer ton activité sur le guichet unique",
+            "Recevoir ton numéro SIRET",
+            "Rédiger tes mentions légales avec ton SIRET",
+            "Ouvrir ta boutique au public"
+          ],
+          "explanation": "Sans déclaration, pas de SIRET. Et le SIRET doit figurer dans tes mentions légales : elles sont prêtes **avant** d'accueillir tes premiers clients."
+        },
+        {
+          "id": "m02-l06-e09",
+          "type": "mcq",
+          "prompt": "Quelle est la source officielle française de référence sur la protection des données ?",
+          "choices": [
+            "cnil.fr",
+            "Un groupe Facebook d'e-commerçants",
+            "Wikipédia",
+            "Le blog de ton concurrent"
+          ],
+          "answer": 0,
+          "explanation": "La **CNIL** est l'autorité française de protection des données. Son site propose des guides pratiques pour les petites entreprises."
+        }
+      ]
+    },
+    {
+      "id": "m02-l07",
+      "title": "Le compte bancaire pro",
+      "summary": "Séparer l'argent du business de ton argent perso : pourquoi et comment.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Pourquoi un compte séparé ?",
+          "body": "Mélanger tes courses et tes achats de stock sur le même compte, c'est le chaos assuré.\n\nUn compte dédié à ton activité te permet de :\n- voir **en un coup d'œil** combien ton business gagne\n- préparer facilement tes **déclarations**\n- éviter de dépenser par erreur l'argent des cotisations"
+        },
+        {
+          "type": "concept",
+          "title": "Ce que dit la règle (en principe)",
+          "body": "- En **société** (EURL, SASU), un compte au nom de la société est indispensable.\n- En **micro-entreprise**, un compte **dédié** à l'activité devient obligatoire au-delà d'un certain CA (il peut s'agir d'un compte séparé à ton nom).\n\nLes conditions exactes sont sur **service-public.fr**. Conseil : ouvre-le dès le départ."
+        },
+        {
+          "type": "tip",
+          "body": "Compare banques traditionnelles et néobanques sur : **frais mensuels**, frais par paiement ou virement, dépôt d'espèces, qualité du service client. Les offres changent souvent, regarde leurs grilles tarifaires à jour."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l07-e01",
+          "type": "true_false",
+          "statement": "Utiliser le même compte pour tes dépenses perso et ton business rend le suivi de tes chiffres plus difficile.",
+          "answer": true,
+          "explanation": "Vrai. Entre les courses, le loyer et les achats de stock, impossible de savoir combien ton business rapporte vraiment."
+        },
+        {
+          "id": "m02-l07-e02",
+          "type": "mcq",
+          "prompt": "En micro-entreprise, que dit le principe sur le compte bancaire ?",
+          "choices": [
+            "Un compte dédié est obligatoire dès le premier euro, dans une banque précise",
+            "Un compte dédié devient obligatoire au-delà d'un certain CA",
+            "Il est interdit d'avoir un compte séparé",
+            "Il faut obligatoirement un compte à l'étranger"
+          ],
+          "answer": 1,
+          "explanation": "En micro, le compte **dédié** devient obligatoire au-delà d'un certain CA (conditions sur service-public.fr). Mais l'ouvrir dès le départ reste une excellente habitude."
+        },
+        {
+          "id": "m02-l07-e03",
+          "type": "calc",
+          "context": "Banque A : **0 €/mois** mais **0,50 €** par virement. Banque B : **6 €/mois**, virements gratuits. Tu fais environ **20 virements** par mois.",
+          "prompt": "Combien coûte la banque A par mois ?",
+          "answer": 10,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "20 × 0,50 = **10 €/mois**. La banque « gratuite » coûte plus cher que la B à 6 € pour ton usage. Regarde toujours le coût total, pas juste l'abonnement."
+        },
+        {
+          "id": "m02-l07-e04",
+          "type": "scenario",
+          "context": "Samia lance sa micro-entreprise de bijoux. Son CA sera petit au début, et le compte dédié n'est pas encore obligatoire pour elle.",
+          "prompt": "Quel est le meilleur choix ?",
+          "choices": [
+            "Tout mélanger sur son compte perso jusqu'à ce que ce soit obligatoire",
+            "Payer ses fournisseurs en espèces uniquement",
+            "Ouvrir dès maintenant un compte séparé pour son activité",
+            "Utiliser le compte de sa sœur"
+          ],
+          "answer": 2,
+          "explanation": "Séparer **dès le départ** simplifie tout : suivi, déclarations, et pas de grand ménage à faire le jour où ça devient obligatoire."
+        },
+        {
+          "id": "m02-l07-e05",
+          "type": "fill_blank",
+          "prompt": "En société (EURL, SASU), il faut un compte bancaire ouvert au nom de la ___.",
+          "choices": [
+            "société",
+            "famille",
+            "plateforme de vente"
+          ],
+          "answer": 0,
+          "explanation": "Une société est une personne morale distincte de toi : elle a **son propre compte**. C'est souvent là qu'on dépose le capital à la création."
+        },
+        {
+          "id": "m02-l07-e06",
+          "type": "match",
+          "prompt": "Associe chaque critère au bon réflexe de comparaison.",
+          "pairs": [
+            [
+              "Frais mensuels",
+              "Coût fixe à payer chaque mois"
+            ],
+            [
+              "Frais par opération",
+              "À multiplier par ton nombre de virements ou paiements"
+            ],
+            [
+              "Dépôt d'espèces",
+              "Utile si tu vends aussi sur des marchés"
+            ]
+          ],
+          "explanation": "Le bon compte dépend de **ton usage**. Un vendeur en ligne et un vendeur sur les marchés n'ont pas les mêmes besoins."
+        },
+        {
+          "id": "m02-l07-e07",
+          "type": "calc",
+          "context": "Une banque coûte **9 €/mois**. Une autre coûte **79 € par an**, payés en une fois.",
+          "prompt": "Combien économises-tu par an avec la deuxième ?",
+          "answer": 29,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "9 × 12 = 108 € par an. 108 − 79 = **29 € d'économie**. Ramène toujours les offres sur la même durée pour comparer."
+        },
+        {
+          "id": "m02-l07-e08",
+          "type": "true_false",
+          "statement": "Les tarifs et offres des banques en ligne restent identiques pendant des années.",
+          "answer": false,
+          "explanation": "Faux. Les offres bancaires évoluent souvent. Vérifie toujours la **grille tarifaire à jour** avant d'ouvrir un compte."
+        },
+        {
+          "id": "m02-l07-e09",
+          "type": "mcq",
+          "prompt": "Quel avantage concret apporte un compte séparé au moment de déclarer ton CA ?",
+          "choices": [
+            "Tous tes encaissements pro sont au même endroit, faciles à additionner",
+            "Tu peux déclarer moins que ce que tu as encaissé",
+            "Tu n'as plus besoin de déclarer",
+            "La banque déclare automatiquement pour toi dans tous les cas"
+          ],
+          "answer": 0,
+          "explanation": "Tous tes encaissements pro **regroupés** : tu additionnes, tu vérifies, tu déclares. Sans erreur et sans y passer ton dimanche."
+        }
+      ]
+    },
+    {
+      "id": "m02-l08",
+      "title": "Chiffre d'affaires vs bénéfice",
+      "summary": "La différence la plus importante de toute ta vie d'entrepreneur.",
+      "xp": 15,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Deux chiffres très différents",
+          "body": "- **Chiffre d'affaires (CA)** : le total de tes ventes. Tout ce que les clients t'ont payé.\n- **Bénéfice** : ce qui reste une fois **toutes** les dépenses payées (produits, livraison, pub, abonnements, frais, cotisations).\n\nCA = ce qui rentre. Bénéfice = ce que tu gagnes vraiment."
+        },
+        {
+          "type": "example",
+          "title": "Le mois de Théa",
+          "body": "Théa vend **100 tote bags à 25 €** → CA = **2 500 €**.\nDépenses :\n- produits et impression : 800 €\n- livraison : 450 €\n- pub : 600 €\n- abonnement boutique et frais : 150 €\n\nBénéfice avant cotisations : 2 500 − 2 000 = **500 €**. Pas 2 500 € !"
+        },
+        {
+          "type": "tip",
+          "body": "Note **chaque dépense** dès qu'elle arrive, même les petites (5 € d'appli, 3 € de frais de paiement). Ce sont elles qui grignotent le bénéfice en douce. 🐭"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l08-e01",
+          "type": "calc",
+          "context": "Théa vend **100 tote bags** à **25 €**.",
+          "prompt": "Quel est son chiffre d'affaires ?",
+          "answer": 2500,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "100 × 25 = **2 500 €**. C'est le total encaissé, avant de payer quoi que ce soit."
+        },
+        {
+          "id": "m02-l08-e02",
+          "type": "calc",
+          "context": "CA de **2 500 €**. Dépenses : produits **800 €**, livraison **450 €**, pub **600 €**, abonnements et frais **150 €**.",
+          "prompt": "Quel est le bénéfice avant cotisations ?",
+          "answer": 500,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "Dépenses : 800 + 450 + 600 + 150 = 2 000 €. Bénéfice : 2 500 − 2 000 = **500 €**. Soit 20 % du CA."
+        },
+        {
+          "id": "m02-l08-e03",
+          "type": "true_false",
+          "statement": "Une boutique qui fait 10 000 € de CA par mois est forcément rentable.",
+          "answer": false,
+          "explanation": "Faux. Si elle dépense 11 000 € pour y arriver, elle **perd** 1 000 €. Seul le bénéfice dit si un business est rentable."
+        },
+        {
+          "id": "m02-l08-e04",
+          "type": "fill_blank",
+          "prompt": "Le ___, c'est ce qui reste une fois toutes les dépenses payées.",
+          "choices": [
+            "chiffre d'affaires",
+            "panier",
+            "bénéfice",
+            "stock"
+          ],
+          "answer": 2,
+          "explanation": "Le **bénéfice** = CA − toutes les dépenses. C'est le chiffre qui dit si tu gagnes vraiment de l'argent."
+        },
+        {
+          "id": "m02-l08-e05",
+          "type": "scenario",
+          "context": "Deux boutiques. **A** : 20 000 € de CA, 19 000 € de dépenses. **B** : 5 000 € de CA, 3 500 € de dépenses.",
+          "prompt": "Laquelle gagne le plus d'argent ?",
+          "choices": [
+            "A, car son CA est 4 fois plus grand",
+            "Elles gagnent exactement pareil",
+            "B, avec 1 500 € de bénéfice contre 1 000 €",
+            "Impossible à savoir"
+          ],
+          "answer": 2,
+          "explanation": "A : 20 000 − 19 000 = 1 000 €. B : 5 000 − 3 500 = **1 500 €**. La plus petite boutique gagne plus. Le CA seul ne veut rien dire."
+        },
+        {
+          "id": "m02-l08-e06",
+          "type": "match",
+          "prompt": "Associe chaque élément à sa catégorie.",
+          "pairs": [
+            [
+              "Paiement d'une cliente pour un tote bag",
+              "Chiffre d'affaires"
+            ],
+            [
+              "Facture du fournisseur d'impression",
+              "Coût des produits"
+            ],
+            [
+              "Campagne de pub Instagram",
+              "Dépense marketing"
+            ],
+            [
+              "Abonnement mensuel à la boutique en ligne",
+              "Frais fixe"
+            ]
+          ],
+          "explanation": "Seules les ventes font le CA. Produits, pub, abonnements : ce sont des dépenses qui se **retirent** du CA pour trouver le bénéfice."
+        },
+        {
+          "id": "m02-l08-e07",
+          "type": "calc",
+          "context": "Une boutique fait **3 000 €** de CA pour **2 400 €** de dépenses.",
+          "prompt": "Quel pourcentage du CA représente le bénéfice ?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "%",
+          "explanation": "Bénéfice : 3 000 − 2 400 = 600 €. 600 ÷ 3 000 = **20 %**. Sur chaque 100 € vendus, il reste 20 € avant cotisations et impôts."
+        },
+        {
+          "id": "m02-l08-e08",
+          "type": "mcq",
+          "prompt": "Quelle petite dépense est souvent oubliée dans le calcul du bénéfice ?",
+          "choices": [
+            "Le prix de vente",
+            "Le nom de domaine du concurrent",
+            "Le nombre de visiteurs",
+            "Les frais de paiement prélevés sur chaque vente"
+          ],
+          "answer": 3,
+          "explanation": "Chaque paiement en ligne coûte quelques % de frais. Petits un par un, ils pèsent lourd sur des centaines de ventes. **Note-les !**"
+        },
+        {
+          "id": "m02-l08-e09",
+          "type": "true_false",
+          "statement": "En micro-entreprise, les cotisations se calculent sur le CA, donc tu peux en payer même si ton bénéfice est nul.",
+          "answer": true,
+          "explanation": "Vrai. Les cotisations micro portent sur le **CA encaissé**. Si tes dépenses mangent tout, tu paies quand même des cotisations. À anticiper !"
+        }
+      ]
+    },
+    {
+      "id": "m02-l09",
+      "title": "Le matériel minimum",
+      "summary": "Ordinateur, smartphone, connexion : pas besoin d'un studio pour démarrer.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Le kit de départ",
+          "body": "Pour lancer un business en ligne, il te faut surtout :\n- un **ordinateur** correct (même pas neuf) pour gérer ta boutique et tes tableaux\n- un **smartphone** récent avec une bonne caméra pour les photos et vidéos\n- une **connexion Internet** stable\n\nC'est tout. Le reste peut attendre tes premières ventes."
+        },
+        {
+          "type": "example",
+          "title": "Le studio photo à 20 €",
+          "body": "Maya photographie ses bijoux avec :\n- son smartphone\n- une **fenêtre** (la lumière naturelle, c'est gratuit ☀️)\n- une feuille de papier blanc en guise de fond\n- un petit trépied d'environ 15-20 €\n\nRésultat : des photos nettes et propres, sans studio."
+        },
+        {
+          "type": "warning",
+          "body": "Évite le piège « il me faut d'abord le dernier ordi, une caméra pro et un micro à 300 € ». Investis dans le matériel **quand un vrai besoin apparaît**, pas avant."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m02-l09-e01",
+          "type": "mcq",
+          "prompt": "Quel élément est vraiment indispensable pour démarrer ?",
+          "choices": [
+            "Une caméra professionnelle",
+            "Une connexion Internet stable",
+            "Un bureau en location",
+            "Un micro de studio"
+          ],
+          "answer": 1,
+          "explanation": "Sans **connexion**, pas de business en ligne ! La caméra pro et le micro de studio peuvent attendre que les ventes les justifient."
+        },
+        {
+          "id": "m02-l09-e02",
+          "type": "true_false",
+          "statement": "Un smartphone récent suffit pour faire de bonnes photos et vidéos produits au départ.",
+          "answer": true,
+          "explanation": "Vrai. Avec une bonne lumière (naturelle de préférence) et un fond propre, un smartphone récent fait des visuels tout à fait vendeurs."
+        },
+        {
+          "id": "m02-l09-e03",
+          "type": "calc",
+          "context": "Pour photographier aussi le soir, Maya s'équipe : un trépied à **18 €**, une lampe LED à **25 €** et un fond photo à **12 €**.",
+          "prompt": "Combien a coûté son mini-studio ?",
+          "answer": 55,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "18 + 25 + 12 = **55 €**. Un équipement suffisant pour démarrer, loin des milliers d'euros d'un vrai studio."
+        },
+        {
+          "id": "m02-l09-e04",
+          "type": "scenario",
+          "context": "Kevin n'a encore rien vendu. Il veut acheter un ordinateur à 2 500 € « pour être pro » avant de lancer sa boutique de t-shirts.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Bonne idée, c'est la clé du succès",
+            "Démarrer avec son ordi actuel et investir quand un vrai besoin apparaît",
+            "Acheter deux ordinateurs pour être sûr",
+            "Attendre d'avoir 10 000 € avant de lancer"
+          ],
+          "answer": 1,
+          "explanation": "Une boutique de t-shirts se gère très bien avec un ordinateur ordinaire. Ces 2 500 € seront bien plus utiles en **tests produits ou en pub**."
+        },
+        {
+          "id": "m02-l09-e05",
+          "type": "fill_blank",
+          "prompt": "Pour des photos produits gratuites et flatteuses, utilise la lumière ___ près d'une fenêtre.",
+          "choices": [
+            "du flash intégré",
+            "du néon",
+            "naturelle",
+            "des bougies"
+          ],
+          "answer": 2,
+          "explanation": "La lumière **naturelle** douce, près d'une fenêtre, donne des photos claires et sans ombres dures. Et elle est gratuite !"
+        },
+        {
+          "id": "m02-l09-e06",
+          "type": "match",
+          "prompt": "Associe chaque matériel à son usage principal.",
+          "pairs": [
+            [
+              "Ordinateur",
+              "Gérer la boutique et les tableaux de suivi"
+            ],
+            [
+              "Smartphone",
+              "Photos, vidéos et réponses rapides aux clients"
+            ],
+            [
+              "Trépied",
+              "Des photos et vidéos stables"
+            ]
+          ],
+          "explanation": "Chaque outil a son rôle. Avec ces trois-là, tu couvres l'essentiel du quotidien d'un petit e-commerce."
+        },
+        {
+          "id": "m02-l09-e07",
+          "type": "order",
+          "prompt": "Dans quel ordre investir dans ton matériel ?",
+          "items": [
+            "Utiliser ce que tu as déjà",
+            "Ajouter de petits accessoires pas chers (trépied, fond)",
+            "Faire tes premières ventes",
+            "Investir dans du matériel plus cher si un vrai besoin apparaît"
+          ],
+          "explanation": "On commence avec l'existant, on améliore à petit prix, et on investit gros seulement quand les ventes le justifient."
+        },
+        {
+          "id": "m02-l09-e08",
+          "type": "true_false",
+          "statement": "Pour démarrer un business en ligne, il faut obligatoirement un ordinateur neuf haut de gamme.",
+          "answer": false,
+          "explanation": "Faux. Un ordinateur correct, même d'occasion, suffit pour gérer une boutique, un tableur et des visuels simples."
+        },
+        {
+          "id": "m02-l09-e09",
+          "type": "calc",
+          "context": "Tu as **300 €** de budget de départ. Tu dépenses **55 €** en petit matériel photo.",
+          "prompt": "Quel pourcentage de ton budget reste disponible pour le reste du lancement ? (arrondi à l'unité)",
+          "answer": 82,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "Il reste 300 − 55 = 245 €. 245 ÷ 300 ≈ 0,817, soit environ **82 %**. L'essentiel du budget reste dispo pour les produits et les tests."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m02-g01",
+      "type": "spot_error",
+      "title": "Fiche produit hors la loi",
+      "intro": "Cette fiche produit est jolie… mais elle enfreint plusieurs règles de base. Touche les blocs qui posent problème.",
+      "afterLesson": 6,
+      "xp": 20,
+      "context": "Jade vient d'ouvrir sa boutique de bougies en micro-entreprise. Avant de partager le lien, elle te demande une relecture express.",
+      "mock": "product_page",
+      "blocks": [
+        {
+          "id": "title",
+          "role": "title",
+          "text": "Bougie « Nuit d'été » – coulée à la main à Lyon"
+        },
+        {
+          "id": "image",
+          "role": "image",
+          "text": "Bougie ambrée dans un pot en verre, posée sur une table en bois près d'une fenêtre"
+        },
+        {
+          "id": "price",
+          "role": "price",
+          "text": "24 € · TVA non applicable, art. 293 B du CGI"
+        },
+        {
+          "id": "returns",
+          "role": "text",
+          "text": "Toutes les ventes sont définitives : aucun retour ni remboursement possible."
+        },
+        {
+          "id": "optin",
+          "role": "text",
+          "text": "En commandant, tu acceptes automatiquement de recevoir notre newsletter et les offres de nos partenaires."
+        },
+        {
+          "id": "button",
+          "role": "button",
+          "text": "Ajouter au panier"
+        },
+        {
+          "id": "review",
+          "role": "review",
+          "text": "★★★★★ « Elle sent divinement bon, je la rallume chaque soir ! » – Camille"
+        },
+        {
+          "id": "footer",
+          "role": "meta",
+          "text": "Mentions légales : bientôt disponibles 🙏"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "returns",
+          "why": "Pour un produit standard vendu à distance à un particulier, le client a en principe **14 jours** pour se rétracter. Refuser tout retour est contraire à la règle."
+        },
+        {
+          "blockId": "optin",
+          "why": "RGPD : les emails marketing demandent en général un **consentement** libre et actif (une case à cocher), pas une acceptation automatique cachée dans la commande."
+        },
+        {
+          "blockId": "footer",
+          "why": "Les **mentions légales** sont obligatoires dès que le site est en ligne : nom, SIRET, adresse, contact, hébergeur. Pas « bientôt »."
+        }
+      ]
+    },
+    {
+      "id": "m02-g02",
+      "type": "simulator",
+      "title": "Le bénéfice caché de Théa",
+      "intro": "Plus de pub = plus de CA. Mais plus de bénéfice ? Aide Théa à dégager au moins 800 € de vrai bénéfice ce mois-ci.",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Théa vend des tote bags. Chaque sac lui coûte **12,50 €** (fabrication + livraison) et elle paie **150 €/mois** d'abonnements. Sans pub, elle vend 40 sacs ; chaque **10 € de pub** lui en fait vendre environ 1 de plus. Son prix doit rester crédible : entre 22 et 30 €.",
+      "variables": [
+        {
+          "id": "prix",
+          "label": "Prix d'un sac",
+          "min": 22,
+          "max": 30,
+          "step": 1,
+          "default": 25,
+          "unit": "€"
+        },
+        {
+          "id": "pub",
+          "label": "Budget pub du mois",
+          "min": 0,
+          "max": 1200,
+          "step": 50,
+          "default": 600,
+          "unit": "€"
+        }
+      ],
+      "formula": "(40 + pub / 10) * (prix - 12.5) - pub - 150",
+      "resultLabel": "Bénéfice avant cotisations",
+      "resultUnit": "€",
+      "target": {
+        "min": 800,
+        "max": 100000
+      },
+      "successText": "Bien joué ! La pub fait grimper le CA, mais le bénéfice dépend de la **marge par vente**. Avec une petite marge, chaque euro de pub rapporte à peine plus qu'il ne coûte.",
+      "hint": "À 25 € le sac, même 1 200 € de pub ne suffisent pas : regarde la marge par sac (prix − 12,50 €). C'est elle qui rend la pub rentable."
+    },
+    {
+      "id": "m02-g03",
+      "type": "speed_round",
+      "title": "Chrono : paperasse express",
+      "intro": "Statut, TVA, CGV, bénéfice… Vrai ou faux ? Réponds le plus vite possible, sans te tromper !",
+      "afterLesson": 9,
+      "xp": 20,
+      "durationSec": 75,
+      "statements": [
+        {
+          "text": "Un numéro SIRET compte 14 chiffres.",
+          "answer": true
+        },
+        {
+          "text": "S'inscrire en micro-entreprise sur le guichet officiel est payant.",
+          "answer": false
+        },
+        {
+          "text": "En micro-entreprise, les cotisations sont un pourcentage du chiffre d'affaires.",
+          "answer": true
+        },
+        {
+          "text": "En micro-entreprise, tes dépenses sont déduites avant le calcul des cotisations.",
+          "answer": false
+        },
+        {
+          "text": "50 € HT avec 20 % de TVA, ça fait 60 € TTC.",
+          "answer": true
+        },
+        {
+          "text": "En franchise en base de TVA, tu ajoutes 20 % de TVA à tes prix.",
+          "answer": false
+        },
+        {
+          "text": "Le chiffre d'affaires, c'est ce qui reste une fois toutes les dépenses payées.",
+          "answer": false
+        },
+        {
+          "text": "En vente à distance, un particulier a en principe 14 jours pour se rétracter.",
+          "answer": true
+        },
+        {
+          "text": "Copier les CGV d'un concurrent, c'est sans risque.",
+          "answer": false
+        },
+        {
+          "text": "Pour envoyer des emails marketing, il faut en général le consentement de la personne.",
+          "answer": true
+        },
+        {
+          "text": "Entre deux tests, mieux vaut changer une seule chose à la fois.",
+          "answer": true
+        },
+        {
+          "text": "Il faut une caméra pro avant de faire ses premières photos produit.",
+          "answer": false
+        },
+        {
+          "text": "Un compte bancaire séparé t'aide à voir ce que gagne vraiment ton business.",
+          "answer": true
+        }
+      ]
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m02-q01",
+        "type": "order",
+        "prompt": "Remets dans l'ordre le test de Nora et ses carnets de voyage.",
+        "items": [
+          "Hypothèse : une vidéo vendra mieux qu'une photo",
+          "Tourner une vidéo d'une voyageuse avec le carnet",
+          "Comparer : 0 vente avant, 4 ventes après",
+          "Garder la vidéo et tester un pack carnet + stickers"
+        ],
+        "explanation": "Hypothèse → test → analyse des résultats → amélioration. Nora fait tourner la boucle, et chaque version profite de la précédente."
+      },
+      {
+        "id": "m02-q02",
+        "type": "mcq",
+        "prompt": "En micro-entreprise, sur quoi sont calculées les cotisations ?",
+        "choices": [
+          "Le bénéfice",
+          "La valeur du stock",
+          "Le nombre de produits",
+          "Le chiffre d'affaires encaissé"
+        ],
+        "answer": 3,
+        "explanation": "Les cotisations micro sont **un pourcentage du CA encaissé**, sans déduction des dépenses. Taux à jour sur urssaf.fr."
+      },
+      {
+        "id": "m02-q03",
+        "type": "calc",
+        "context": "Un produit est vendu **90 € TTC** avec une TVA à **20 %**.",
+        "prompt": "Quel est son prix HT ?",
+        "answer": 75,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "90 ÷ 1,2 = **75 € HT**. La TVA représente 15 €. Rappel : on divise par 1,2, on ne retire pas 20 %."
+      },
+      {
+        "id": "m02-q04",
+        "type": "match",
+        "prompt": "Associe chaque élément à sa définition.",
+        "pairs": [
+          [
+            "SIRET",
+            "Numéro à 14 chiffres de ton entreprise"
+          ],
+          [
+            "CGV",
+            "Règles de vente : prix, livraison, retours"
+          ],
+          [
+            "Mentions légales",
+            "Qui édite et héberge le site"
+          ],
+          [
+            "RGPD",
+            "Règles de protection des données personnelles"
+          ]
+        ],
+        "explanation": "Ces quatre éléments forment le socle légal de ta boutique en ligne."
+      },
+      {
+        "id": "m02-q05",
+        "type": "true_false",
+        "statement": "En franchise en base de TVA, tu ne factures pas de TVA à tes clients et tu ne la récupères pas sur tes achats.",
+        "answer": true,
+        "explanation": "Vrai. C'est tout le principe de la franchise en base, avec la mention « TVA non applicable, art. 293 B du CGI »."
+      },
+      {
+        "id": "m02-q06",
+        "type": "calc",
+        "context": "Ce mois-ci : CA de **4 200 €**. Dépenses : produits **1 500 €**, pub **1 100 €**, livraison **700 €**, outils et frais **250 €**.",
+        "prompt": "Quel est le bénéfice avant cotisations ?",
+        "answer": 650,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "Dépenses : 1 500 + 1 100 + 700 + 250 = 3 550 €. Bénéfice : 4 200 − 3 550 = **650 €**."
+      },
+      {
+        "id": "m02-q07",
+        "type": "scenario",
+        "context": "Inès vend des produits digitaux. Elle veut ajouter à sa newsletter tous les clients qui ont acheté, sans leur demander leur avis.",
+        "prompt": "Quel principe doit-elle respecter ?",
+        "choices": [
+          "Les règles RGPD et de prospection : accord du client et désabonnement facile",
+          "Aucun, un client a forcément envie de recevoir ses emails",
+          "Le droit de rétractation de 14 jours",
+          "La franchise en base de TVA"
+        ],
+        "answer": 0,
+        "explanation": "Les emails marketing sont encadrés (RGPD, règles de prospection) : en général un consentement préalable, au minimum une info claire et le droit de refuser, et un désabonnement facile. Détails sur cnil.fr."
+      },
+      {
+        "id": "m02-q08",
+        "type": "fill_blank",
+        "prompt": "Pour démarrer, un smartphone récent et la lumière d'une ___ suffisent pour de bonnes photos produits.",
+        "choices": [
+          "fenêtre",
+          "lampe torche",
+          "boîte de nuit"
+        ],
+        "answer": 0,
+        "explanation": "La lumière naturelle d'une **fenêtre** est douce et gratuite. Inutile d'investir dans un studio avant tes premières ventes."
+      },
+      {
+        "id": "m02-q09",
+        "type": "scenario",
+        "context": "Léo a un job prenant. Il hésite entre 25 h par semaine sur son projet pendant un mois, ou 6 h par semaine pendant un an.",
+        "prompt": "Quelle option a le plus de chances de réussir ?",
+        "choices": [
+          "25 h par semaine pendant un mois",
+          "6 h par semaine pendant un an",
+          "Aucune des deux, il faut quitter son job d'abord",
+          "Travailler uniquement quand il est motivé"
+        ],
+        "answer": 1,
+        "explanation": "Un business se construit sur la durée : tester, attendre les résultats, ajuster. Un rythme **tenable** pendant un an bat un sprint épuisant."
+      },
+      {
+        "id": "m02-q10",
+        "type": "true_false",
+        "statement": "Pour connaître les seuils de la micro-entreprise ou de la TVA, le plus fiable est de consulter les sites officiels comme urssaf.fr ou impots.gouv.fr.",
+        "answer": true,
+        "explanation": "Vrai. Ces seuils évoluent. Les sites officiels sont à jour ; une vidéo ou un forum peuvent être dépassés."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Paré au décollage",
+    "description": "État d'esprit, statut, obligations, banque et compta de base : tu as coché toutes les cases !"
+  },
+  "toVerify": [
+    "Plafonds de chiffre d'affaires et taux de cotisations de la micro-entreprise (urssaf.fr) : non cités volontairement, taux de 12 % présenté comme fictif",
+    "Seuils de la franchise en base de TVA (impots.gouv.fr) : non cités, à rappeler via la source officielle ; vérifier que la mention « art. 293 B du CGI » est toujours en vigueur",
+    "Inscription gratuite via le guichet unique des formalités d'entreprises (formalites.entreprises.gouv.fr) : vérifier que c'est toujours le canal officiel",
+    "Seuil et conditions de l'obligation de compte bancaire dédié en micro-entreprise (service-public.fr)",
+    "Droit de rétractation de 14 jours et ses exceptions (produits personnalisés, contenu numérique) : vérifier les formulations sur service-public.fr / economie.gouv.fr",
+    "Règles de consentement pour la prospection email et les cookies (cnil.fr)",
+    "Caractéristiques sociales EURL (gérant TNS) / SASU (président assimilé salarié) : principes à faire relire par un expert-comptable",
+    "Prix indicatifs du petit matériel photo (trépied, lampe LED, fond)"
+  ],
+  "lastReviewed": "2026-12"
+}

@@ -1,0 +1,1432 @@
+{
+  "id": "m22-personal-branding",
+  "order": 22,
+  "parcours": "vendre",
+  "title": "Le personal branding",
+  "emoji": "⭐",
+  "description": "Deviens la personne qu'on suit, à qui on fait confiance et à qui on achète : positionnement, histoire, contenu et monétisation.",
+  "objectives": [
+    "Expliquer pourquoi une marque personnelle aide à vendre",
+    "Formuler un positionnement clair en une phrase",
+    "Raconter son histoire pour créer du lien sans en faire trop",
+    "Choisir une ou deux plateformes adaptées à son audience",
+    "Construire une identité visuelle simple et reconnaissable",
+    "Publier du contenu d'expertise régulier et utile",
+    "Bâtir la confiance avec des preuves concrètes",
+    "Transformer une audience en revenus de façon éthique"
+  ],
+  "lessons": [
+    {
+      "id": "m22-l01",
+      "title": "Le personal branding, c'est quoi ?",
+      "summary": "Ta marque personnelle, c'est ce que les gens disent de toi quand tu n'es pas là.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une réputation, pas un logo",
+          "body": "Le **personal branding**, c'est l'image que les gens ont de toi : ce que tu sais faire, ce que tu défends, comment tu parles. Ce n'est pas devenir une star. C'est être **la personne à laquelle on pense** quand un sujet précis arrive."
+        },
+        {
+          "type": "example",
+          "title": "Pourquoi ça vend",
+          "body": "Deux boutiques vendent la même bougie à 25 €. L'une est anonyme. L'autre, c'est Camille, qui partage chaque semaine comment elle choisit ses cires et ses parfums. Ses abonnés **la connaissent** et lui font confiance. Résultat : ils achètent chez elle, même si c'est 3 € plus cher."
+        },
+        {
+          "type": "tip",
+          "body": "Les gens achètent aux gens. Une marque personnelle rend tes pubs moins chères, tes ventes plus faciles et ton business **moins copiable** : un concurrent peut copier ton produit, pas ta personnalité."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l01-e01",
+          "type": "mcq",
+          "prompt": "Quelle définition décrit le mieux le personal branding ?",
+          "choices": [
+            "Avoir un logo avec ses initiales",
+            "Devenir célèbre sur les réseaux sociaux",
+            "L'image et la réputation que les gens associent à toi sur un sujet",
+            "Publier des selfies tous les jours"
+          ],
+          "answer": 2,
+          "explanation": "C'est d'abord une **réputation** : ce que les gens retiennent de toi et de ton expertise. Le logo et la célébrité sont secondaires."
+        },
+        {
+          "id": "m22-l01-e02",
+          "type": "true_false",
+          "statement": "Il faut des centaines de milliers d'abonnés pour qu'un personal branding serve à vendre.",
+          "answer": false,
+          "explanation": "Une petite audience **ciblée** qui te fait confiance vend souvent mieux qu'une grosse audience distraite. 500 bonnes personnes peuvent suffire à lancer un business."
+        },
+        {
+          "id": "m22-l01-e03",
+          "type": "calc",
+          "context": "Ta page produit reçoit **1 000 visiteurs**. Sans personal branding, **1 %** achètent. Avec une marque personnelle qui rassure, le taux monte à **2,5 %**.",
+          "prompt": "Combien de ventes en plus obtiens-tu ?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "Avant : 1 000 × 1 % = 10 ventes. Après : 1 000 × 2,5 % = 25 ventes. Soit **15 ventes de plus**, avec le même trafic."
+        },
+        {
+          "id": "m22-l01-e04",
+          "type": "scenario",
+          "context": "Yanis vend des programmes de musculation en ligne. Il hésite à montrer son visage et préfère rester derrière un logo.",
+          "prompt": "Quel est l'avantage principal à s'exposer un peu plus ?",
+          "choices": [
+            "Les gens font plus facilement confiance à une personne qu'à un logo",
+            "Il pourra doubler ses prix dès demain",
+            "Les plateformes interdisent les comptes sans visage",
+            "Il n'aura plus besoin de bons programmes"
+          ],
+          "answer": 0,
+          "explanation": "Pour un service de coaching, la **confiance** est décisive. Montrer qui est derrière rassure. Mais la qualité du programme reste indispensable !"
+        },
+        {
+          "id": "m22-l01-e05",
+          "type": "fill_blank",
+          "prompt": "Un concurrent peut copier ton produit, mais pas ta ___.",
+          "choices": [
+            "fiche produit",
+            "personnalité",
+            "grille tarifaire",
+            "page d'accueil"
+          ],
+          "answer": 1,
+          "explanation": "Ta **personnalité**, ton histoire et ta façon de parler sont uniques. C'est ce qui rend un business personnel difficile à copier."
+        },
+        {
+          "id": "m22-l01-e06",
+          "type": "match",
+          "prompt": "Associe chaque bénéfice du personal branding à son effet.",
+          "pairs": [
+            [
+              "Confiance",
+              "Les gens achètent plus facilement"
+            ],
+            [
+              "Différenciation",
+              "Tu sors du lot face aux concurrents"
+            ],
+            [
+              "Audience fidèle",
+              "Tu dépends moins de la pub payante"
+            ],
+            [
+              "Personnalité unique",
+              "Ton business devient difficile à copier"
+            ]
+          ],
+          "explanation": "Chaque bénéfice se traduit en **euros** : plus de conversions, moins de coûts pub, et un avantage qu'aucun concurrent ne peut copier."
+        },
+        {
+          "id": "m22-l01-e07",
+          "type": "scenario",
+          "context": "Clara, graphiste freelance, poste un jour des recettes, le lendemain du foot, puis des memes, puis un portfolio. Personne ne sait vraiment ce qu'elle fait.",
+          "prompt": "Quel est son problème de personal branding ?",
+          "choices": [
+            "Elle ne poste pas assez souvent",
+            "Elle n'utilise pas assez de hashtags",
+            "Ses images ne sont pas assez colorées",
+            "Son message est flou : on ne l'associe à aucun sujet précis"
+          ],
+          "answer": 3,
+          "explanation": "Pour qu'on pense à toi, il faut qu'on t'**associe à un sujet**. Elle peut garder un peu de vie perso, mais le cœur de son contenu doit parler de design."
+        },
+        {
+          "id": "m22-l01-e08",
+          "type": "true_false",
+          "statement": "Le personal branding peut aider même une boutique e-commerce qui vend des produits physiques.",
+          "answer": true,
+          "explanation": "Oui ! Une fondatrice qui montre les coulisses, ses choix de fournisseurs ou ses tests rend la marque plus humaine et plus crédible."
+        },
+        {
+          "id": "m22-l01-e09",
+          "type": "calc",
+          "context": "Camille vend sa bougie **28 €** au lieu de **25 €** pour un concurrent anonyme, grâce à sa marque personnelle. Elle en vend **120 par mois**.",
+          "prompt": "Combien de chiffre d'affaires en plus chaque mois grâce à cet écart de prix ?",
+          "answer": 360,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "3 € d'écart × 120 bougies = **360 € par mois**, soit 4 320 € par an. La confiance a une vraie valeur."
+        }
+      ]
+    },
+    {
+      "id": "m22-l02",
+      "title": "Définir son positionnement et son message",
+      "summary": "Je aide [qui] à [résultat] grâce à [méthode] : une phrase, et tout devient clair.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La phrase magique",
+          "body": "Ton positionnement tient en une phrase :\n**J'aide [qui] à [obtenir quel résultat] grâce à [ta méthode / ton angle].**\nPlus c'est précis, plus c'est mémorable. Parler à tout le monde, c'est ne parler à personne."
+        },
+        {
+          "type": "example",
+          "title": "Flou vs précis",
+          "body": "Flou : « Je parle de cuisine. »\nPrécis : « J'aide les parents pressés à cuisiner sain en **20 minutes** grâce à des recettes avec **5 ingrédients max**. »\nLe deuxième sait exactement à qui il parle. Un parent pressé se dit : « C'est pour moi ! »"
+        },
+        {
+          "type": "tip",
+          "body": "Choisis aussi **2 ou 3 piliers** de contenu (ex. recettes rapides, batch cooking, astuces courses) et un **ton** (drôle, rassurant, cash). Ensemble, ils forment ton message."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l02-e01",
+          "type": "mcq",
+          "prompt": "Quel positionnement est le plus clair ?",
+          "choices": [
+            "« Je partage ma passion pour plein de choses »",
+            "« J'aide les freelances débutants à trouver leurs 3 premiers clients grâce à LinkedIn »",
+            "« Je suis entrepreneur et j'aime le business »",
+            "« Contenu lifestyle, business, voyage et bien-être »"
+          ],
+          "answer": 1,
+          "explanation": "On sait **qui** (freelances débutants), **quel résultat** (3 premiers clients) et **comment** (LinkedIn). Les autres sont trop vagues pour être retenus."
+        },
+        {
+          "id": "m22-l02-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la construction de ta phrase de positionnement.",
+          "items": [
+            "Choisir une audience précise",
+            "Identifier le résultat qu'elle veut",
+            "Préciser ta méthode ou ton angle unique",
+            "Assembler la phrase « J'aide… à… grâce à… »"
+          ],
+          "explanation": "On part toujours de **l'audience**, puis de son désir, puis de ce qui te rend différent."
+        },
+        {
+          "id": "m22-l02-e03",
+          "type": "fill_blank",
+          "prompt": "Parler à tout le monde, c'est ne parler à ___.",
+          "choices": [
+            "ses concurrents",
+            "l'algorithme",
+            "ses abonnés",
+            "personne"
+          ],
+          "answer": 3,
+          "explanation": "Un message trop large ne touche **personne** en particulier. Un message précis fait dire « c'est exactement moi ! »."
+        },
+        {
+          "id": "m22-l02-e04",
+          "type": "calc",
+          "context": "Compte A (généraliste) : **2 000 abonnés**, **0,3 %** achètent ton guide. Compte B (très ciblé) : **200 abonnés**, **5 %** achètent.",
+          "prompt": "Combien de ventes de plus fait le compte B par rapport au A ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "ventes",
+          "explanation": "A : 2 000 × 0,3 % = 6 ventes. B : 200 × 5 % = 10 ventes. B fait **4 ventes de plus** avec 10 fois moins d'abonnés. La précision paie."
+        },
+        {
+          "id": "m22-l02-e05",
+          "type": "scenario",
+          "context": "Lucas est coach sportif. Sa phrase actuelle : « J'aide les gens à être en forme. » Il trouve que ça n'attire personne.",
+          "prompt": "Quelle version lui conseilles-tu ?",
+          "choices": [
+            "« J'aide tout le monde à être en meilleure forme, partout »",
+            "« Coach sportif passionné depuis 10 ans »",
+            "« J'aide les télétravailleurs à soulager leur dos en 10 min par jour, sans matériel »",
+            "« Sport, nutrition, mindset, voyages, motivation »"
+          ],
+          "answer": 2,
+          "explanation": "Audience précise (télétravailleurs), problème concret (mal de dos), promesse simple (10 min, sans matériel). On visualise tout de suite le client idéal."
+        },
+        {
+          "id": "m22-l02-e06",
+          "type": "match",
+          "prompt": "Associe chaque élément du message à son exemple.",
+          "pairs": [
+            [
+              "Audience",
+              "Parents pressés"
+            ],
+            [
+              "Résultat",
+              "Cuisiner sain en 20 minutes"
+            ],
+            [
+              "Méthode",
+              "Recettes à 5 ingrédients max"
+            ],
+            [
+              "Ton",
+              "Drôle et sans culpabilisation"
+            ]
+          ],
+          "explanation": "Ces quatre briques rendent ton message **cohérent** d'un post à l'autre."
+        },
+        {
+          "id": "m22-l02-e07",
+          "type": "true_false",
+          "statement": "Avoir 2 ou 3 piliers de contenu aide ton audience à savoir à quoi s'attendre en te suivant.",
+          "answer": true,
+          "explanation": "Des **piliers** clairs rendent ton contenu prévisible dans le bon sens : on sait pourquoi on te suit, et toi tu trouves plus vite des idées."
+        },
+        {
+          "id": "m22-l02-e08",
+          "type": "scenario",
+          "context": "Emma vend des carnets de voyage illustrés. Elle a peur qu'en se positionnant sur « les voyageurs qui aiment dessiner », elle perde tous les autres clients.",
+          "prompt": "Que lui réponds-tu ?",
+          "choices": [
+            "Un positionnement précis attire d'abord un noyau fidèle, d'autres suivront",
+            "Elle a raison, il vaut mieux viser tout le monde",
+            "Il faut changer de positionnement chaque mois",
+            "Elle devrait se positionner sur le voyage en général et le sport"
+          ],
+          "answer": 0,
+          "explanation": "Être précis ne t'interdit pas de vendre à d'autres. Ça t'aide à **être remarqué** par ceux qui comptent le plus. Les autres viennent ensuite, par le bouche-à-oreille."
+        },
+        {
+          "id": "m22-l02-e09",
+          "type": "mcq",
+          "prompt": "Lequel n'est PAS un bon pilier de contenu pour « J'aide les parents pressés à cuisiner sain » ?",
+          "choices": [
+            "Recettes en 20 minutes",
+            "Organisation des courses de la semaine",
+            "Batch cooking du dimanche",
+            "Mes avis sur les derniers jeux vidéo"
+          ],
+          "answer": 3,
+          "explanation": "Les jeux vidéo n'ont aucun lien avec le positionnement. Les trois autres renforcent l'image de **l'expert cuisine rapide et saine**."
+        }
+      ]
+    },
+    {
+      "id": "m22-l03",
+      "title": "Raconter son histoire (storytelling)",
+      "summary": "Une bonne histoire crée du lien : un avant, un déclic, un après.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "La structure simple",
+          "body": "Une histoire qui marche suit souvent ce schéma :\n- **Avant** : ta situation, ton problème (le même que ton audience)\n- **Déclic** : l'échec, la rencontre ou la découverte qui change tout\n- **Après** : ce que tu as appris et ce que tu proposes aujourd'hui\nTon audience doit pouvoir se dire : « C'est exactement moi. »"
+        },
+        {
+          "type": "example",
+          "title": "L'histoire de Sarah",
+          "body": "« Il y a 3 ans, j'avais la peau qui tiraillait tous les hivers. J'ai testé **12 crèmes**, dépensé une fortune. Le déclic : un atelier de cosmétique maison. Aujourd'hui, je fabrique des baumes avec 4 ingrédients, et je t'apprends à faire pareil. » Problème, déclic, solution : on a envie de lire la suite."
+        },
+        {
+          "type": "warning",
+          "body": "Reste **vrai**. Une histoire inventée ou exagérée finit souvent par se voir, et la confiance s'effondre. Tu n'as pas besoin d'un drame : un petit déclic sincère suffit."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l03-e01",
+          "type": "order",
+          "prompt": "Remets dans l'ordre les étapes d'une histoire efficace.",
+          "items": [
+            "La situation de départ et le problème",
+            "Le déclic",
+            "Ce que tu as appris",
+            "Ce que tu proposes aujourd'hui"
+          ],
+          "explanation": "Avant → déclic → après. Cette structure simple marche dans un post, une vidéo ou une page « À propos »."
+        },
+        {
+          "id": "m22-l03-e02",
+          "type": "mcq",
+          "prompt": "Quel début d'histoire accroche le mieux ?",
+          "choices": [
+            "« Je suis née en 1992 dans une petite ville. »",
+            "« Il y a deux ans, j'ai jeté 400 € de stock à la poubelle. Voici ce que ça m'a appris. »",
+            "« Bonjour, aujourd'hui je vais vous raconter mon histoire. »",
+            "« Mon parcours est très riche et varié. »"
+          ],
+          "answer": 1,
+          "explanation": "Elle commence par un **moment concret**, un chiffre et une promesse d'apprentissage. On veut savoir la suite. Les autres sont lents ou vagues."
+        },
+        {
+          "id": "m22-l03-e03",
+          "type": "true_false",
+          "statement": "Pour être efficace, une histoire personnelle doit forcément contenir un drame spectaculaire.",
+          "answer": false,
+          "explanation": "Pas besoin de drame ! Un petit déclic **sincère** et proche de ce que vit ton audience crée plus de lien qu'une histoire exagérée."
+        },
+        {
+          "id": "m22-l03-e04",
+          "type": "scenario",
+          "context": "Tom vend des formations Excel. Il veut écrire sa page « À propos ». Son premier jet liste ses diplômes et ses 8 postes précédents.",
+          "prompt": "Comment l'améliorer ?",
+          "choices": [
+            "Ajouter encore plus de diplômes",
+            "Supprimer la page, personne ne la lit",
+            "Écrire à la 3e personne pour faire plus sérieux",
+            "Raconter le jour où il a perdu une journée sur un tableau, et comment il s'en est sorti"
+          ],
+          "answer": 3,
+          "explanation": "Un moment **vécu** que son audience reconnaît crée du lien. Les diplômes peuvent rester, mais comme preuve, pas comme histoire."
+        },
+        {
+          "id": "m22-l03-e05",
+          "type": "fill_blank",
+          "prompt": "Dans une histoire, le ___ est le moment qui change tout : un échec, une rencontre ou une découverte.",
+          "choices": [
+            "déclic",
+            "slogan",
+            "prix",
+            "hashtag"
+          ],
+          "answer": 0,
+          "explanation": "Le **déclic** donne du sens à ton parcours et explique pourquoi tu fais ce que tu fais aujourd'hui."
+        },
+        {
+          "id": "m22-l03-e06",
+          "type": "calc",
+          "context": "Tu envoies deux emails à **1 500 abonnés**. Email A (liste de conseils) : **2,8 %** de clics. Email B (même conseils dans une histoire) : **4,2 %** de clics.",
+          "prompt": "Combien de clics en plus pour l'email B ?",
+          "answer": 21,
+          "tolerance": 0,
+          "unit": "clics",
+          "explanation": "A : 1 500 × 2,8 % = 42 clics. B : 1 500 × 4,2 % = 63 clics. Différence : **21 clics**. L'histoire garde l'attention jusqu'au lien."
+        },
+        {
+          "id": "m22-l03-e07",
+          "type": "match",
+          "prompt": "Associe chaque morceau de l'histoire de Sarah à son rôle.",
+          "pairs": [
+            [
+              "Peau qui tiraille chaque hiver",
+              "Problème de départ"
+            ],
+            [
+              "12 crèmes testées",
+              "Preuve qu'elle a galéré aussi"
+            ],
+            [
+              "Atelier de cosmétique maison",
+              "Déclic"
+            ],
+            [
+              "Baumes à 4 ingrédients",
+              "Solution proposée"
+            ]
+          ],
+          "explanation": "Chaque détail a un rôle : faire **s'identifier**, montrer l'effort, puis présenter la solution."
+        },
+        {
+          "id": "m22-l03-e08",
+          "type": "scenario",
+          "context": "Pour paraître plus inspirante, Léna hésite à dire qu'elle a « tout quitté avec 0 € en poche », alors qu'elle avait des économies.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Exagérer un peu, tout le monde le fait",
+            "Rester honnête : son vrai parcours suffit et protège sa crédibilité",
+            "Ne jamais parler d'argent dans une histoire",
+            "Inventer une histoire différente à chaque post"
+          ],
+          "answer": 1,
+          "explanation": "Une exagération découverte détruit la confiance, la base même du personal branding. Le **vrai** parcours, bien raconté, touche plus."
+        },
+        {
+          "id": "m22-l03-e09",
+          "type": "true_false",
+          "statement": "Tu peux réutiliser la même histoire de base dans un post, une vidéo et ta page « À propos », en l'adaptant au format.",
+          "answer": true,
+          "explanation": "Oui ! Ton histoire est un **fil rouge**. La répéter sous plusieurs formes aide les gens à s'en souvenir."
+        }
+      ]
+    },
+    {
+      "id": "m22-l04",
+      "title": "Choisir ses plateformes",
+      "summary": "Va là où est ton audience, et maîtrise une plateforme avant d'en ajouter une autre.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Une plateforme principale",
+          "body": "Chaque plateforme a ses codes, en général :\n- **LinkedIn** : pros, B2B, expertise métier\n- **Instagram** : visuel, lifestyle, communauté\n- **TikTok** : découverte rapide, vidéos courtes\n- **YouTube** : contenus longs, recherche\n- **Newsletter** : relation directe, qui t'appartient\nChoisis **1 plateforme principale** + éventuellement 1 secondaire."
+        },
+        {
+          "type": "example",
+          "title": "Bien choisir",
+          "body": "Julien aide les PME à recruter. Ses clients sont des dirigeants : **LinkedIn** en principal. Manon vend des bijoux colorés à des 20-30 ans : **Instagram et TikTok**. Même effort, mais chacun parle là où ses clients passent du temps."
+        },
+        {
+          "type": "tip",
+          "body": "Construis aussi une **liste email**. Les réseaux peuvent changer leurs règles ou leur algorithme du jour au lendemain. Ta liste email, elle, t'appartient."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l04-e01",
+          "type": "match",
+          "prompt": "Associe chaque profil à sa plateforme principale la plus logique.",
+          "pairs": [
+            [
+              "Consultante RH pour PME",
+              "LinkedIn"
+            ],
+            [
+              "Créatrice de bijoux pour 20-30 ans",
+              "Instagram"
+            ],
+            [
+              "Tutos bricolage détaillés",
+              "YouTube"
+            ],
+            [
+              "Coach qui veut joindre ses clients sans algorithme",
+              "Newsletter"
+            ]
+          ],
+          "explanation": "On choisit selon **où est l'audience** et **quel format** sert le mieux le message."
+        },
+        {
+          "id": "m22-l04-e02",
+          "type": "scenario",
+          "context": "Amélie débute. Elle veut ouvrir LinkedIn, Instagram, TikTok, YouTube, Pinterest et X en même temps. Elle a 5 heures par semaine.",
+          "prompt": "Que lui conseilles-tu ?",
+          "choices": [
+            "Tout ouvrir, plus de plateformes = plus de chances",
+            "Publier le même post brut partout sans adapter",
+            "Choisir 1 plateforme principale, la maîtriser, puis en ajouter une",
+            "Attendre d'avoir 20 heures par semaine"
+          ],
+          "answer": 2,
+          "explanation": "Avec 5 h par semaine, 6 plateformes = moins d'une heure chacune : résultats faibles partout. **Concentration** d'abord, expansion ensuite."
+        },
+        {
+          "id": "m22-l04-e03",
+          "type": "calc",
+          "context": "Ton post a reçu **120 likes** et **30 commentaires**. Tu as **3 000 abonnés**.",
+          "prompt": "Quel est ton taux d'engagement (likes + commentaires ÷ abonnés) ?",
+          "answer": 5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explanation": "(120 + 30) ÷ 3 000 = 150 ÷ 3 000 = 0,05 = **5 %**. Il existe d'autres formules (par vues, par portée) : garde toujours la même pour comparer tes posts."
+        },
+        {
+          "id": "m22-l04-e04",
+          "type": "true_false",
+          "statement": "Ta liste email t'appartient davantage que tes abonnés sur un réseau social.",
+          "answer": true,
+          "explanation": "Un réseau peut changer son algorithme ou suspendre ton compte. Ta **liste email**, tu peux l'emporter et la contacter directement."
+        },
+        {
+          "id": "m22-l04-e05",
+          "type": "mcq",
+          "prompt": "Quel critère est le PLUS important pour choisir ta plateforme principale ?",
+          "choices": [
+            "La plateforme que tes amis utilisent",
+            "La plateforme la plus récente",
+            "Celle où ton audience cible passe du temps",
+            "Celle qui a le plus beau logo"
+          ],
+          "answer": 2,
+          "explanation": "Ton contenu doit être vu par **tes futurs clients**. Peu importe la mode : va là où ils sont."
+        },
+        {
+          "id": "m22-l04-e06",
+          "type": "calc",
+          "context": "Tu as **6 heures** par semaine pour ton contenu. Un bon post LinkedIn te prend **1 h 30**.",
+          "prompt": "Combien de posts de qualité peux-tu publier par semaine ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "posts",
+          "explanation": "6 h ÷ 1,5 h = **4 posts**. Mieux vaut 4 bons posts réguliers sur une plateforme que 12 posts bâclés sur trois."
+        },
+        {
+          "id": "m22-l04-e07",
+          "type": "fill_blank",
+          "prompt": "Quand tu débutes, choisis ___ plateforme principale, puis ajoute-en une autre une fois à l'aise.",
+          "choices": [
+            "une seule",
+            "cinq",
+            "toutes les",
+            "aucune"
+          ],
+          "answer": 0,
+          "explanation": "**Une seule** plateforme principale te permet d'apprendre ses codes et d'être régulier."
+        },
+        {
+          "id": "m22-l04-e08",
+          "type": "scenario",
+          "context": "Tu as une vidéo YouTube qui marche bien sur « Organiser sa compta de freelance ». Tu veux être présent aussi sur LinkedIn sans tout refaire.",
+          "prompt": "Quelle est la meilleure approche ?",
+          "choices": [
+            "Copier-coller le lien YouTube sans texte",
+            "Réécrire tout un nouveau sujet de zéro",
+            "Ne rien publier sur LinkedIn",
+            "Transformer la vidéo en post LinkedIn texte avec les 3 idées clés"
+          ],
+          "answer": 3,
+          "explanation": "**Recycler** en adaptant au format : le texte pour LinkedIn, la vidéo pour YouTube. Tu gagnes du temps et tu respectes les codes de chaque plateforme."
+        },
+        {
+          "id": "m22-l04-e09",
+          "type": "true_false",
+          "statement": "Les algorithmes des réseaux sociaux restent stables pendant des années.",
+          "answer": false,
+          "explanation": "Ils changent **souvent**. C'est une raison de plus pour ne pas dépendre d'une seule source et pour construire une liste email."
+        }
+      ]
+    },
+    {
+      "id": "m22-l05",
+      "title": "Identité visuelle personnelle",
+      "summary": "Une photo, 2-3 couleurs, 1-2 polices : simple et constant, c'est reconnaissable.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les briques de ton identité",
+          "body": "- **Photo de profil** : ton visage, bien éclairé, fond simple, la même partout\n- **2-3 couleurs** qui reviennent\n- **1-2 polices** lisibles\n- Un **style** de visuels (photos naturelles, illustrations, fonds unis…)\nLe but : qu'on reconnaisse ton post **avant même de lire ton nom**."
+        },
+        {
+          "type": "example",
+          "title": "Le pouvoir de la constance",
+          "body": "Inès, coach en nutrition, utilise toujours du vert sauge, du crème et une police arrondie. Même photo de profil souriante sur LinkedIn, Instagram et sa newsletter. Après quelques mois, ses abonnés reconnaissent ses posts **en un coup d'œil** dans leur fil."
+        },
+        {
+          "type": "tip",
+          "body": "Pas besoin d'un graphiste au départ : un outil de design en ligne avec des modèles, et ta **charte** notée quelque part (codes couleur, polices) suffisent. Réutilise les mêmes modèles."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l05-e01",
+          "type": "mcq",
+          "prompt": "Quelle photo de profil est la plus adaptée à un personal branding pro ?",
+          "choices": [
+            "Une photo de groupe de vacances recadrée",
+            "Un paysage de coucher de soleil",
+            "Ton visage net, bien éclairé, sur un fond simple",
+            "Un avatar différent sur chaque réseau"
+          ],
+          "answer": 2,
+          "explanation": "On doit **te reconnaître** facilement, même en tout petit. Et garder la même photo partout renforce la mémorisation."
+        },
+        {
+          "id": "m22-l05-e02",
+          "type": "true_false",
+          "statement": "Utiliser une couleur et une police différentes à chaque post aide les gens à te reconnaître.",
+          "answer": false,
+          "explanation": "C'est l'inverse : la **constance** crée la reconnaissance. Change le contenu, garde le style."
+        },
+        {
+          "id": "m22-l05-e03",
+          "type": "fill_blank",
+          "prompt": "Pour une identité simple, vise environ ___ couleurs principales.",
+          "choices": [
+            "2 à 3",
+            "8 à 10",
+            "15",
+            "une par jour de la semaine"
+          ],
+          "answer": 0,
+          "explanation": "**2 à 3** couleurs suffisent pour être reconnaissable sans être chargé."
+        },
+        {
+          "id": "m22-l05-e04",
+          "type": "scenario",
+          "context": "Mehdi, formateur en photo, a une photo de profil différente sur Instagram, LinkedIn et YouTube. Ses abonnés ne réalisent pas que c'est la même personne.",
+          "prompt": "Que doit-il faire en priorité ?",
+          "choices": [
+            "Changer de nom sur chaque réseau",
+            "Utiliser la même photo et le même nom partout",
+            "Supprimer sa photo de profil",
+            "Créer un logo très détaillé"
+          ],
+          "answer": 1,
+          "explanation": "Même photo + même nom = on te **reconnaît** d'une plateforme à l'autre. C'est la base de la cohérence."
+        },
+        {
+          "id": "m22-l05-e05",
+          "type": "match",
+          "prompt": "Associe chaque élément visuel à ce qu'il apporte.",
+          "pairs": [
+            [
+              "Photo de profil constante",
+              "On te reconnaît partout"
+            ],
+            [
+              "Palette de couleurs",
+              "Tes posts se repèrent dans le fil"
+            ],
+            [
+              "Polices lisibles",
+              "Ton message se lit facilement sur mobile"
+            ],
+            [
+              "Modèles réutilisables",
+              "Tu gagnes du temps chaque semaine"
+            ]
+          ],
+          "explanation": "L'identité visuelle sert la **reconnaissance**, la **lisibilité** et ta **productivité**."
+        },
+        {
+          "id": "m22-l05-e06",
+          "type": "calc",
+          "context": "Tu paies une séance photo pro **250 €**. Tu en tires des photos que tu utilises sur **50 posts** dans l'année.",
+          "prompt": "Combien coûte chaque photo utilisée, en moyenne par post ?",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "250 ÷ 50 = **5 € par post**. Un bon investissement s'il te fait gagner en crédibilité. Mais une photo au smartphone bien éclairée fait aussi l'affaire au début."
+        },
+        {
+          "id": "m22-l05-e07",
+          "type": "order",
+          "prompt": "Remets dans l'ordre la création de ton identité visuelle.",
+          "items": [
+            "Définir l'impression à donner (rassurant, énergique…)",
+            "Choisir 2-3 couleurs, 1-2 polices et une photo de profil cohérente",
+            "Créer quelques modèles de posts",
+            "Utiliser les mêmes éléments partout"
+          ],
+          "explanation": "On part de **l'émotion** à transmettre, puis on la traduit en couleurs, polices et modèles."
+        },
+        {
+          "id": "m22-l05-e08",
+          "type": "scenario",
+          "context": "Chloé est experte en finances personnelles. Elle veut paraître sérieuse et rassurante. Elle hésite entre trois palettes.",
+          "prompt": "Laquelle colle le mieux à son message ?",
+          "choices": [
+            "Rose fluo, jaune vif et orange",
+            "Noir et rouge sang",
+            "Arc-en-ciel avec 7 couleurs",
+            "Bleu marine, blanc et une touche de vert"
+          ],
+          "answer": 3,
+          "explanation": "Des couleurs sobres évoquent souvent **sérieux et calme**, ce qui colle à la finance. Les autres palettes envoient un message énergique, agressif ou dispersé."
+        },
+        {
+          "id": "m22-l05-e09",
+          "type": "true_false",
+          "statement": "Au départ, tu peux construire une identité visuelle correcte sans graphiste, avec des modèles et une charte simple.",
+          "answer": true,
+          "explanation": "Oui ! L'important est la **constance**. Tu pourras faire appel à un pro plus tard, quand ton business grandira."
+        }
+      ]
+    },
+    {
+      "id": "m22-l06",
+      "title": "Créer du contenu d'expertise",
+      "summary": "Montre ce que tu sais en aidant gratuitement : conseils, erreurs, coulisses, études de cas.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Donner pour être reconnu",
+          "body": "Le contenu d'expertise **prouve** que tu sais de quoi tu parles. Les formats qui marchent :\n- **Tutos** et pas-à-pas\n- **Erreurs à éviter**\n- **Études de cas** (avant/après, chiffres)\n- **Coulisses** de ton travail\n- **Avis tranchés** sur ton domaine\nRègle simple : la grande majorité de ton contenu **aide**, une petite partie **vend**."
+        },
+        {
+          "type": "example",
+          "title": "Un contenu, plusieurs formats",
+          "body": "Romain, expert en SEO, écrit un article « 7 erreurs SEO des boutiques Shopify ». Il en tire : **7 posts LinkedIn** (1 erreur chacun), 1 carrousel, 1 vidéo de 8 minutes et 1 email. Un seul travail de fond, une semaine entière de contenu."
+        },
+        {
+          "type": "tip",
+          "body": "En panne d'idées ? Note toutes les **questions** que tes clients te posent. Chaque question = un contenu. Et si quelqu'un la pose, d'autres se la posent aussi."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l06-e01",
+          "type": "mcq",
+          "prompt": "Quel post montre le mieux ton expertise de fleuriste ?",
+          "choices": [
+            "« 3 erreurs qui font faner ton bouquet en 2 jours (et comment l'éviter) »",
+            "« Bonne journée à tous 🌸 »",
+            "« Promo -20 % ce week-end »",
+            "« Je suis fleuriste depuis 10 ans »"
+          ],
+          "answer": 0,
+          "explanation": "Il **apporte de la valeur** et prouve ton savoir-faire. Les autres sont soit vides, soit purement promo, soit une affirmation sans preuve."
+        },
+        {
+          "id": "m22-l06-e02",
+          "type": "calc",
+          "context": "Tu publies **20 posts** par mois. Tu appliques la règle : **80 %** de contenu utile, **20 %** de contenu promo.",
+          "prompt": "Combien de posts promotionnels par mois ?",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "posts",
+          "explanation": "20 × 20 % = **4 posts promo**, et 16 posts utiles. Ce ratio est un repère, pas une loi : l'essentiel est que ton audience sente que tu l'aides."
+        },
+        {
+          "id": "m22-l06-e03",
+          "type": "calc",
+          "context": "Chaque contenu « pilier » (article ou vidéo longue) te permet de créer **8 contenus courts**. Tu produis **4 piliers par mois**.",
+          "prompt": "Combien de contenus courts obtiens-tu chaque mois ?",
+          "answer": 32,
+          "tolerance": 0,
+          "unit": "contenus",
+          "explanation": "4 × 8 = **32 contenus courts**. Le recyclage transforme peu de travail de fond en beaucoup de présence."
+        },
+        {
+          "id": "m22-l06-e04",
+          "type": "match",
+          "prompt": "Associe chaque format d'expertise à son exemple.",
+          "pairs": [
+            [
+              "Étude de cas",
+              "Boutique passée de 2 % à 3,5 % de conversion"
+            ],
+            [
+              "Erreurs à éviter",
+              "5 pièges des débutants en dropshipping"
+            ],
+            [
+              "Coulisses",
+              "Comment je prépare mes commandes"
+            ],
+            [
+              "Avis tranché",
+              "Pourquoi je déconseille les promos permanentes"
+            ]
+          ],
+          "explanation": "Varier les formats garde ton audience intéressée tout en montrant ton expertise sous différents angles."
+        },
+        {
+          "id": "m22-l06-e05",
+          "type": "scenario",
+          "context": "Sofia, prof de yoga en ligne, a peur de « tout donner gratuitement ». Si elle partage ses conseils, pourquoi les gens paieraient-ils ses cours ?",
+          "prompt": "Que lui réponds-tu ?",
+          "choices": [
+            "Elle a raison, il ne faut rien partager",
+            "Elle devrait tout donner et ne jamais rien vendre",
+            "Le gratuit prouve sa valeur ; ses cours apportent suivi, structure et progression",
+            "Elle devrait publier uniquement des promos"
+          ],
+          "answer": 2,
+          "explanation": "Le gratuit donne le **« quoi »**, le payant apporte le **« comment, avec moi, pas à pas »**. Les gens paient pour l'accompagnement et la structure."
+        },
+        {
+          "id": "m22-l06-e06",
+          "type": "true_false",
+          "statement": "Les questions que tes clients te posent sont une excellente source d'idées de contenu.",
+          "answer": true,
+          "explanation": "Chaque question réelle est un sujet **validé**. Si une personne la pose, beaucoup d'autres se la posent sans oser."
+        },
+        {
+          "id": "m22-l06-e07",
+          "type": "fill_blank",
+          "prompt": "Une ___ montre un résultat concret obtenu avec un client, avec un avant/après et des chiffres.",
+          "choices": [
+            "story de vacances",
+            "étude de cas",
+            "citation inspirante",
+            "photo de profil"
+          ],
+          "answer": 1,
+          "explanation": "L'**étude de cas** est l'un des contenus les plus convaincants : elle prouve que ta méthode marche, chiffres à l'appui."
+        },
+        {
+          "id": "m22-l06-e08",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le recyclage d'un contenu pilier.",
+          "items": [
+            "Créer un contenu pilier complet",
+            "Extraire les idées clés",
+            "Adapter chaque idée en post court qui renvoie vers le pilier",
+            "Programmer les posts sur la semaine",
+            "Analyser quels posts ont le mieux marché"
+          ],
+          "explanation": "Un pilier solide, découpé intelligemment, nourrit ta présence **toute la semaine**. L'analyse finale te dit quoi recycler la prochaine fois."
+        },
+        {
+          "id": "m22-l06-e09",
+          "type": "scenario",
+          "context": "Tu es expert en emballage écologique. Un post « Pourquoi le papier kraft n'est pas toujours le plus écolo » fait beaucoup réagir, avec des avis pour et contre.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Tu réponds aux commentaires avec des sources et tu en fais un contenu de suivi",
+            "Tu supprimes le post pour éviter les débats",
+            "Tu bloques ceux qui ne sont pas d'accord",
+            "Tu changes d'avis pour plaire à tout le monde"
+          ],
+          "answer": 0,
+          "explanation": "Un débat respectueux montre ton **expertise**. Répondre avec des sources renforce ta crédibilité, et les réactions te donnent de nouvelles idées."
+        }
+      ]
+    },
+    {
+      "id": "m22-l07",
+      "title": "Construire la confiance et l'autorité",
+      "summary": "La confiance se prouve : témoignages, résultats, régularité et transparence.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les preuves qui rassurent",
+          "body": "Dire « je suis expert » ne suffit pas. Il faut le **montrer** :\n- **Témoignages** et avis clients\n- **Résultats chiffrés** (avec accord des clients)\n- **Régularité** : publier depuis des mois\n- **Transparence** : avouer ses erreurs et ses limites\n- **Mentions** : interviews, podcasts, collaborations"
+        },
+        {
+          "type": "example",
+          "title": "Un témoignage qui fonctionne",
+          "body": "Faible : « Super coach, merci ! »\nFort : « Avant, je passais 3 h par jour sur mes réseaux sans vendre. Après 6 semaines avec Amandine, j'ai signé **4 clients** en publiant 30 min par jour. » — Julie, illustratrice.\nUn prénom, un métier, un avant/après, un chiffre : c'est crédible."
+        },
+        {
+          "type": "warning",
+          "body": "Jamais de **faux avis**, de faux chiffres ou de captures retouchées. C'est trompeur, souvent illégal, et ça peut ruiner ta réputation en un jour."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l07-e01",
+          "type": "mcq",
+          "prompt": "Quel témoignage est le plus convaincant ?",
+          "choices": [
+            "« Top ! »",
+            "« Très bien, je recommande. »",
+            "« Super expérience, merci pour tout ❤️ »",
+            "« En 2 mois, mon panier moyen est passé de 32 € à 41 €. » — Paul, boutique de thé"
+          ],
+          "answer": 3,
+          "explanation": "Il contient un **résultat précis**, une **durée** et une **identité** (prénom, activité). C'est concret et vérifiable."
+        },
+        {
+          "id": "m22-l07-e02",
+          "type": "calc",
+          "context": "Tu as **50 avis** : **40** à 5 étoiles, **8** à 4 étoiles, **2** à 1 étoile.",
+          "prompt": "Quelle est ta note moyenne ?",
+          "answer": 4.68,
+          "tolerance": 0.01,
+          "unit": "/5",
+          "explanation": "(40 × 5 + 8 × 4 + 2 × 1) ÷ 50 = (200 + 32 + 2) ÷ 50 = 234 ÷ 50 = **4,68**. Quelques avis négatifs rendent même l'ensemble plus crédible."
+        },
+        {
+          "id": "m22-l07-e03",
+          "type": "true_false",
+          "statement": "Avoir uniquement des avis 5 étoiles parfaits rassure toujours davantage qu'une note de 4,7 avec quelques critiques.",
+          "answer": false,
+          "explanation": "Une note parfaite peut sembler **suspecte**. Quelques avis nuancés, avec tes réponses calmes et utiles, renforcent souvent la crédibilité."
+        },
+        {
+          "id": "m22-l07-e04",
+          "type": "scenario",
+          "context": "Un client laisse un avis négatif public : « Livraison en retard de 5 jours, déçu. » C'est vrai, ton transporteur a eu un souci.",
+          "prompt": "Quelle réponse construit le plus la confiance ?",
+          "choices": [
+            "Supprimer l'avis si possible",
+            "Répondre que ce n'est pas ta faute mais celle du transporteur",
+            "Reconnaître le retard, t'excuser, expliquer ce que tu changes et proposer un geste",
+            "Ne pas répondre du tout"
+          ],
+          "answer": 2,
+          "explanation": "Les futurs clients lisent **ta réponse**. Assumer, t'excuser et corriger montre que tu es fiable même quand ça se passe mal."
+        },
+        {
+          "id": "m22-l07-e05",
+          "type": "match",
+          "prompt": "Associe chaque preuve de confiance à son exemple.",
+          "pairs": [
+            [
+              "Preuve sociale",
+              "Avis clients détaillés"
+            ],
+            [
+              "Résultat chiffré",
+              "+40 % de ventes en 3 mois"
+            ],
+            [
+              "Régularité",
+              "Un post par semaine depuis 1 an"
+            ],
+            [
+              "Autorité externe",
+              "Invitée dans un podcast reconnu"
+            ]
+          ],
+          "explanation": "Plus tu combines de types de preuves, plus ta crédibilité est solide."
+        },
+        {
+          "id": "m22-l07-e06",
+          "type": "fill_blank",
+          "prompt": "Avant de publier le résultat chiffré d'un client, demande toujours son ___.",
+          "choices": [
+            "mot de passe",
+            "numéro de carte",
+            "accord",
+            "adresse"
+          ],
+          "answer": 2,
+          "explanation": "Publier les résultats ou le nom d'un client sans son **accord** est irrespectueux et peut poser des problèmes de confidentialité."
+        },
+        {
+          "id": "m22-l07-e07",
+          "type": "scenario",
+          "context": "Tu lances ton activité de coaching. Tu n'as encore aucun témoignage client.",
+          "prompt": "Quelle est la meilleure façon d'en obtenir ?",
+          "choices": [
+            "Inventer 5 témoignages pour démarrer",
+            "Accompagner 3 personnes à prix réduit en échange d'un retour honnête",
+            "Copier des témoignages d'un autre coach",
+            "Attendre d'avoir 100 clients avant d'en parler"
+          ],
+          "answer": 1,
+          "explanation": "Des clients « pilotes » te donnent de **vrais résultats** et de vrais témoignages. Inventer ou copier est trompeur et dangereux pour ta réputation."
+        },
+        {
+          "id": "m22-l07-e08",
+          "type": "true_false",
+          "statement": "Parler ouvertement de tes erreurs passées peut renforcer ta crédibilité.",
+          "answer": true,
+          "explanation": "La **transparence** rend humain. Montrer ce que tu as appris de tes erreurs prouve ton expérience réelle."
+        },
+        {
+          "id": "m22-l07-e09",
+          "type": "calc",
+          "context": "Le mois dernier, tu as livré **60 clients** et seulement **9** ont laissé un avis. Ce mois-ci, tu envoies un email de relance après livraison : **24 avis** sur 60 clients.",
+          "prompt": "Quel est ton nouveau taux d'avis ?",
+          "answer": 40,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explanation": "24 ÷ 60 = 0,4 = **40 %** (contre 9 ÷ 60 = 15 % avant). Demander simplement un avis, au bon moment, change tout."
+        }
+      ]
+    },
+    {
+      "id": "m22-l08",
+      "title": "Monétiser son audience",
+      "summary": "Audience → liste email → offre adaptée : vends ce dont ton audience a vraiment besoin.",
+      "xp": 10,
+      "cards": [
+        {
+          "type": "concept",
+          "title": "Les façons de monétiser",
+          "body": "- **Produits physiques** (ta boutique)\n- **Produits digitaux** : guides, templates, formations\n- **Services** : coaching, freelance, consulting\n- **Affiliation** : commission sur des produits recommandés\n- **Partenariats** de marques\nLe chemin classique : réseaux → **liste email** → offre."
+        },
+        {
+          "type": "example",
+          "title": "Le calcul de Margaux",
+          "body": "Margaux a **10 000 abonnés** Instagram. **5 %** s'inscrivent à sa newsletter avec un guide gratuit → 500 inscrits. **4 %** achètent sa mini-formation à 97 € → **20 ventes = 1 940 €**. Pas besoin de millions d'abonnés : il faut une offre qui répond à un vrai besoin."
+        },
+        {
+          "type": "warning",
+          "body": "Les partenariats et liens affiliés doivent être **clairement signalés** (ex. « collaboration commerciale »). En France, l'influence commerciale est encadrée par la loi : vérifie les obligations à jour avant de signer."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "m22-l08-e01",
+          "type": "calc",
+          "context": "Tu as **10 000 abonnés**. **5 %** s'inscrivent à ta newsletter. Puis **4 %** des inscrits achètent ta formation à **97 €**.",
+          "prompt": "Quel chiffre d'affaires génères-tu ?",
+          "answer": 1940,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "10 000 × 5 % = 500 inscrits. 500 × 4 % = 20 ventes. 20 × 97 € = **1 940 €**."
+        },
+        {
+          "id": "m22-l08-e02",
+          "type": "order",
+          "prompt": "Remets dans l'ordre le chemin classique de monétisation.",
+          "items": [
+            "Attirer avec du contenu utile",
+            "Proposer un cadeau gratuit contre un email",
+            "Créer la relation par email",
+            "Présenter une offre payante adaptée"
+          ],
+          "explanation": "On attire, on capte, on crée la confiance, puis on vend. Sauter les étapes, c'est vendre à des inconnus."
+        },
+        {
+          "id": "m22-l08-e03",
+          "type": "match",
+          "prompt": "Associe chaque modèle de monétisation à son exemple.",
+          "pairs": [
+            [
+              "Produit digital",
+              "Pack de templates Canva à 29 €"
+            ],
+            [
+              "Service",
+              "Séance de coaching à 90 €"
+            ],
+            [
+              "Affiliation",
+              "Commission sur un micro recommandé"
+            ],
+            [
+              "Partenariat",
+              "Une marque paie un post sponsorisé"
+            ]
+          ],
+          "explanation": "Beaucoup de créateurs **combinent** plusieurs modèles pour ne pas dépendre d'une seule source."
+        },
+        {
+          "id": "m22-l08-e04",
+          "type": "scenario",
+          "context": "Hugo a 3 000 abonnés sur sa chaîne de couture. Ses commentaires montrent que beaucoup bloquent sur la pose des fermetures éclair.",
+          "prompt": "Quelle première offre payante est la plus logique ?",
+          "choices": [
+            "Un mini-cours vidéo « Poser une fermeture éclair sans galérer »",
+            "Un t-shirt avec son logo",
+            "Un coaching business à 2 000 €",
+            "Une formation générale sur tout le textile"
+          ],
+          "answer": 0,
+          "explanation": "L'offre répond à un **besoin exprimé** par son audience. Le merch et le coaching business ne correspondent pas à la demande, et la formation générale est trop large pour débuter."
+        },
+        {
+          "id": "m22-l08-e05",
+          "type": "calc",
+          "context": "Option A : **4 clients** de coaching par mois à **300 €**. Option B : une formation à **49 €** vendue **30 fois** par mois.",
+          "prompt": "Combien d'euros de plus par mois rapporte l'option B par rapport à l'option A ?",
+          "answer": 270,
+          "tolerance": 0,
+          "unit": "€",
+          "explanation": "A : 4 × 300 = 1 200 €. B : 30 × 49 = 1 470 €. B − A = **270 €**. B rapporte plus ici, mais le coaching demande moins d'audience pour démarrer. Les deux ont leur place."
+        },
+        {
+          "id": "m22-l08-e06",
+          "type": "true_false",
+          "statement": "Un partenariat rémunéré peut être présenté comme un simple avis personnel, sans le signaler.",
+          "answer": false,
+          "explanation": "Les collaborations commerciales doivent être **clairement signalées**. C'est une obligation légale en France et une question de confiance avec ton audience."
+        },
+        {
+          "id": "m22-l08-e07",
+          "type": "fill_blank",
+          "prompt": "Le cadeau gratuit offert en échange d'un email s'appelle souvent un ___.",
+          "choices": [
+            "abonnement premium",
+            "lead magnet",
+            "code promo",
+            "story"
+          ],
+          "answer": 1,
+          "explanation": "Le **lead magnet** (guide, checklist, mini-vidéo) attire les inscriptions à ta newsletter. Il doit résoudre un petit problème concret."
+        },
+        {
+          "id": "m22-l08-e08",
+          "type": "scenario",
+          "context": "Une marque de compléments alimentaires te propose 800 € pour vanter un produit « qui fait maigrir sans effort ». Tu n'y crois pas.",
+          "prompt": "Que fais-tu ?",
+          "choices": [
+            "Accepter, 800 € c'est 800 €",
+            "Accepter mais en parlant de façon vague",
+            "Négocier 1 500 € pour compenser",
+            "Refuser : recommander un produit auquel tu ne crois pas abîme la confiance"
+          ],
+          "answer": 3,
+          "explanation": "Ta **crédibilité** est ton actif le plus précieux. Une promesse douteuse peut te coûter bien plus que 800 € en confiance perdue (et poser des problèmes légaux)."
+        },
+        {
+          "id": "m22-l08-e09",
+          "type": "mcq",
+          "prompt": "Pourquoi construire une liste email avant de lancer ton offre ?",
+          "choices": [
+            "Parce que les emails sont gratuits à envoyer, quel que soit l'outil",
+            "Pour contacter directement les personnes intéressées, sans dépendre d'un algorithme",
+            "Parce que les réseaux interdisent de vendre",
+            "Parce qu'une liste email remplace le besoin d'une bonne offre"
+          ],
+          "answer": 1,
+          "explanation": "Ta liste email te donne un **accès direct** à ton audience. Les outils d'emailing sont souvent payants au-delà d'un certain volume, et rien ne remplace une bonne offre."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "m22-g01",
+      "type": "builder",
+      "title": "Écris une bio qui donne envie",
+      "intro": "Tu es Inès, tu aides les artisans à vendre en ligne. Assemble ta bio Instagram pièce par pièce.",
+      "afterLesson": 2,
+      "xp": 20,
+      "context": "Une bio se lit en **3 secondes**. Elle doit dire qui tu aides, à quoi, comment, pourquoi te croire, et quoi faire ensuite. Rappel : « J'aide [qui] à [résultat] grâce à [méthode] ».",
+      "slots": [
+        {
+          "label": "Qui tu aides + le résultat",
+          "options": [
+            "Passionnée de tout, curieuse de la vie ✨",
+            "J'aide les artisans à vendre leurs créations en ligne, sans y passer leurs nuits",
+            "Experte e-commerce, marketing, SEO, pubs, IA, coaching, design"
+          ],
+          "answer": 1,
+          "why": "Une cible précise et un résultat concret : l'artisan qui lit se dit « c'est pour moi ». « Passionnée de tout » ne dit rien, la liste de compétences noie le message."
+        },
+        {
+          "label": "Ta méthode",
+          "options": [
+            "Ma méthode : 1 fiche produit qui vend, 1 réseau, 1 routine simple",
+            "Une méthode secrète révolutionnaire que personne ne connaît",
+            "Master en gestion obtenu en 2014"
+          ],
+          "answer": 0,
+          "why": "Une méthode simple et concrète rassure : on comprend comment tu vas aider. Le « secret » sent l'arnaque, et le diplôme ne parle pas du client."
+        },
+        {
+          "label": "Ta preuve",
+          "options": [
+            "Abonne-toi stp, je veux atteindre 1 000 !",
+            "Je suis la meilleure, demande à ma mère 😅",
+            "120 artisans accompagnés · ma propre boutique depuis 6 ans"
+          ],
+          "answer": 2,
+          "why": "Des chiffres vérifiables et ton expérience de terrain : c'est ça, une preuve. Mendier des abonnés ou se proclamer la meilleure fait l'effet inverse."
+        },
+        {
+          "label": "L'appel à l'action",
+          "options": [
+            "DM pour plus d'infos, peut-être",
+            "👇 Mon guide gratuit : 5 fiches produits qui vendent",
+            "Liens : site, boutique, blog, podcast, Pinterest, newsletter…"
+          ],
+          "answer": 1,
+          "why": "Une seule action, un cadeau utile, et tu récupères des emails. Trop de liens = aucun clic, et « peut-être » ne donne envie à personne."
+        }
+      ]
+    },
+    {
+      "id": "m22-g02",
+      "type": "spot_error",
+      "title": "Ce post casse ta crédibilité",
+      "intro": "Inès veut prouver son expertise, mais 3 éléments de son post font fuir les clients. Trouve-les !",
+      "afterLesson": 7,
+      "xp": 20,
+      "context": "Inès accompagne des artisans qui vendent en ligne. Elle publie ce post pour **gagner la confiance** de futurs clients et récupérer des inscrits à sa liste email.",
+      "mock": "post",
+      "blocks": [
+        {
+          "id": "author",
+          "role": "meta",
+          "text": "Inès · Coach e-commerce pour artisans · il y a 2 h"
+        },
+        {
+          "id": "hook",
+          "role": "title",
+          "text": "J'ai failli fermer ma boutique en 2022. Voici ce qui a tout changé 👇"
+        },
+        {
+          "id": "method",
+          "role": "text",
+          "text": "Ce qui a marché : 1 seul réseau, 3 posts par semaine, et des photos prises à la lumière du jour."
+        },
+        {
+          "id": "promise",
+          "role": "text",
+          "text": "Mes clientes font toutes x10 en un mois. Garanti à 100 %, ou je te rembourse le double !"
+        },
+        {
+          "id": "screenshot",
+          "role": "image",
+          "text": "Capture d'écran floue d'un tableau de ventes, sans date, sans nom de boutique"
+        },
+        {
+          "id": "testimonial",
+          "role": "review",
+          "text": "« Grâce à elle, j'ai triplé mes ventes » — Anonyme"
+        },
+        {
+          "id": "cta",
+          "role": "button",
+          "text": "Commente « GUIDE » pour recevoir ma checklist gratuite"
+        }
+      ],
+      "errors": [
+        {
+          "blockId": "promise",
+          "why": "Une promesse trop belle (« toutes », « x10 », « garanti ») sonne faux et peut même être trompeuse. Partage plutôt des résultats réels et variés."
+        },
+        {
+          "blockId": "screenshot",
+          "why": "Une preuve floue, sans date ni contexte, ne prouve rien : on a l'impression que tu caches quelque chose. La transparence construit la confiance."
+        },
+        {
+          "blockId": "testimonial",
+          "why": "Un témoignage anonyme est invérifiable. Avec un prénom, un métier et un résultat précis (avec accord du client), il devient crédible."
+        }
+      ]
+    },
+    {
+      "id": "m22-g03",
+      "type": "simulator",
+      "title": "De l'audience aux revenus",
+      "intro": "Tu as 10 000 abonnés et tu lances ta première offre. Règle ta stratégie pour faire au moins 1 500 € sur ce lancement.",
+      "afterLesson": 8,
+      "xp": 25,
+      "context": "Le chemin : **abonnés → liste email → acheteurs**. Une partie de tes abonnés rejoint ta liste (grâce à un cadeau gratuit), puis une partie des inscrits achète ton offre. Ton audience ne change pas : **10 000 abonnés**.",
+      "variables": [
+        {
+          "id": "inscrits",
+          "label": "Abonnés qui rejoignent ta liste email",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 2,
+          "unit": "%"
+        },
+        {
+          "id": "achat",
+          "label": "Inscrits qui achètent ton offre",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 2,
+          "unit": "%"
+        },
+        {
+          "id": "prix",
+          "label": "Prix de ton offre",
+          "min": 20,
+          "max": 200,
+          "step": 10,
+          "default": 30,
+          "unit": "€"
+        }
+      ],
+      "formula": "10000 * inscrits / 100 * achat / 100 * prix",
+      "resultLabel": "Chiffre d'affaires du lancement",
+      "resultUnit": "€",
+      "target": {
+        "min": 1500,
+        "max": 1000000
+      },
+      "successText": "Pas besoin de 100 000 abonnés : une **liste email engagée** et une offre au **juste prix** font la différence. Ce sont tes inscrits qui achètent, pas tes likes.",
+      "hint": "10 000 abonnés ne valent pas grand-chose s'ils ne rejoignent pas ta liste. Commence par le cadeau qui fait s'inscrire."
+    }
+  ],
+  "finalQuiz": {
+    "exercises": [
+      {
+        "id": "m22-q01",
+        "type": "mcq",
+        "prompt": "Le personal branding, c'est avant tout…",
+        "choices": [
+          "Un logo professionnel",
+          "La réputation que les gens associent à toi sur un sujet",
+          "Un grand nombre d'abonnés",
+          "Une photo retouchée"
+        ],
+        "answer": 1,
+        "explanation": "C'est une **réputation** : ce que les gens retiennent de toi et de ton expertise."
+      },
+      {
+        "id": "m22-q02",
+        "type": "fill_blank",
+        "prompt": "Une bonne phrase de positionnement suit le modèle : « J'aide [qui] à [résultat] grâce à ___ ».",
+        "choices": [
+          "[mon nombre d'abonnés]",
+          "[mon âge]",
+          "[ma ville natale]",
+          "[ma méthode ou mon angle]"
+        ],
+        "answer": 3,
+        "explanation": "La **méthode** ou l'angle est ce qui te différencie des autres personnes qui promettent le même résultat."
+      },
+      {
+        "id": "m22-q03",
+        "type": "order",
+        "prompt": "Remets dans l'ordre une histoire efficace.",
+        "items": [
+          "Situation de départ",
+          "Déclic",
+          "Apprentissage",
+          "Solution proposée aujourd'hui"
+        ],
+        "explanation": "Avant → déclic → après : le schéma simple qui crée l'identification."
+      },
+      {
+        "id": "m22-q04",
+        "type": "scenario",
+        "context": "Nora aide les avocats indépendants à trouver des clients. Elle a 4 heures par semaine pour son contenu.",
+        "prompt": "Quelle stratégie de plateformes est la plus adaptée ?",
+        "choices": [
+          "LinkedIn en principal, plus une newsletter",
+          "TikTok, Snapchat et Twitch",
+          "Les 7 réseaux principaux en même temps",
+          "Uniquement Pinterest"
+        ],
+        "answer": 0,
+        "explanation": "Ses clients sont des **professionnels** : LinkedIn est logique. La newsletter crée une relation directe. Avec 4 h par semaine, mieux vaut se concentrer."
+      },
+      {
+        "id": "m22-q05",
+        "type": "calc",
+        "context": "Ton post reçoit **90 likes** et **18 commentaires**. Tu as **2 400 abonnés**.",
+        "prompt": "Quel est le taux d'engagement (likes + commentaires ÷ abonnés) ?",
+        "answer": 4.5,
+        "tolerance": 0.05,
+        "unit": "%",
+        "explanation": "(90 + 18) ÷ 2 400 = 108 ÷ 2 400 = 0,045 = **4,5 %**."
+      },
+      {
+        "id": "m22-q06",
+        "type": "true_false",
+        "statement": "Garder la même photo de profil et les mêmes couleurs sur toutes tes plateformes aide les gens à te reconnaître.",
+        "answer": true,
+        "explanation": "La **constance** visuelle crée la reconnaissance, d'un réseau à l'autre et d'un post à l'autre."
+      },
+      {
+        "id": "m22-q07",
+        "type": "match",
+        "prompt": "Associe chaque contenu à son type.",
+        "pairs": [
+          [
+            "« 5 erreurs des débutants en compta »",
+            "Erreurs à éviter"
+          ],
+          [
+            "« Comment j'ai aidé Léo à doubler ses ventes »",
+            "Étude de cas"
+          ],
+          [
+            "« Ma routine de préparation des colis »",
+            "Coulisses"
+          ]
+        ],
+        "explanation": "Varier ces formats montre ton expertise sous plusieurs angles."
+      },
+      {
+        "id": "m22-q08",
+        "type": "calc",
+        "context": "Tu as **30 avis** : **25** à 5 étoiles et **5** à 4 étoiles.",
+        "prompt": "Quelle est ta note moyenne ?",
+        "answer": 4.83,
+        "tolerance": 0.01,
+        "unit": "/5",
+        "explanation": "(25 × 5 + 5 × 4) ÷ 30 = (125 + 20) ÷ 30 = 145 ÷ 30 ≈ **4,83**."
+      },
+      {
+        "id": "m22-q09",
+        "type": "scenario",
+        "context": "Tu viens de lancer ton activité de photographe culinaire. Tu n'as aucun avis client.",
+        "prompt": "Comment construire tes premières preuves de confiance ?",
+        "choices": [
+          "Inventer quelques avis pour démarrer",
+          "Utiliser les photos d'un autre photographe",
+          "Faire 2-3 projets pilotes à prix réduit contre un témoignage honnête",
+          "Ne rien montrer avant 5 ans d'expérience"
+        ],
+        "answer": 2,
+        "explanation": "Des **projets pilotes** créent de vrais résultats et de vrais témoignages. Inventer ou copier est trompeur et risqué."
+      },
+      {
+        "id": "m22-q10",
+        "type": "calc",
+        "context": "Tu as **5 000 abonnés**. **6 %** téléchargent ton guide gratuit. Puis **5 %** des inscrits achètent ton pack de templates à **39 €**.",
+        "prompt": "Quel chiffre d'affaires génères-tu ?",
+        "answer": 585,
+        "tolerance": 0,
+        "unit": "€",
+        "explanation": "5 000 × 6 % = 300 inscrits. 300 × 5 % = 15 ventes. 15 × 39 € = **585 €**."
+      }
+    ]
+  },
+  "badge": {
+    "name": "Star de sa niche",
+    "description": "Tu sais construire une marque personnelle qui inspire confiance… et qui vend."
+  },
+  "toVerify": [
+    "Obligations légales françaises sur l'influence commerciale (mentions « publicité » / « collaboration commerciale », produits interdits ou encadrés)",
+    "Règles des plateformes pour déclarer un contenu sponsorisé",
+    "Formules de calcul du taux d'engagement utilisées par chaque plateforme",
+    "Profil d'audience typique de chaque plateforme (LinkedIn, Instagram, TikTok, YouTube)",
+    "Règles encadrant les avis clients en ligne (faux avis, sollicitation, modération)",
+    "Ordres de grandeur des taux de conversion utilisés dans les exemples"
+  ],
+  "lastReviewed": "2026-12"
+}
