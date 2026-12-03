@@ -88,8 +88,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | ✅ prêt pour les comptes |
-| Développeur backend | Supabase, comptes, synchro | 🔄 schéma de base en cours |
+| Développeur iOS | App Expo | 🔄 comptes et synchronisation |
+| Développeur backend | Supabase, comptes, synchro | ✅ schéma fait · 🔄 derniers ajustements |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -129,7 +129,10 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Vies : 5 max, recharge 1 / 4 h, révision = +1 vie (3/jour), écran « Plus de vies » — 21 tests
 - [x] Packs de vies (5 / 15) et d'énergie (24 h / 7 j) — achats simulés, prêts pour RevenueCat
 - [x] Qualité du code : linter à 0 erreur / 0 warning (sans désactivation de règles)
-- [~] Base Supabase : schéma, sécurité (RLS), parrainage côté serveur (en cours)
+- [x] Base Supabase : schéma, sécurité (RLS), parrainage et suppression de compte côté serveur — 10 tests passés sur Postgres jetable (`supabase/`)
+- [x] Parrainage : fenêtre de 7 jours + anti-parrainage croisé — 12 tests SQL passés
+- [ ] **Toi** : installer le schéma dans Supabase en suivant `docs/supabase-setup.md`
+- [~] Comptes dans l'app : Apple, email, lien magique, invité, synchro, suppression du compte (en cours)
 - [x] Mode hors ligne (contenu embarqué)
 - [x] Accueil = menu des parcours et modules (cartes illustrées), plus une liste complète
 - [x] Recherche de modules (titre, thèmes, mots-clés) — onglet Explorer
