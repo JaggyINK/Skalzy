@@ -24,7 +24,7 @@ Réglages communs aux deux :
 |---|---|
 | Messages de fidélisation | Laisser vide |
 | Image (1024 × 1024) | Annuel : `assets/app-store/offres/pro-annuel.png` · Mensuel : `assets/app-store/offres/pro-mensuel.png` |
-| Message de fidélisation (facultatif) | Nom de référence `Fidélisation Skalzy Pro` · Titre `Tu pars déjà ?` · Message `Ta série, tes trophées et Puffy t'attendent. Garde tous les modules et des vies illimitées pour continuer à faire grandir ton business.` |
+| Message de fidélisation (facultatif) | Nom de référence `Fidélisation Skalzy Pro` — textes ci-dessous (section B3) |
 | Options d'achat → Disponible dans | **App Store uniquement** |
 | Options d'achat → Achats multipostes | **Non autorisés** |
 | Catégorie d'imposition | Faire correspondre à l'app parente |
@@ -65,6 +65,15 @@ Réglages communs aux deux :
 | Remarques pour la vérification | Voir ci-dessous |
 
 > Skalzy Pro débloque les 26 modules, tous les mini-jeux et des vies illimitées. Abonnement mensuel sans engagement. L'écran d'abonnement s'ouvre depuis l'onglet Profil ou lorsqu'un utilisateur gratuit tente d'ouvrir un 4e module.
+
+### B3. Messages de fidélisation (affichés quand on résilie)
+
+Interdit d'y parler d'offre ou de prix. En-tête : 66 caractères max.
+
+| Abonnement | En-tête | Corps du texte |
+|---|---|---|
+| Annuel | `Ta série et tes trophées t’attendent 🔥` | `Sans Skalzy Pro, tu perds l’accès aux 26 modules, à tous les mini-jeux et aux vies illimitées. Ta progression vers ton premier business s’arrête ici.` |
+| Mensuel | `Ne laisse pas ton business en plan 🚀` | `En résiliant, tu reviens à 3 modules et 5 vies. Plus d’accès à TikTok, Meta Ads, l’IA et aux mini-jeux qui t’aident à passer à l’action.` |
 
 ---
 
