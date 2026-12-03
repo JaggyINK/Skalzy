@@ -73,7 +73,7 @@ export interface PurchasesService {
 export const PLANS: readonly Plan[] = [
   {
     id: "annual",
-    productId: "app.skalzy.pro.annual",
+    productId: "app.skalzy.ios.pro.yearly",
     title: "Annuel",
     price: 59.99,
     priceLabel: "59,99 €/an",
@@ -84,7 +84,7 @@ export const PLANS: readonly Plan[] = [
   },
   {
     id: "monthly",
-    productId: "app.skalzy.pro.monthly",
+    productId: "app.skalzy.ios.pro.monthly",
     title: "Mensuel",
     price: 9.99,
     priceLabel: "9,99 €/mois",

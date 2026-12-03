@@ -172,7 +172,11 @@ Motivation façon Duolingo :
 ### Phase 4 — Backend & monétisation
 - [ ] Supabase : schéma de base (profils, progression, parrainages), sécurité RLS, synchronisation
 - [ ] Parrainage validé côté serveur (anti-triche)
-- [ ] RevenueCat + produits In-App Purchase dans App Store Connect (abonnements + 4 packs consommables) — nécessite le compte Apple Developer
+- [x] Guide pas à pas Apple + RevenueCat (`docs/apple-revenuecat-setup.md`) et identifiants produits unifiés (`app.skalzy.ios.*`)
+- [ ] **Toi** : App ID `app.skalzy.ios`, app dans App Store Connect, contrat Paid Apps + banque + fiscalité
+- [ ] **Toi** : créer les 2 abonnements + 4 consommables, clé In-App Purchase (.p8) pour RevenueCat
+- [ ] **Toi** : RevenueCat (entitlement `pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
+- [ ] Brancher RevenueCat dans l'app (remplacer les achats simulés)
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics
@@ -184,7 +188,11 @@ Motivation façon Duolingo :
 - [ ] Corrections
 
 ### Phase 6 — Lancement
-- [ ] Politique de confidentialité + CGU (obligatoires pour l'App Store)
+- [x] Brouillons : mentions légales, politique de confidentialité, CGU/CGV (`docs/legal/`) — repères [À COMPLÉTER] à remplir
+- [ ] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, région Supabase, médiateur de la consommation ; faire relire par un professionnel
+- [ ] Dans l'app, pour coller aux CGU : case de renonciation à la rétractation avant l'achat, consentement avant analytics, liens vers CGU/confidentialité, révocation du jeton Apple à la suppression du compte
+- [ ] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité
+- [ ] **Toi** : créer la micro-entreprise (SIRET) avant de vendre, puis compléter adresse + SIRET dans les documents légaux
 - [ ] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo
 - [ ] Soumission à la review Apple
 - [ ] Landing page skalzy.com
