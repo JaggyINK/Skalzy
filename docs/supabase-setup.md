@@ -10,6 +10,9 @@ Fichiers concernés :
 | `supabase/migrations/0001_initial.sql` | Crée les tables, la sécurité (RLS) et les fonctions. **C'est lui que tu colles dans Supabase.** |
 | `supabase/tests/0001_initial.test.sql` | Vérifie que tout marche. Ne laisse aucune donnée derrière lui. |
 | `supabase/tests/_auth_stub.sql` | Uniquement pour les tests sur un ordinateur. **Ne jamais l'exécuter sur Supabase.** |
+| `supabase/migrations/0002_gamification_social.sql` | Gemmes et boutique côté serveur, ligues, amis, achats. Voir [Migration 0002](#migration-0002--gemmes-ligues-amis-achats). |
+| `supabase/tests/0002_gamification_social.test.sql` | Vérifie la migration 0002. |
+| `supabase/functions/revenuecat-webhook/`, `supabase/functions/delete-account/` | Petites fonctions serveur (Edge Functions) : achats RevenueCat, suppression de compte avec révocation Apple. |
 
 > Les noms de menus ci-dessous sont ceux du dashboard Supabase fin 2026. Si un libellé a un peu changé,
 > cherche le mot-clé indiqué en **gras** dans la barre latérale.
@@ -260,9 +263,240 @@ La dernière ligne doit afficher `NOTICE:  TOUS LES TESTS SONT PASSÉS`.
 
 ### Reste à faire côté serveur
 
-- **Webhook RevenueCat** (fonction Supabase avec la clé secrète) : écrire dans `purchases_ledger` (l'unicité de
-  `transaction_id` empêche de créditer deux fois), puis appliquer l'effet : `extra_lives`, `energy_until`,
-  et `pro_until` pour l'abonnement.
+- ~~Webhook RevenueCat~~ : fait dans la migration 0002 + `supabase/functions/revenuecat-webhook`. Les packs créditent
+  `extra_lives` / `energy_until` ; l'abonnement Pro est seulement inscrit au registre (`pro_until` reste réservé
+  aux jours offerts, voir plus bas).
 - **Limite de 3 modules** : stockée (`module_starts`) mais vérifiée seulement par l'app, car l'abonnement Pro
   n'est pas encore connu du serveur. À durcir une fois le webhook en place.
 - XP, série et vies naturelles restent décidés par l'app : à revalider côté serveur avant les ligues.
+
+---
+
+## Migration 0002 : gemmes, ligues, amis, achats
+
+Compte environ 45 minutes. Il faut que la migration 0001 soit déjà installée (c'est le cas).
+Tu auras besoin du dashboard Supabase, du Terminal (via les commandes `!` dans Claude Code),
+de ton compte Apple Developer et du dashboard RevenueCat.
+
+### Étape A : installer la migration (SQL Editor)
+
+1. **SQL Editor** → **+ New query**.
+2. Ouvre `supabase/migrations/0002_gamification_social.sql`, sélectionne tout (⌘A), copie (⌘C), colle (⌘V).
+3. **Run**, puis **Run this query** si Supabase affiche « Potential issue detected ».
+4. Résultat attendu : **« Success. No rows returned »**. Renomme le snippet « 0002 gamification ».
+
+Comme la 0001, tu peux la relancer sans danger : elle n'efface aucune donnée.
+Le barème (gemmes gagnées, prix de la boutique, plafonds) est dans la table **`game_config`** (Table Editor) :
+tu peux y changer une valeur à la main, une nouvelle exécution du script ne l'écrasera pas.
+
+**Vérifier :** colle `supabase/tests/0002_gamification_social.test.sql` dans une nouvelle requête → **Run**.
+« Success. No rows returned » = tout est bon ; une ligne `ERROR: T… : …` = copie le message et transmets-le.
+Comme le premier, ce test annule tout à la fin. ⚠️ Lance-le **avant l'ouverture des ligues** : une fois que de vrais
+joueurs sont dans des ligues, les tests T5/T6 (qui comptent les groupes) échoueraient sans que ce soit un bug.
+
+### Étape B : activer pg_cron (clôture automatique des ligues le lundi)
+
+Les ligues se terminent le lundi à 00 h 00 (heure de Paris). Sans pg_cron, rien n'est cassé : la semaine se clôt
+toute seule au premier joueur qui ouvre l'écran Ligues ou gagne de l'XP. pg_cron rend juste la clôture ponctuelle.
+
+1. Barre latérale : **Integrations** → **Cron** → **Enable pg_cron**
+   (ou **Database** → **Extensions**, cherche `pg_cron`, active l'interrupteur).
+2. **SQL Editor** : relance le script `0002_gamification_social.sql` (étape A). Il voit que pg_cron est actif et
+   planifie la tâche `skalzy-rollover-ligues` (dimanche 23 h 05 UTC = lundi 00 h 05 à Paris l'hiver, 01 h 05 l'été).
+3. Vérifier : **Integrations** → **Cron** → onglet **Jobs** : la tâche `skalzy-rollover-ligues` apparaît.
+   Ou en SQL : `select jobname, schedule, command from cron.job;`
+
+### Étape C : la clé Apple `.p8` (révocation Sign in with Apple)
+
+Apple exige qu'à la suppression d'un compte créé avec Sign in with Apple, Skalzy **révoque** le lien avec l'Identifiant Apple.
+
+1. https://developer.apple.com/account → **Certificates, Identifiers & Profiles** → **Keys** → bouton **+**.
+2. **Key Name** : `Skalzy Sign in with Apple`. Coche **Sign in with Apple** → **Configure** → choisis l'App ID
+   **`app.skalzy.ios`** → **Save** → **Continue** → **Register**.
+3. **Download** : tu obtiens `AuthKey_XXXXXXXXXX.p8`. ⚠️ Téléchargeable **une seule fois** : range-le dans ton
+   gestionnaire de mots de passe. Note le **Key ID** (10 caractères, affiché sur la page).
+4. Ton **Team ID** est en haut à droite du site Apple Developer (ou **Membership details**).
+
+### Étape D : installer la CLI Supabase et relier le projet
+
+Dans Claude Code, tape ces lignes une par une (le `!` exécute la commande dans ton Terminal) :
+
+```
+! brew install supabase/tap/supabase
+! supabase login
+! cd ~/Documents/Projets/elearning && supabase link --project-ref kkxafwuxslvpxiekmnxy
+```
+
+`supabase login` ouvre le navigateur pour te connecter. `link` peut demander le mot de passe de la base :
+c'est celui choisi à la création du projet (**Project Settings** → **Database** pour le réinitialiser).
+
+### Étape E : définir les secrets (dans le dashboard, pas dans le chat)
+
+🔴 Les commandes `!` et leur texte apparaissent dans la conversation : **ne tape jamais un secret dans une commande `!`**.
+Saisis-les dans le dashboard :
+
+1. Barre latérale : **Edge Functions** → **Secrets** (ou **Project Settings** → **Edge Functions**).
+2. Ajoute ces 5 secrets (**Add new secret**, un par ligne, puis **Save**) :
+
+| Nom | Valeur |
+|---|---|
+| `REVENUECAT_WEBHOOK_SECRET` | Un mot de passe long et aléatoire que tu inventes (ton gestionnaire de mots de passe peut en générer un de 40 caractères). Garde-le : tu le colleras dans RevenueCat. |
+| `APPLE_TEAM_ID` | Ton Team ID (étape C) |
+| `APPLE_KEY_ID` | Le Key ID de la clé `.p8` |
+| `APPLE_PRIVATE_KEY` | Le **contenu complet** du fichier `.p8` (ouvre-le avec TextEdit), lignes `-----BEGIN PRIVATE KEY-----` et `-----END PRIVATE KEY-----` comprises |
+| `APPLE_CLIENT_ID` | `app.skalzy.ios` |
+
+`SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis automatiquement aux fonctions : ne les ajoute pas.
+
+### Étape F : déployer les deux fonctions
+
+```
+! cd ~/Documents/Projets/elearning && supabase functions deploy revenuecat-webhook --no-verify-jwt
+! cd ~/Documents/Projets/elearning && supabase functions deploy delete-account
+```
+
+- `--no-verify-jwt` uniquement pour le webhook : RevenueCat n'a pas de session Supabase, la fonction vérifie
+  à la place le secret `REVENUECAT_WEBHOOK_SECRET`. `delete-account`, elle, exige un utilisateur connecté.
+- Si la CLI réclame Docker : lance Docker Desktop, ou ajoute `--use-api` à la fin de la commande.
+- Vérifier : **Edge Functions** dans le dashboard : les deux fonctions sont listées. L'adresse du webhook est
+  `https://kkxafwuxslvpxiekmnxy.supabase.co/functions/v1/revenuecat-webhook`.
+
+### Étape G : brancher le webhook dans RevenueCat
+
+1. https://app.revenuecat.com → ton projet Skalzy → **Integrations** (ou **Project settings** → **Integrations**) → **Webhooks**
+   → **+ Add new webhook** (ou **Add new configuration**).
+2. **Name** : `Supabase`.
+3. **Webhook URL** : `https://kkxafwuxslvpxiekmnxy.supabase.co/functions/v1/revenuecat-webhook`
+4. **Authorization header value** : `Bearer ` suivi de ton secret (exemple : `Bearer 7Hq…`, un espace après `Bearer`).
+5. **Environment** : Production **et** Sandbox (pour tester avec TestFlight). **Events** : tous. **App** : Skalzy (iOS).
+6. **Save**, puis **Send test event** : RevenueCat doit afficher une réponse **200** (la fonction répond `ignore`
+   pour l'événement de test, c'est normal).
+7. Après un vrai achat de test d'un pack : **Table Editor** → `purchases_ledger` : une ligne apparaît, avec
+   `applied_at` rempli et l'effet (`extra_lives`, `energy_until`).
+
+Une réponse **401** dans RevenueCat = le secret ne correspond pas (vérifie l'espace après `Bearer`).
+Une réponse **500** = regarde **Edge Functions** → `revenuecat-webhook` → **Logs**. RevenueCat réessaie tout seul ;
+une même transaction n'est jamais créditée deux fois.
+
+### Pourquoi l'abonnement Pro ne remplit pas `pro_until`
+
+`pro_until` sert aux **jours offerts** (parrainage). L'abonnement, lui, reste lu dans RevenueCat par l'app
+(`CustomerInfo`), qui gère essais, renouvellements, remboursements et restaurations. Recopier sa date dans `pro_until`
+mélangerait les deux : un remboursement ou un changement de formule obligerait à « défaire » une date qui contient aussi
+des jours de parrainage. Les événements d'abonnement sont quand même inscrits dans `purchases_ledger` (avec la date
+d'expiration dans `effect.expires_at`), ce qui permettra plus tard d'ajouter une colonne dédiée si le serveur doit
+connaître le Pro (par exemple pour imposer la limite de 3 modules).
+
+### Révocation Apple : la limite et ce que fait l'app
+
+Apple ne révoque qu'avec un **refresh token** (ou un access token) obtenu en échangeant un **authorization code**.
+Ce code est fourni par la feuille Apple, il est valable **5 minutes** et utilisable **une seule fois** :
+celui reçu à la connexion, des semaines plus tôt, ne sert plus le jour de la suppression.
+
+Ce que doit faire l'app sur l'écran « Supprimer mon compte », pour un compte Apple :
+
+1. Rouvrir la feuille Apple pour obtenir un code frais :
+   `const { authorizationCode } = await AppleAuthentication.signInAsync({ requestedScopes: [] });`
+2. L'envoyer tout de suite : `supabase.functions.invoke("delete-account", { body: { authorization_code: authorizationCode } })`.
+3. La fonction échange le code, révoque le jeton chez Apple (`/auth/revoke`, client secret JWT signé par la clé `.p8`),
+   puis supprime le compte (`admin.deleteUser`). Réponse `{"status":"ok","apple":{"revoked":true}}`.
+
+Sans code :
+- la fonction répond **428** `code_apple_requis` : l'app relance la feuille Apple ;
+- si l'utilisateur annule la feuille Apple, l'app renvoie `{ "force": true }` : le compte est supprimé quand même
+  (`"revoked": false`) et l'app lui indique de retirer Skalzy dans **Réglages → [son nom] → Connexion et sécurité →
+  Se connecter avec Apple** ;
+- si la fonction est injoignable (réseau, erreur 500) : repli sur la RPC **`delete_my_account()`** de la 0001,
+  qui supprime les données sans révoquer.
+
+Alternative possible plus tard : envoyer l'authorization code dès la connexion à une fonction qui l'échange et garde
+le refresh token chiffré côté serveur. Plus de code à maintenir, et un jeton Apple à protéger : non retenu pour l'instant.
+
+### Tester en local (Docker)
+
+```bash
+docker run -d --rm --name skalzy-pg -e POSTGRES_PASSWORD=test postgres:17
+cd supabase
+for f in tests/_auth_stub.sql migrations/0001_initial.sql migrations/0002_gamification_social.sql \
+         migrations/0002_gamification_social.sql tests/0001_initial.test.sql tests/0002_gamification_social.test.sql; do
+  docker exec -i skalzy-pg psql -U postgres -v ON_ERROR_STOP=1 -q < "$f" || break
+done
+docker stop skalzy-pg
+cd .. && node --test supabase/functions/_tests/edge-logic.test.ts   # règles des Edge Functions (Node ≥ 22.18)
+```
+
+Dernières lignes attendues : `NOTICE:  TOUS LES TESTS 0002 SONT PASSÉS`, puis `ℹ fail 0`.
+
+---
+
+## RPC disponibles pour le développeur mobile
+
+Toutes s'appellent avec `supabase.rpc(nom, { paramètres })` par un utilisateur connecté et renvoient du JSON.
+Elles échouent avec une erreur `28000` si personne n'est connecté.
+
+### Gemmes et boutique
+
+| RPC | Paramètres | Réponse |
+|---|---|---|
+| `claim_gems` | `source`, `ref` (voir ci-dessous) | `{status, amount, gems}` ; `status` : `ok`, `deja_reclame`, `plafond`, `non_merite`, `ref_invalide`, `hors_delai`, `source_inconnue` |
+| `spend_gems` | `item` : `streak_freeze`, `hearts_refill`, `streak_repair`, `outfit:glasses` / `cap` / `scarf` / `crown` | `{status, price, gems, streak_freezes, lives, outfit}` ; `status` : `ok`, `insuffisant`, `max`, `deja_possede`, `pro`, `inconnu` |
+
+Sources et références de `claim_gems` (montants dans `game_config`) :
+
+| `source` | `ref` | Condition côté serveur | Montant |
+|---|---|---|---|
+| `lesson` | `<lessonId>` (1re fois) ou `<lessonId>@<uuid de tentative>` (leçon rejouée) | ligne dans `lesson_completions` (à synchroniser **avant**) | 5 |
+| `perfect_lesson` | idem | `best_mistakes = 0` | 5 |
+| `game` | `<gameId>` ou `<gameId>@<uuid>` | ligne dans `game_completions` | 5 |
+| `quiz_first` | `<moduleId>` | ligne dans `quiz_results` ; une fois par module | 20 |
+| `quest` | `AAAA-MM-JJ:<questId>` (ex. `2026-12-03:xp-30`) | date d'hier à demain, 3 quêtes par date | 10 à 20 selon la quête |
+| `chest` | `AAAA-MM-JJ` | les 3 quêtes de la date réclamées | 20 (fixe côté serveur) |
+| `trophy` | `<trophyId>:<palier 1-4>` (ex. `streak:2`) | trophée et palier existants ; enregistre `user_trophies` | 10 / 25 / 50 / 100 |
+
+- Idempotence : même `(source, ref)` = `deja_reclame`, sans rien créditer. Génère l'uuid de tentative **une fois**
+  et garde-le dans la file hors ligne : un renvoi après coupure réseau ne crédite pas deux fois.
+- Plafonds par jour (heure de Paris) : 800 💎 au total ; 40 leçons, 40 bonus sans faute, 30 mini-jeux, 10 quiz,
+  3 quêtes, 1 coffre, 15 trophées. Au-delà : `plafond`, rien n'est crédité.
+- Le solde fait foi côté serveur : afficher `gems` renvoyé par la RPC (ou `user_stats.gems`).
+
+Ce que le client peut écrire lui-même : `user_stats.streak_freezes` **à la baisse** (gel consommé),
+`user_stats.equipped_outfit` (une tenue achetée, ou `null`), `daily_quests.progress` (fusionné par maximum).
+Jamais `gems`, ni `rewarded` / `chest_opened` des quêtes, ni `user_outfits`, `user_trophies`.
+
+### Ligues
+
+| RPC | Réponse |
+|---|---|
+| `get_my_league()` | `{status: "ok" \| "hors_ligue", tier (1-7), tier_name, week_start, ends_at, promotion_count, relegation_count, my_rank, last_result, members: [{rank, user_id, pseudo, xp, theme, outfit, is_me, zone}]}` |
+
+- Paliers : Bronze, Argent, Or, Saphir, Rubis, Émeraude, Diamant. Groupes de 30 au plus. Semaine du lundi 00 h 00 (Paris).
+- On rejoint un groupe au **premier XP de la semaine** : les XP viennent de `daily_xp` (déjà synchronisée par l'app),
+  recopiés par le serveur pour hier, aujourd'hui et demain seulement, jamais en baisse, 1 000 XP par jour au plus.
+  Avant ça : `hors_ligue` (afficher « Termine une leçon pour rejoindre la ligue »).
+- `zone` : `promotion` (7 premiers, sauf en Diamant), `relegation` (5 derniers, sauf en Bronze), `stable`.
+- `last_result` : `{week_start, rank, xp, tier, new_tier, new_tier_name, outcome: "promu" | "maintenu" | "relegue"}`
+  pour afficher l'écran de fin de semaine.
+- `rollover_leagues()` n'est **pas** appelable par l'app (serveur / pg_cron uniquement).
+
+### Amis
+
+| RPC | Paramètres | Réponse |
+|---|---|---|
+| `search_profiles` | `query` : début d'un pseudo (2 caractères min.) ou code ami de 6 caractères (= code de parrainage) | liste de profils publics + `friendship` : `ami`, `demande_envoyee`, `demande_recue` ou `null` |
+| `send_friend_request` | `target` (uuid) | `envoyee`, `acceptee` (il vous avait déjà demandé), `deja_amis`, `deja_demandee`, `bloque`, `introuvable`, `soi_meme`, `trop_de_demandes` |
+| `respond_friend_request` | `requester` (uuid), `accept` (booléen) | `acceptee`, `refusee`, `introuvable` |
+| `remove_friend` | `other` (uuid) | `ok`, `introuvable` (retire un ami ou annule une demande) |
+| `block_user` / `unblock_user` | `other` (uuid) | `ok`, `introuvable` |
+| `get_friend_requests()` | | `{incoming: [...], outgoing: [...]}` (profils publics + `requested_at`) |
+| `get_friends_feed()` | | liste triée par XP de la semaine, moi compris (`is_me`) : profil public + `last_active_at`, `last_xp_day` |
+| `get_public_profile` | `target` (uuid) | profil public, ou `null` si bloqué |
+
+Profil public = `user_id`, `pseudo`, `theme`, `outfit`, `streak`, `streak_last_day`, `xp`, `weekly_xp`.
+Jamais l'email ni le code de parrainage. Bloquer retire l'amitié et rend les deux comptes invisibles l'un pour l'autre.
+
+### Edge Functions
+
+| Fonction | Appel | Rôle |
+|---|---|---|
+| `delete-account` | `supabase.functions.invoke("delete-account", { body: { authorization_code } })` | Supprime le compte ; révoque Apple si code fourni (voir plus haut). Repli : RPC `delete_my_account()`. |
+| `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies / énergie. L'app relit ensuite `user_stats.extra_lives` et `profiles.energy_until`. |

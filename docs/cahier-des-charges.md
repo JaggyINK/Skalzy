@@ -167,13 +167,16 @@ Notifications et alertes (si autorisées) :
 Motivation façon Duolingo :
 - [x] Objectif quotidien d'XP + **quêtes du jour** (3 par jour, coffre bonus)
 - [x] **Gel de série** (200 💎, 2 max) et réparation de série (48 h, 400 💎 ou gratuit en Pro)
+- [x] Serveur (migration 0002) : gemmes et boutique côté serveur (anti-triche), ligues hebdomadaires (Bronze → Diamant), amis, webhook RevenueCat, révocation Apple — tests SQL + 11 tests des fonctions serveur
+- [ ] **Toi** : installer la migration 0002 et déployer les 2 fonctions serveur (`docs/supabase-setup.md` › Migration 0002)
+- [~] Intégrer dans l'app : ligues, amis, gemmes côté serveur, suppression de compte avec révocation Apple (en cours)
 - [ ] **Ligues hebdomadaires** (Bronze → Diamant, promotion/relégation)
 - [x] **Trophées** à paliers bronze / argent / or / diamant (série, XP, modules, jeux et leçons parfaits, révisions, parrainages)
 - [x] **Gemmes** gagnées en jouant + boutique : gel de série, recharge de vies, tenues de Puffy
 - [x] **Entraînement libre** : répétition espacée des exercices ratés
 - [ ] Amis : ajouter, suivre la série, encourager ; classement entre amis
 - [x] Écran stats : XP des 7 jours, calendrier de série, précision, temps, modules terminés — vague 1 : 36 tests (194 au total)
-- [ ] Synchroniser gemmes, gels, trophées, tenues et quêtes avec Supabase (tables + dépense de gemmes côté serveur)
+- [~] Synchroniser gemmes, gels, trophées, tenues et quêtes avec Supabase (serveur prêt, intégration app en cours)
 - [x] Sons (désactivables) et mode sombre
 - [ ] Widgets iOS (série du jour)
 
@@ -193,7 +196,7 @@ Motivation façon Duolingo :
 - [x] Case de renonciation à la rétractation avant achat, texte d'abonnement, liens CGU / confidentialité / mentions légales
 - [ ] **Toi** : dans le Test Store RevenueCat, mettre l'annuel à 59,99 € avec 7 jours d'essai (il est à 79,99 $) et créer les 4 packs
 - [ ] Tester les achats dans un build natif (StoreKit réel) puis passer à la clé `appl_…` avant TestFlight
-- [ ] Webhook RevenueCat → `purchases_ledger` (source de vérité des achats côté serveur)
+- [x] Webhook RevenueCat → `purchases_ledger` (écrit, testé ; à déployer)
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics
