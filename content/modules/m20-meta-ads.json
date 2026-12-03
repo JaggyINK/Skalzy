@@ -1900,20 +1900,10 @@
     "description": "Tu sais construire, lire, tester et scaler des pubs Meta rentables, sans te faire bloquer."
   },
   "toVerify": [
-    "Nom actuel de l'outil de gestion (portefeuille business / Business Manager / Meta Business Suite) et procédure d'ajout de personnes et de rôles",
-    "Règles de dépassement du budget quotidien (dépense journalière pouvant dépasser la moyenne, plafond hebdomadaire)",
-    "Fonctionnement de l'API de conversions, déduplication (identifiant d'événement) et nom de l'outil de test des événements",
-    "Intégrations e-commerce officielles de Meta (Shopify et autres) et ce qu'elles installent",
-    "Noms et liste des objectifs de campagne (Notoriété, Trafic, Interactions, Prospects, Promotion d'app, Ventes)",
-    "Seuil de sortie de la phase d'apprentissage (repère d'environ 50 conversions par semaine et par ensemble)",
-    "Nom de l'option de budget au niveau campagne (Advantage campaign budget, ex-CBO)",
-    "Gamme Advantage+ : noms des campagnes automatisées, options disponibles, paramétrage des clients existants",
-    "Options de ciblage détaillé disponibles et restrictions récentes, fonctionnement des audiences similaires et personnalisées",
-    "Formats et ratios recommandés par placement (9:16, 4:5, 1:1) et limites de texte",
-    "Fenêtres d'attribution par défaut et colonnes disponibles dans le gestionnaire de publicités",
-    "Outil de test A/B de Meta : nom et fonctionnement",
-    "Standards publicitaires : produits interdits et restreints (compléments, minceur, alcool…), règle sur les attributs personnels, catégories spéciales",
-    "Procédure de demande d'examen et de restauration d'un compte publicitaire restreint"
+    "Noms des outils et options Meta (portefeuille business, Advantage+, Advantage campaign budget) : changent souvent",
+    "Seuil de sortie d'apprentissage (environ 50 événements en 7 jours) : confirmé par des sources secondaires ; Meta a testé un seuil plus bas",
+    "Fenêtres d'attribution (fenêtres « vue » de 7 et 28 jours retirées en janvier 2026) et colonnes du gestionnaire : évoluent",
+    "Standards publicitaires (produits restreints, catégories spéciales) et procédure de réexamen : évoluent"
   ],
   "lastReviewed": "2026-12"
 }

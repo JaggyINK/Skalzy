@@ -1438,13 +1438,11 @@
     "description": "Tu connais tes outils sur le bout des doigts et tu sais lesquels valent vraiment leur prix."
   },
   "toVerify": [
-    "Tarifs, essais gratuits et frais de transaction de Shopify, Wix, Squarespace et des hébergeurs WordPress",
-    "Limites des offres gratuites de Canva, CapCut, Trello, Notion, Klaviyo, Brevo, Mailchimp, Omnisend",
-    "Conditions d'usage commercial des musiques et visuels intégrés à CapCut et Canva",
-    "Noms et disponibilité des bibliothèques publicitaires (Meta Ad Library, TikTok Creative Center)",
-    "Règles européennes de consentement cookies et d'emailing (RGPD, ePrivacy, recommandations CNIL)",
-    "Nom de l'outil d'emailing Brevo (ex-Sendinblue) et version actuelle de Google Analytics",
-    "Politique de conservation des données des IA généralistes (ChatGPT, Claude, Gemini) en version gratuite"
+    "Tarifs et essais gratuits des plateformes (Shopify : essai de 3 jours en 2026-12) : très volatils",
+    "Limites des offres gratuites (Canva, CapCut, Trello, Notion, Klaviyo, Brevo, Mailchimp, Omnisend) : Mailchimp a réduit son offre gratuite en 2026, chiffres divergents selon les sources",
+    "Usage commercial des musiques et visuels intégrés (CapCut distingue sons « commerciaux » et non commerciaux, licence limitée à certaines plateformes) : à surveiller",
+    "Brevo (ex-Sendinblue) présenté comme français : non revérifié en 2026-12",
+    "Politique de conservation et d'entraînement des IA grand public : Claude entraîne sur les conversations sauf refus depuis 2025 ; ChatGPT et Gemini non revérifiés en 2026-12"
   ],
   "lastReviewed": "2026-12"
 }

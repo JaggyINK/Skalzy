@@ -1568,11 +1568,8 @@
     "description": "Stocks au carré, colis qui filent, clients qui reviennent : ta boutique tourne comme une horloge."
   },
   "toVerify": [
-    "Tarifs et modes de livraison des transporteurs (point relais, domicile, express)",
-    "Règles sur les avis en ligne (interdiction des faux avis, obligations d'information sur la vérification des avis)",
-    "Règles RGPD et e-privacy sur le consentement aux emails marketing (y compris l'exception pour clients existants)",
-    "Noms et fonctionnalités des outils d'automatisation cités (Zapier, Make) et des applis de plateforme",
-    "Délais de réponse service client recommandés ou exigés selon les plateformes de vente"
+    "Tarifs et offres des transporteurs (point relais, domicile, express) : changent souvent, le module reste au niveau des principes",
+    "Noms et fonctions des applis de plateforme et des outils d'automatisation (Zapier, Make) : évoluent souvent"
   ],
   "lastReviewed": "2026-12"
 }

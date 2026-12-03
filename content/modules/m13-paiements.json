@@ -464,7 +464,7 @@
         },
         {
           "type": "warning",
-          "body": "Trop de logos au checkout peut perdre le client. Garde l'essentiel : ce que **tes** clients utilisent vraiment. Et le paiement fractionné est encadré (information sur le crédit) : suis les conditions de ton prestataire."
+          "body": "Trop de logos au checkout peut perdre le client. Garde l'essentiel : ce que **tes** clients utilisent vraiment. Et depuis le 20 novembre 2026, le paiement fractionné relève en principe des règles du crédit à la consommation : suis les conditions de ton prestataire."
         }
       ],
       "exercises": [
@@ -890,7 +890,7 @@
         {
           "type": "concept",
           "title": "Ta politique de retour",
-          "body": "Ta page « Retours » doit répondre clairement à :\n- **Combien de temps** pour retourner ?\n- **Qui paie** le retour ?\n- **Dans quel état** le produit doit revenir ?\n- **Comment** et **quand** le client est remboursé ?\nUne politique claire rassure avant l'achat."
+          "body": "Ta page « Retours » doit répondre clairement à :\n- **Combien de temps** pour retourner ?\n- **Qui paie** le retour ?\n- **Dans quel état** le produit doit revenir ?\n- **Comment** et **quand** le client est remboursé ?\nUne politique claire rassure avant l'achat. Et depuis juin 2026, ton site doit aussi proposer une **fonction de rétractation en ligne**."
         },
         {
           "type": "example",
@@ -1043,7 +1043,7 @@
         },
         {
           "type": "warning",
-          "body": "Seuils de franchise, taux, vente à l'étranger (guichet unique OSS), facturation électronique : ces règles **changent régulièrement**. Vérifie sur le site officiel des impôts ou avec un comptable."
+          "body": "Seuils de franchise, taux, vente à l'étranger (guichet unique OSS), facturation électronique : ces règles **changent régulièrement**. Ex. : depuis septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques ; les petites devront les émettre dès septembre 2027. Vérifie sur le site officiel des impôts ou avec un comptable."
         }
       ],
       "exercises": [
@@ -1468,18 +1468,11 @@
     "description": "Tu encaisses, tu sécurises, tu rembourses et tu factures comme un pro."
   },
   "toVerify": [
-    "Tarifs et structures de frais des prestataires (Stripe, PayPal, Shopify Payments, Mollie, Adyen…) : les taux utilisés sont fictifs",
-    "Délais de versement des prestataires",
-    "Disponibilité de Shopify Payments selon les pays et frais supplémentaires en cas d'utilisation d'un prestataire externe sur Shopify",
-    "Moyens de paiement locaux cités (Bancontact, TWINT) et leur popularité",
-    "Encadrement réglementaire du paiement fractionné (crédit à la consommation, directive européenne)",
-    "Exemptions DSP2 à l'authentification forte et règles de transfert de responsabilité 3D Secure",
-    "Seuils de taux de litiges et montants des frais de litige chez les prestataires",
-    "Remboursement ou non des frais de transaction en cas de remboursement selon les prestataires",
-    "Droit de rétractation de 14 jours et liste des exceptions",
-    "Taux de TVA en France (20 % normal), seuils de franchise en base, mention légale exacte",
-    "Seuil de vente à distance UE et fonctionnement du guichet unique OSS",
-    "Calendrier de la facturation électronique obligatoire en France"
+    "Paiement fractionné : réforme du crédit à la consommation en vigueur depuis le 20 novembre 2026 ; obligations précises des marchands à confirmer",
+    "DSP2 et exemptions d'authentification forte : PSD3/PSR en cours d'adoption fin 2026, les exemptions pourraient se resserrer",
+    "Seuils de litiges et frais (Visa VAMP 1,5 % depuis avril 2026 ; Stripe 20 € par litige en France) : très volatils",
+    "Mention de franchise de TVA : passage au CIBS le 1er janvier 2027 (voir m02)",
+    "Facturation électronique : réception obligatoire depuis le 1er septembre 2026, émission et e-reporting pour PME et micro au 1er septembre 2027 ; calendrier déjà modifié par le passé"
   ],
   "lastReviewed": "2026-12"
 }

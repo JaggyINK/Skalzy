@@ -565,7 +565,7 @@
         {
           "type": "concept",
           "title": "La TVA et la franchise en base",
-          "body": "La **TVA** est une taxe ajoutée au prix (le taux normal est de **20 %** en France). Tu la collectes pour l'État.\n\nSous un certain seuil de CA, tu peux être en **franchise en base de TVA** : tu ne factures pas de TVA, et tu ne la récupères pas sur tes achats. Tu indiques alors « TVA non applicable, art. 293 B du CGI ». Les seuils : sur **impots.gouv.fr**."
+          "body": "La **TVA** est une taxe ajoutée au prix (le taux normal est de **20 %** en France). Tu la collectes pour l'État.\n\nSous un certain seuil de CA, tu peux être en **franchise en base de TVA** : tu ne factures pas de TVA, et tu ne la récupères pas sur tes achats. Tu indiques alors « TVA non applicable, art. 293 B du CGI » (la référence change en 2027, quand la TVA passe dans un nouveau code, le CIBS). Les seuils : sur **impots.gouv.fr**."
         },
         {
           "type": "example",
@@ -625,7 +625,7 @@
             "42 bis"
           ],
           "answer": 0,
-          "explanation": "L'**article 293 B** du Code général des impôts encadre la franchise en base. Cette mention doit figurer sur tes factures."
+          "explanation": "L'**article 293 B** du Code général des impôts encadre la franchise en base. Cette mention doit figurer sur tes factures. Dès 2027, elle renverra au CIBS (l'ancienne formule reste admise jusqu'à mi-2028)."
         },
         {
           "id": "m02-l05-e06",
@@ -702,7 +702,7 @@
         {
           "type": "concept",
           "title": "Le droit de rétractation",
-          "body": "En vente à distance à un particulier, le client dispose en principe de **14 jours** pour changer d'avis, sans se justifier. Il existe des **exceptions** (produits personnalisés, contenu numérique fourni immédiatement avec son accord…).\n\nTes CGV doivent l'expliquer clairement. Détails sur **service-public.fr** et economie.gouv.fr."
+          "body": "En vente à distance à un particulier, le client dispose en principe de **14 jours** pour changer d'avis, sans se justifier. Il existe des **exceptions** (produits personnalisés, contenu numérique fourni immédiatement avec son accord…).\n\nTes CGV doivent l'expliquer clairement, et depuis juin 2026 ton site doit proposer une **fonction de rétractation en ligne**. Détails sur **service-public.fr** et economie.gouv.fr."
         },
         {
           "type": "concept",
@@ -844,7 +844,7 @@
         {
           "type": "concept",
           "title": "Ce que dit la règle (en principe)",
-          "body": "- En **société** (EURL, SASU), un compte au nom de la société est indispensable.\n- En **micro-entreprise**, un compte **dédié** à l'activité devient obligatoire au-delà d'un certain CA (il peut s'agir d'un compte séparé à ton nom).\n\nLes conditions exactes sont sur **service-public.fr**. Conseil : ouvre-le dès le départ."
+          "body": "- En **société** (EURL, SASU), un compte au nom de la société est indispensable.\n- En **micro-entreprise**, un compte **dédié** à l'activité est obligatoire **dès le départ** si tu fais de l'achat-revente (activité commerciale) ; pour les autres activités, au-delà d'un certain CA. Ça peut être un compte séparé à ton nom.\n\nLes conditions exactes sont sur **service-public.fr**. Conseil : ouvre-le dès le départ."
         },
         {
           "type": "tip",
@@ -862,15 +862,15 @@
         {
           "id": "m02-l07-e02",
           "type": "mcq",
-          "prompt": "En micro-entreprise, que dit le principe sur le compte bancaire ?",
+          "prompt": "Tu fais de l'achat-revente en micro-entreprise. Que dit la règle sur le compte bancaire ?",
           "choices": [
-            "Un compte dédié est obligatoire dès le premier euro, dans une banque précise",
-            "Un compte dédié devient obligatoire au-delà d'un certain CA",
+            "Un compte dédié est obligatoire, dans une banque imposée par l'État",
+            "Un compte dédié à l'activité est obligatoire dès le départ",
             "Il est interdit d'avoir un compte séparé",
             "Il faut obligatoirement un compte à l'étranger"
           ],
           "answer": 1,
-          "explanation": "En micro, le compte **dédié** devient obligatoire au-delà d'un certain CA (conditions sur service-public.fr). Mais l'ouvrir dès le départ reste une excellente habitude."
+          "explanation": "Pour une activité **commerciale** (achat-revente), le compte **dédié** est obligatoire dès le départ, quel que soit le CA (la banque est libre). Pour les autres activités, il le devient au-delà d'un certain CA. Détails sur service-public.fr."
         },
         {
           "id": "m02-l07-e03",
@@ -885,7 +885,7 @@
         {
           "id": "m02-l07-e04",
           "type": "scenario",
-          "context": "Samia lance sa micro-entreprise de bijoux. Son CA sera petit au début, et le compte dédié n'est pas encore obligatoire pour elle.",
+          "context": "Samia lance sa micro-entreprise de bijoux qu'elle fabrique elle-même (activité artisanale, pas d'achat-revente). Son CA sera petit au début, et le compte dédié n'est pas encore obligatoire pour elle.",
           "prompt": "Quel est le meilleur choix ?",
           "choices": [
             "Tout mélanger sur son compte perso jusqu'à ce que ce soit obligatoire",
@@ -1524,14 +1524,9 @@
     "description": "État d'esprit, statut, obligations, banque et compta de base : tu as coché toutes les cases !"
   },
   "toVerify": [
-    "Plafonds de chiffre d'affaires et taux de cotisations de la micro-entreprise (urssaf.fr) : non cités volontairement, taux de 12 % présenté comme fictif",
-    "Seuils de la franchise en base de TVA (impots.gouv.fr) : non cités, à rappeler via la source officielle ; vérifier que la mention « art. 293 B du CGI » est toujours en vigueur",
-    "Inscription gratuite via le guichet unique des formalités d'entreprises (formalites.entreprises.gouv.fr) : vérifier que c'est toujours le canal officiel",
-    "Seuil et conditions de l'obligation de compte bancaire dédié en micro-entreprise (service-public.fr)",
-    "Droit de rétractation de 14 jours et ses exceptions (produits personnalisés, contenu numérique) : vérifier les formulations sur service-public.fr / economie.gouv.fr",
-    "Règles de consentement pour la prospection email et les cookies (cnil.fr)",
-    "Caractéristiques sociales EURL (gérant TNS) / SASU (président assimilé salarié) : principes à faire relire par un expert-comptable",
-    "Prix indicatifs du petit matériel photo (trépied, lampe LED, fond)"
+    "Mention de franchise en base : « art. 293 B du CGI » valable en 2026 ; la TVA passe au CIBS le 1er janvier 2027 (anciennes références admises jusqu'au 30/06/2028). Mettre à jour la carte TVA, m02-l05-e04, m02-l05-e05, m02-g01 et m02-q05 avant mi-2028",
+    "Seuils de franchise en base (85 000 € / 37 500 € maintenus en 2026, non cités dans le module) : à revérifier chaque année sur impots.gouv.fr",
+    "Prix indicatifs du petit matériel photo (trépied, lampe LED, fond) : non revérifiés en 2026-12"
   ],
   "lastReviewed": "2026-12"
 }

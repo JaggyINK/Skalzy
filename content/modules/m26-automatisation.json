@@ -267,12 +267,12 @@
         {
           "type": "concept",
           "title": "Trois styles",
-          "body": "- **Zapier** : réputé pour sa simplicité et son très grand nombre d'apps connectées. Idéal pour démarrer.\n- **Make** : un éditeur visuel en « bulles » reliées, pratique pour des scénarios avec plusieurs branches, souvent apprécié pour son rapport puissance/prix.\n- **n8n** : open source, utilisable en version hébergée ou installé sur ton propre serveur. Très flexible, un peu plus technique."
+          "body": "- **Zapier** : réputé pour sa simplicité et son très grand nombre d'apps connectées. Idéal pour démarrer.\n- **Make** : un éditeur visuel en « bulles » reliées, pratique pour des scénarios avec plusieurs branches, souvent apprécié pour son rapport puissance/prix.\n- **n8n** : code source ouvert (modèle « fair-code »), utilisable en version hébergée ou installé sur ton propre serveur. Très flexible, un peu plus technique."
         },
         {
           "type": "concept",
           "title": "Comment ils facturent",
-          "body": "Chaque outil compte l'usage à sa manière (tâches, opérations, exécutions…) et propose en général une **offre gratuite limitée**, puis des abonnements selon le volume. Les prix et les quotas changent régulièrement : **compare sur leurs sites** au moment de choisir, avec ton volume réel."
+          "body": "Chaque outil compte l'usage à sa manière (tâches, crédits, exécutions…) et propose en général une **offre gratuite limitée**, puis des abonnements selon le volume. Les prix et les quotas changent régulièrement : **compare sur leurs sites** au moment de choisir, avec ton volume réel."
         },
         {
           "type": "tip",
@@ -287,7 +287,7 @@
           "pairs": [
             ["Zapier", "Très simple, énormément d'apps connectées"],
             ["Make", "Éditeur visuel en bulles, idéal pour les branches"],
-            ["n8n", "Open source, installable sur ton propre serveur"]
+            ["n8n", "Code source ouvert, installable sur ton propre serveur"]
           ],
           "explanation": "Simplicité, visuel, contrôle : trois philosophies. Tous peuvent faire le job pour une petite boutique."
         },
@@ -310,7 +310,7 @@
           "type": "true_false",
           "statement": "n8n peut être installé sur ton propre serveur, ce qui donne plus de contrôle sur tes données.",
           "answer": true,
-          "explanation": "n8n est **open source** et peut être auto-hébergé. Plus de contrôle, mais aussi plus de responsabilité (mises à jour, sécurité)."
+          "explanation": "Le code de n8n est **ouvert** (modèle « fair-code », pas open source au sens strict) et il peut être auto-hébergé. Plus de contrôle, mais aussi plus de responsabilité (mises à jour, sécurité)."
         },
         {
           "id": "m26-l03-e04",
@@ -519,7 +519,7 @@
         },
         {
           "type": "warning",
-          "body": "N'envoie des e-mails marketing qu'aux personnes qui y ont **consenti**, avec un lien de **désinscription** dans chaque e-mail (RGPD). Les règles précises du panier abandonné peuvent varier : vérifie avec ton outil d'e-mailing et les recommandations officielles."
+          "body": "N'envoie des e-mails marketing qu'aux personnes qui y ont **consenti** (exception : tes clients, pour des produits similaires, s'ils ont pu refuser), avec un lien de **désinscription** dans chaque e-mail. Pour le panier abandonné, vérifie les recommandations de la CNIL et de ton outil d'e-mailing."
         }
       ],
       "exercises": [
@@ -575,7 +575,7 @@
           "type": "true_false",
           "statement": "Tu peux ajouter n'importe quelle adresse e-mail récupérée sur Internet à ton flow de bienvenue.",
           "answer": false,
-          "explanation": "Le **consentement** est obligatoire pour l'e-mailing marketing (RGPD). Une adresse récupérée sans accord, c'est interdit, et ça abîme ta délivrabilité."
+          "explanation": "Pour l'e-mailing marketing aux particuliers, le **consentement** préalable est la règle (CNIL). Une adresse récupérée sans accord, c'est interdit, et ça abîme ta délivrabilité."
         },
         {
           "id": "m26-l05-e06",
@@ -1334,10 +1334,10 @@
       {
         "id": "m26-q03",
         "type": "mcq",
-        "prompt": "Quel outil est open source et peut être installé sur ton propre serveur ?",
+        "prompt": "Quel outil peut être installé sur ton propre serveur ?",
         "choices": ["Zapier", "Make", "n8n", "Aucun des trois"],
         "answer": 2,
-        "explanation": "**n8n** est open source et auto-hébergeable. Zapier et Make sont des services en ligne."
+        "explanation": "**n8n** peut être auto-hébergé (son code est ouvert, sous licence « fair-code »). Zapier et Make sont des services en ligne."
       },
       {
         "id": "m26-q04",
@@ -1421,13 +1421,9 @@
     "description": "Ta boutique tourne toute seule pendant que tu dors : déclencheurs, flows et rapports n'ont plus de secret pour toi."
   },
   "toVerify": [
-    "Positionnement actuel de Zapier, Make et n8n (simplicité, nombre d'intégrations, éditeur visuel, open source et auto-hébergement de n8n)",
-    "Modes de facturation et quotas des outils d'automatisation (tâches, opérations/crédits, exécutions) et existence d'offres gratuites",
-    "Automatisations natives proposées par les principales plateformes e-commerce et outils d'e-mailing (panier abandonné, e-mails transactionnels)",
-    "Règles RGPD / recommandations CNIL applicables aux e-mails de panier abandonné et au consentement marketing (exception « soft opt-in » pour les clients existants, base légale du lien de désinscription : CPCE/LCEN plutôt que RGPD seul)",
-    "Outils de programmation natifs des réseaux sociaux (Meta, TikTok, YouTube) et possibilités de programmation via outils tiers",
-    "Ordre de grandeur du coût d'une étape IA dans un scénario (exemple utilisé : 0,005 € par e-mail classé)",
-    "Taux de récupération typiques des flows panier abandonné et de conversion des flows de bienvenue (exemples : 8–10 %, 6 %)"
+    "Tarifs et quotas de Zapier, Make (facturation en crédits) et n8n (exécutions) : changent souvent",
+    "Recommandations CNIL spécifiques aux e-mails de panier abandonné : pas de règle dédiée trouvée, le module renvoie à la CNIL",
+    "Outils de programmation natifs des réseaux et ordres de grandeur des exemples (0,005 € par e-mail classé, 8–10 % de paniers récupérés, 6 % de conversion) : indicatifs"
   ],
   "lastReviewed": "2026-12"
 }

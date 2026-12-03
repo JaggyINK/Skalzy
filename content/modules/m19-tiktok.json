@@ -1934,17 +1934,10 @@
     "description": "Tu sais accrocher en 3 secondes, lire tes stats et transformer des vues TikTok en ventes."
   },
   "toVerify": [
-    "Types de comptes TikTok (personnel / professionnel) et fonctionnalités associées (statistiques, lien en bio, outils business)",
-    "Restrictions de musique pour les comptes professionnels (bibliothèque de sons commerciaux)",
-    "Conditions d'accès au lien cliquable en bio",
-    "Pays où TikTok Shop est disponible, conditions d'inscription vendeur, taux de commission par pays et catégorie (8 % et 10 % utilisés comme hypothèses)",
-    "Exigences de performance vendeur TikTok Shop (délais d'expédition, taux d'annulation, sanctions)",
-    "Disponibilité de CapCut selon les pays et répartition fonctions gratuites / payantes (sous-titres automatiques, modèles)",
-    "Noms des objectifs et des menus dans TikTok Ads Manager, budgets minimums par campagne et groupe d'annonces",
-    "Nom et fonctionnement du pixel TikTok / API d'événements et intégrations e-commerce",
-    "Fonctionnement et modalités d'autorisation des Spark Ads (codes d'autorisation, durée, attribution des interactions)",
-    "Conditions d'accès au LIVE et au LIVE shopping (âge, nombre d'abonnés, pays)",
-    "Cadre légal de l'influence commerciale en France et outils de mention de partenariat sur TikTok"
+    "Commission TikTok Shop : 8 % et 10 % sont des hypothèses ; taux standard France annoncé à 9 % depuis le 8 janvier 2026 (sources tierces, Seller Center non consulté)",
+    "Conditions d'accès au lien en bio, au LIVE (18 ans et environ 1 000 abonnés) et à TikTok Shop : varient selon le pays et le type de compte",
+    "Budgets minimums et noms des menus de TikTok Ads Manager : évoluent",
+    "Disponibilité de CapCut et répartition gratuit / payant : évolue"
   ],
   "lastReviewed": "2026-12"
 }

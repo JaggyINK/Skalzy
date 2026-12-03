@@ -1027,7 +1027,7 @@
         },
         {
           "type": "tip",
-          "body": "Protège les **données** de tes clients : ne donne à l'agent que ce dont il a besoin, vérifie que l'outil respecte le RGPD, et n'utilise pas de vraies données clients dans des outils non validés."
+          "body": "Protège les **données** de tes clients : ne donne à l'agent que ce dont il a besoin, vérifie que l'outil respecte le RGPD, et n'utilise pas de vraies données clients dans des outils non validés. Et sois transparent : depuis août 2026, l'AI Act exige que le client sache qu'il échange avec une IA (sauf si c'est évident)."
         }
       ],
       "exercises": [
@@ -1459,12 +1459,9 @@
     "description": "Tu sais confier du travail à des agents IA, les cadrer et les surveiller comme un vrai manager."
   },
   "toVerify": [
-    "Capacités actuelles des assistants IA grand public à se connecter à des apps et à agir (connecteurs, actions, agents)",
-    "Disponibilité et fonctionnalités des assistants IA intégrés aux plateformes e-commerce, outils de support et d'emailing",
-    "Ordres de grandeur des tarifs des outils d'agents (exemples utilisés : 0,08–0,10 € par conversation, 49 €/mois)",
-    "Taux d'automatisation réaliste d'un agent de service client (exemples : 60–70 % des messages)",
-    "Obligations RGPD et AI Act applicables aux agents conversationnels (information des utilisateurs qu'ils échangent avec une IA, traitement des données clients)",
-    "Conditions d'utilisation des sites concurrents en matière de collecte automatisée (scraping) pour la veille"
+    "Capacités des assistants et agents IA (connecteurs, actions) et assistants intégrés aux plateformes : évoluent très vite",
+    "Tarifs des outils d'agents (0,08–0,10 € par conversation, 49 €/mois) et taux d'automatisation (60–70 %) : exemples indicatifs",
+    "Conditions d'utilisation des sites en matière de scraping : varient selon les sites"
   ],
   "lastReviewed": "2026-12"
 }

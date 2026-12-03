@@ -984,7 +984,7 @@
         },
         {
           "type": "warning",
-          "body": "Les règles sur les petits colis, les seuils et les droits de douane changent régulièrement, en France comme dans l'UE. Vérifie toujours sur le site officiel des douanes ou auprès d'un transitaire avant d'importer."
+          "body": "Les règles sur les petits colis, les seuils et les droits de douane changent régulièrement. Exemple : depuis juillet 2026, les petits colis importés de 150 € ou moins ne sont plus exonérés de droits de douane dans l'UE. Vérifie toujours sur le site officiel des douanes ou auprès d'un transitaire avant d'importer."
         }
       ],
       "exercises": [
@@ -1026,7 +1026,7 @@
           "type": "true_false",
           "statement": "Une entreprise assujettie à la TVA peut en général récupérer la TVA payée à l'import.",
           "answer": true,
-          "explanation": "En général oui, via sa déclaration de TVA (en France, souvent par autoliquidation, donc sans l'avancer). En franchise en base, en revanche, tu la paies sans pouvoir la récupérer. Fais valider ta situation par un comptable."
+          "explanation": "En général oui, via sa déclaration de TVA (en France, par autoliquidation sur la déclaration de TVA, donc sans l'avancer). En franchise en base, en revanche, tu la paies sans pouvoir la récupérer. Fais valider ta situation par un comptable."
         },
         {
           "id": "m09-l08-e05",
@@ -1531,12 +1531,10 @@
     "description": "Fournisseurs, échantillons, douane et retours : tu pilotes ton approvisionnement comme un capitaine de porte-conteneurs 🚢"
   },
   "toVerify": [
-    "Fonctionnement d'Alibaba et 1688 (accès pour les acheteurs étrangers, badges de vérification, paiements protégés et leurs conditions)",
-    "Délais indicatifs de transport (bateau, avion, train depuis l'Asie) et ordre de grandeur des coûts de fret",
-    "Règles douanières de l'UE pour les petits colis et seuils d'exonération de droits : en cours d'évolution, à vérifier sur le site des douanes",
-    "Règles de TVA à l'import (base de calcul, autoliquidation, guichet IOSS pour les ventes à distance) et récupération par une entreprise assujettie",
-    "Obligations de sécurité produit dans l'UE (règlement sur la sécurité générale des produits, opérateur responsable dans l'UE, étiquetage) et catégories soumises au marquage CE",
-    "Droit de rétractation en vente à distance (durée, exceptions) dans l'UE et dans les pays francophones hors UE (Suisse, Canada…)"
+    "Alibaba et 1688 : Trade Assurance couvre les commandes payées et suivies sur Alibaba.com ; protections de 1688 pour les acheteurs étrangers non confirmées par une source officielle",
+    "Délais de fret Asie-Europe : détours par le cap de Bonne-Espérance (+10 à 14 jours) en 2026 ; garder « 4 à 8 semaines » comme ordre de grandeur",
+    "Douane des petits colis : droit forfaitaire de 3 € par article depuis le 1er juillet 2026 (jusqu'au 1er juillet 2028) et frais de traitement de 2 € depuis le 1er novembre 2026 : en évolution, à suivre sur douane.gouv.fr",
+    "Droit de rétractation hors UE (Suisse, Canada…) : non revérifié en 2026-12"
   ],
   "lastReviewed": "2026-12",
   "games": [

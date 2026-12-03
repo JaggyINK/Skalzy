@@ -860,7 +860,7 @@
         {
           "type": "concept",
           "title": "Les pages obligatoires",
-          "body": "En France, une boutique en ligne doit notamment afficher :\n- les **mentions légales** (qui édite le site, qui l'héberge)\n- les **CGV** (prix, livraison, paiement, droit de rétractation, garanties)\n- une **politique de confidentialité** (données personnelles, RGPD)\n- une gestion des **cookies** conforme\n\nLes règles évoluent : fais vérifier par un pro ou une source officielle."
+          "body": "En France, une boutique en ligne doit notamment afficher :\n- les **mentions légales** (qui édite le site, qui l'héberge)\n- les **CGV** (prix, livraison, paiement, droit de rétractation, garanties)\n- une **politique de confidentialité** (données personnelles, RGPD)\n- une gestion des **cookies** conforme\n- une **fonction de rétractation** en ligne (depuis juin 2026)\n\nLes règles évoluent : fais vérifier par un pro ou une source officielle."
         },
         {
           "type": "warning",
@@ -1684,12 +1684,10 @@
     "description": "Tu sais monter une boutique no-code qui inspire confiance et donne envie d'acheter."
   },
   "toVerify": [
-    "Positionnement et capacités e-commerce actuels de Shopify, Wix, Webflow, WooCommerce et Framer",
-    "Tarifs des abonnements, thèmes et apps (les prix cités sont fictifs, pour les calculs)",
-    "Liste exacte des mentions obligatoires (mentions légales, CGV, confidentialité, cookies) en France",
-    "Délai de rétractation de 14 jours et ses exceptions pour la vente à distance",
-    "Ordre de grandeur du taux de conversion moyen e-commerce (1 à 3 %) et part du trafic mobile",
-    "Wallets de paiement disponibles selon la plateforme"
+    "Positionnement des plateformes (Framer : e-commerce via plugins tiers, souvent Shopify ou Stripe ; Webflow : e-commerce natif) : évolue vite",
+    "Liste des mentions et fonctions obligatoires d'une boutique (dont la fonction de rétractation en ligne depuis le 19 juin 2026) : à faire valider par un juriste",
+    "Taux de conversion moyen (1 à 3 %) et part du trafic mobile : chiffres très variables selon les sources (de 1,1 % à 3,4 % selon les études 2025-2026)",
+    "Wallets de paiement disponibles selon la plateforme : non revérifiés en 2026-12"
   ],
   "lastReviewed": "2026-12"
 }

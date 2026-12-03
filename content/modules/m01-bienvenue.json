@@ -1142,10 +1142,10 @@
     "description": "Tu connais les modèles du business en ligne et tu as ton objectif. L'aventure commence !"
   },
   "toVerify": [
-    "Mécaniques de l'app (XP par leçon, perte d'une vie par erreur, remise à zéro de la série, quiz requis pour le badge) à aligner avec le comportement réel de Skalzy",
-    "Liste des 5 parcours et nombre de leçons par module à garder cohérente avec curriculum.json",
-    "Exemples de marketplaces (Amazon, Etsy, Vinted) et boutiques intégrées aux réseaux sociaux : vérifier que les exemples sont toujours pertinents",
-    "Taux de commission d'affiliation cités en exemple (5 %) : ordre de grandeur indicatif, variable selon les programmes"
+    "Mécaniques de l'app (XP, vies, série, quiz requis pour le badge) : point interne, à aligner avec le comportement réel de Skalzy (non vérifiable sur le web)",
+    "Liste des 5 parcours et nombre de leçons par module : à garder cohérente avec curriculum.json (point interne)",
+    "Exemples de marketplaces (Amazon, Etsy, Vinted) et boutiques intégrées aux réseaux : non revérifiés en 2026-12",
+    "Commission d'affiliation de 5 % : exemple ; les taux varient beaucoup selon les programmes et catégories (fourchettes divergentes selon les sources en 2026-12)"
   ],
   "lastReviewed": "2026-12"
 }

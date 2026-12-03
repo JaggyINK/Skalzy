@@ -1594,11 +1594,9 @@
     "description": "Tu sèmes du contenu régulier, tu arroses ta communauté et tu récoltes sans payer la pub."
   },
   "toVerify": [
-    "Formats mis en avant par chaque plateforme (vidéos courtes, carrousels, lives) et leurs limites actuelles (durée, nombre de slides)",
-    "Signaux pris en compte par les algorithmes (temps de visionnage, partages, enregistrements…) : principes généraux uniquement, poids variables selon les plateformes",
-    "Traitement des vidéos portant le filigrane d'une autre application selon les plateformes",
-    "Ordre de grandeur du coût pour 1 000 vues en publicité (8 € utilisé comme exemple fictif)",
-    "Règles de droit à l'image et de réutilisation des contenus de clients (UGC) à des fins commerciales"
+    "Formats et limites des plateformes (durée des vidéos, nombre de slides) : changent souvent, le module renvoie à l'appli",
+    "Filigranes d'autres applis : position d'Instagram connue depuis 2021 (Adam Mosseri), sans page d'aide officielle récente",
+    "Coût pour 1 000 vues en pub (8 €) : exemple fictif, ordre de grandeur variable"
   ],
   "lastReviewed": "2026-12"
 }

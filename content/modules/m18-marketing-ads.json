@@ -1718,13 +1718,9 @@
     "description": "Tu vises juste : bon objectif, bonne créa, et tu sais couper ce qui ne rapporte pas."
   },
   "toVerify": [
-    "Noms et liste actuels des objectifs de campagne sur Meta, TikTok, Google et les autres régies",
-    "Options de ciblage disponibles (intérêts, audiences similaires, ciblage large automatisé) et leurs évolutions liées à la confidentialité",
-    "Profils d'audience des régies (Meta, TikTok, Google, YouTube, Pinterest, Snapchat) : vérifier les chiffres récents avant d'affirmer quoi que ce soit",
-    "Repères de budget de test (1 à 2 fois le CPA cible par variante) et de scaling (+20 % par palier) : ce sont des pratiques courantes, pas des règles officielles",
-    "Existence et durée d'une phase d'apprentissage selon les régies",
-    "Différences actuelles entre le bouton « Booster » et une campagne créée dans le gestionnaire de publicités",
-    "Hausse saisonnière des CPM (Black Friday, Noël) : principe général, sans chiffre précis"
+    "Noms des objectifs et options de ciblage des régies : évoluent souvent (le module renvoie aux outils)",
+    "Profils d'audience des régies (TikTok et Snapchat « plus jeunes ») : tendances, aucun chiffre affirmé",
+    "Repères de test (1 à 2 fois le CPA cible) et de scaling (+20 %) : pratiques courantes, pas des règles officielles"
   ],
   "lastReviewed": "2026-12"
 }

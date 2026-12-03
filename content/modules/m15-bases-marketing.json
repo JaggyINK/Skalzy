@@ -992,7 +992,7 @@
           "type": "true_false",
           "statement": "Afficher un prix barré fictif, qui n'a jamais été pratiqué, est une bonne technique sans risque.",
           "answer": false,
-          "explanation": "Un prix de référence inventé est une **pratique trompeuse**, encadrée par la loi. Les règles sur les prix barrés sont à vérifier."
+          "explanation": "Un prix de référence inventé est une **pratique trompeuse**. En France, le prix barré doit être le prix **le plus bas** pratiqué dans les **30 jours** avant la promo."
         },
         {
           "id": "m15-l07-e07",
@@ -1463,10 +1463,8 @@
     "description": "Cible, 4P, marque, tunnel et copywriting : tu sais donner envie (honnêtement)."
   },
   "toVerify": [
-    "Recherche d'antériorité et dépôt de marque (INPI en France, EUIPO pour l'UE) : procédures et coûts",
-    "Règles sur les pratiques commerciales trompeuses (fausse rareté, faux comptes à rebours, faux avis)",
-    "Réglementation des prix barrés / annonces de réduction (prix de référence)",
-    "Règles RGPD pour la collecte d'emails via un cadeau (lead magnet)"
+    "Collecte d'e-mails contre un cadeau (lead magnet) : le module n'énonce pas de règle ; vérifier les recommandations CNIL si une règle est ajoutée",
+    "Dépôt de marque (INPI, EUIPO) : procédures et tarifs non cités ; à revérifier si un montant est ajouté"
   ],
   "lastReviewed": "2026-12"
 }

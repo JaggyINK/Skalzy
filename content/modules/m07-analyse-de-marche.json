@@ -1396,9 +1396,8 @@
     "description": "Tu scannes un marché comme un pro : taille, concurrents, prix et tendances n'ont plus de secrets pour toi."
   },
   "toVerify": [
-    "Disponibilité et fonctionnalités des bibliothèques publicitaires Meta et TikTok (pays couverts, filtres, affichage de la date de début, données de dépenses)",
-    "Fonctionnement de Google Trends (échelle relative de 0 à 100, périodes disponibles)",
-    "Exemples de sources publiques citées (Insee, fédérations professionnelles) : toujours accessibles et gratuites"
+    "Bibliothèques pub : la Commercial Content Library de TikTok couvre l'EEE, la Suisse et le Royaume-Uni, sans données de dépenses ; filtres de Meta non revérifiés en 2026-12",
+    "Sources publiques citées (Insee, fédérations professionnelles) : non revérifiées en 2026-12"
   ],
   "lastReviewed": "2026-12",
   "games": [

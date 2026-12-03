@@ -1556,17 +1556,10 @@
     "description": "Tu sais transformer une vidéo YouTube en aimant à clients."
   },
   "toVerify": [
-    "Seuils d'accès au Programme Partenaire YouTube (abonnés, heures de visionnage, vues de Shorts) et paliers intermédiaires",
-    "Part des revenus publicitaires reversée aux créateurs (vidéos longues et Shorts)",
-    "Durée maximale actuelle d'un Short",
-    "Disponibilité et nom de l'outil de test A/B de miniatures dans YouTube Studio",
-    "Limites de caractères du titre, de la description et des tags",
-    "Rôle actuel des tags selon la documentation YouTube",
-    "Options de personnalisation de chaîne (bande-annonce, liens, bannière)",
-    "Formats d'annonces vidéo disponibles dans Google Ads et leur mode de facturation (CPV, etc.)",
-    "Option de déclaration des partenariats rémunérés sur YouTube et obligations légales en France",
-    "Ordres de grandeur de RPM et CPV utilisés dans les exemples",
-    "Délai avant le bouton « Passer » sur les annonces vidéo désactivables (environ 5 secondes)"
+    "Seuils du Programme Partenaire YouTube (1 000 abonnés + 4 000 h ou 10 M de vues Shorts ; palier à 500 abonnés) : ont déjà changé, le module renvoie à l'aide officielle",
+    "Durée maximale d'un Short (3 minutes depuis octobre 2024) : le module ne cite pas de chiffre",
+    "Outil de test A/B de titres et miniatures (« Tester et comparer ») : disponibilité et nom évoluent",
+    "Formats d'annonces vidéo Google Ads, facturation (CPV) et ordres de grandeur RPM / CPV des exemples : évoluent"
   ],
   "lastReviewed": "2026-12"
 }

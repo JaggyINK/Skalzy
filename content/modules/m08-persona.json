@@ -1258,8 +1258,8 @@
     "description": "Tu connais ton client idéal mieux que sa propre mère. Enfin, presque 😉"
   },
   "toVerify": [
-    "Critères de ciblage disponibles dans les régies publicitaires (âge, centres d'intérêt, etc.) : ils évoluent régulièrement et varient selon les pays",
-    "Règles de collecte de données dans les sondages et interviews (consentement, RGPD) : à rappeler si un module juridique ne le couvre pas"
+    "Critères de ciblage des régies publicitaires : évoluent souvent et varient selon les pays (non revérifiés en 2026-12)",
+    "Collecte de données en sondage et interview (RGPD) : principes CNIL de consentement confirmés ; à rappeler si un module juridique ne le couvre pas"
   ],
   "lastReviewed": "2026-12",
   "games": [

@@ -1002,7 +1002,7 @@
         {
           "type": "concept",
           "title": "Être transparent",
-          "body": "Deux règles de bon sens, de plus en plus inscrites dans la loi et les règles des plateformes :\n- **Contenu réaliste généré par IA** : beaucoup de plateformes demandent de l'**indiquer** (étiquette, mention). Les règles changent : vérifie celles de chaque réseau au moment de publier.\n- **Partenariat payé** : un créateur rémunéré doit le **signaler** (mention « publicité » ou « collaboration commerciale »)."
+          "body": "Deux règles de bon sens, désormais inscrites dans la loi et les règles des plateformes :\n- **Contenu réaliste généré par IA** : en Europe, l'AI Act impose depuis août 2026 de signaler les deepfakes, et les plateformes demandent une **étiquette**. Vérifie les règles de chaque réseau au moment de publier.\n- **Partenariat payé** : un créateur rémunéré doit le **signaler** (« publicité », « collaboration commerciale » ou mention équivalente)."
         },
         {
           "type": "concept",
@@ -1588,14 +1588,10 @@
     "description": "Tu sais écrire, produire et tester des vidéos qui vendent, avec ou sans IA, et toujours honnêtement."
   },
   "toVerify": [
-    "Règles d'étiquetage du contenu généré par IA sur TikTok, Meta (Instagram/Facebook) et YouTube : options disponibles et obligations au moment de la publication",
-    "Cadre légal européen et français sur la transparence des contenus IA (AI Act, obligations d'étiquetage des deepfakes et calendrier d'application)",
-    "Obligations de mention des partenariats commerciaux pour les influenceurs en France (loi influenceurs de 2023 et éventuelles évolutions)",
-    "Ordres de grandeur des tarifs UGC créateurs (120 €/vidéo utilisé comme exemple) et des abonnements d'outils IA vidéo/voix (30–45 €/mois utilisés comme exemples)",
-    "Coût en crédits des générations vidéo IA et durée typique des clips générés (exemple : 20 crédits pour 5 s)",
-    "Conditions d'usage commercial des outils d'avatars et de voix IA (offres gratuites vs payantes)",
-    "Zones de sécurité et formats recommandés (9:16) pour TikTok, Reels et Shorts",
-    "Règles des plateformes publicitaires sur les avant/après, les témoignages et l'usage de personnalités"
+    "Étiquettes IA sur TikTok, Meta et YouTube : options et obligations évoluent souvent",
+    "AI Act : obligations de l'article 50 applicables depuis le 2 août 2026 ; marquage technique (art. 50(2)) au plus tard le 2 décembre 2026 pour les systèmes déjà sur le marché",
+    "Loi influenceurs : mention « Images virtuelles » pour les visages ou silhouettes générés par IA (art. 5) ; à intégrer si le module traite des influenceurs virtuels",
+    "Tarifs UGC (120 €/vidéo), abonnements d'outils IA (30–45 €/mois) et coût en crédits des clips : exemples indicatifs"
   ],
   "lastReviewed": "2026-12"
 }

@@ -1444,12 +1444,8 @@
     "description": "Domaine, hébergement, HTTPS, emails pro : plus rien ne t'effraie dans la tuyauterie du web."
   },
   "toVerify": [
-    "Délai de propagation DNS indicatif (quelques heures, jusqu'à 48 h)",
-    "Valeurs DNS (A, CNAME) à utiliser selon chaque plateforme : se référer à l'aide officielle",
-    "Conditions d'éligibilité des extensions .fr, .be, .ch",
-    "Inclusion et activation automatique du certificat SSL sur les plateformes hébergées",
-    "Exigences actuelles des grandes messageries sur SPF, DKIM et DMARC",
-    "Tarifs des domaines, hébergements et messageries pro (les prix cités sont fictifs, pour les calculs)"
+    "Propagation DNS « jusqu'à 48 h » : repère courant (aide et communauté Shopify), pas de garantie officielle",
+    "Éligibilité des extensions : .fr réservé aux résidents ou entreprises de l'UE, de Suisse, du Liechtenstein, de Norvège et d'Islande (Afnic) ; .ch ouvert mais adresse suisse exigible ; .be non revérifié"
   ],
   "lastReviewed": "2026-12"
 }

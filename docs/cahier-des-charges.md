@@ -109,7 +109,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 ### Phase 1 — Contenu
 - [x] Rédaction des 26 modules — 231 leçons, 2 341 exercices, tous valides (03/12/2026)
 - [x] Passe de vérification : 85 corrections sur les 26 modules (rapports dans `docs/relecture/`)
-- [ ] Traitement des points `toVerify` (infos datées)
+- [x] Vérification des infos datées avec sources officielles : 181 points, 18 corrigés, nouveautés 2026 ajoutées (AI Act, rétractation en ligne, paiement fractionné, douane colis ≤ 150 €, CIBS) — rapports `docs/relecture/verification-faits-*.md`
+- [ ] Revérifier les points restés « volatils » juste avant la publication (≈ 86, surtout TikTok, Meta et fiscalité)
 - [ ] Relecture humaine d'un échantillon par toi
 
 ### Phase 2 — Identité visuelle

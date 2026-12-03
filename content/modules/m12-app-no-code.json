@@ -162,7 +162,7 @@
         {
           "type": "concept",
           "title": "Le panorama",
-          "body": "- **Glide** : une app à partir d'un tableur, idéale pour des outils internes ou simples\n- **Adalo** : apps mobiles visuelles, pensées pour les débutants\n- **Bubble** : apps web complexes avec beaucoup de logique\n- **FlutterFlow** : apps natives iOS/Android, code exportable, plus technique\n- **Builders IA** : tu décris l'app en langage naturel, l'IA génère écrans et code"
+          "body": "- **Glide** : une app à partir d'un tableur, idéale pour des outils internes ou simples\n- **Adalo** : apps mobiles visuelles, pensées pour les débutants\n- **Bubble** : apps complexes avec beaucoup de logique (web, et désormais mobile natif)\n- **FlutterFlow** : apps natives iOS/Android, code exportable, plus technique\n- **Builders IA** : tu décris l'app en langage naturel, l'IA génère écrans et code"
         },
         {
           "type": "example",
@@ -1423,15 +1423,10 @@
     "description": "Tu sais faire naître une app sans coder, et surtout la faire vivre."
   },
   "toVerify": [
-    "Capacités actuelles de Glide, Adalo, Bubble et FlutterFlow (publication native sur les stores, export de code ou de données)",
-    "Fonctionnement et limites des builders d'apps par IA",
-    "Possibilités des PWA selon iOS et Android (installation, notifications)",
-    "Taux de commission de l'App Store et de Google Play (15 à 30 % selon les cas) et règles sur les paiements externes selon les pays",
-    "Règles des stores sur les biens physiques vs contenus numériques",
-    "Frais des comptes développeur Apple (annuels) et Google (ponctuels)",
-    "Étapes de test obligatoires avant publication sur Google Play pour les nouveaux comptes",
-    "Délais de validation des stores et exigences sur la politique de confidentialité et la connexion via Google/Apple",
-    "Tarifs et paliers des outils no-code (les prix cités sont fictifs, pour les calculs)"
+    "Capacités des outils no-code (Bubble : mobile natif sorti de bêta en 2026 ; Glide : PWA, pas de publication sur les stores ; Adalo : publication native) : évoluent vite",
+    "Fonctionnement et limites des builders d'apps par IA : non revérifiés en 2026-12",
+    "Commissions des stores et paiements externes : nouvelles conditions d'Apple dans l'UE au 1er octobre 2026 (26 % / 15 %), règles américaines en cours ; garder « 15 à 30 % selon les cas »",
+    "Règles des stores sur biens physiques et contenus numériques, délais de validation : non revérifiés en 2026-12"
   ],
   "lastReviewed": "2026-12"
 }

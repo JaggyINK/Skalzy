@@ -1591,14 +1591,10 @@
     "description": "Tu connais tous les canaux et tu sais mesurer lequel te rapporte vraiment."
   },
   "toVerify": [
-    "Délai typique d'obtention de résultats en SEO (« plusieurs mois ») et pratiques sanctionnées par Google",
-    "Fonctionnement des enchères Google Ads (prise en compte de la qualité de l'annonce et de la page) et modèle de paiement au clic",
-    "Usages et publics des réseaux sociaux (TikTok, Instagram, Pinterest, Facebook, LinkedIn, YouTube)",
-    "Règles CNIL/RGPD sur l'email marketing B2C : consentement préalable et lien de désinscription",
-    "Fiabilité du taux d'ouverture des emails (protections de la vie privée des messageries)",
-    "Loi française encadrant l'influence commerciale (mention obligatoire « publicité » / « collaboration commerciale », produits interdits)",
-    "Règles de consentement aux cookies et limites du suivi selon navigateurs et systèmes mobiles (impact sur le retargeting)",
-    "Modèles d'attribution disponibles dans les outils d'analyse et les régies (dernier clic, basé sur les données…)"
+    "Usages et publics des réseaux sociaux : tendances générales qui évoluent",
+    "Limites de suivi des navigateurs et téléphones (impact sur le retargeting) : évoluent régulièrement",
+    "Modèles d'attribution proposés par les outils d'analyse et les régies : évoluent",
+    "Loi influenceurs : la liste des produits interdits a été modifiée plusieurs fois (article 4, version en vigueur depuis le 1er juillet 2026)"
   ],
   "lastReviewed": "2026-12"
 }

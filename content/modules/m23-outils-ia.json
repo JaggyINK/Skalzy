@@ -1735,18 +1735,9 @@
     "description": "Tu parles aux IA comme un pro… et tu ne te laisses jamais embobiner par leurs hallucinations."
   },
   "toVerify": [
-    "Liste des principaux assistants IA, leurs éditeurs et leurs points forts actuels",
-    "Accès au web, citations de sources et intégrations (mail, documents) selon les assistants et les offres",
-    "Prix des abonnements IA (l'ordre de grandeur « environ 20 €/mois » est indicatif)",
-    "Politiques de confidentialité et d'utilisation des données (offres gratuites vs pro) des principaux outils",
-    "Limites de longueur / fenêtre de contexte des outils (exemple de 2 500 mots fictif)",
-    "Statut juridique des droits d'auteur sur les contenus générés par IA (France / UE)",
-    "Obligations de transparence sur les contenus générés par IA (AI Act européen, règles des plateformes)",
-    "Droit à la voix / droit à l'image : formulation « illégal » de m23-l07-e02 à faire valider (atteinte aux droits de la personnalité)",
-    "Règles sur le clonage de voix et l'utilisation de l'image d'une personne",
-    "Conditions d'utilisation commerciale des générateurs d'images et de vidéos",
-    "Taux de TVA normal en France (20 % au moment de la rédaction)",
-    "Tarifs indicatifs de rédaction freelance utilisés dans les exemples"
+    "Assistants IA cités, leurs fonctions (web, sources, intégrations), prix (« environ 20 €/mois ») et politiques de données : changent tous les quelques mois",
+    "Droit d'auteur sur les contenus générés par IA (France / UE) : sujet juridique en évolution",
+    "Conditions d'usage commercial des générateurs d'images, de vidéos et de voix : varient selon les outils et les offres"
   ],
   "lastReviewed": "2026-12"
 }

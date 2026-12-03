@@ -1632,12 +1632,9 @@
     "description": "Marges, CAC, seuil de rentabilité, trésorerie : tes euros n'ont plus de secret pour toi."
   },
   "toVerify": [
-    "Tarifs des plateformes de boutique, noms de domaine et outils cités comme ordres de grandeur (abonnement ~30 €/mois, domaine ~12 €/an)",
-    "Frais de paiement (2 % + 0,25 €) et commission marketplace (15 %) présentés comme fictifs : vérifier qu'ils restent des ordres de grandeur crédibles",
-    "Repère de coefficient multiplicateur 2,5 à 3 en e-commerce avec publicité : repère indicatif",
-    "Repères de test pub (quelques jours à 1-2 semaines, budget quotidien stable) et budgets minimums des plateformes publicitaires",
-    "Délais de versement des plateformes et marketplaces",
-    "Droit de rétractation (mentionné dans m03-l07-e06) : vérifier sur service-public.fr"
+    "Ordres de grandeur abonnement boutique (~30 €/mois ; Shopify Basic 27 à 36 €/mois en 2026-12) et domaine (~12 €/an, non revérifié) : à revoir chaque année",
+    "Repère de coefficient 2,5 à 3 : repère de pratique, sans source officielle",
+    "Repères de test pub (durée, budget quotidien stable) et budgets minimums des régies : non revérifiés en 2026-12"
   ],
   "lastReviewed": "2026-12"
 }
