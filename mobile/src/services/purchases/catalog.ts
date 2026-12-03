@@ -1,34 +1,44 @@
-// Couche d'achats in-app. Interface calquée sur RevenueCat (offerings, achat, restauration,
-// droits « pro », consommables) ; l'implémentation mock sera remplacée par react-native-purchases.
-import { Alert } from "react-native";
-
-import { ENERGY_24H_MS, ENERGY_7D_MS } from "../lib/gamification";
+// Catalogue des achats in-app et contrat de la couche d'achats (RevenueCat ou mock).
+// Les prix ci-dessous ne servent que de repli : l'app affiche ceux renvoyés par le store.
+import { ENERGY_24H_MS, ENERGY_7D_MS } from "../../lib/gamification";
 
 export type PlanId = "annual" | "monthly";
 
+/** Identifiant de l'entitlement RevenueCat qui donne Skalzy Pro. */
+export const PRO_ENTITLEMENT = "pro";
+
 export interface Plan {
   id: PlanId;
-  /** Identifiant produit App Store Connect (à créer). */
+  /** Identifiant produit App Store Connect. */
   productId: string;
   title: string;
   price: number;
+  /** Prix et période, ex. « 59,99 €/an ». */
   priceLabel: string;
   period: "year" | "month";
   /** Prix mensuel équivalent, pour l'affichage. */
   monthlyEquivalentLabel?: string;
   trialDays?: number;
   savingsLabel?: string;
+  /** "store" : prix localisé renvoyé par le store ; "fallback" : prix codé en dur. */
+  source: "store" | "fallback";
 }
 
 export interface CustomerInfo {
-  /** Droit « pro » actif via un abonnement. */
+  /** Entitlement « pro » actif via un abonnement. */
   proActive: boolean;
   activePlan: PlanId | null;
+  /** Fin de la période en cours (ms), si connue. */
+  proExpiresAt?: number | null;
 }
 
 export interface PurchaseResult {
   ok: boolean;
   cancelled?: boolean;
+  /** Achat en attente (ex. « Demander l'achat ») : rien à créditer pour l'instant. */
+  pending?: boolean;
+  /** Message à montrer (en français), absent pour un succès ou une annulation. */
+  message?: string;
   customer: CustomerInfo;
 }
 
@@ -40,7 +50,7 @@ export type ConsumableGrant = { kind: "hearts"; amount: number } | { kind: "ener
 
 export interface Consumable {
   id: ConsumableId;
-  /** Identifiant produit App Store Connect (type « consommable », à créer). */
+  /** Identifiant produit App Store Connect (type « consommable »). */
   productId: string;
   title: string;
   /** Libellé court affiché sur la tuile (« ×5 », « 24 h »). */
@@ -55,19 +65,32 @@ export interface Consumable {
 export interface ConsumablePurchaseResult {
   ok: boolean;
   cancelled?: boolean;
+  pending?: boolean;
+  message?: string;
   /** Identifiant de transaction (RevenueCat : `transaction.transactionIdentifier`). */
   transactionId?: string;
   productId: ConsumableId;
 }
 
+export interface RestoreResult {
+  customer: CustomerInfo | null;
+  /** Erreur (réseau…) : message à montrer. */
+  message?: string;
+}
+
 export interface PurchasesService {
+  readonly source: "revenuecat" | "mock";
   getPlans(): Promise<Plan[]>;
   purchase(planId: PlanId): Promise<PurchaseResult>;
   getConsumables(): Promise<Consumable[]>;
   /** Achète un consommable. Le crédit (vies, énergie) est appliqué par l'appelant si `ok`. */
   purchaseConsumable(id: ConsumableId): Promise<ConsumablePurchaseResult>;
-  restore(): Promise<CustomerInfo>;
-  getCustomerInfo(): Promise<CustomerInfo>;
+  restore(): Promise<RestoreResult>;
+  getCustomerInfo(): Promise<CustomerInfo | null>;
+  /** Compte Supabase connecté (`logIn`) ou invité (`logOut`, client anonyme). */
+  identify(userId: string | null): Promise<CustomerInfo | null>;
+  /** Changements de droits poussés par le store (renouvellement, expiration). */
+  subscribe(listener: (customer: CustomerInfo) => void): () => void;
 }
 
 export const PLANS: readonly Plan[] = [
@@ -81,6 +104,7 @@ export const PLANS: readonly Plan[] = [
     monthlyEquivalentLabel: "≈ 5 €/mois",
     trialDays: 7,
     savingsLabel: "−50 %",
+    source: "fallback",
   },
   {
     id: "monthly",
@@ -89,6 +113,7 @@ export const PLANS: readonly Plan[] = [
     price: 9.99,
     priceLabel: "9,99 €/mois",
     period: "month",
+    source: "fallback",
   },
 ];
 
@@ -137,67 +162,13 @@ export function getConsumable(id: ConsumableId): Consumable {
   return CONSUMABLES.find((p) => p.id === id)!;
 }
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** Confirmation simulée (remplace la feuille d'achat Apple) : true pour acheter. */
-export type ConfirmPurchase = (product: Consumable) => Promise<boolean>;
-
-interface MockOptions {
-  confirm?: ConfirmPurchase;
-  delayMs?: number;
+/** Formule d'un identifiant produit (App Store ou Test Store). */
+export function planFromProductId(productId: string | null | undefined): PlanId | null {
+  if (!productId) return null;
+  const known = PLANS.find((p) => p.productId === productId);
+  if (known) return known.id;
+  const id = productId.toLowerCase();
+  if (id.includes("year") || id.includes("annual")) return "annual";
+  if (id.includes("month")) return "monthly";
+  return null;
 }
-
-/** Feuille de confirmation du mock : rien n'est débité. */
-export const alertConfirm: ConfirmPurchase = (product) =>
-  new Promise((resolve) =>
-    Alert.alert(
-      `${product.title} · ${product.priceLabel}`,
-      "Achat de test : aucun débit réel.",
-      [
-        { text: "Annuler", style: "cancel", onPress: () => resolve(false) },
-        { text: "Acheter", onPress: () => resolve(true) },
-      ],
-      { cancelable: true, onDismiss: () => resolve(false) },
-    ),
-  );
-
-/**
- * Implémentation factice : l'abonnement réussit toujours ; un consommable réussit
- * après confirmation. Rien n'est facturé.
- */
-export function createMockPurchases({ confirm = async () => true, delayMs = 600 }: MockOptions = {}): PurchasesService {
-  let customer: CustomerInfo = { proActive: false, activePlan: null };
-  let transactions = 0;
-  return {
-    async getPlans() {
-      return PLANS.slice();
-    },
-    async purchase(planId) {
-      await wait(delayMs);
-      customer = { proActive: true, activePlan: planId };
-      return { ok: true, customer };
-    },
-    async getConsumables() {
-      return CONSUMABLES.slice();
-    },
-    async purchaseConsumable(id) {
-      const product = getConsumable(id);
-      if (!(await confirm(product))) return { ok: false, cancelled: true, productId: id };
-      await wait(delayMs);
-      transactions += 1;
-      return { ok: true, productId: id, transactionId: `mock-${id}-${transactions}` };
-    },
-    async restore() {
-      await wait(delayMs);
-      return customer;
-    },
-    async getCustomerInfo() {
-      return customer;
-    },
-  };
-}
-
-// TODO(RevenueCat) : remplacer par une implémentation basée sur react-native-purchases.
-// Les consommables ne se restaurent pas (règle App Store) : le crédit est appliqué une seule fois,
-// à la réception de la transaction. Avec RevenueCat, valider la transaction côté serveur avant de créditer.
-export const purchases: PurchasesService = createMockPurchases({ confirm: alertConfirm });

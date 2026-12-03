@@ -1,0 +1,286 @@
+// Couche d'achats réelle, branchée sur RevenueCat (react-native-purchases).
+//
+// - Le SDK est injecté (`sdk`) : l'app passe le module `Purchases`, les tests un faux.
+// - Abonnement : offering par défaut (packages Monthly / Annual), prix localisés du store.
+// - Pro = entitlement `pro` actif (les jours offerts par le parrainage sont combinés ailleurs, voir isProAt).
+// - Consommables : `getProducts` sur les 4 identifiants App Store.
+// - Expo Go : le SDK passe en « Preview API Mode » (purchases-js + Test Store) : l'offering et l'achat
+//   simulé d'un package marchent, mais pas `getProducts` ni l'achat d'un produit isolé (consommables).
+import type {
+  CustomerInfo as RcCustomerInfo,
+  CustomerInfoUpdateListener,
+  MakePurchaseResult,
+  PurchasesOffering,
+  PurchasesOfferings,
+  PurchasesPackage,
+  PRODUCT_CATEGORY,
+  PurchasesStoreProduct,
+} from "react-native-purchases";
+
+import {
+  CONSUMABLES,
+  type Consumable,
+  type ConsumableId,
+  type CustomerInfo,
+  getConsumable,
+  type Plan,
+  type PlanId,
+  planFromProductId,
+  PLANS,
+  PRO_ENTITLEMENT,
+  type PurchasesService,
+} from "./catalog";
+import { describePurchaseError, PURCHASE_MESSAGES } from "./errors";
+
+/** Sous-ensemble du module `Purchases` utilisé ici (facile à simuler dans les tests). */
+export interface RevenueCatSdk {
+  configure(config: { apiKey: string; appUserID?: string | null }): void;
+  getOfferings(): Promise<PurchasesOfferings>;
+  getProducts(productIdentifiers: string[], type?: PRODUCT_CATEGORY): Promise<PurchasesStoreProduct[]>;
+  purchasePackage(aPackage: PurchasesPackage): Promise<MakePurchaseResult>;
+  purchaseStoreProduct(product: PurchasesStoreProduct): Promise<MakePurchaseResult>;
+  restorePurchases(): Promise<RcCustomerInfo>;
+  getCustomerInfo(): Promise<RcCustomerInfo>;
+  logIn(appUserID: string): Promise<{ customerInfo: RcCustomerInfo; created: boolean }>;
+  logOut(): Promise<RcCustomerInfo>;
+  isAnonymous(): Promise<boolean>;
+  addCustomerInfoUpdateListener(listener: CustomerInfoUpdateListener): void;
+}
+
+export interface RevenueCatOptions {
+  apiKey: string;
+  sdk: RevenueCatSdk;
+  /**
+   * Utilisateur si le SDK doit être configuré avant le premier `identify` (null = client anonyme).
+   * En pratique `identify` (services/purchases/session.ts) arrive d'abord et configure avec l'id Supabase.
+   */
+  initialUserId?: () => string | null;
+  /** false dans Expo Go : pas de StoreKit, donc pas de consommables. */
+  nativeStoreAvailable?: boolean;
+  /** PRODUCT_CATEGORY.NON_SUBSCRIPTION (passé par l'appelant : ce module n'importe pas le SDK). */
+  nonSubscriptionCategory?: PRODUCT_CATEGORY;
+}
+
+/** Droits RevenueCat -> droits de l'app (entitlement `pro`). */
+export function toCustomerInfo(info: Pick<RcCustomerInfo, "entitlements">): CustomerInfo {
+  const pro = info.entitlements.active[PRO_ENTITLEMENT];
+  const proActive = pro?.isActive === true;
+  return {
+    proActive,
+    activePlan: proActive ? planFromProductId(pro.productIdentifier) : null,
+    proExpiresAt: proActive ? (pro.expirationDateMillis ?? null) : null,
+  };
+}
+
+const TRIAL_UNIT_DAYS: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
+
+function trialDays(product: PurchasesStoreProduct): number | undefined {
+  const intro = product.introPrice;
+  if (!intro || intro.price !== 0) return undefined;
+  const unit = TRIAL_UNIT_DAYS[intro.periodUnit.toUpperCase()];
+  return unit ? unit * intro.periodNumberOfUnits * Math.max(1, intro.cycles) : undefined;
+}
+
+function findPackage(offering: PurchasesOffering, id: PlanId): PurchasesPackage | null {
+  if (id === "annual") return offering.annual ?? offering.availablePackages.find((p) => p.packageType === "ANNUAL") ?? null;
+  return offering.monthly ?? offering.availablePackages.find((p) => p.packageType === "MONTHLY") ?? null;
+}
+
+/** Offres affichées à partir de l'offering par défaut (prix du store), repli sur le catalogue. */
+export function plansFromOffering(offering: PurchasesOffering | null): { plans: Plan[]; packages: Map<PlanId, PurchasesPackage> } {
+  const packages = new Map<PlanId, PurchasesPackage>();
+  if (!offering) return { plans: PLANS.slice(), packages };
+  const annual = findPackage(offering, "annual");
+  const monthly = findPackage(offering, "monthly");
+  if (annual) packages.set("annual", annual);
+  if (monthly) packages.set("monthly", monthly);
+
+  const plans = PLANS.map((fallback): Plan => {
+    const pkg = packages.get(fallback.id);
+    if (!pkg) return fallback;
+    const product = pkg.product;
+    if (fallback.id === "annual") {
+      const monthlyPrice = monthly?.product.price;
+      const savings = monthlyPrice ? Math.round((1 - product.price / (monthlyPrice * 12)) * 100) : 0;
+      return {
+        ...fallback,
+        productId: product.identifier,
+        price: product.price,
+        priceLabel: `${product.priceString}/an`,
+        monthlyEquivalentLabel: product.pricePerMonthString ? `≈ ${product.pricePerMonthString}/mois` : undefined,
+        trialDays: trialDays(product),
+        savingsLabel: savings > 0 ? `−${savings} %` : undefined,
+        source: "store",
+      };
+    }
+    return {
+      ...fallback,
+      productId: product.identifier,
+      price: product.price,
+      priceLabel: `${product.priceString}/mois`,
+      trialDays: trialDays(product),
+      source: "store",
+    };
+  });
+  return { plans, packages };
+}
+
+/** Packs avec le prix du store quand il est connu. */
+export function consumablesFromProducts(products: readonly PurchasesStoreProduct[]): Consumable[] {
+  return CONSUMABLES.map((item) => {
+    const product = products.find((p) => p.identifier === item.productId);
+    return product ? { ...item, price: product.price, priceLabel: product.priceString } : item;
+  });
+}
+
+export function createRevenueCatPurchases({
+  apiKey,
+  sdk,
+  initialUserId = () => null,
+  nativeStoreAvailable = true,
+  nonSubscriptionCategory,
+}: RevenueCatOptions): PurchasesService {
+  let configured = false;
+  let currentUserId: string | null = null;
+  let packages = new Map<PlanId, PurchasesPackage>();
+  const storeProducts = new Map<string, PurchasesStoreProduct>();
+  const listeners = new Set<(customer: CustomerInfo) => void>();
+  // Les changements d'identité passent l'un après l'autre (logIn / logOut ne doivent pas se croiser).
+  let identityQueue: Promise<unknown> = Promise.resolve();
+
+  const ensureConfigured = (userId: string | null = initialUserId()) => {
+    if (configured) return;
+    currentUserId = userId;
+    sdk.configure({ apiKey, appUserID: currentUserId });
+    sdk.addCustomerInfoUpdateListener((info) => {
+      const customer = toCustomerInfo(info);
+      listeners.forEach((listener) => listener(customer));
+    });
+    configured = true;
+  };
+
+  const loadProducts = async (): Promise<boolean> => {
+    if (!nativeStoreAvailable) return false;
+    const products = await sdk.getProducts(
+      CONSUMABLES.map((p) => p.productId),
+      nonSubscriptionCategory,
+    );
+    products.forEach((p) => storeProducts.set(p.identifier, p));
+    return products.length > 0;
+  };
+
+  const service: PurchasesService = {
+    source: "revenuecat",
+
+    async getPlans() {
+      try {
+        ensureConfigured();
+        const offerings = await sdk.getOfferings();
+        const result = plansFromOffering(offerings.current);
+        packages = result.packages;
+        return result.plans;
+      } catch {
+        return PLANS.slice();
+      }
+    },
+
+    async purchase(planId) {
+      const none: CustomerInfo = { proActive: false, activePlan: null };
+      try {
+        ensureConfigured();
+        if (!packages.has(planId)) await service.getPlans();
+        const pkg = packages.get(planId);
+        if (!pkg) return { ok: false, message: PURCHASE_MESSAGES.unavailable, customer: none };
+        const { customerInfo } = await sdk.purchasePackage(pkg);
+        const customer = toCustomerInfo(customerInfo);
+        return customer.proActive ? { ok: true, customer } : { ok: false, message: PURCHASE_MESSAGES.notActivated, customer };
+      } catch (error) {
+        return { ok: false, ...describePurchaseError(error), customer: none };
+      }
+    },
+
+    async getConsumables() {
+      try {
+        ensureConfigured();
+        if (storeProducts.size === 0) await loadProducts();
+        return consumablesFromProducts([...storeProducts.values()]);
+      } catch {
+        return CONSUMABLES.slice();
+      }
+    },
+
+    async purchaseConsumable(id: ConsumableId) {
+      if (!nativeStoreAvailable) return { ok: false, message: PURCHASE_MESSAGES.unavailableInExpoGo, productId: id };
+      try {
+        ensureConfigured();
+        const { productId } = getConsumable(id);
+        if (!storeProducts.has(productId)) await loadProducts();
+        const product = storeProducts.get(productId);
+        if (!product) return { ok: false, message: PURCHASE_MESSAGES.unavailable, productId: id };
+        const result = await sdk.purchaseStoreProduct(product);
+        return { ok: true, productId: id, transactionId: result.transaction?.transactionIdentifier };
+      } catch (error) {
+        return { ok: false, ...describePurchaseError(error), productId: id };
+      }
+    },
+
+    async restore() {
+      try {
+        ensureConfigured();
+        return { customer: toCustomerInfo(await sdk.restorePurchases()) };
+      } catch (error) {
+        const { message } = describePurchaseError(error);
+        return { customer: null, message: message ?? PURCHASE_MESSAGES.restoreGeneric };
+      }
+    },
+
+    async getCustomerInfo() {
+      try {
+        ensureConfigured();
+        return toCustomerInfo(await sdk.getCustomerInfo());
+      } catch {
+        return null;
+      }
+    },
+
+    identify(userId) {
+      const run = async (): Promise<CustomerInfo | null> => {
+        // Premier appel : `configure` directement avec le bon appUserID (pas de logIn superflu).
+        if (!configured) {
+          ensureConfigured(userId);
+          return null;
+        }
+        if (userId === currentUserId) return null;
+        try {
+          if (userId) {
+            const { customerInfo } = await sdk.logIn(userId);
+            currentUserId = userId;
+            return toCustomerInfo(customerInfo);
+          }
+          // Déconnexion : nouveau client anonyme (logOut refuse un client déjà anonyme).
+          if (await sdk.isAnonymous()) {
+            currentUserId = null;
+            return null;
+          }
+          const info = await sdk.logOut();
+          currentUserId = null;
+          return toCustomerInfo(info);
+        } catch {
+          // Hors ligne : on réessaiera au prochain changement de session ou démarrage.
+          return null;
+        }
+      };
+      const next = identityQueue.then(run, run);
+      identityQueue = next;
+      return next;
+    },
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+  return service;
+}

@@ -1,9 +1,9 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "../components/Button";
 import { Confetti } from "../components/Confetti";
@@ -11,15 +11,16 @@ import { IconButton } from "../components/IconButton";
 import { Pressable3D } from "../components/Pressable3D";
 import { Puffy } from "../components/Puffy";
 import { Txt } from "../components/Txt";
+import { LegalLinks } from "../features/legal/LegalLinks";
+import { usePlans } from "../features/purchases/useCatalog";
+import { useWaiverGate } from "../features/purchases/useWaiverGate";
+import { WaiverCheckbox } from "../features/purchases/WaiverCheckbox";
 import { FREE_MODULE_LIMIT } from "../lib/freemium";
-import { PLANS, type PlanId } from "../services/purchases";
+import { subscriptionDisclosure } from "../lib/legal";
+import type { PlanId } from "../services/purchases";
 import { useEntitlements, useIsPro } from "../store/entitlementsStore";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
-
-// TODO(légal) : remplacer par les vraies pages avant la soumission.
-const TERMS_URL = "https://skalzy.app/cgu";
-const PRIVACY_URL = "https://skalzy.app/confidentialite";
 
 const REASONS: Record<string, string> = {
   modules: `Tu as choisi tes ${FREE_MODULE_LIMIT} modules gratuits. Passe Pro pour continuer.`,
@@ -40,26 +41,42 @@ export default function Paywall() {
   const isPro = useIsPro();
   const purchase = useEntitlements((s) => s.purchase);
   const restore = useEntitlements((s) => s.restore);
+  const plans = usePlans();
+  const waiver = useWaiverGate();
   const [plan, setPlan] = useState<PlanId>("annual");
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
-  const selected = PLANS.find((p) => p.id === plan)!;
+  const selected = plans.find((p) => p.id === plan) ?? plans[0];
 
   const buy = async () => {
-    setBusy(true);
-    const ok = await purchase(plan);
-    setBusy(false);
-    if (ok) {
+    if (busy) return;
+    const outcome = await waiver.guard(selected.productId, async () => {
+      setBusy(true);
+      try {
+        return await purchase(selected.id);
+      } finally {
+        setBusy(false);
+      }
+    });
+    if (!outcome || outcome.cancelled) return;
+    if (outcome.ok) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setSuccess(true);
+      return;
+    }
+    if (outcome.message) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      Alert.alert(outcome.pending ? "Achat en attente" : "Achat non abouti", outcome.message);
     }
   };
 
   const onRestore = async () => {
+    if (busy) return;
     setBusy(true);
-    const active = await restore();
+    const { active, message } = await restore();
     setBusy(false);
-    Alert.alert(active ? "Achats restaurés" : "Aucun achat trouvé", active ? "Skalzy Pro est actif 🎉" : "Aucun abonnement actif sur ce compte Apple.");
+    if (message) Alert.alert("Restauration impossible", message);
+    else Alert.alert(active ? "Achats restaurés" : "Aucun achat trouvé", active ? "Skalzy Pro est actif 🎉" : "Aucun abonnement actif sur ce compte Apple.");
   };
 
   if (success || isPro) {
@@ -80,14 +97,15 @@ export default function Paywall() {
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
-      <View style={[styles.nav, { paddingTop: insets.top || space.md }]}>
+      {/* Encart mesuré par la vue native : juste en feuille comme en plein écran. */}
+      <SafeAreaView edges={["top"]} style={styles.nav}>
         <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
         <Pressable onPress={onRestore} accessibilityRole="button" hitSlop={8} style={styles.restoreTop}>
           <Txt variant="caption" muted>
             Restaurer
           </Txt>
         </Pressable>
-      </View>
+      </SafeAreaView>
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <Animated.View entering={FadeInDown} style={styles.hero}>
@@ -117,7 +135,7 @@ export default function Paywall() {
         </View>
 
         <View style={styles.plans} accessibilityRole="radiogroup">
-          {PLANS.map((p, i) => {
+          {plans.map((p, i) => {
             const active = p.id === plan;
             return (
               <Animated.View key={p.id} entering={FadeInDown.delay(300 + i * 80)}>
@@ -167,35 +185,20 @@ export default function Paywall() {
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + space.md, borderTopColor: c.line, backgroundColor: c.bg }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + space.sm, borderTopColor: c.line, backgroundColor: c.bg }]}>
+        <WaiverCheckbox checked={waiver.checked} onChange={waiver.setChecked} nudge={waiver.nudge} />
         <Button
           label={busy ? "Un instant…" : selected.trialDays ? `Essayer ${selected.trialDays} jours gratuits` : "S'abonner"}
           onPress={buy}
           disabled={busy}
+          accessibilityHint={waiver.checked ? undefined : "Coche d'abord la case sur le droit de rétractation"}
         />
         <Txt variant="caption" muted center style={styles.legal}>
-          {selected.trialDays
-            ? `Gratuit pendant ${selected.trialDays} jours, puis ${selected.priceLabel}. `
-            : `${selected.priceLabel}. `}
-          Renouvellement automatique, résiliable à tout moment dans les réglages de ton compte Apple.
+          {subscriptionDisclosure(selected)}
         </Txt>
-        <View style={styles.links}>
-          <LinkText label="Restaurer mes achats" onPress={onRestore} />
-          <LinkText label="CGU" onPress={() => void Linking.openURL(TERMS_URL)} />
-          <LinkText label="Confidentialité" onPress={() => void Linking.openURL(PRIVACY_URL)} />
-        </View>
+        <LegalLinks onRestore={onRestore} />
       </View>
     </View>
-  );
-}
-
-function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="link" hitSlop={10} style={styles.linkHit}>
-      <Txt variant="caption" muted style={styles.underline}>
-        {label}
-      </Txt>
-    </Pressable>
   );
 }
 
@@ -203,7 +206,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   center: { alignItems: "center", justifyContent: "center", gap: space.lg, paddingHorizontal: space.xl },
   fullWidth: { alignSelf: "stretch" },
-  nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: space.sm },
+  nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: space.sm, paddingTop: space.sm },
   restoreTop: { padding: space.md },
   scroll: { paddingHorizontal: space.xl, paddingBottom: space.xl, gap: space.lg },
   hero: { alignItems: "center", gap: space.sm },
@@ -222,7 +225,4 @@ const styles = StyleSheet.create({
   price: { fontFamily: fonts.black, fontSize: 18 },
   footer: { paddingHorizontal: space.xl, paddingTop: space.md, gap: space.sm, borderTopWidth: StyleSheet.hairlineWidth },
   legal: { fontSize: 11, lineHeight: 15 },
-  links: { flexDirection: "row", justifyContent: "center", gap: space.lg },
-  linkHit: { minHeight: 32, justifyContent: "center" },
-  underline: { textDecorationLine: "underline", fontSize: 12 },
 });

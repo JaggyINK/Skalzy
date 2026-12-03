@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { startAuthSession } from "../services/auth/session";
+import { startPurchasesSession } from "../services/purchases/session";
 import { useStoresHydrated } from "../store/settingsStore";
 import { useColors } from "../theme/useTheme";
 
@@ -42,6 +43,8 @@ export default function RootLayout() {
 
   // Session Supabase, liens magiques et synchro : une fois les stores relus (la fusion en a besoin).
   useEffect(() => (hydrated ? startAuthSession() : undefined), [hydrated]);
+  // RevenueCat : identité (id Supabase ou anonyme) et droits Pro, une fois le compte relu.
+  useEffect(() => (hydrated ? startPurchasesSession() : undefined), [hydrated]);
 
   if (!ready) return null;
 

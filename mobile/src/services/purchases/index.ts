@@ -1,0 +1,45 @@
+// Point d'entrée de la couche d'achats : RevenueCat si une clé est fournie, sinon le mock.
+//
+// TODO(RevenueCat → serveur) : aujourd'hui un consommable acheté est crédité localement (vies, énergie)
+// dès que le store confirme la transaction. La source de vérité devra être un webhook RevenueCat
+// (NON_RENEWING_PURCHASE / INITIAL_PURCHASE) qui écrit dans la table `purchases_ledger`, puis la synchro
+// relit le solde côté serveur. Cela couvre aussi les achats en attente validés plus tard.
+import Constants, { ExecutionEnvironment } from "expo-constants";
+import Purchases, { PRODUCT_CATEGORY } from "react-native-purchases";
+
+import type { PurchasesService } from "./catalog";
+import { alertConfirm, createMockPurchases } from "./mock";
+import { createRevenueCatPurchases } from "./revenuecat";
+
+export * from "./catalog";
+export { describePurchaseError, PURCHASE_MESSAGES } from "./errors";
+export { alertConfirm, createMockPurchases } from "./mock";
+export { createRevenueCatPurchases, toCustomerInfo } from "./revenuecat";
+
+interface SelectOptions {
+  apiKey: string | undefined;
+  /** Usine du service RevenueCat (injectable pour les tests). */
+  revenueCat: (apiKey: string) => PurchasesService;
+  mock: () => PurchasesService;
+}
+
+/** RevenueCat quand la clé publique est présente, sinon le mock (aucun débit). */
+export function selectPurchasesService({ apiKey, revenueCat, mock }: SelectOptions): PurchasesService {
+  const key = apiKey?.trim();
+  return key ? revenueCat(key) : mock();
+}
+
+/** Expo Go : pas de StoreKit (le SDK RevenueCat passe en « Preview API Mode »). */
+export const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+
+export const purchases: PurchasesService = selectPurchasesService({
+  apiKey: process.env.EXPO_PUBLIC_REVENUECAT_API_KEY,
+  revenueCat: (apiKey) =>
+    createRevenueCatPurchases({
+      apiKey,
+      sdk: Purchases,
+      nativeStoreAvailable: !isExpoGo,
+      nonSubscriptionCategory: PRODUCT_CATEGORY.NON_SUBSCRIPTION,
+    }),
+  mock: () => createMockPurchases({ confirm: alertConfirm }),
+});

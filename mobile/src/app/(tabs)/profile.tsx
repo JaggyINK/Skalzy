@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
@@ -11,11 +11,13 @@ import { ReferralCodeInput } from "../../components/ReferralCodeInput";
 import { Puffy } from "../../components/Puffy";
 import { ThemePicker } from "../../components/ThemePicker";
 import { Txt } from "../../components/Txt";
+import { openLegalPage } from "../../features/legal/LegalLinks";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
 import { formatDuration, MAX_HEARTS } from "../../lib/gamification";
+import { type LegalPage, MANAGE_SUBSCRIPTIONS_URL } from "../../lib/legal";
 import { streakPose } from "../../mascot/getPuffy";
 import { isSupabaseConfigured } from "../../services/supabase/config";
 import { useAccount } from "../../store/accountStore";
@@ -215,10 +217,46 @@ export default function Profile() {
         <Button label="J'ai déjà un compte" variant="secondary" onPress={() => router.push({ pathname: "/account/email", params: { mode: "signin" } })} />
       )}
 
+      <Txt variant="heading" accessibilityRole="header">
+        Légal
+      </Txt>
+      <View style={[styles.legalList, { borderColor: c.line }]}>
+        {proPurchased && (
+          <LegalRow label="Gérer mon abonnement" onPress={() => void Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => undefined)} />
+        )}
+        {LEGAL_ROWS.map((row, i) => (
+          <LegalRow key={row.page} label={row.label} onPress={() => openLegalPage(row.page)} divider={i > 0 || proPurchased} />
+        ))}
+      </View>
+
       <Button label="Réinitialiser la progression" variant="ghost" onPress={confirmReset} style={styles.reset} />
       {__DEV__ && isPro && <Button label="DEV · Repasser en gratuit" variant="ghost" onPress={resetPurchases} />}
       <View style={{ height: insets.bottom + space.xl }} />
     </ScrollView>
+  );
+}
+
+const LEGAL_ROWS: { page: LegalPage; label: string }[] = [
+  { page: "terms", label: "Conditions générales (CGU / CGV)" },
+  { page: "privacy", label: "Politique de confidentialité" },
+  { page: "legalNotice", label: "Mentions légales" },
+];
+
+function LegalRow({ label, onPress, divider = false }: { label: string; onPress: () => void; divider?: boolean }) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="link"
+      style={({ pressed }) => [styles.legalRow, divider && { borderTopColor: c.line, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: c.surface }]}
+    >
+      <Txt variant="body" style={styles.flex}>
+        {label}
+      </Txt>
+      <Txt variant="bodyBold" muted>
+        ›
+      </Txt>
+    </Pressable>
   );
 }
 
@@ -256,4 +294,6 @@ const styles = StyleSheet.create({
   proIcon: { fontSize: 26, lineHeight: 32 },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
+  legalList: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
+  legalRow: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, minHeight: 52 },
 });

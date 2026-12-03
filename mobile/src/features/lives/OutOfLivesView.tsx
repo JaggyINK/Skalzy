@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
-import { memo, useEffect } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
@@ -22,14 +22,16 @@ import { Puffy } from "../../components/Puffy";
 import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { formatCountdown, formatDuration, REVIEW_PASS_CORRECT, REVIEW_SIZE } from "../../lib/gamification";
-import { CONSUMABLES, type Consumable, type ConsumableId, PLANS } from "../../services/purchases";
+import type { Consumable, ConsumableId, Plan } from "../../services/purchases";
 import { fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { LegalLinks } from "../legal/LegalLinks";
+import { useConsumables, usePlans } from "../purchases/useCatalog";
+import { PackCheckoutSheet } from "./PackCheckoutSheet";
 import { useBuyConsumable, useLives, useReviewAvailability } from "./useLives";
 
-const ENERGY_PACKS = CONSUMABLES.filter((p) => p.grant.kind === "energy");
-const HEART_PACKS = CONSUMABLES.filter((p) => p.grant.kind === "hearts");
-const TRIAL_PLAN = PLANS.find((p) => p.trialDays);
+/** Captures en dev : ouvre directement la feuille d'achat d'un pack (ex. « hearts5 »). */
+const DEV_CHECKOUT = __DEV__ ? process.env.EXPO_PUBLIC_DEV_CHECKOUT : undefined;
 
 interface OutOfLivesViewProps {
   /** « Attendre » : par défaut, retour à l'accueil. */
@@ -51,8 +53,18 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
   const lives = useLives(1000);
   const review = useReviewAvailability();
   const { buy, pending } = useBuyConsumable();
+  const consumables = useConsumables();
+  const plans = usePlans();
+  const trialPlan = useMemo(() => plans.find((p) => p.trialDays), [plans]);
+  const energyPacks = useMemo(() => consumables.filter((p) => p.grant.kind === "energy"), [consumables]);
+  const heartPacks = useMemo(() => consumables.filter((p) => p.grant.kind === "hearts"), [consumables]);
+  // Pack en cours de confirmation (feuille avec la renonciation obligatoire).
+  const [checkout, setCheckout] = useState<Consumable | null>(() => consumables.find((p) => p.id === DEV_CHECKOUT) ?? null);
+  const openCheckout = useCallback((product: Consumable) => setCheckout(product), []);
+  const closeCheckout = useCallback(() => setCheckout(null), []);
+  const buyProduct = useCallback((product: Consumable) => buy(product.id), [buy]);
 
-  if (!lives.blocked) return <Recovered unlimited={lives.unlimited} count={lives.count} onResume={onResume} label={resumeLabel} />;
+  if (!lives.blocked && !checkout) return <Recovered unlimited={lives.unlimited} count={lives.count} onResume={onResume} label={resumeLabel} />;
 
   const reviewCaption = !review.enoughExercises
     ? "Termine une leçon pour débloquer la révision."
@@ -75,7 +87,7 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
       </View>
 
       <Animated.View entering={FadeInDown.delay(120).springify().damping(16)}>
-        <ProCard onPress={() => router.push({ pathname: "/paywall", params: { reason: "hearts" } })} />
+        <ProCard trialPlan={trialPlan} onPress={() => router.push({ pathname: "/paywall", params: { reason: "hearts" } })} />
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(200).springify().damping(16)} style={styles.section}>
@@ -83,8 +95,8 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
           ⚡ Énergie · vies illimitées
         </Txt>
         <View style={styles.tiles}>
-          {ENERGY_PACKS.map((p) => (
-            <PackTile key={p.id} product={p} pending={pending} onBuy={buy} />
+          {energyPacks.map((p) => (
+            <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
           ))}
         </View>
       </Animated.View>
@@ -94,8 +106,8 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
           ❤️ Packs de vies
         </Txt>
         <View style={styles.tiles}>
-          {HEART_PACKS.map((p) => (
-            <PackTile key={p.id} product={p} pending={pending} onBuy={buy} />
+          {heartPacks.map((p) => (
+            <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
           ))}
         </View>
       </Animated.View>
@@ -114,6 +126,8 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
       </Animated.View>
 
       <Button label="Attendre" variant="ghost" onPress={onWait} accessibilityHint="Retour à l'accueil" />
+      <LegalLinks />
+      <PackCheckoutSheet product={checkout} busy={pending !== null} onBuy={buyProduct} onClose={closeCheckout} />
     </ScrollView>
   );
 }
@@ -168,7 +182,7 @@ const Countdown = memo(function Countdown({ ms }: { ms: number }) {
 });
 
 /** Carte Skalzy Pro, mise en avant, avec un reflet qui passe. */
-function ProCard({ onPress }: { onPress: () => void }) {
+function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan | undefined }) {
   const c = useColors();
   const reduceMotion = useReduceMotion();
   const shine = useSharedValue(-1);
@@ -182,7 +196,7 @@ function ProCard({ onPress }: { onPress: () => void }) {
   }, [reduceMotion, shine]);
 
   const shineAnim = useAnimatedStyle(() => ({ transform: [{ translateX: shine.value * 360 }, { rotate: "20deg" }] }));
-  const offer = TRIAL_PLAN ? `${TRIAL_PLAN.trialDays} jours gratuits, puis ${TRIAL_PLAN.priceLabel}` : "Sans engagement";
+  const offer = trialPlan ? `${trialPlan.trialDays} jours gratuits, puis ${trialPlan.priceLabel}` : "Sans engagement";
 
   return (
     <Pressable3D
@@ -219,7 +233,7 @@ function ProCard({ onPress }: { onPress: () => void }) {
       </Txt>
       <View style={[styles.proCta, { backgroundColor: c.primary }]}>
         <Txt style={styles.proCtaText} color={c.onPrimary}>
-          {TRIAL_PLAN ? "Essayer gratuitement" : "Découvrir Pro"}
+          {trialPlan ? "Essayer gratuitement" : "Découvrir Pro"}
         </Txt>
       </View>
     </Pressable3D>
@@ -229,10 +243,10 @@ function ProCard({ onPress }: { onPress: () => void }) {
 interface PackTileProps {
   product: Consumable;
   pending: ConsumableId | null;
-  onBuy: (id: ConsumableId) => Promise<boolean>;
+  onSelect: (product: Consumable) => void;
 }
 
-const PackTile = memo(function PackTile({ product, pending, onBuy }: PackTileProps) {
+const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTileProps) {
   const c = useColors();
   const isEnergy = product.grant.kind === "energy";
   const busy = pending === product.id;
@@ -243,7 +257,7 @@ const PackTile = memo(function PackTile({ product, pending, onBuy }: PackTilePro
       <Pressable3D
         onPress={() => {
           void Haptics.selectionAsync();
-          void onBuy(product.id);
+          onSelect(product);
         }}
         disabled={disabled}
         accessibilityRole="button"

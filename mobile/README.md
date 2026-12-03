@@ -72,7 +72,7 @@ ou les actions par des appels Supabase ne touche pas aux écrans.
 - **Mini-jeux** (`games` de chaque module, absent = ignoré) : `src/features/games/` (moteurs purs dans `engine/`,
   formules du simulateur évaluées sans `eval` par `src/lib/formula.ts`). Démo en dev : `/game/demo/<type>`.
 - **Freemium** (`src/lib/freemium.ts`) : 3 modules au choix, consommés au démarrage de leur 1re leçon ; ensuite, paywall.
-- **Skalzy Pro** : `src/services/purchases.ts` (interface prête pour RevenueCat, mock), droits dans `src/store/entitlementsStore.ts`.
+- **Skalzy Pro** : `src/services/purchases/` (RevenueCat ou mock, voir « Achats »), droits dans `src/store/entitlementsStore.ts`.
   Pro = tous les modules + cœurs illimités.
 - **Parrainage** (`src/lib/referral.ts`, `src/services/referrals.ts`, mock) : 1 filleul = 1 jour Pro au parrain ;
   le filleul gagne 3 jours, une fois par compte, jamais avec son propre code. Lien `skalzy.app/r/<code>` → route `r/[code]`.
@@ -121,7 +121,26 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
   (double confirmation, RPC `delete_my_account`, retour à l'onboarding).
 - Tests : `src/__tests__/sync.test.ts`, `referral-server.test.ts`, `auth.test.ts` (client Supabase simulé : `src/test-utils/fakeSupabase.ts`).
 
+## Achats (RevenueCat)
+
+`src/services/purchases/` : `catalog.ts` (contrat + prix de repli), `revenuecat.ts` (SDK injecté), `mock.ts`, `errors.ts`
+(messages en français), `session.ts` (cycle de vie). Clé publique : `EXPO_PUBLIC_REVENUECAT_API_KEY` dans `.env.local` ;
+**sans clé, l'app utilise le mock** (aucun débit).
+- `configure` avec l'id Supabase si connecté, sinon anonyme ; `logIn` / `logOut` à chaque changement de session.
+- Pro = entitlement **`pro`** actif **ou** `pro_until` (jours offerts par le parrainage) pas encore passé (`src/lib/pro.ts`).
+- Offres : offering par défaut (packages Annual / Monthly), prix localisés du store ; prix codés en dur en repli.
+- Packs : `getProducts` sur `app.skalzy.ios.hearts5`, `.hearts15`, `.energy24h`, `.energy7d`. Crédit local après la
+  transaction ; TODO : webhook RevenueCat -> table `purchases_ledger` comme source de vérité.
+- Avant chaque achat : case obligatoire de renonciation au droit de rétractation (CGU art. 9, L221-28 13°),
+  horodatée en local (`src/store/consentStore.ts`). Liens CGU / Confidentialité / mentions légales : `src/lib/legal.ts`.
+- **Expo Go** : le SDK passe en « Preview API Mode » avec la clé `test_` (Test Store) : offering et achat simulé de
+  l'abonnement marchent ; `getProducts` et l'achat des packs non (message dédié). Le reste demande un build de dev.
+- **Production** : remplacer la clé `test_` par la clé iOS `appl_…` (le Test Store est refusé en release).
+
+Captures en dev : `EXPO_PUBLIC_DEV_CHECKOUT=hearts5` (avec `EXPO_PUBLIC_DEV_LIVES=empty` et `EXPO_PUBLIC_DEV_ROUTE=/out-of-hearts`)
+ouvre directement la feuille d'achat d'un pack.
+
 ## Reste à faire (hors MVP)
-Notifications réelles (expo-notifications, l'onboarding est un stub), RevenueCat réel (webhook -> `purchases_ledger`),
+Notifications réelles (expo-notifications, l'onboarding est un stub), webhook RevenueCat -> `purchases_ledger`,
 révocation du jeton Apple à la suppression du compte (fonction serveur + clé .p8), universal links (`applinks:skalzy.app`),
 mode sombre, icône d'app, sons.

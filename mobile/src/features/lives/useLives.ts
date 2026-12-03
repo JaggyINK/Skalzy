@@ -1,11 +1,12 @@
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
+import { Alert } from "react-native";
 
 import { useNow } from "../../hooks/useNow";
 import { canEarnReviewHeart, livesStatus, type LivesStatus, reviewsLeftToday } from "../../lib/gamification";
 import { canBuildReview } from "../../lib/review";
-import { type ConsumableId, getConsumable, purchases } from "../../services/purchases";
+import { type ConsumableId, type ConsumablePurchaseResult, getConsumable, purchases } from "../../services/purchases";
 import { isProAt, useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 
@@ -49,20 +50,29 @@ export function useReviewAvailability() {
   }, [reviewLog, hearts, now, enoughExercises]);
 }
 
-/** Achat d'un pack (vies ou énergie) : appelle la couche d'achats puis crédite le compte. */
+/**
+ * Achat d'un pack (vies ou énergie) : appelle la couche d'achats puis crédite le compte.
+ * La renonciation au droit de rétractation est vérifiée avant (voir PackCheckoutSheet).
+ */
 export function useBuyConsumable() {
   const grantConsumable = useProgress((s) => s.grantConsumable);
   const [pending, setPending] = useState<ConsumableId | null>(null);
   const buy = useCallback(
-    async (id: ConsumableId) => {
-      if (pending) return false;
+    async (id: ConsumableId): Promise<ConsumablePurchaseResult | null> => {
+      if (pending) return null;
       setPending(id);
       try {
         const result = await purchases.purchaseConsumable(id);
-        if (!result.ok) return false;
-        grantConsumable(getConsumable(id).grant);
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        return true;
+        if (result.ok) {
+          // TODO(RevenueCat → serveur) : crédit local provisoire. La source de vérité sera le webhook
+          // RevenueCat -> table `purchases_ledger`, relue par la synchro (voir services/purchases/index.ts).
+          grantConsumable(getConsumable(id).grant);
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        } else if (result.message) {
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+          Alert.alert(result.pending ? "Achat en attente" : "Achat non abouti", result.message);
+        }
+        return result;
       } finally {
         setPending(null);
       }

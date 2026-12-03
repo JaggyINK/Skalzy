@@ -89,7 +89,7 @@ Tu as déjà commencé l'assistant. Réglages à appliquer :
    dans l'offering par défaut (packages **Monthly** et **Annual**).
    Les 4 packs (vies, énergie) **ne sont pas** attachés à l'entitlement : ce sont des consommables.
 6. **API keys** → copie la clé publique iOS (elle commence par `appl_…`) et envoie-la-moi :
-   celle-là est **publique**, elle va dans l'app (`EXPO_PUBLIC_REVENUECAT_IOS_KEY` dans `mobile/.env.local`).
+   celle-là est **publique**, elle va dans l'app (`EXPO_PUBLIC_REVENUECAT_API_KEY` dans `mobile/.env.local`).
 
 ## Étape 7 : tester sans payer
 

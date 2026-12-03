@@ -4,8 +4,9 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { useNow } from "../hooks/useNow";
+import { isProAt } from "../lib/pro";
 import { extendProUntil, generateReferralCode, newlyCreditedDays } from "../lib/referral";
-import { type PlanId, purchases } from "../services/purchases";
+import { type CustomerInfo, type PlanId, PURCHASE_MESSAGES, purchases } from "../services/purchases";
 import { createServerReferralService, mockReferralService, type RedeemResult } from "../services/referrals";
 import { supabase } from "../services/supabase/client";
 import { useAccount } from "./accountStore";
@@ -24,9 +25,24 @@ interface EntitlementsData {
   pendingReferralCode: string | null;
 }
 
+export interface PurchaseOutcome {
+  ok: boolean;
+  cancelled?: boolean;
+  pending?: boolean;
+  /** Message à montrer (erreur, achat en attente). */
+  message?: string;
+}
+
+export interface RestoreOutcome {
+  active: boolean;
+  message?: string;
+}
+
 interface EntitlementsActions {
-  purchase: (planId: PlanId) => Promise<boolean>;
-  restore: () => Promise<boolean>;
+  purchase: (planId: PlanId) => Promise<PurchaseOutcome>;
+  restore: () => Promise<RestoreOutcome>;
+  /** Droits renvoyés par RevenueCat (entitlement `pro`) : remplacent l'état d'abonnement local. */
+  applyCustomerInfo: (customer: CustomerInfo) => void;
   syncReferrals: () => Promise<void>;
   redeemReferral: (code: string) => Promise<RedeemResult>;
   setPendingReferralCode: (code: string | null) => void;
@@ -52,15 +68,17 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
       pendingReferralCode: null,
 
       purchase: async (planId) => {
-        const result = await purchases.purchase(planId);
-        if (result.ok) set({ proPurchased: result.customer.proActive, plan: result.customer.activePlan });
-        return result.ok;
+        const { ok, cancelled, pending, message, customer } = await purchases.purchase(planId);
+        if (ok) get().applyCustomerInfo(customer);
+        return { ok, cancelled, pending, message };
       },
       restore: async () => {
-        const customer = await purchases.restore();
-        set({ proPurchased: customer.proActive, plan: customer.activePlan });
-        return customer.proActive;
+        const { customer, message } = await purchases.restore();
+        if (!customer) return { active: false, message: message ?? PURCHASE_MESSAGES.restoreGeneric };
+        get().applyCustomerInfo(customer);
+        return { active: customer.proActive };
       },
+      applyCustomerInfo: (customer) => set({ proPurchased: customer.proActive, plan: customer.activePlan }),
       syncReferrals: async () => {
         const userId = useAccount.getState().userId;
         if (supabase && userId) {
@@ -140,9 +158,7 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
   ),
 );
 
-export function isProAt(state: Pick<EntitlementsData, "proPurchased" | "proUntil">, now: number): boolean {
-  return state.proPurchased || (state.proUntil !== null && state.proUntil > now);
-}
+export { isProAt };
 
 /** Pro actif (abonnement ou jours offerts), réévalué dans le temps. */
 export function useIsPro(): boolean {
