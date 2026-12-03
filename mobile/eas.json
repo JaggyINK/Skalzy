@@ -45,6 +45,9 @@
         "ascAppId": "6842653521",
         "appleTeamId": "6DKW9Y76F7"
       }
+    },
+    "testflight": {
+      "extends": "production"
     }
   }
 }
