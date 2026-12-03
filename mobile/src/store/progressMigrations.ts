@@ -20,6 +20,7 @@ export const LOCAL_ONLY_PROGRESS_KEYS = [
   "learning",
   "activeDays",
   "practicedAt",
+  "gemsMode",
 ] as const satisfies readonly (keyof ProgressData)[];
 
 export type LocalOnlyProgressKey = (typeof LOCAL_ONLY_PROGRESS_KEYS)[number];
@@ -39,6 +40,7 @@ export const initialMotivation = (): Pick<ProgressData, LocalOnlyProgressKey> =>
   learning: emptyLearningStats(),
   activeDays: [],
   practicedAt: {},
+  gemsMode: "local",
 });
 
 export function migrateProgress(persisted: unknown, version: number): ProgressData {

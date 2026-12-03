@@ -1,16 +1,19 @@
 // Cycle de vie de la session : démarrage, événements Supabase, liens reçus, déconnexion, suppression.
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { router } from "expo-router";
+import * as AppleAuthentication from "expo-apple-authentication";
 import * as Linking from "expo-linking";
 
 import { useAccount } from "../../store/accountStore";
 import { useEntitlements } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { useSettings } from "../../store/settingsStore";
+import { useSocial } from "../../store/socialStore";
 import { removeStoredSession, supabase } from "../supabase/client";
-import { GENERIC_MESSAGE, isNetworkError, OFFLINE_MESSAGE } from "../supabase/errors";
+import { isNetworkError } from "../supabase/errors";
 import { startSyncTriggers, syncEngine } from "../sync";
 import { handleAuthUrl } from "./authService";
+import { type AppleCodeResult, type DeletionDeps, type DeletionOutcome, runAccountDeletion, toInvokeResult } from "./deletion";
 
 /**
  * Efface les données locales du compte. La progression est remise à zéro : elle est sur le serveur
@@ -20,6 +23,9 @@ export function clearLocalAccountData({ resetOnboarding }: { resetOnboarding: bo
   useAccount.getState().clearAccount();
   useEntitlements.getState().clearAccountEntitlements();
   useProgress.getState().reset();
+  // Les gemmes du compte restent sur le serveur : l'appareil repart en mode invité, à zéro.
+  useProgress.getState().applyWallet({ gemsMode: "local", gems: 0 });
+  useSocial.getState().clear();
   if (resetOnboarding) useSettings.getState().resetOnboarding();
 }
 
@@ -105,19 +111,49 @@ export async function signOut(): Promise<void> {
   clearLocalAccountData({ resetOnboarding: false });
 }
 
-/** Suppression définitive du compte (obligatoire App Store) puis retour à l'onboarding. */
-export async function deleteAccount(): Promise<{ ok: true } | { ok: false; message: string }> {
-  if (!supabase) return { ok: false, message: GENERIC_MESSAGE };
+async function requestAppleCode(): Promise<AppleCodeResult> {
   try {
-    const { error } = await supabase.rpc("delete_my_account");
-    if (error) return { ok: false, message: isNetworkError(error) ? OFFLINE_MESSAGE : GENERIC_MESSAGE };
+    const credential = await AppleAuthentication.signInAsync({ requestedScopes: [] });
+    return credential.authorizationCode ? { kind: "code", code: credential.authorizationCode } : { kind: "unavailable" };
   } catch (error) {
-    return { ok: false, message: isNetworkError(error) ? OFFLINE_MESSAGE : GENERIC_MESSAGE };
+    return (error as { code?: string }).code === "ERR_REQUEST_CANCELED" ? { kind: "cancelled" } : { kind: "unavailable" };
   }
+}
+
+/**
+ * Suppression définitive du compte (obligatoire App Store) puis nettoyage local.
+ * Compte Apple : nouvelle feuille Apple pour révoquer le lien (voir deletion.ts).
+ */
+export async function deleteAccount(options: {
+  confirmWithoutRevoke: DeletionDeps["confirmWithoutRevoke"];
+}): Promise<DeletionOutcome> {
+  if (!supabase) return { ok: false, reason: "server" };
+  const client = supabase;
+  const outcome = await runAccountDeletion({
+    provider: useAccount.getState().provider,
+    requestAppleCode,
+    invokeFunction: async (body) => {
+      try {
+        return await toInvokeResult(await client.functions.invoke("delete-account", { body }));
+      } catch {
+        return { kind: "network" };
+      }
+    },
+    rpcDelete: async () => {
+      try {
+        const { error } = await client.rpc("delete_my_account");
+        return error ? { ok: false, network: isNetworkError(error) } : { ok: true };
+      } catch (error) {
+        return { ok: false, network: isNetworkError(error) };
+      }
+    },
+    confirmWithoutRevoke: options.confirmWithoutRevoke,
+  });
+  if (!outcome.ok) return outcome;
   // L'utilisateur n'existe plus : la déconnexion serveur peut échouer, on efface la session locale.
-  await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+  await client.auth.signOut({ scope: "local" }).catch(() => undefined);
   await removeStoredSession();
   clearLocalAccountData({ resetOnboarding: true });
   useAccount.setState({ invitePromptSeen: false, bannerDismissedAt: null });
-  return { ok: true };
+  return outcome;
 }

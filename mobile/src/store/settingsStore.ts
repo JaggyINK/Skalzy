@@ -9,6 +9,7 @@ import { useAlerts } from "./alertsStore";
 import { useEntitlements } from "./entitlementsStore";
 import { useNotifications } from "./notificationsStore";
 import { useProgress } from "./progressStore";
+import { useSocial } from "./socialStore";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
 
@@ -87,7 +88,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
   ),
 );
 
-const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount, useNotifications, useAlerts] as const;
+const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount, useNotifications, useAlerts, useSocial] as const;
 
 const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());
 

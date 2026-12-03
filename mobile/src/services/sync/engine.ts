@@ -4,11 +4,22 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { dayKey } from "../../lib/gamification";
+import { type ClaimResponse, type GemClaim, parseClaimResponse } from "../../lib/motivation/claims";
 import { createServerReferralService, type RedeemResult } from "../referrals";
 import type { ProfileRow } from "../supabase/types";
 import { toMs } from "./mapping";
 import { isEmptyPush, type LocalState, mergeWithServer, type SyncBase } from "./merge";
-import { enqueue, type QueueOp, retryDelayMs } from "./queue";
+import {
+  fetchMotivation,
+  hasServerGems,
+  isEmptyMotivationPush,
+  type LocalMotivation,
+  type MotivationBase,
+  type MotivationMerge,
+  mergeMotivation,
+  pushMotivation,
+} from "./motivation";
+import { enqueue, pendingClaimGems, type QueueOp, retryDelayMs } from "./queue";
 import { fetchReferralCount, fetchSnapshot, pushPlan, resetRemoteProgress, SyncError, updateProfile } from "./remote";
 
 export type SyncStatus = "idle" | "syncing" | "offline" | "error";
@@ -32,6 +43,18 @@ export interface SyncDeps {
   setStatus: (status: SyncStatus) => void;
   onSynced: (at: number) => void;
   isNetworkError: (error: unknown) => boolean;
+  /**
+   * Données de motivation côté serveur (migration 0002). Absent, ou serveur sans la migration :
+   * gemmes, gels et tenues restent locaux.
+   */
+  motivation?: {
+    get: () => LocalMotivation;
+    apply: (merged: MotivationMerge) => void;
+    getBase: () => MotivationBase | null;
+    setBase: (base: MotivationBase | null) => void;
+  };
+  /** Réponse de claim_gems (null : réclamation abandonnée, refus du serveur). La file contient encore la réclamation. */
+  onClaimResult?: (claim: GemClaim, response: ClaimResponse | null) => void;
   /** Minuteur (remplaçable dans les tests). */
   setTimer?: (fn: () => void, ms: number) => () => void;
   /** Regroupe les demandes rapprochées (ms). */
@@ -46,6 +69,10 @@ export interface SyncEngine {
   kick: () => void;
   /** Vide la file maintenant. */
   flush: () => Promise<FlushOutcome>;
+  /** Ajoute des gains à réclamer (après une synchro) et lance la file. */
+  claim: (claims: readonly GemClaim[]) => void;
+  /** Réponse du serveur pour une réclamation de la file (null si abandonnée ou inconnue). */
+  awaitClaim: (id: string) => Promise<ClaimResponse | null>;
   dispose: () => void;
 }
 
@@ -63,6 +90,13 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
   let attempts = 0;
   let cancelDebounce: (() => void) | null = null;
   let cancelRetry: (() => void) | null = null;
+  const waiters = new Map<string, ((response: ClaimResponse | null) => void)[]>();
+
+  const settleClaim = (id: string, response: ClaimResponse | null) => {
+    const list = waiters.get(id);
+    waiters.delete(id);
+    list?.forEach((resolve) => resolve(response));
+  };
 
   const isNetwork = (error: unknown) =>
     deps.isNetworkError(error) || (error instanceof SyncError && deps.isNetworkError(error.cause));
@@ -79,12 +113,51 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     if (!isEmptyPush(result.push)) await pushPlan(client, userId, result.push);
     if (deps.getUserId() !== userId) return;
     deps.setBase(result.base);
+    if (deps.motivation && hasServerGems(snapshot.stats)) {
+      const today = dayKey(new Date(now));
+      const remote = await fetchMotivation(client, userId, snapshot.stats, today);
+      if (deps.getUserId() !== userId) return;
+      const merged = mergeMotivation(deps.motivation.get(), remote, deps.motivation.getBase(), {
+        today,
+        pendingGems: pendingClaimGems(deps.getQueue()),
+      });
+      deps.motivation.apply(merged);
+      if (!isEmptyMotivationPush(merged.push)) await pushMotivation(client, userId, merged.push);
+      deps.motivation.setBase(merged.base);
+    }
     deps.onReferralCount(await fetchReferralCount(client, userId));
     deps.onSynced(deps.now());
   }
 
+  async function requestClaim(client: SupabaseClient, claim: GemClaim): Promise<ClaimResponse | null> {
+    const { data, error } = await client.rpc("claim_gems", { source: claim.source, ref: claim.ref });
+    if (error) throw new SyncError("gemmes : échec", error);
+    return parseClaimResponse(data);
+  }
+
+  async function runClaim(claim: GemClaim, client: SupabaseClient, userId: string) {
+    let response: ClaimResponse | null;
+    try {
+      response = await requestClaim(client, claim);
+      if (response?.status === "non_merite") {
+        // La leçon (ou le jeu, le quiz) n'était pas encore sur le serveur : synchro, puis un seul nouvel essai.
+        await runSync(client, userId);
+        if (deps.getUserId() !== userId) return;
+        response = await requestClaim(client, claim);
+      }
+    } catch (error) {
+      if (isNetwork(error)) throw error; // la réclamation reste dans la file, avec la même référence
+      deps.log?.("Gemmes : réclamation abandonnée", error);
+      response = null;
+    }
+    deps.onClaimResult?.(claim, response);
+    settleClaim(claim.id, response);
+  }
+
   async function runOp(op: QueueOp, client: SupabaseClient, userId: string) {
     switch (op.type) {
+      case "claim":
+        return runClaim(op.claim, client, userId);
       case "sync":
         return runSync(client, userId);
       case "profile":
@@ -178,10 +251,25 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     kick();
   }
 
+  function claim(claims: readonly GemClaim[]) {
+    if (claims.length === 0) return;
+    let queue = deps.getQueue();
+    for (const c of claims) queue = enqueue(queue, { type: "claim", claim: c }, { syncRunning: currentOp?.type === "sync" });
+    deps.setQueue(queue);
+    kick();
+  }
+
+  function awaitClaim(id: string): Promise<ClaimResponse | null> {
+    if (!deps.getQueue().some((q) => q.type === "claim" && q.claim.id === id)) return Promise.resolve(null);
+    return new Promise((resolve) => waiters.set(id, [...(waiters.get(id) ?? []), resolve]));
+  }
+
   return {
     request,
     kick,
     flush,
+    claim,
+    awaitClaim,
     dispose() {
       cancelDebounce?.();
       cancelRetry?.();

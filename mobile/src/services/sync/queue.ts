@@ -1,5 +1,6 @@
 // File d'attente hors ligne : les opérations qui doivent atteindre le serveur,
 // rejouées dans l'ordre dès que le réseau revient. Fonctions pures.
+import type { GemClaim } from "../../lib/motivation/claims";
 import type { ProfileUpdate } from "../supabase/types";
 
 export type QueueOp =
@@ -10,11 +11,27 @@ export type QueueOp =
   /** Effacer la progression du compte (bouton « Réinitialiser »). */
   | { type: "resetRemote" }
   /** Code de parrainage saisi en invité ou hors ligne, à faire valider par le serveur. */
-  | { type: "redeem"; code: string };
+  | { type: "redeem"; code: string }
+  /**
+   * Gemmes à réclamer (claim_gems). Toujours APRÈS une synchro qui n'a pas encore commencé : le serveur
+   * vérifie la leçon / le jeu / le quiz dans ses tables, qui doivent donc être envoyées d'abord.
+   */
+  | { type: "claim"; claim: GemClaim };
+
+export interface EnqueueOptions {
+  /** Une synchro est en cours (en tête de file) : elle a peut-être lu l'état local avant le gain. */
+  syncRunning?: boolean;
+}
 
 /** Ajoute une opération en regroupant ce qui peut l'être. */
-export function enqueue(queue: readonly QueueOp[], op: QueueOp): QueueOp[] {
+export function enqueue(queue: readonly QueueOp[], op: QueueOp, options: EnqueueOptions = {}): QueueOp[] {
   switch (op.type) {
+    case "claim": {
+      if (queue.some((q) => q.type === "claim" && q.claim.id === op.claim.id)) return [...queue];
+      const from = options.syncRunning && queue[0]?.type === "sync" ? 1 : 0;
+      const syncBefore = queue.slice(from).some((q) => q.type === "sync");
+      return syncBefore ? [...queue, op] : [...queue, { type: "sync" }, op];
+    }
     case "sync":
       return queue.some((q) => q.type === "sync") ? [...queue] : [...queue, op];
     case "profile": {
@@ -37,3 +54,7 @@ export function enqueue(queue: readonly QueueOp[], op: QueueOp): QueueOp[] {
 
 /** Délai avant la prochaine tentative (5 s, 15 s, 45 s... plafonné à 5 min). */
 export const retryDelayMs = (attempt: number) => Math.min(5 * 60_000, 5_000 * 3 ** Math.max(0, attempt));
+
+/** Gemmes en attente de réponse du serveur (affichage optimiste). */
+export const pendingClaimGems = (queue: readonly QueueOp[], exceptId?: string): number =>
+  queue.reduce((n, q) => (q.type === "claim" && q.claim.id !== exceptId ? n + Math.max(0, q.claim.amount) : n), 0);

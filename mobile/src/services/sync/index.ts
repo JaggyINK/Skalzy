@@ -5,16 +5,22 @@
 // à la file (pseudo, code de parrainage...). Hors ligne, la file attend et se relance toute seule.
 import { AppState } from "react-native";
 
+import { reconcileGems } from "../../lib/motivation/claims";
 import { REDEEM_ERROR_TEXT } from "../../lib/referral";
 import { useAccount } from "../../store/accountStore";
 import { useEntitlements } from "../../store/entitlementsStore";
-import { type ProgressData, useProgress } from "../../store/progressStore";
+import { type ProgressData, setGemClaimsListener, useProgress } from "../../store/progressStore";
 import { useSettings } from "../../store/settingsStore";
 import { supabase } from "../supabase/client";
 import { isNetworkError } from "../supabase/errors";
 import { createSyncEngine } from "./engine";
 import { toMs } from "./mapping";
 import type { LocalState } from "./merge";
+import { pendingClaimGems } from "./queue";
+
+/** Message montré une fois quand un compte prend le relais des gemmes de l'invité (anti-triche : pas d'import). */
+export const GEMS_RESET_NOTICE =
+  "Tes gemmes repartent de zéro, mais ta progression est sauvegardée 🐡 Tes prochaines gemmes sont gardées sur ton compte.";
 
 /** Pendant l'application d'une fusion, les changements de store ne relancent pas de synchro. */
 let applying = false;
@@ -83,6 +89,41 @@ export const syncEngine = createSyncEngine({
       useAccount.getState().setNotice(`Ton code ${code} n'a pas été validé. ${REDEEM_ERROR_TEXT[result.error]}`);
     }
   },
+  motivation: {
+    get: () => {
+      const p = useProgress.getState();
+      return {
+        gemsMode: p.gemsMode,
+        gems: p.gems,
+        streakFreezes: p.streakFreezes,
+        outfits: p.outfits,
+        equippedOutfit: p.equippedOutfit,
+        trophies: p.trophies,
+        quests: p.quests,
+      };
+    },
+    apply: (merged) => {
+      const before = useProgress.getState();
+      const hadGuestWallet = before.gems > 0 || before.outfits.length > 0 || before.streakFreezes > 0;
+      applying = true;
+      try {
+        useProgress.getState().applyWallet(merged.local);
+      } finally {
+        applying = false;
+      }
+      if (merged.switched && hadGuestWallet) useAccount.getState().setNotice(GEMS_RESET_NOTICE);
+    },
+    getBase: () => useAccount.getState().motivationBase,
+    setBase: (base) => useAccount.getState().setMotivationBase(base),
+  },
+  onClaimResult: (claim, response) => {
+    // Solde serveur + réclamations encore en attente (sans celle-ci). Sans réponse : on retire juste l'optimiste.
+    const pending = pendingClaimGems(useAccount.getState().queue, claim.id);
+    const progress = useProgress.getState();
+    const gems =
+      response?.gems != null ? reconcileGems(response.gems, pending) : Math.max(0, progress.gems - Math.max(0, claim.amount));
+    if (progress.gemsMode === "server") progress.applyWallet({ gems });
+  },
   setStatus: (status) => useAccount.getState().setSyncStatus(status),
   onSynced: (at) => useAccount.getState().markSynced(at),
   isNetworkError,
@@ -98,6 +139,9 @@ const PROGRESS_TRIGGERS: (keyof ProgressData)[] = [
   "passedQuizzes",
   "startedModules",
   "reviewLog",
+  // Migration 0002 : gel consommé, tenue portée (la progression des quêtes part avec la leçon suivante).
+  "streakFreezes",
+  "equippedOutfit",
 ];
 
 /** Branche les déclencheurs. À appeler une fois, après la réhydratation des stores. */
@@ -120,6 +164,11 @@ export function startSyncTriggers(): () => void {
     }
   });
 
+  // Gains de gemmes sur un compte (mode serveur) : réclamés au serveur, après la synchro de la leçon.
+  const unsubClaims = setGemClaimsListener((claims) => {
+    if (useAccount.getState().userId && useProgress.getState().gemsMode === "server") syncEngine.claim(claims);
+  });
+
   // Opérations ajoutées ailleurs (parrainage, pseudo) : on lance la file.
   const unsubQueue = useAccount.subscribe((state, prev) => {
     if (state.userId && state.queue.length > prev.queue.length) syncEngine.kick();
@@ -130,6 +179,7 @@ export function startSyncTriggers(): () => void {
     unsubProgress();
     unsubSettings();
     unsubQueue();
+    unsubClaims();
     syncEngine.dispose();
   };
 }

@@ -24,18 +24,19 @@ import {
   SHOP_REFUSAL_TEXT,
 } from "../lib/motivation/shop";
 import { useIsPro } from "../store/entitlementsStore";
-import { type ShopAction, useProgress } from "../store/progressStore";
+import { purchaseWithGems, type ShopOutcome } from "../services/gems";
+import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 /** Confirme un achat en gemmes, puis l'exécute (haptique et message d'erreur en français). */
-function confirmPurchase(title: string, cost: number, run: () => ShopAction, onDone?: () => void, onCancel?: () => void) {
+function confirmPurchase(title: string, cost: number, run: () => Promise<ShopOutcome>, onDone?: () => void, onCancel?: () => void) {
   Alert.alert(title, `Ça te coûtera ${formatGems(cost)} 💎.`, [
     { text: "Annuler", style: "cancel", onPress: onCancel },
     {
       text: "Acheter",
-      onPress: () => {
-        const result = run();
+      onPress: async () => {
+        const result = await run();
         if (result.ok) {
           void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           onDone?.();
@@ -57,9 +58,6 @@ export default function Shop() {
   const freezes = useProgress((s) => s.streakFreezes);
   const owned = useProgress((s) => s.outfits);
   const equipped = useProgress((s) => s.equippedOutfit);
-  const buyFreeze = useProgress((s) => s.buyFreeze);
-  const buyHeartsRefill = useProgress((s) => s.buyHeartsRefill);
-  const buyOutfit = useProgress((s) => s.buyOutfit);
   const equipOutfit = useProgress((s) => s.equipOutfit);
   const isPro = useIsPro();
   const lives = useLives();
@@ -82,7 +80,7 @@ export default function Shop() {
       confirmPurchase(
         `${outfit.emoji} ${outfit.name}`,
         outfit.cost,
-        () => buyOutfit(outfit.id),
+        () => purchaseWithGems({ kind: "outfit", id: outfit.id }),
         () => {
           setPreview(null);
           celebrate();
@@ -90,7 +88,7 @@ export default function Shop() {
         () => setPreview(null),
       );
     },
-    [owned, equipped, equipOutfit, buyOutfit, celebrate],
+    [owned, equipped, equipOutfit, celebrate],
   );
 
   return (
@@ -120,12 +118,12 @@ export default function Shop() {
             affordable={gems >= repair.cost}
             onPress={() => {
               if (repair.cost === 0) {
-                if (repair.repair()) celebrate();
+                void repair.repair().then((ok) => ok && celebrate());
                 return;
               }
               Alert.alert("Réparer ta série ?", `Ça te coûtera ${formatGems(repair.cost)} 💎.`, [
                 { text: "Annuler", style: "cancel" },
-                { text: "Réparer", onPress: () => repair.repair() && celebrate() },
+                { text: "Réparer", onPress: () => void repair.repair().then((ok) => ok && celebrate()) },
               ]);
             }}
           />
@@ -138,7 +136,7 @@ export default function Shop() {
           price={freezes >= MAX_FREEZES ? "Stock plein" : `${formatGems(FREEZE_COST)} 💎`}
           affordable={gems >= FREEZE_COST && freezes < MAX_FREEZES}
           disabled={freezes >= MAX_FREEZES}
-          onPress={() => confirmPurchase("🧊 Gel de série", FREEZE_COST, buyFreeze, celebrate)}
+          onPress={() => confirmPurchase("🧊 Gel de série", FREEZE_COST, () => purchaseWithGems({ kind: "freeze" }), celebrate)}
         />
 
         {!isPro && (
@@ -148,7 +146,7 @@ export default function Shop() {
             subtitle={lives.unlimited ? "Ton énergie est active : garde-la pour plus tard" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
             price={`${formatGems(HEARTS_REFILL_COST)} 💎`}
             affordable={gems >= HEARTS_REFILL_COST}
-            onPress={() => confirmPurchase(`❤️ +${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => buyHeartsRefill(isPro), celebrate)}
+            onPress={() => confirmPurchase(`❤️ +${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
           />
         )}
 

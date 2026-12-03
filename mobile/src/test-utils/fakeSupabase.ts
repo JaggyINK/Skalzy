@@ -16,6 +16,9 @@ const KEYS: Record<string, string[]> = {
   daily_xp: ["user_id", "day"],
   missed_exercises: ["user_id", "exercise_id"],
   referrals: ["id"],
+  user_outfits: ["user_id", "outfit_id"],
+  user_trophies: ["user_id", "trophy_id"],
+  daily_quests: ["user_id", "day"],
 };
 
 const PROFILE_WRITABLE = new Set(["pseudo", "theme", "goal", "daily_minutes"]);
@@ -53,10 +56,20 @@ export interface FakeSupabase {
   writes: { table: string; op: string; payload: unknown }[];
   /** Réponse de la prochaine RPC (par nom). */
   rpcResponses: Record<string, Result>;
+  /** Serveur simulé : la RPC est calculée à partir des tables (prioritaire sur rpcResponses). */
+  rpcHandlers: Record<string, (args: Record<string, unknown>) => Result>;
   rpcCalls: { fn: string; args: unknown }[];
+  /** Edge Functions simulées : statut HTTP et corps renvoyés, ou « network » (injoignable). */
+  functionHandlers: Record<string, (body: Record<string, unknown>) => { status: number; body: unknown } | "network">;
+  functionCalls: { name: string; body: unknown }[];
 }
 
-export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): FakeSupabase {
+export interface FakeOptions {
+  /** Migration 0002 installée : colonnes gems / streak_freezes / equipped_outfit dans user_stats. */
+  gamification?: boolean;
+}
+
+export function createFakeSupabase(userId: string, profile: Partial<Row> = {}, options: FakeOptions = {}): FakeSupabase {
   const now = "2026-12-01T10:00:00.000Z";
   const tables: Record<string, Row[]> = {
     profiles: [
@@ -87,6 +100,7 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
         review_day: null,
         review_count: 0,
         last_module_id: null,
+        ...(options.gamification ? { gems: 0, streak_freezes: 0, equipped_outfit: null } : {}),
       },
     ],
     lesson_completions: [],
@@ -96,15 +110,21 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
     daily_xp: [],
     missed_exercises: [],
     referrals: [],
+    user_outfits: [],
+    user_trophies: [],
+    daily_quests: [],
   };
   let offline = false;
   const writes: FakeSupabase["writes"] = [];
   const rpcResponses: FakeSupabase["rpcResponses"] = {};
   const rpcCalls: FakeSupabase["rpcCalls"] = [];
+  const rpcHandlers: FakeSupabase["rpcHandlers"] = {};
+  const functionHandlers: FakeSupabase["functionHandlers"] = {};
+  const functionCalls: FakeSupabase["functionCalls"] = [];
 
   class Query implements PromiseLike<Result> {
     private filters: ((row: Row) => boolean)[] = [];
-    private op: "select" | "upsert" | "update" | "delete" = "select";
+    private op: "select" | "upsert" | "insert" | "update" | "delete" = "select";
     private payload: unknown = null;
     private mode: "many" | "single" | "maybe" = "many";
     private head = false;
@@ -137,6 +157,11 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
     }
     upsert(rows: Row | Row[]) {
       this.op = "upsert";
+      this.payload = Array.isArray(rows) ? rows : [rows];
+      return this;
+    }
+    insert(rows: Row | Row[]) {
+      this.op = "insert";
       this.payload = Array.isArray(rows) ? rows : [rows];
       return this;
     }
@@ -178,6 +203,16 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
           }
           return { data: null, error: null };
         }
+        case "insert": {
+          writes.push({ table: this.table, op: "insert", payload: this.payload });
+          for (const next of this.payload as Row[]) {
+            if (next.user_id !== userId) return { data: null, error: { code: "42501", message: "RLS" } };
+            const keys = KEYS[this.table];
+            if (rows.some((r) => keys.every((k) => r[k] === next[k]))) return { data: null, error: { code: "23505", message: "duplicate key" } };
+            rows.push({ ...next });
+          }
+          return { data: null, error: null };
+        }
         case "update": {
           const patch = this.payload as Row;
           writes.push({ table: this.table, op: "update", payload: patch });
@@ -186,6 +221,12 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
           }
           for (let i = 0; i < rows.length; i++) {
             if (!matches(rows[i])) continue;
+            if (this.table === "user_stats" && "gems" in patch) {
+              return { data: null, error: { code: "42501", message: "Les gemmes ne sont modifiables que par le serveur" } };
+            }
+            if (this.table === "user_stats" && Number(patch.streak_freezes ?? -1) > Number(rows[i].streak_freezes ?? 0)) {
+              return { data: null, error: { code: "42501", message: "Les gels s'achètent avec spend_gems" } };
+            }
             if (this.table === "user_stats" && Number(patch.extra_lives ?? 0) > Number(rows[i].extra_lives)) {
               return { data: null, error: { code: "42501", message: "Les vies achetées ne peuvent être créditées que par le serveur" } };
             }
@@ -207,7 +248,25 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
     rpc: async (fn: string, args: unknown) => {
       rpcCalls.push({ fn, args });
       if (offline) return { data: null, error: NETWORK_ERROR };
+      if (rpcHandlers[fn]) return rpcHandlers[fn]((args ?? {}) as Record<string, unknown>);
       return rpcResponses[fn] ?? { data: null, error: { code: "PGRST202", message: "fonction absente" } };
+    },
+    // Même forme que supabase-js : FunctionsHttpError (context = Response) ou FunctionsFetchError.
+    functions: {
+      invoke: async (name: string, options?: { body?: Record<string, unknown> }) => {
+        const body = options?.body ?? {};
+        functionCalls.push({ name, body });
+        const handler = functionHandlers[name];
+        const outcome = offline || !handler ? "network" : handler(body);
+        if (outcome === "network") {
+          const error = Object.assign(new Error("Failed to send a request to the Edge Function"), { name: "FunctionsFetchError", context: {} });
+          return { data: null, error };
+        }
+        if (outcome.status >= 200 && outcome.status < 300) return { data: outcome.body, error: null };
+        const context = { status: outcome.status, json: async () => outcome.body };
+        const error = Object.assign(new Error("Edge Function returned a non-2xx status code"), { name: "FunctionsHttpError", context });
+        return { data: null, error, response: context };
+      },
     },
   } as unknown as SupabaseClient;
 
@@ -219,6 +278,9 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}): 
     },
     writes,
     rpcResponses,
+    rpcHandlers,
     rpcCalls,
+    functionHandlers,
+    functionCalls,
   };
 }

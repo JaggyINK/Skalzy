@@ -29,7 +29,8 @@ export function getOutfit(id: OutfitId): Outfit {
   return OUTFITS.find((o) => o.id === id) ?? OUTFITS[0];
 }
 
-export type ShopRefusal = "insufficient" | "max" | "pro" | "owned" | "unknown";
+/** `offline` / `server` : achat sur un compte, quand le serveur ne répond pas (rien n'est débité). */
+export type ShopRefusal = "insufficient" | "max" | "pro" | "owned" | "unknown" | "offline" | "server";
 
 export type ShopResult<T> = ({ ok: true } & T) | { ok: false; reason: ShopRefusal };
 
@@ -64,4 +65,6 @@ export const SHOP_REFUSAL_TEXT: Record<ShopRefusal, string> = {
   pro: "Avec Skalzy Pro, tes vies sont déjà illimitées.",
   owned: "Puffy a déjà cette tenue.",
   unknown: "Cet article n'existe pas.",
+  offline: "Pas de connexion 📡 La boutique a besoin du réseau quand tu es connecté à ton compte. Rien n'a été débité.",
+  server: "La boutique ne répond pas pour l'instant. Rien n'a été débité, réessaie dans un moment.",
 };

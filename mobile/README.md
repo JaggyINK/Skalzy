@@ -121,7 +121,7 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
 - **Parrainage** : RPC `redeem_referral` quand on est connecté (6 statuts gérés : ok, code_invalide, deja_utilise,
   propre_code, trop_tard, croise) ; en invité ou hors ligne, validation locale provisoire puis revalidation serveur.
 - **Profil** : pseudo modifiable (même hors ligne), email, état de la sauvegarde, déconnexion, suppression du compte
-  (double confirmation, RPC `delete_my_account`, retour à l'onboarding).
+  (écran dédié, révocation Apple : voir « Gemmes côté serveur, ligues, amis »).
 - Tests : `src/__tests__/sync.test.ts`, `referral-server.test.ts`, `auth.test.ts` (client Supabase simulé : `src/test-utils/fakeSupabase.ts`).
 
 ## Achats (RevenueCat)
@@ -204,18 +204,50 @@ cycle de vie `src/services/motivation/session.ts` (démarrage, premier plan, cha
 
 Captures en dev : `EXPO_PUBLIC_DEV_MOTIVATION=demo|chest|frozen|lost` (avec `EXPO_PUBLIC_DEV_ROUTE=/learn`). Captures : `../docs/screenshots/v7/`.
 
-### Synchro des données de motivation (à faire côté Supabase)
-Ces données sont **locales** pour l'instant (`LOCAL_ONLY_PROGRESS_KEYS`, exclues de `SyncedProgress`). Pour les synchroniser :
-- `user_stats` : `gems int >= 0`, `streak_freezes smallint 0..2`, `best_streak int`, `equipped_outfit text null`,
-  `first_try_total int`, `first_try_correct int`, `study_ms bigint`, `reviews_done int`, `streak_loss jsonb null`
-  (count, last_day, broke_at). Les gemmes se fusionnent comme l'XP (gains depuis la base) ; les dépenses devront passer par une
-  RPC serveur (`spend_gems(item)`) pour qu'un client ne puisse pas se créditer.
-- `user_outfits (user_id, outfit_id, bought_at)` : union.
-- `user_trophies (user_id, trophy_id, tier, unlocked_at)` : max du palier (trigger comme `quiz_results`).
-- `daily_quests (user_id, day, progress jsonb, rewarded text[], chest_opened bool)` : une ligne par jour, fusion par max / union.
-- `protected_days (user_id, day, source 'freeze'|'repair')` et jours actifs (dérivables de `daily_xp` au-delà de 30 jours si on garde l'historique).
-- `exercise_practice (user_id, exercise_id, practiced_at)` : max (répétition espacée).
-- RLS : lecture/écriture par `auth.uid()`, comme les autres tables ; écriture des gemmes et des gels réservée aux RPC.
+### Synchro des données de motivation
+Voir « Gemmes côté serveur, ligues, amis » plus bas (migration 0002). Restent locaux : stats d'apprentissage,
+jours protégés, calendrier et répétition espacée (`learning`, `protectedDays`, `activeDays`, `practicedAt`).
+
+## Gemmes côté serveur, ligues, amis (migration 0002)
+
+Code contre les RPC de `../docs/supabase-setup.md` (« RPC disponibles »). **Sans la migration 0002** (colonne
+`user_stats.gems` absente), **en invité ou hors ligne**, tout continue de marcher en local comme avant.
+
+- **Mode des gemmes** (`progressStore.gemsMode`) : `local` (invité, ou serveur sans 0002) ou `server` (compte connecté,
+  décidé à la synchro). Passage en `server` : solde, gels et tenues **du serveur** ; rien de l'invité n'est importé
+  (anti-triche), message « Tes gemmes repartent de zéro, mais ta progression est sauvegardée » (accueil du compte + profil).
+- **Gains** (`src/lib/motivation/claims.ts`) : chaque récompense devient une réclamation `claim_gems(source, ref)`
+  (leçon / sans faute / jeu : `id` ou `id@<uuid de tentative>` si rejoué, `quiz_first`, `quest` `AAAA-MM-JJ:<quête>`,
+  `chest`, `trophy` `<id>:<palier>`). Affichage optimiste au barème serveur, puis **solde = réponse du serveur + réclamations
+  encore en attente**. File hors ligne (`sync/queue.ts`, op `claim`) : une réclamation passe **toujours après une synchro**
+  (la leçon doit être dans `lesson_completions`), et un `non_merite` déclenche une synchro de rattrapage puis un seul
+  nouvel essai. Même référence au rejeu = `deja_reclame`, jamais de double crédit. Quiz rejoué et entraînement : pas de
+  gain serveur (0 affiché sur un compte).
+- **Coffre** : le montant affiché est celui renvoyé par la RPC (20 côté serveur), avec un message si `deja_reclame` / `plafond`.
+- **Boutique** (`src/services/gems/shop.ts`) : `spend_gems(item)` ; solde baissé tout de suite, puis valeur du serveur ;
+  refus (`insuffisant`, `max`, `deja_possede`, `pro`) ou coupure = rien de débité. Réparation gratuite en Pro : pas d'appel.
+- **Gels, tenue, trophées, quêtes** (`src/services/sync/motivation.ts`) : gels écrits seulement à la baisse (consommés ici
+  depuis la dernière synchro), tenue portée écrite si elle a changé ici, trophées au palier max, quêtes du jour fusionnées
+  par maximum (INSERT ou UPDATE de `progress`, seules colonnes autorisées).
+- **Ligues** (onglet « Ligue », `src/app/(tabs)/league.tsx`, règles `src/lib/social/league.ts`) : badge du palier
+  (Bronze → Diamant, losange « gemme » + emblème), classement `get_my_league`, zones promotion (top 7) / relégation
+  (5 derniers) colorées, ta ligne mise en avant, compte à rebours jusqu'à **lundi 00:00 heure de Paris** (règle européenne
+  de l'heure d'été codée en dur, indépendante du fuseau de l'iPhone), écran animé de fin de semaine (montée / descente,
+  fondu simple avec « Réduire les animations »). Invité : invitation à créer un compte.
+- **Amis** (`/friends`, entrée dans le profil) : recherche par pseudo ou code ami, demandes reçues / envoyées
+  (accepter, refuser, annuler), fil trié par XP de la semaine avec la série, retirer / bloquer (feuille d'actions iOS),
+  « Partager mon code ami » (même partage que le parrainage).
+- **Centre d'alertes** : « promu / relégué en ligue » et « demande d'ami reçue » (relus au démarrage, à la connexion et au
+  retour au premier plan, 2 min mini entre deux lectures). Pas de push serveur.
+- **Suppression du compte** (`/account/delete`, `src/services/auth/deletion.ts`) : compte Apple = nouvelle feuille Apple
+  (`authorizationCode` frais) puis Edge Function `delete-account` ; `428` = feuille rouverte ; feuille annulée = proposition
+  de supprimer sans révocation (`force: true`) + chemin Réglages pour retirer Skalzy ; fonction injoignable / 5xx =
+  repli sur la RPC `delete_my_account`. Compte email : appel direct.
+- Tests : `gems-server.test.ts`, `gems-store.test.ts`, `social.test.ts`, `delete-account.test.ts` (client simulé :
+  `src/test-utils/fakeSupabase.ts`, avec RPC calculées et Edge Functions).
+
+Captures en dev : `EXPO_PUBLIC_DEV_SOCIAL=league|promoted|relegated|outside` (ligue de 30 et amis simulés, sans serveur),
+avec `EXPO_PUBLIC_DEV_ROUTE=/league` ou `/friends`. Captures : `../docs/screenshots/v9/`.
 
 ## Finitions : mode sombre, sons, accessibilité
 
@@ -333,5 +365,5 @@ sur les iPhone enregistrés avec `eas device:create`.
 
 ## Reste à faire (hors MVP)
 Notifications push serveur (filleul inscrit, nouveau module : jeton APNs + Edge Function), synchro du centre d'alertes, webhook RevenueCat -> `purchases_ledger`,
-révocation du jeton Apple à la suppression du compte (fonction serveur + clé .p8), universal links (`applinks:skalzy.app`),
+universal links (`applinks:skalzy.app`),
 icône d'app. Sons, mode sombre et accessibilité : à valider sur un vrai iPhone (VoiceOver, Dynamic Type au maximum, interrupteur silencieux).

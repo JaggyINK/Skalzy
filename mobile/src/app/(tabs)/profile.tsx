@@ -16,6 +16,7 @@ import { PreferencesRows } from "../../features/settings/PreferencesRows";
 import { NotificationsProfileRows } from "../../features/notifications/NotificationsProfileRows";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
+import { FriendsProfileRow } from "../../features/social/FriendsProfileRow";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
@@ -159,6 +160,8 @@ export default function Profile() {
           </Txt>
         )}
       </Pressable>
+
+      <FriendsProfileRow />
 
       <Pressable
         onPress={() => router.push("/referral")}

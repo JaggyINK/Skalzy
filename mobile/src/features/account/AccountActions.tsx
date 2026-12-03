@@ -1,18 +1,17 @@
-import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 
 import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
-import { deleteAccount, hasUnsyncedChanges, signOut } from "../../services/auth/session";
+import { hasUnsyncedChanges, signOut } from "../../services/auth/session";
 import { space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
-/** Déconnexion et suppression du compte (double confirmation, exigée par l'App Store). */
+/** Déconnexion, et accès à la suppression du compte (écran dédié, exigé par l'App Store). */
 export function AccountActions() {
   const c = useColors();
-  const [busy, setBusy] = useState<"signout" | "delete" | null>(null);
+  const [busy, setBusy] = useState<"signout" | null>(null);
 
   const doSignOut = async () => {
     setBusy("signout");
@@ -33,41 +32,6 @@ export function AccountActions() {
       ],
     );
 
-  const doDelete = async () => {
-    setBusy("delete");
-    const result = await deleteAccount();
-    setBusy(null);
-    if (!result.ok) {
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      Alert.alert("Suppression impossible", result.message);
-      return;
-    }
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/onboarding");
-  };
-
-  const confirmDelete = () =>
-    Alert.alert(
-      "Supprimer ton compte ?",
-      "Ton profil, tes XP, ta série, tes badges et tes jours Pro offerts seront effacés de nos serveurs.",
-      [
-        { text: "Annuler", style: "cancel" },
-        {
-          text: "Continuer",
-          style: "destructive",
-          onPress: () =>
-            Alert.alert(
-              "C'est définitif 😢",
-              "Puffy ne pourra rien récupérer. Un abonnement Skalzy Pro éventuel se résilie à part, dans Réglages › Apple ID › Abonnements.",
-              [
-                { text: "Garder mon compte", style: "cancel" },
-                { text: "Supprimer définitivement", style: "destructive", onPress: () => void doDelete() },
-              ],
-            ),
-        },
-      ],
-    );
-
   return (
     <View style={styles.root}>
       <Button
@@ -77,10 +41,10 @@ export function AccountActions() {
         disabled={busy !== null}
       />
       <Button
-        label={busy === "delete" ? "Suppression…" : "Supprimer mon compte"}
+        label="Supprimer mon compte"
         variant="ghost"
         colorsOverride={{ face: "transparent", edge: "transparent", text: c.errorDark }}
-        onPress={confirmDelete}
+        onPress={() => router.push("/account/delete")}
         disabled={busy !== null}
         accessibilityHint="Supprime définitivement ton compte et toutes tes données"
       />

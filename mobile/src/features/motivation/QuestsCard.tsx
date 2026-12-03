@@ -19,7 +19,9 @@ import { useNow } from "../../hooks/useNow";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { dayKey, formatDuration } from "../../lib/gamification";
 import { addDays, startOfDay } from "../../lib/motivation/days";
+import { chestOutcome } from "../../lib/motivation/claims";
 import { canOpenChest, questStateFor, questViews, type QuestView } from "../../lib/motivation/quests";
+import { awaitClaim } from "../../services/gems";
 import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
@@ -90,7 +92,8 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
   const quests = useProgress((s) => s.quests);
   const openQuestChest = useProgress((s) => s.openQuestChest);
   const ready = canOpenChest(quests, day);
-  const [won, setWon] = useState<number | null>(null);
+  const [won, setWon] = useState<{ amount: number; note: string | null } | null>(null);
+  const [counting, setCounting] = useState(false);
   const wobble = useSharedValue(0);
   const pop = useSharedValue(1);
 
@@ -116,26 +119,38 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
 
   const chestStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${wobble.get()}deg` }, { scale: pop.get() }] }));
 
-  const open = useCallback(() => {
-    const gems = openQuestChest();
-    if (gems === null) return;
+  const open = useCallback(async () => {
+    const opening = openQuestChest();
+    if (opening === null) return;
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     playSound("chest");
     if (!reduceMotion) pop.set(withSequence(withTiming(1.35, { duration: 140 }), withSpring(1, { damping: 6 })));
-    setWon(gems);
+    if (!opening.claim) {
+      setWon({ amount: opening.gems, note: null });
+      return;
+    }
+    // Sur un compte : le montant affiché est celui renvoyé par le serveur (claim_gems « chest »).
+    setCounting(true);
+    const response = await awaitClaim(opening.claim.id);
+    setCounting(false);
+    setWon(chestOutcome(response, opening.gems));
   }, [openQuestChest, reduceMotion, pop]);
 
   const label = ready
     ? "Ouvre ton coffre !"
     : opened
-      ? won !== null
-        ? `+${won} 💎 dans ta poche !`
-        : "Coffre ouvert. Reviens demain !"
+      ? counting
+        ? "Puffy compte tes gemmes…"
+        : won !== null
+          ? won.amount > 0
+            ? `+${won.amount} 💎 dans ta poche !${won.note ? ` ${won.note}` : ""}`
+            : (won.note ?? "Coffre ouvert. Reviens demain !")
+          : "Coffre ouvert. Reviens demain !"
       : `Termine les ${total} quêtes pour ouvrir le coffre (${doneCount}/${total})`;
 
   return (
     <Pressable
-      onPress={open}
+      onPress={() => void open()}
       disabled={!ready}
       accessibilityRole="button"
       accessibilityState={{ disabled: !ready }}
@@ -170,7 +185,7 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
           Ouvrir ›
         </Txt>
       )}
-      {won !== null && <Confetti count={28} burstKey={won} />}
+      {won !== null && won.amount > 0 && <Confetti count={28} burstKey={won.amount} />}
     </Pressable>
   );
 }

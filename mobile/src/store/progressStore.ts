@@ -26,6 +26,18 @@ import {
   type SessionMode,
   type Streak,
 } from "../lib/gamification";
+import {
+  chestClaim,
+  claimsTotal,
+  gameClaims,
+  type GemClaim,
+  type GemsMode,
+  lessonClaims,
+  newAttemptId,
+  questClaims,
+  quizClaims,
+  trophyClaims,
+} from "../lib/motivation/claims";
 import { earnGems, gameGems, lessonGems, quizGems, spendGems } from "../lib/motivation/gems";
 import {
   applyQuestEvents,
@@ -111,6 +123,11 @@ export interface ProgressData {
   activeDays: string[];
   /** Dernière bonne réponse en révision / entraînement, par exercice (répétition espacée). */
   practicedAt: Record<string, number>;
+  /**
+   * Qui fait foi pour les gemmes : l'appareil (invité, ou serveur sans la migration 0002) ou le serveur
+   * (compte connecté : gains réclamés par claim_gems, achats par spend_gems).
+   */
+  gemsMode: GemsMode;
 }
 
 export { LOCAL_ONLY_PROGRESS_KEYS, type LocalOnlyProgressKey } from "./progressMigrations";
@@ -122,6 +139,40 @@ export interface RewardSummary {
 }
 
 export type ShopAction = ShopResult<object>;
+
+/** Coffre ouvert : gemmes affichées tout de suite, et réclamation serveur à attendre (sur un compte). */
+export interface ChestOpening {
+  gems: number;
+  claim: GemClaim | null;
+}
+
+/** Fonction appelée avec les gains à réclamer au serveur (branchée par la synchro, sur un compte). */
+type ClaimsListener = (claims: GemClaim[]) => void;
+let claimsListener: ClaimsListener | null = null;
+
+/** Branche l'envoi des réclamations (sync/index.ts). Renvoie la fonction de débranchement. */
+export function setGemClaimsListener(listener: ClaimsListener | null): () => void {
+  claimsListener = listener;
+  return () => {
+    if (claimsListener === listener) claimsListener = null;
+  };
+}
+
+function emitClaims(claims: GemClaim[]) {
+  if (claims.length > 0) claimsListener?.(claims);
+}
+
+/**
+ * Gemmes d'une récompense. Invité : barème local, crédité tout de suite. Compte (mode serveur) : montant
+ * optimiste des réclamations (barème serveur), corrigé par la réponse de claim_gems.
+ */
+function credit(state: ProgressData, localAmount: number, claims: GemClaim[]): { gems: number; amount: number; claims: GemClaim[] } {
+  if (state.gemsMode === "server") {
+    const amount = claimsTotal(claims);
+    return { gems: earnGems(state.gems, amount), amount, claims };
+  }
+  return { gems: earnGems(state.gems, localAmount), amount: localAmount, claims: [] };
+}
 
 interface ProgressActions {
   /** Marque le module comme démarré (consomme une place gratuite la première fois). */
@@ -150,8 +201,14 @@ interface ProgressActions {
   buyHeartsRefill: (isPro: boolean) => ShopAction;
   buyOutfit: (id: OutfitId) => ShopAction;
   equipOutfit: (id: OutfitId | null) => void;
-  /** Coffre des quêtes du jour (les 3 faites) : renvoie les gemmes gagnées, ou null. */
-  openQuestChest: () => number | null;
+  /** Coffre des quêtes du jour (les 3 faites) : gemmes gagnées (et réclamation serveur), ou null. */
+  openQuestChest: () => ChestOpening | null;
+  /** Sur un compte : solde, gels, tenues, trophées et quêtes relus sur le serveur (synchro, boutique). */
+  applyWallet: (patch: Partial<Pick<ProgressData, WalletKey>>) => void;
+  /** Recharge de vies payée sur le serveur (spend_gems) : 5 vies au moins. */
+  refillHeartsPaid: () => void;
+  /** Série réparée après un paiement serveur (spend_gems « streak_repair »). */
+  repairStreakPaid: () => boolean;
   /** Débloque les nouveaux paliers de trophées (gemmes comprises). */
   unlockTrophies: (metrics: TrophyMetrics) => NewTrophy[];
   refillHearts: () => void;
@@ -159,6 +216,8 @@ interface ProgressActions {
   syncHearts: () => void;
   reset: () => void;
 }
+
+export type WalletKey = "gems" | "streakFreezes" | "outfits" | "equippedOutfit" | "trophies" | "quests" | "gemsMode";
 
 export type ProgressStore = ProgressData & ProgressActions;
 
@@ -220,15 +279,15 @@ const guardPatch = (g: StreakGuard): Partial<ProgressData> => ({
  */
 function rewardSession(
   state: ProgressData,
-  input: { xp: number; gems: number; events: QuestEvent[] },
+  input: { xp: number; gems: number; claims: GemClaim[]; events: QuestEvent[] },
   now: Date,
-): { patch: Partial<ProgressData>; summary: RewardSummary } {
+): { patch: Partial<ProgressData>; summary: RewardSummary; claims: GemClaim[] } {
   const today = dayKey(now);
   const settled = settleStreak(guardOf(state), now);
   const streak = applyActivity(settled.guard.streak, now);
   const events: QuestEvent[] = input.xp > 0 ? [...input.events, { type: "xp", amount: input.xp }] : input.events;
   const quests = applyQuestEvents(state.quests, events, today);
-  const gems = input.gems + quests.gems;
+  const reward = credit(state, input.gems + quests.gems, [...input.claims, ...questClaims(today, quests.completed)]);
   return {
     patch: {
       ...guardPatch({ ...settled.guard, streak }),
@@ -236,11 +295,12 @@ function rewardSession(
       xp: state.xp + input.xp,
       xpByDay: addXp(state.xpByDay, today, input.xp),
       quests: quests.state,
-      gems: earnGems(state.gems, gems),
+      gems: reward.gems,
       activeDays: addActiveDay(state.activeDays, today),
       learning: { ...state.learning, bestStreak: Math.max(state.learning.bestStreak, streak.count) },
     },
-    summary: { gems, quests: quests.completed },
+    summary: { gems: reward.amount, quests: quests.completed },
+    claims: reward.claims,
   };
 }
 
@@ -272,7 +332,11 @@ export const useProgress = create<ProgressStore>()(
         const now = new Date();
         const previous = state.completedGames[gameId];
         const perfect = score >= 1;
-        const { patch, summary } = rewardSession(state, { xp, gems: gameGems(), events: [{ type: "game", perfect }] }, now);
+        const { patch, summary, claims } = rewardSession(
+          state,
+          { xp, gems: gameGems(), claims: gameClaims(gameId, previous ? newAttemptId() : null), events: [{ type: "game", perfect }] },
+          now,
+        );
         set({
           ...patch,
           completedGames: {
@@ -284,6 +348,7 @@ export const useProgress = create<ProgressStore>()(
           },
           learning: { ...(patch.learning ?? state.learning), studyMs: state.learning.studyMs + STUDY_GAME_MS },
         });
+        emitClaims(claims);
         return summary;
       },
 
@@ -291,9 +356,14 @@ export const useProgress = create<ProgressStore>()(
         const state = get();
         const now = new Date();
         const previous = state.completedLessons[lessonId];
-        const { patch, summary } = rewardSession(
+        const { patch, summary, claims } = rewardSession(
           state,
-          { xp, gems: lessonGems(mistakes), events: [{ type: "lesson", perfect: mistakes === 0 }] },
+          {
+            xp,
+            gems: lessonGems(mistakes),
+            claims: lessonClaims(lessonId, mistakes, previous ? newAttemptId() : null),
+            events: [{ type: "lesson", perfect: mistakes === 0 }],
+          },
           now,
         );
         set({
@@ -306,6 +376,8 @@ export const useProgress = create<ProgressStore>()(
             },
           },
         });
+        // Après l'écriture locale : la synchro enverra la leçon AVANT la réclamation (sinon « non_merite »).
+        emitClaims(claims);
         return summary;
       },
 
@@ -313,7 +385,11 @@ export const useProgress = create<ProgressStore>()(
         const state = get();
         const now = new Date();
         const previous = state.passedQuizzes[moduleId];
-        const { patch, summary } = rewardSession(state, { xp, gems: quizGems(passed, !!previous), events: [] }, now);
+        const { patch, summary, claims } = rewardSession(
+          state,
+          { xp, gems: quizGems(passed, !!previous), claims: quizClaims(moduleId, passed && !previous), events: [] },
+          now,
+        );
         set({
           ...patch,
           passedQuizzes:
@@ -327,24 +403,28 @@ export const useProgress = create<ProgressStore>()(
                 }
               : state.passedQuizzes,
         });
+        emitClaims(claims);
         return summary;
       },
 
       loseHeart: () => set((state) => ({ hearts: loseHeartRule(state.hearts, Date.now()) })),
-      answerExercise: ({ exerciseId, correct, mode, isPro, firstTry = false }) =>
-        set((state) => {
-          const now = Date.now();
-          const costs = !correct && mistakeCostsHeart({ energyUntil: state.energyUntil, isPro }, mode, now);
-          const quests = applyQuestEvents(state.quests, [{ type: "answer", correct }], dayKey(new Date(now)));
-          return {
-            missedExercises: recordAnswer(state.missedExercises, exerciseId, correct, mode, now),
-            hearts: costs ? loseHeartRule(state.hearts, now) : state.hearts,
-            learning: recordLearningAnswer(state.learning, { correct, firstTry }, now),
-            practicedAt: correct && isPracticeMode(mode) ? { ...state.practicedAt, [exerciseId]: now } : state.practicedAt,
-            quests: quests.state,
-            gems: earnGems(state.gems, quests.gems),
-          };
-        }),
+      answerExercise: ({ exerciseId, correct, mode, isPro, firstTry = false }) => {
+        const state = get();
+        const now = Date.now();
+        const today = dayKey(new Date(now));
+        const costs = !correct && mistakeCostsHeart({ energyUntil: state.energyUntil, isPro }, mode, now);
+        const quests = applyQuestEvents(state.quests, [{ type: "answer", correct }], today);
+        const reward = credit(state, quests.gems, questClaims(today, quests.completed));
+        set({
+          missedExercises: recordAnswer(state.missedExercises, exerciseId, correct, mode, now),
+          hearts: costs ? loseHeartRule(state.hearts, now) : state.hearts,
+          learning: recordLearningAnswer(state.learning, { correct, firstTry }, now),
+          practicedAt: correct && isPracticeMode(mode) ? { ...state.practicedAt, [exerciseId]: now } : state.practicedAt,
+          quests: quests.state,
+          gems: reward.gems,
+        });
+        emitClaims(reward.claims);
+      },
       grantConsumable: (grant) =>
         set((state) => {
           const now = Date.now();
@@ -355,25 +435,34 @@ export const useProgress = create<ProgressStore>()(
       completeReview: ({ correct }) => {
         const state = get();
         const now = Date.now();
+        const today = dayKey(new Date(now));
         const outcome = applyReviewResult(state.hearts, state.reviewLog, correct, now);
-        const quests = applyQuestEvents(state.quests, [{ type: "review" }], dayKey(new Date(now)));
+        const quests = applyQuestEvents(state.quests, [{ type: "review" }], today);
+        const reward = credit(state, quests.gems, questClaims(today, quests.completed));
         set({
           hearts: outcome.hearts,
           reviewLog: outcome.log,
           quests: quests.state,
-          gems: earnGems(state.gems, quests.gems),
+          gems: reward.gems,
           learning: { ...state.learning, reviewsDone: state.learning.reviewsDone + 1 },
         });
-        return { ...outcome, gems: quests.gems, quests: quests.completed };
+        emitClaims(reward.claims);
+        return { ...outcome, gems: reward.amount, quests: quests.completed };
       },
       completeTraining: ({ correct }) => {
         const state = get();
         const rewards = trainingRewards(correct);
-        const { patch, summary } = rewardSession(state, { xp: rewards.xp, gems: rewards.gems, events: [{ type: "review" }] }, new Date());
+        // L'entraînement n'a pas de gain côté serveur : sur un compte, seules ses quêtes rapportent des gemmes.
+        const { patch, summary, claims } = rewardSession(
+          state,
+          { xp: rewards.xp, gems: rewards.gems, claims: [], events: [{ type: "review" }] },
+          new Date(),
+        );
         set({
           ...patch,
           learning: { ...(patch.learning ?? state.learning), reviewsDone: state.learning.reviewsDone + 1 },
         });
+        emitClaims(claims);
         return { ...rewards, ...summary };
       },
       checkStreak: () => {
@@ -420,17 +509,41 @@ export const useProgress = create<ProgressStore>()(
       equipOutfit: (id) => set((state) => ({ equippedOutfit: id === null || state.outfits.includes(id) ? id : state.equippedOutfit })),
       openQuestChest: () => {
         const state = get();
-        const opened = openChest(state.quests, dayKey(new Date()));
+        const day = dayKey(new Date());
+        const opened = openChest(state.quests, day);
         if (!opened) return null;
-        set({ quests: opened.state, gems: earnGems(state.gems, opened.gems) });
-        return opened.gems;
+        const chest = chestClaim(day);
+        const reward = credit(state, opened.gems, [chest]);
+        set({ quests: opened.state, gems: reward.gems });
+        emitClaims(reward.claims);
+        return { gems: reward.amount, claim: reward.claims[0] ?? null };
       },
       unlockTrophies: (metrics) => {
         const state = get();
         const result = evaluateTrophies(state.trophies, metrics, Date.now());
         if (result.fresh.length === 0) return [];
-        set({ trophies: result.unlocked, gems: earnGems(state.gems, result.gems) });
+        const reward = credit(state, result.gems, trophyClaims(result.fresh));
+        set({ trophies: result.unlocked, gems: reward.gems });
+        emitClaims(reward.claims);
         return result.fresh;
+      },
+      applyWallet: (patch) => set(patch),
+      refillHeartsPaid: () =>
+        set((state) => {
+          const now = Date.now();
+          const hearts = normalizeHearts(state.hearts, now);
+          return { hearts: hearts.count >= MAX_HEARTS ? hearts : { count: MAX_HEARTS, updatedAt: now } };
+        }),
+      repairStreakPaid: () => {
+        const state = get();
+        const repaired = repairStreakRule(guardOf(state), new Date());
+        if (!repaired) return false;
+        set({
+          ...guardPatch(repaired),
+          streakNotice: null,
+          learning: { ...state.learning, bestStreak: Math.max(state.learning.bestStreak, repaired.streak.count) },
+        });
+        return true;
       },
       refillHearts: () => set({ hearts: { count: MAX_HEARTS, updatedAt: Date.now() } }),
       syncHearts: () => set((state) => ({ hearts: normalizeHearts(state.hearts, Date.now()) })),
@@ -443,6 +556,8 @@ export const useProgress = create<ProgressStore>()(
             ...initialData(),
             hearts: hearts.count > MAX_HEARTS ? hearts : { count: MAX_HEARTS, updatedAt: now },
             energyUntil: state.energyUntil,
+            // Sur un compte, le solde de gemmes est sur le serveur : la réinitialisation n'y touche pas.
+            ...(state.gemsMode === "server" ? { gemsMode: "server" as const, gems: state.gems } : {}),
           };
         }),
     }),

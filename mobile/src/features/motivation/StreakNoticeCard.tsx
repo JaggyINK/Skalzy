@@ -12,6 +12,7 @@ import { formatDuration } from "../../lib/gamification";
 import { formatGems } from "../../lib/motivation/gems";
 import { SHOP_REFUSAL_TEXT } from "../../lib/motivation/shop";
 import { repairCost, repairMsLeft } from "../../lib/motivation/streakGuard";
+import { purchaseWithGems } from "../../services/gems";
 import { useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
@@ -22,12 +23,11 @@ export function useStreakRepair() {
   const now = useNow(60_000);
   const isPro = useIsPro();
   const loss = useProgress((s) => s.streakLoss);
-  const repair = useProgress((s) => s.repairStreak);
   const msLeft = repairMsLeft(loss, now);
   const cost = repairCost(isPro);
 
-  const run = useCallback(() => {
-    const result = repair(isPro);
+  const run = useCallback(async () => {
+    const result = await purchaseWithGems({ kind: "repair", isPro });
     if (result.ok) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       return true;
@@ -35,7 +35,7 @@ export function useStreakRepair() {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     Alert.alert("Réparation impossible", SHOP_REFUSAL_TEXT[result.reason]);
     return false;
-  }, [repair, isPro]);
+  }, [isPro]);
 
   return { available: msLeft !== null, msLeft, cost, isPro, count: loss?.count ?? 0, repair: run };
 }
@@ -110,7 +110,7 @@ export const StreakNoticeCard = memo(function StreakNoticeCard({ style }: { styl
             <>
               <Button
                 label={repair.cost === 0 ? "Réparer (Pro)" : `Réparer · ${formatGems(repair.cost)} 💎`}
-                onPress={() => repair.repair()}
+                onPress={() => void repair.repair()}
                 style={styles.flex}
               />
               <Button label="Non merci" variant="ghost" onPress={dismiss} />

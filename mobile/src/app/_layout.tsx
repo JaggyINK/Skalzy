@@ -21,6 +21,7 @@ import { startAuthSession } from "../services/auth/session";
 import { startMotivationSession } from "../services/motivation/session";
 import { startNotificationsSession } from "../services/notifications/session";
 import { startPurchasesSession } from "../services/purchases/session";
+import { startSocialSession } from "../services/social";
 import { startSounds } from "../services/sounds";
 import { useSettings, useStoresHydrated } from "../store/settingsStore";
 import { useColors, useColorSchemeSetting } from "../theme/useTheme";
@@ -62,6 +63,8 @@ export default function RootLayout() {
   useEffect(() => (hydrated ? startNotificationsSession() : undefined), [hydrated]);
   // Gels de série (jours manqués) et trophées.
   useEffect(() => (hydrated ? startMotivationSession() : undefined), [hydrated]);
+  // Ligues et amis : demandes reçues et fin de semaine -> centre d'alertes.
+  useEffect(() => (hydrated ? startSocialSession() : undefined), [hydrated]);
   // Sons : session audio « ambiante » (mode silencieux respecté, musique non coupée) et lecteurs préchargés.
   useEffect(() => (hydrated ? startSounds() : undefined), [hydrated]);
   useNotificationTaps(ready);
@@ -103,6 +106,7 @@ export default function RootLayout() {
         <Stack.Screen name="trophies" />
         <Stack.Screen name="stats" />
         <Stack.Screen name="alerts" options={{ presentation: "modal" }} />
+        <Stack.Screen name="friends" />
         <Stack.Screen name="account" options={{ presentation: "modal" }} />
         <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="r/[code]" options={{ animation: "none" }} />

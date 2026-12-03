@@ -21,6 +21,7 @@ export default function AccountHub() {
   const { busy, error, run } = useAuthAction();
   const xp = useProgress((s) => s.xp);
   const lessons = useProgress((s) => Object.keys(s.completedLessons).length);
+  const gems = useProgress((s) => (s.gemsMode === "local" ? s.gems : 0));
 
   const apple = async () => {
     const outcome = await run(signInWithApple);
@@ -28,9 +29,11 @@ export default function AccountHub() {
   };
 
   const hasProgress = xp > 0 || lessons > 0;
+  // Anti-triche : les gemmes gagnées en invité ne sont pas importées dans le compte. On le dit avant.
+  const gemsNote = gems > 0 ? " Tes gemmes repartent de zéro, mais ta progression est sauvegardée." : "";
   const subtitle = hasProgress
-    ? `Tes ${xp} XP et ${lessons} leçon${lessons > 1 ? "s" : ""} seront ajoutés à ton compte. Rien ne se perd, promis 🐡`
-    : "Retrouve tes XP, ta série et tes badges sur tous tes appareils.";
+    ? `Tes ${xp} XP et ${lessons} leçon${lessons > 1 ? "s" : ""} seront ajoutés à ton compte. Rien ne se perd, promis 🐡${gemsNote}`
+    : `Retrouve tes XP, ta série et tes badges sur tous tes appareils.${gemsNote}`;
 
   return (
     <AuthScaffold

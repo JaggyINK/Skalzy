@@ -12,7 +12,10 @@ export type AlertKind =
   | "energyEnded"
   | "trophy"
   | "streakFrozen"
-  | "streakLost";
+  | "streakLost"
+  | "leaguePromoted"
+  | "leagueRelegated"
+  | "friendRequest";
 
 export interface AppAlert {
   /** Identifiant stable (déduplication). */
@@ -36,6 +39,9 @@ export const ALERT_ICONS: Record<AlertKind, string> = {
   trophy: "🏆",
   streakFrozen: "🧊",
   streakLost: "💔",
+  leaguePromoted: "🚀",
+  leagueRelegated: "🛟",
+  friendRequest: "👋",
 };
 
 export const MAX_ALERTS = 50;

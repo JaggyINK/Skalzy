@@ -9,6 +9,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { isSupabaseConfigured } from "../services/supabase/config";
 import type { SyncStatus } from "../services/sync/engine";
 import type { SyncBase } from "../services/sync/merge";
+import type { MotivationBase } from "../services/sync/motivation";
 import { enqueue, type QueueOp } from "../services/sync/queue";
 
 export interface AccountProfile {
@@ -33,6 +34,8 @@ interface AccountData {
   lastSyncAt: number | null;
   /** Dernier état commun avec le serveur (voir sync/merge.ts). */
   base: SyncBase | null;
+  /** Gels et tenue vus par le serveur à la dernière synchro (migration 0002). */
+  motivationBase: MotivationBase | null;
   queue: QueueOp[];
   /** Invitation « Sauvegarde ta progression » après la 1re leçon : déjà montrée. */
   invitePromptSeen: boolean;
@@ -56,6 +59,7 @@ interface AccountActions {
   setPseudoLocally: (pseudo: string | null) => void;
   setReferralCount: (count: number) => void;
   setBase: (base: SyncBase | null) => void;
+  setMotivationBase: (base: MotivationBase | null) => void;
   enqueue: (op: QueueOp) => void;
   setQueue: (queue: QueueOp[]) => void;
   setSyncStatus: (status: SyncStatus) => void;
@@ -74,6 +78,7 @@ const initialAccount = {
   referralCount: 0,
   lastSyncAt: null,
   base: null,
+  motivationBase: null,
   queue: [],
 } satisfies Partial<AccountData>;
 
@@ -99,6 +104,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
       setPseudoLocally: (pseudo) => set((state) => (state.profile ? { profile: { ...state.profile, pseudo } } : {})),
       setReferralCount: (referralCount) => set({ referralCount }),
       setBase: (base) => set({ base }),
+      setMotivationBase: (motivationBase) => set({ motivationBase }),
       enqueue: (op) => set((state) => ({ queue: enqueue(state.queue, op) })),
       setQueue: (queue) => set({ queue }),
       setSyncStatus: (syncStatus) => set({ syncStatus }),
@@ -120,6 +126,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
         referralCount,
         lastSyncAt,
         base,
+        motivationBase,
         queue,
         invitePromptSeen,
         bannerDismissedAt,
@@ -132,6 +139,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
         referralCount,
         lastSyncAt,
         base,
+        motivationBase,
         queue,
         invitePromptSeen,
         bannerDismissedAt,

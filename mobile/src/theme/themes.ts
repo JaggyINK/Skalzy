@@ -324,6 +324,20 @@ export const isThemeId = (value: unknown): value is ThemeId =>
 /** Couleurs des paliers de trophées (bronze, argent, or, diamant) : identiques en clair et en sombre. */
 export const TIER_COLORS = ["#C98A4B", "#9AA6B2", "#F5B400", "#3FB6E8"] as const;
 
+/**
+ * Couleurs des 7 ligues (Bronze → Diamant) : face du badge et bord « 3D » plus sombre.
+ * Identiques en clair et en sombre (comme les médailles des trophées).
+ */
+export const LEAGUE_COLORS = [
+  { face: "#C98A4B", edge: "#8E5A27" },
+  { face: "#9AA6B2", edge: "#66727E" },
+  { face: "#F5B400", edge: "#B98700" },
+  { face: "#2F6FE4", edge: "#1C49A3" },
+  { face: "#E0245E", edge: "#A0153F" },
+  { face: "#14A86B", edge: "#0B7148" },
+  { face: "#3FB6E8", edge: "#1C7FAA" },
+] as const;
+
 /** Reflet blanc translucide posé sur les remplissages colorés. */
 export const SHINE = "rgba(255,255,255,0.3)";
 export const SHINE_SOFT = "rgba(255,255,255,0.07)";

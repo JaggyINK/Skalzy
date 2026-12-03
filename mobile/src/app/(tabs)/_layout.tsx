@@ -36,6 +36,15 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="league"
+        options={{
+          title: "Ligue",
+          tabBarIcon: ({ color, size }) => (
+            <SymbolView name="trophy.fill" tintColor={color} size={size} type="monochrome" />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
           title: "Profil",

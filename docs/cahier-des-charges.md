@@ -88,8 +88,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | ✅ jusqu'aux finitions (sombre, sons, accessibilité, EAS) |
-| Développeur backend | Supabase, comptes, synchro | ✅ schéma prêt (à installer par toi) |
+| Développeur iOS | App Expo | ✅ fonctionnalités complètes (ligues et amis compris) |
+| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002 + fonctions serveur à installer |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -169,14 +169,14 @@ Motivation façon Duolingo :
 - [x] **Gel de série** (200 💎, 2 max) et réparation de série (48 h, 400 💎 ou gratuit en Pro)
 - [x] Serveur (migration 0002) : gemmes et boutique côté serveur (anti-triche), ligues hebdomadaires (Bronze → Diamant), amis, webhook RevenueCat, révocation Apple — tests SQL + 11 tests des fonctions serveur
 - [ ] **Toi** : installer la migration 0002 et déployer les 2 fonctions serveur (`docs/supabase-setup.md` › Migration 0002)
-- [~] Intégrer dans l'app : ligues, amis, gemmes côté serveur, suppression de compte avec révocation Apple (en cours)
-- [ ] **Ligues hebdomadaires** (Bronze → Diamant, promotion/relégation)
+- [x] Dans l'app : onglet Ligue, écran Amis, gemmes côté serveur (anti-triche), suppression de compte avec révocation Apple — 272 tests
+- [x] **Ligues hebdomadaires** (Bronze → Diamant, top 7 promus, 5 derniers relégués)
 - [x] **Trophées** à paliers bronze / argent / or / diamant (série, XP, modules, jeux et leçons parfaits, révisions, parrainages)
 - [x] **Gemmes** gagnées en jouant + boutique : gel de série, recharge de vies, tenues de Puffy
 - [x] **Entraînement libre** : répétition espacée des exercices ratés
-- [ ] Amis : ajouter, suivre la série, encourager ; classement entre amis
+- [x] Amis : recherche, demandes, fil (série + XP), blocage, code ami partageable
 - [x] Écran stats : XP des 7 jours, calendrier de série, précision, temps, modules terminés — vague 1 : 36 tests (194 au total)
-- [~] Synchroniser gemmes, gels, trophées, tenues et quêtes avec Supabase (serveur prêt, intégration app en cours)
+- [x] Gemmes, gels, trophées, tenues et quêtes synchronisés avec Supabase (mode local conservé en invité)
 - [x] Sons (désactivables) et mode sombre
 - [ ] Widgets iOS (série du jour)
 
@@ -189,7 +189,8 @@ Motivation façon Duolingo :
 - [x] Contrat Paid Apps, compte bancaire et formulaires fiscaux (W-8BEN) : actifs (03/12/2026)
 - [~] Conformité DSA (statut de « commerçant » dans l'UE) : en cours de vérification par Apple
 - [ ] **Toi** : renommer « skalzy » en « Skalzy » (Informations sur l'app)
-- [ ] **Toi** : créer les 2 abonnements + 4 consommables, clé In-App Purchase (.p8) pour RevenueCat
+- [x] 2 abonnements + 4 consommables créés dans App Store Connect (03/12/2026)
+- [ ] **Toi** : clé In-App Purchase (.p8) pour RevenueCat
 - [ ] **Toi** : RevenueCat (entitlement `pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
 - [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)
 - [x] RevenueCat branché (Test Store) : abonnements, packs, restauration, Pro = abonnement OU jours offerts — 116 tests
@@ -211,7 +212,8 @@ Motivation façon Duolingo :
 - [x] Brouillons : mentions légales, politique de confidentialité, CGU/CGV (`docs/legal/`) — repères [À COMPLÉTER] à remplir
 - [x] Région Supabase : Union européenne (reportée dans les documents légaux)
 - [ ] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, médiateur de la consommation ; faire relire par un professionnel
-- [ ] Dans l'app, pour coller aux CGU : consentement avant analytics (si PostHog), révocation du jeton Apple à la suppression du compte
+- [x] Révocation du jeton Apple à la suppression du compte
+- [ ] Consentement avant analytics (seulement si PostHog est ajouté)
 - [ ] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité
 - [ ] **Toi** : créer la micro-entreprise (SIRET) avant de vendre, puis compléter adresse + SIRET dans les documents légaux
 - [ ] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo
