@@ -23,7 +23,8 @@ Réglages communs aux deux :
 | Champ | Valeur |
 |---|---|
 | Messages de fidélisation | Laisser vide |
-| Image (facultatif) | `assets/icon/skalzy-icon-1024.png` |
+| Image (1024 × 1024) | Annuel : `assets/app-store/offres/pro-annuel.png` · Mensuel : `assets/app-store/offres/pro-mensuel.png` |
+| Message de fidélisation (facultatif) | Nom de référence `Fidélisation Skalzy Pro` · Titre `Tu pars déjà ?` · Message `Ta série, tes trophées et Puffy t'attendent. Garde tous les modules et des vies illimitées pour continuer à faire grandir ton business.` |
 | Options d'achat → Disponible dans | **App Store uniquement** |
 | Options d'achat → Achats multipostes | **Non autorisés** |
 | Catégorie d'imposition | Faire correspondre à l'app parente |
@@ -71,6 +72,8 @@ Réglages communs aux deux :
 
 Réglages communs : disponibles dans tous les pays · catégorie d'imposition = app parente ·
 **Partage familial : non disponible** pour les consommables · capture : `docs/screenshots/v5/02-pack-renonciation.png`.
+
+Images (1024 × 1024) : `assets/app-store/offres/5-vies.png`, `15-vies.png`, `energie-24h.png`, `energie-7-jours.png`.
 
 | Nom de référence | Identifiant de produit | Prix | FR : nom | FR : description | EN : nom | EN : description |
 |---|---|---|---|---|---|---|
