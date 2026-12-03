@@ -27,6 +27,7 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const { step, state } = session;
   const isReview = source.kind === "review";
+  const isTraining = source.kind === "training";
   // L'écran « Plus de vies » reste affiché jusqu'à ce qu'on choisisse de reprendre.
   const [livesGate, setLivesGate] = useState(false);
   if (session.outOfHearts && !livesGate) setLivesGate(true);
@@ -35,14 +36,18 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
 
   const confirmQuit = useCallback(() => {
     Alert.alert(
-      isReview ? "Quitter la révision ?" : "Quitter la leçon ?",
-      isReview ? "Tu ne gagneras pas de vie avec cette révision." : "Ta progression dans cette leçon sera perdue.",
+      isTraining ? "Quitter l'entraînement ?" : isReview ? "Quitter la révision ?" : "Quitter la leçon ?",
+      isTraining
+        ? "Cet entraînement ne sera pas compté."
+        : isReview
+          ? "Tu ne gagneras pas de vie avec cette révision."
+          : "Ta progression dans cette leçon sera perdue.",
       [
         { text: "Rester", style: "cancel" },
         { text: "Quitter", style: "destructive", onPress: quit },
       ],
     );
-  }, [quit, isReview]);
+  }, [quit, isReview, isTraining]);
 
   const onCheck = useCallback(() => {
     if (step?.kind === "exercise" && response) session.check(step.exercise, response);
@@ -72,7 +77,7 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
-      <LessonHeader progress={session.progress} onQuit={confirmQuit} quitLabel={isReview ? "Quitter la révision" : undefined} />
+      <LessonHeader progress={session.progress} onQuit={confirmQuit} quitLabel={isTraining ? "Quitter l'entraînement" : isReview ? "Quitter la révision" : undefined} />
 
       <ScrollView
         ref={scrollRef}
@@ -96,13 +101,15 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
             </View>
           ) : (
             <View style={styles.cardWrap}>
-              {isReview && state.index === 0 && (
+              {(isReview || isTraining) && state.index === 0 && (
                 <View style={[styles.reviewBanner, { backgroundColor: c.tint }]}>
                   <Txt variant="label" color={c.accent}>
-                    🔁 Révision
+                    {isTraining ? "🏋️ Entraînement" : "🔁 Révision"}
                   </Txt>
                   <Txt variant="caption" muted>
-                    {REVIEW_PASS_CORRECT} bonnes réponses sur {REVIEW_SIZE} = +1 vie. Ici, une erreur ne coûte rien.
+                    {isTraining
+                      ? "Les exercices que tu rates souvent reviennent en premier. Ici, une erreur ne coûte rien."
+                      : `${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE} = +1 vie. Ici, une erreur ne coûte rien.`}
                   </Txt>
                 </View>
               )}

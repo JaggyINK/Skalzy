@@ -2,6 +2,7 @@
 import type { Exercise } from "../types/content";
 import { type MissedExercise, pickReviewExercises, REVIEW_SIZE } from "./gamification";
 import { MODULES } from "./content";
+import { pickTraining, type TrainingCandidate, TRAINING_SIZE } from "./motivation/training";
 
 interface IndexedExercise {
   exercise: Exercise;
@@ -46,4 +47,25 @@ export function buildReview(
   random: () => number = Math.random,
 ): Exercise[] {
   return pickReviewExercises(seenExercises(completedLessons, missed), missed, REVIEW_SIZE, random);
+}
+
+/**
+ * Entraînement libre : exercices déjà vus classés par échéance de répétition espacée
+ * (ratés d'abord, d'autant plus tôt qu'ils ont été ratés souvent, puis les plus anciens).
+ */
+export function buildTraining(
+  completedLessons: Readonly<Record<string, { completedAt: string }>>,
+  missed: Readonly<Record<string, MissedExercise>>,
+  practicedAt: Readonly<Record<string, number>>,
+  size = TRAINING_SIZE,
+): Exercise[] {
+  const candidates: (TrainingCandidate & { exercise: Exercise })[] = [];
+  for (const { exercise, lessonId } of exerciseIndex().values()) {
+    const lesson = completedLessons[lessonId];
+    const miss = missed[exercise.id];
+    if (!lesson && !miss) continue;
+    const seenAt = lesson ? Date.parse(lesson.completedAt) || 0 : miss.lastMissedAt;
+    candidates.push({ id: exercise.id, seenAt, missed: miss, practicedAt: practicedAt[exercise.id], exercise });
+  }
+  return pickTraining(candidates, size).map((c) => c.exercise);
 }

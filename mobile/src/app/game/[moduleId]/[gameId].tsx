@@ -19,6 +19,9 @@ import { SwipeGameView } from "../../../features/games/components/SwipeGameView"
 import type { GameOutcome } from "../../../features/games/components/types";
 import { DEMO_GAMES } from "../../../features/games/demoGames";
 import { GAME_META, gamesOf } from "../../../features/games/engine";
+import { QuestRewards } from "../../../features/motivation/QuestRewards";
+import { gameGems } from "../../../lib/motivation/gems";
+import type { RewardSummary } from "../../../store/progressStore";
 import { getModule } from "../../../lib/content";
 import { useProgress } from "../../../store/progressStore";
 import { space } from "../../../theme/tokens";
@@ -33,7 +36,7 @@ function resolveGame(moduleId?: string, gameId?: string): Game | undefined {
   return module ? gamesOf(module).find((g) => g.id === gameId) : undefined;
 }
 
-type Phase = { kind: "intro" } | { kind: "playing" } | { kind: "done"; outcome: GameOutcome };
+type Phase = { kind: "intro" } | { kind: "playing" } | { kind: "done"; outcome: GameOutcome; rewards: RewardSummary };
 
 export default function GameScreen() {
   const { moduleId, gameId, play } = useLocalSearchParams<{ moduleId: string; gameId: string; play?: string }>();
@@ -60,9 +63,9 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
 
   const finish = useCallback(
     (outcome: GameOutcome) => {
-      if (!demo) completeGame({ gameId: game.id, xp: game.xp, score: outcome.score });
+      const rewards = demo ? { gems: gameGems(), quests: [] } : completeGame({ gameId: game.id, xp: game.xp, score: outcome.score });
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setPhase({ kind: "done", outcome });
+      setPhase({ kind: "done", outcome, rewards });
     },
     [completeGame, demo, game],
   );
@@ -85,6 +88,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
         confetti={pct >= 50}
         stats={[
           { label: "XP gagnés", value: game.xp, prefix: "+", icon: "⚡", color: c.xp },
+          { label: "Gemmes", value: phase.rewards.gems, prefix: "+", icon: "💎", color: c.gem },
           { label: "Score", value: pct, suffix: " %", icon: "🎯", color: c.accent },
         ]}
         actions={
@@ -100,7 +104,9 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
             />
           </>
         }
-      />
+      >
+        <QuestRewards quests={phase.rewards.quests} />
+      </Celebration>
     );
   }
 

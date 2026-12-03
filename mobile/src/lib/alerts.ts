@@ -1,8 +1,18 @@
 // Centre d'alertes : journal local d'événements de l'app (logique pure, synchronisable plus tard).
 import { type Hearts, heartsFullAt, normalizeHearts } from "./gamification";
+import type { StreakEvent } from "./motivation/streakGuard";
+import { getTrophy, type NewTrophy, TIER_MEDALS, TIER_NAMES } from "./motivation/trophies";
 import { DAY_MS, HOUR_MS, MINUTE_MS } from "./notifications/types";
 
-export type AlertKind = "badge" | "referral" | "proDays" | "heartsRefilled" | "energyEnded";
+export type AlertKind =
+  | "badge"
+  | "referral"
+  | "proDays"
+  | "heartsRefilled"
+  | "energyEnded"
+  | "trophy"
+  | "streakFrozen"
+  | "streakLost";
 
 export interface AppAlert {
   /** Identifiant stable (déduplication). */
@@ -23,6 +33,9 @@ export const ALERT_ICONS: Record<AlertKind, string> = {
   proDays: "⭐",
   heartsRefilled: "❤️",
   energyEnded: "⚡",
+  trophy: "🏆",
+  streakFrozen: "🧊",
+  streakLost: "💔",
 };
 
 export const MAX_ALERTS = 50;
@@ -153,6 +166,52 @@ export function referralAlerts(previous: ReferralSnapshot, next: ReferralSnapsho
     });
   }
   return out;
+}
+
+/** Paliers de trophées débloqués (un par palier, identifiant stable). */
+export function trophyAlerts(fresh: readonly NewTrophy[], now: number): Omit<AppAlert, "read">[] {
+  return fresh.flatMap((t) => {
+    const def = getTrophy(t.id);
+    if (!def) return [];
+    return [
+      {
+        id: `trophy-${t.id}-${t.tierIndex}`,
+        kind: "trophy" as const,
+        title: `Trophée ${TIER_NAMES[t.tierIndex] ?? ""} : ${def.title} ${TIER_MEDALS[t.tierIndex] ?? ""}`.trim(),
+        body: `${def.describe(def.tiers[t.tierIndex] ?? 0)}. +${t.gems} 💎 pour toi !`,
+        at: now,
+        path: "/trophies",
+      },
+    ];
+  });
+}
+
+/** Gel consommé ou série perdue, constatés au retour dans l'app. */
+export function streakAlerts(event: StreakEvent | null, now: number): Omit<AppAlert, "read">[] {
+  if (!event) return [];
+  if (event.kind === "frozen") {
+    const n = event.days.length;
+    return [
+      {
+        id: `freeze-${event.days.join(",")}`,
+        kind: "streakFrozen",
+        title: n > 1 ? `${n} gels de série utilisés 🧊` : "Gel de série utilisé 🧊",
+        body: `Ta série est sauvée. ${event.freezesLeft > 0 ? `Il te reste ${event.freezesLeft} gel${event.freezesLeft > 1 ? "s" : ""}.` : "Pense à en racheter un dans la boutique."}`,
+        at: now,
+        path: "/learn",
+      },
+    ];
+  }
+  return [
+    {
+      id: `streak-lost-${event.brokeAt}`,
+      kind: "streakLost",
+      title: `Série de ${event.count} jour${event.count > 1 ? "s" : ""} perdue`,
+      body: event.count >= 3 ? "Tu as 48 h pour la réparer depuis l'accueil." : "Une leçon aujourd'hui et c'est reparti !",
+      at: now,
+      path: "/learn",
+    },
+  ];
 }
 
 /** « à l'instant », « il y a 5 min », « il y a 3 h », « hier », « il y a 4 j ». */

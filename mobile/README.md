@@ -34,7 +34,7 @@ Le script tourne automatiquement en `postinstall`, `prestart` et `preios`. Les f
 
 ```bash
 npm run typecheck      # tsc --noEmit
-npm test               # jest-expo : correction des 7 types, session, série/cœurs, markdown, tout le contenu
+npm test               # jest-expo : correction des 7 types, session, série/cœurs, motivation, markdown, tout le contenu
 npx expo export --platform ios
 ```
 
@@ -177,6 +177,42 @@ mode Concentration), le tap qui ouvre le bon écran à froid comme à chaud, le 
 le changement de fuseau horaire / heure d'été, la fin d'essai réelle (sandbox StoreKit), et la limite iOS de 64
 notifications en attente (le plan en programme au plus ~20). Dans Expo Go, les notifications locales marchent
 mais avec des avertissements (« not fully supported »).
+
+## Motivation façon Duolingo (vague 1)
+
+Règles pures dans `src/lib/motivation/` (tests : `src/__tests__/motivation.test.ts`), état dans `progressStore`
+(version 4, migration `src/store/progressMigrations.ts`), écrans `/shop`, `/trophies`, `/stats`, composants `src/features/motivation/`,
+cycle de vie `src/services/motivation/session.ts` (démarrage, premier plan, chaque minute).
+- **Gemmes 💎** (`gems.ts`) : leçon +5, sans faute +5, mini-jeu +5, quiz réussi +20 la 1re fois (+5 ensuite), quêtes +10 à +20,
+  coffre 15 à 30, trophées 10 / 25 / 50 / 100 selon le palier. Jamais achetables, jamais sous 0. En-tête : pastille animée (« +N »).
+- **Boutique** (`shop.ts`) : gel de série 200 💎 (2 max), recharge +5 vies 350 💎 (version gratuite), tenues de Puffy
+  (lunettes 250, casquette 300, écharpe 350, couronne 800) dessinées en emoji positionné par pose (`components/PuffyOutfit.tsx`).
+- **Quêtes du jour** (`quests.ts`) : 3 quêtes de types différents tirées par une graine = date (FNV-1a + mulberry32), récompense
+  à la complétion, coffre quand les 3 sont faites. Carte sur l'accueil.
+- **Gel / réparation** (`streakGuard.ts`) : chaque jour manqué consomme un gel ; pas assez de gels pour tous les jours manqués =
+  série perdue (gels gardés). Réparation 48 h après la perte d'une série ≥ 3 jours : 400 💎, gratuite en Pro. Alerte + message de Puffy.
+- **Trophées** (`trophies.ts`) : série 3/7/30/100 (le 4e palier est « diamant »), XP, modules, mini-jeux parfaits, leçons sans faute,
+  révisions, parrainages. Chaque palier une seule fois ; alerte et bandeau avec confettis.
+- **Stats** (`stats.ts`) : XP 7 jours, calendrier du mois (jours actifs, protégés, manqués), précision du 1er coup,
+  temps estimé (écart entre réponses plafonné à 1 min, 20 s par réponse isolée, 90 s par mini-jeu), modules terminés (quiz réussi) / 26.
+- **Entraînement libre** (`training.ts`, `/review?mode=training`) : échéance = dernière erreur + 24 h / 2^(n-1) (≥ 1 h) pour un raté n fois,
+  vu + 3 jours sinon (+ 7 jours après une bonne réponse à l'entraînement). 2 XP par bonne réponse, 1 à 3 💎, pas de vie, erreurs gratuites.
+  La révision « +1 vie » (`/review`) est inchangée.
+
+Captures en dev : `EXPO_PUBLIC_DEV_MOTIVATION=demo|chest|frozen|lost` (avec `EXPO_PUBLIC_DEV_ROUTE=/learn`). Captures : `../docs/screenshots/v7/`.
+
+### Synchro des données de motivation (à faire côté Supabase)
+Ces données sont **locales** pour l'instant (`LOCAL_ONLY_PROGRESS_KEYS`, exclues de `SyncedProgress`). Pour les synchroniser :
+- `user_stats` : `gems int >= 0`, `streak_freezes smallint 0..2`, `best_streak int`, `equipped_outfit text null`,
+  `first_try_total int`, `first_try_correct int`, `study_ms bigint`, `reviews_done int`, `streak_loss jsonb null`
+  (count, last_day, broke_at). Les gemmes se fusionnent comme l'XP (gains depuis la base) ; les dépenses devront passer par une
+  RPC serveur (`spend_gems(item)`) pour qu'un client ne puisse pas se créditer.
+- `user_outfits (user_id, outfit_id, bought_at)` : union.
+- `user_trophies (user_id, trophy_id, tier, unlocked_at)` : max du palier (trigger comme `quiz_results`).
+- `daily_quests (user_id, day, progress jsonb, rewarded text[], chest_opened bool)` : une ligne par jour, fusion par max / union.
+- `protected_days (user_id, day, source 'freeze'|'repair')` et jours actifs (dérivables de `daily_xp` au-delà de 30 jours si on garde l'historique).
+- `exercise_practice (user_id, exercise_id, practiced_at)` : max (répétition espacée).
+- RLS : lecture/écriture par `auth.uid()`, comme les autres tables ; écriture des gemmes et des gels réservée aux RPC.
 
 ## Reste à faire (hors MVP)
 Notifications push serveur (filleul inscrit, nouveau module : jeton APNs + Edge Function), synchro du centre d'alertes, webhook RevenueCat -> `purchases_ledger`,

@@ -12,9 +12,12 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useReduceMotion } from "../hooks/useReduceMotion";
+import type { OutfitId } from "../lib/motivation/shop";
 import { getPuffy, type PuffyPose } from "../mascot/getPuffy";
+import { useProgress } from "../store/progressStore";
 import type { ThemeId } from "../theme/themes";
 import { useTheme } from "../theme/useTheme";
+import { PuffyOutfit } from "./PuffyOutfit";
 
 interface PuffyProps {
   size?: number;
@@ -27,11 +30,15 @@ interface PuffyProps {
   reactKey?: number | string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
+  /** Tenue portée : par défaut celle choisie dans la boutique ; null = aucune. */
+  outfit?: OutfitId | null;
 }
 
 /** Puffy le poisson-globe, à la couleur du thème : flotte, respire et rebondit quand il réagit. */
-export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel }: PuffyProps) {
+export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit }: PuffyProps) {
   const current = useTheme();
+  const equipped = useProgress((s) => s.equippedOutfit);
+  const worn = outfit === undefined ? equipped : outfit;
   const reduceMotion = useReduceMotion();
   const offset = useSharedValue(0);
   const breath = useSharedValue(1);
@@ -82,6 +89,7 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
         contentFit="contain"
         transition={150}
       />
+      {worn && <PuffyOutfit outfit={worn} pose={pose} size={size} />}
     </Animated.View>
   );
 }

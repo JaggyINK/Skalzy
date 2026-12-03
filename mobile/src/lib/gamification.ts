@@ -159,11 +159,16 @@ export function livesStatus({ hearts, energyUntil, isPro }: LivesInput, now: num
   };
 }
 
-export type SessionMode = "lesson" | "quiz" | "review";
+export type SessionMode = "lesson" | "quiz" | "review" | "training";
 
-/** Une erreur coûte une vie, sauf en révision, pendant l'énergie ou avec Pro. */
+/** Révision (+1 vie) et entraînement libre : erreurs gratuites, exercices tirés de ceux déjà vus. */
+export function isPracticeMode(mode: SessionMode): boolean {
+  return mode === "review" || mode === "training";
+}
+
+/** Une erreur coûte une vie, sauf en révision ou entraînement, pendant l'énergie ou avec Pro. */
 export function mistakeCostsHeart(input: Omit<LivesInput, "hearts">, mode: SessionMode, now: number): boolean {
-  if (mode === "review" || input.isPro) return false;
+  if (isPracticeMode(mode) || input.isPro) return false;
   return !isEnergyActive(input.energyUntil, now);
 }
 
@@ -222,7 +227,7 @@ export interface MissedExercise {
   lastMissedAt: number;
 }
 
-/** Met à jour les exercices ratés : une erreur l'ajoute, une bonne réponse en révision le retire. */
+/** Met à jour les exercices ratés : une erreur l'ajoute, une bonne réponse en révision (ou entraînement) le retire. */
 export function recordAnswer(
   missed: Record<string, MissedExercise>,
   exerciseId: string,
@@ -231,7 +236,7 @@ export function recordAnswer(
   now: number,
 ): Record<string, MissedExercise> {
   if (correct) {
-    if (mode !== "review" || !(exerciseId in missed)) return missed;
+    if (!isPracticeMode(mode) || !(exerciseId in missed)) return missed;
     const { [exerciseId]: _removed, ...rest } = missed;
     return rest;
   }

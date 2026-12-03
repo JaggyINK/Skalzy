@@ -96,3 +96,20 @@ Tu as déjà commencé l'assistant. Réglages à appliquer :
 App Store Connect → **Users and Access** → **Sandbox** → **Testers** → crée un testeur (une adresse email
 qui n'est pas déjà un compte Apple). Sur l'iPhone de test : **Réglages → App Store → Compte Sandbox**.
 Les achats faits avec ce compte sont gratuits.
+
+---
+
+## Annexe : textes à copier-coller (localisation française)
+
+Apple limite le **nom affiché à 30 caractères** et la **description à 45 caractères**.
+
+| Product ID | Nom affiché | Description |
+|---|---|---|
+| `app.skalzy.ios.pro.monthly` | Skalzy Pro – mensuel | Tous les modules et des vies illimitées |
+| `app.skalzy.ios.pro.yearly` | Skalzy Pro – annuel | Tout Skalzy, 7 jours offerts puis 59,99 €/an |
+| `app.skalzy.ios.hearts5` | 5 vies | 5 vies pour continuer ta leçon |
+| `app.skalzy.ios.hearts15` | 15 vies | 15 vies, le pack malin |
+| `app.skalzy.ios.energy24h` | Énergie 24 h | Vies illimitées pendant 24 heures |
+| `app.skalzy.ios.energy7d` | Énergie 7 jours | Vies illimitées pendant 7 jours |
+
+Nom du groupe d'abonnements (localisation) : **Skalzy Pro**.

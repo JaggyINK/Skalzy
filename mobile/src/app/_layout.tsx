@@ -14,8 +14,10 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { TrophyCelebration } from "../features/motivation/TrophyCelebration";
 import { useNotificationTaps } from "../features/notifications/useNotificationTaps";
 import { startAuthSession } from "../services/auth/session";
+import { startMotivationSession } from "../services/motivation/session";
 import { startNotificationsSession } from "../services/notifications/session";
 import { startPurchasesSession } from "../services/purchases/session";
 import { useStoresHydrated } from "../store/settingsStore";
@@ -49,6 +51,8 @@ export default function RootLayout() {
   useEffect(() => (hydrated ? startPurchasesSession() : undefined), [hydrated]);
   // Notifications locales (planification) et centre d'alertes.
   useEffect(() => (hydrated ? startNotificationsSession() : undefined), [hydrated]);
+  // Gels de série (jours manqués) et trophées.
+  useEffect(() => (hydrated ? startMotivationSession() : undefined), [hydrated]);
   useNotificationTaps(ready);
 
   if (!ready) return null;
@@ -84,6 +88,9 @@ export default function RootLayout() {
           options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }}
         />
         <Stack.Screen name="notifications-settings" />
+        <Stack.Screen name="shop" options={{ presentation: "modal" }} />
+        <Stack.Screen name="trophies" />
+        <Stack.Screen name="stats" />
         <Stack.Screen name="alerts" options={{ presentation: "modal" }} />
         <Stack.Screen name="account" options={{ presentation: "modal" }} />
         <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />
@@ -93,6 +100,7 @@ export default function RootLayout() {
           options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }}
         />
       </Stack>
+      <TrophyCelebration />
     </SafeAreaProvider>
     </GestureHandlerRootView>
   );

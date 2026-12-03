@@ -21,6 +21,10 @@ export interface Palette {
   heart: string;
   streak: string;
   xp: string;
+  /** Gemmes 💎. */
+  gem: string;
+  /** Gel de série 🧊. */
+  freeze: string;
 }
 
 export interface Theme {
@@ -36,6 +40,8 @@ const common = {
   heart: "#E5484D",
   streak: "#FF9F1C",
   xp: "#F5B400",
+  gem: "#1E9BF0",
+  freeze: "#5BC8F5",
 } as const;
 
 export const THEMES: Record<ThemeId, Theme> = {

@@ -88,7 +88,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | ✅ comptes, achats, notifications · 🔄 fonctions Duolingo |
+| Développeur iOS | App Expo | ✅ comptes, achats, notifications, vague 1 Duolingo |
 | Développeur backend | Supabase, comptes, synchro | ✅ schéma prêt (à installer par toi) |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
@@ -162,21 +162,26 @@ Notifications et alertes (si autorisées) :
 - [ ] Notifications push serveur (nouveau module dispo, filleul inscrit) — clé APNs + serveur, plus tard
 
 Motivation façon Duolingo :
-- [ ] Objectif quotidien d'XP + **quêtes du jour** (ex. « Termine 2 leçons », « Fais un mini-jeu sans erreur »)
-- [ ] **Gel de série** (protège la série 1 jour) et réparation de série
+- [x] Objectif quotidien d'XP + **quêtes du jour** (3 par jour, coffre bonus)
+- [x] **Gel de série** (200 💎, 2 max) et réparation de série (48 h, 400 💎 ou gratuit en Pro)
 - [ ] **Ligues hebdomadaires** (Bronze → Diamant, promotion/relégation)
-- [ ] **Succès / trophées** à paliers (séries, XP, modules, jeux parfaits)
-- [ ] **Gemmes** (monnaie virtuelle) gagnées en jouant : gel de série, recharge de cœurs, tenues de Puffy
-- [ ] **Révisions intelligentes** : session « Entraînement » qui ressort les exercices ratés (répétition espacée)
+- [x] **Trophées** à paliers bronze / argent / or / diamant (série, XP, modules, jeux et leçons parfaits, révisions, parrainages)
+- [x] **Gemmes** gagnées en jouant + boutique : gel de série, recharge de vies, tenues de Puffy
+- [x] **Entraînement libre** : répétition espacée des exercices ratés
 - [ ] Amis : ajouter, suivre la série, encourager ; classement entre amis
-- [ ] Écran stats : XP par jour, temps d'apprentissage, précision, calendrier de série
+- [x] Écran stats : XP des 7 jours, calendrier de série, précision, temps, modules terminés — vague 1 : 36 tests (194 au total)
+- [ ] Synchroniser gemmes, gels, trophées, tenues et quêtes avec Supabase (tables + dépense de gemmes côté serveur)
 - [ ] Sons et musiques légères (désactivables), widgets iOS (série du jour), mode sombre
 
 ### Phase 4 — Backend & monétisation
 - [ ] Supabase : schéma de base (profils, progression, parrainages), sécurité RLS, synchronisation
 - [ ] Parrainage validé côté serveur (anti-triche)
 - [x] Guide pas à pas Apple + RevenueCat (`docs/apple-revenuecat-setup.md`) et identifiants produits unifiés (`app.skalzy.ios.*`)
-- [ ] **Toi** : App ID `app.skalzy.ios`, app dans App Store Connect, contrat Paid Apps + banque + fiscalité
+- [x] App ID `app.skalzy.ios` créé chez Apple (Sign In with Apple, Push Notifications, In-App Purchase)
+- [x] App créée dans App Store Connect (Apple ID de l'app : 6842653521)
+- [x] Contrat Paid Apps, compte bancaire et formulaires fiscaux (W-8BEN) : actifs (03/12/2026)
+- [~] Conformité DSA (statut de « commerçant » dans l'UE) : en cours de vérification par Apple
+- [ ] **Toi** : renommer « skalzy » en « Skalzy » (Informations sur l'app)
 - [ ] **Toi** : créer les 2 abonnements + 4 consommables, clé In-App Purchase (.p8) pour RevenueCat
 - [ ] **Toi** : RevenueCat (entitlement `pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
 - [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)

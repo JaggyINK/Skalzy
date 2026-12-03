@@ -1,7 +1,7 @@
 // Correspondance store local <-> lignes SQL (docs/supabase-setup.md, « Correspondance avec progressStore »).
 // Fonctions pures : aucune dépendance à Supabase ni à React Native.
 import { type Hearts, MAX_HEARTS, type MissedExercise } from "../../lib/gamification";
-import type { GameRecord, LessonRecord, ProgressData, QuizRecord } from "../../store/progressStore";
+import type { GameRecord, LessonRecord, LocalOnlyProgressKey, ProgressData, QuizRecord } from "../../store/progressStore";
 import type {
   DailyXpRow,
   GameCompletionRow,
@@ -13,8 +13,11 @@ import type {
   UserStatsUpdate,
 } from "../supabase/types";
 
-/** Partie de la progression synchronisée (tout sauf energyUntil, lu sur le serveur). */
-export type SyncedProgress = Omit<ProgressData, "energyUntil">;
+/**
+ * Partie de la progression synchronisée : tout sauf energyUntil (lu sur le serveur) et les données de
+ * motivation encore locales (gemmes, gels, quêtes, trophées, tenues, stats : voir README).
+ */
+export type SyncedProgress = Omit<ProgressData, "energyUntil" | LocalOnlyProgressKey>;
 
 const toIso = (ms: number) => new Date(ms).toISOString();
 export const toMs = (value: string | null | undefined): number | null => {

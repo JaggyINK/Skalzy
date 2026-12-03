@@ -7,6 +7,7 @@ import type { PuffyPose } from "../mascot/getPuffy";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { AnimatedNumber } from "./AnimatedNumber";
+import { TrophyCelebration } from "../features/motivation/TrophyCelebration";
 import { Confetti } from "./Confetti";
 import { Puffy } from "./Puffy";
 import { Txt } from "./Txt";
@@ -78,6 +79,8 @@ export function Celebration({ title, subtitle, pose, confetti, stats, actions, c
       </View>
       <View style={styles.actions}>{actions}</View>
       {confetti && <Confetti />}
+      {/* Les écrans de fin sont des modales natives : la célébration des trophées s'affiche ici. */}
+      <TrophyCelebration />
     </View>
   );
 }

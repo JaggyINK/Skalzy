@@ -7,7 +7,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { MODULES } from "../lib/content";
 import {
   addHearts,
   applyActivity,
@@ -15,6 +14,7 @@ import {
   dayKey,
   extendEnergy,
   type Hearts,
+  isPracticeMode,
   loseHeart as loseHeartRule,
   MAX_HEARTS,
   type MissedExercise,
@@ -26,7 +26,33 @@ import {
   type SessionMode,
   type Streak,
 } from "../lib/gamification";
+import { earnGems, gameGems, lessonGems, quizGems, spendGems } from "../lib/motivation/gems";
+import {
+  applyQuestEvents,
+  openChest,
+  type QuestDef,
+  type QuestEvent,
+  type QuestState,
+} from "../lib/motivation/quests";
+import { buyFreeze, buyHeartsRefill, buyOutfit, type OutfitId, type ShopResult } from "../lib/motivation/shop";
+import {
+  addActiveDay,
+  type LearningStats,
+  recordLearningAnswer,
+  STUDY_GAME_MS,
+} from "../lib/motivation/stats";
+import {
+  repairCost,
+  repairStreak as repairStreakRule,
+  settleStreak,
+  type StreakEvent,
+  type StreakGuard,
+  type StreakLoss,
+} from "../lib/motivation/streakGuard";
+import { trainingRewards, type TrainingRewards } from "../lib/motivation/training";
+import { evaluateTrophies, type NewTrophy, type TrophyMetrics, type TrophyUnlocks } from "../lib/motivation/trophies";
 import type { ConsumableGrant } from "../services/purchases";
+import { initialMotivation, LOCAL_ONLY_PROGRESS_KEYS, migrateProgress, PROGRESS_VERSION } from "./progressMigrations";
 
 export interface LessonRecord {
   completedAt: string;
@@ -62,24 +88,72 @@ export interface ProgressData {
   reviewLog: ReviewLog;
   /** Exercices ratés, par id (prioritaires en révision). */
   missedExercises: Record<string, MissedExercise>;
+
+  // --- Motivation (v4, locales pour l'instant : voir README « Synchro des données de motivation ») ---
+  /** Gemmes 💎 (jamais négatives). */
+  gems: number;
+  /** Gels de série en stock (2 au plus). */
+  streakFreezes: number;
+  /** Jours protégés par un gel ou une réparation (calendrier). */
+  protectedDays: string[];
+  /** Dernière série perdue (réparable 48 h si ≥ 3 jours). */
+  streakLoss: StreakLoss | null;
+  /** Message de Puffy à afficher au retour (gel consommé, série perdue). */
+  streakNotice: StreakEvent | null;
+  quests: QuestState;
+  trophies: TrophyUnlocks;
+  /** Tenues de Puffy achetées, et celle qu'il porte. */
+  outfits: OutfitId[];
+  equippedOutfit: OutfitId | null;
+  /** Précision, temps estimé, révisions, meilleure série. */
+  learning: LearningStats;
+  /** Jours actifs (historique du calendrier, au-delà des 30 jours d'XP). */
+  activeDays: string[];
+  /** Dernière bonne réponse en révision / entraînement, par exercice (répétition espacée). */
+  practicedAt: Record<string, number>;
 }
+
+export { LOCAL_ONLY_PROGRESS_KEYS, type LocalOnlyProgressKey } from "./progressMigrations";
+
+/** Récompenses d'une fin de session (gemmes de la session + quêtes terminées). */
+export interface RewardSummary {
+  gems: number;
+  quests: QuestDef[];
+}
+
+export type ShopAction = ShopResult<object>;
 
 interface ProgressActions {
   /** Marque le module comme démarré (consomme une place gratuite la première fois). */
   startModule: (moduleId: string) => void;
-  completeGame: (input: { gameId: string; xp: number; score: number }) => void;
-  completeLesson: (input: { lessonId: string; xp: number; mistakes: number }) => void;
-  completeQuiz: (input: { moduleId: string; xp: number; score: number; passed: boolean }) => void;
+  completeGame: (input: { gameId: string; xp: number; score: number }) => RewardSummary;
+  completeLesson: (input: { lessonId: string; xp: number; mistakes: number }) => RewardSummary;
+  completeQuiz: (input: { moduleId: string; xp: number; score: number; passed: boolean }) => RewardSummary;
   loseHeart: () => void;
   /**
    * Enregistre une réponse : mémorise les exercices ratés et retire une vie
    * si la règle l'exige (pas en révision, ni pendant l'énergie, ni avec Pro).
    */
-  answerExercise: (input: { exerciseId: string; correct: boolean; mode: SessionMode; isPro: boolean }) => void;
+  answerExercise: (input: { exerciseId: string; correct: boolean; mode: SessionMode; isPro: boolean; firstTry?: boolean }) => void;
   /** Crédite un achat consommable confirmé (pack de vies ou d'énergie). */
   grantConsumable: (grant: ConsumableGrant) => void;
   /** Fin d'une révision : +1 vie si réussie (3 par jour, plafond 5). */
-  completeReview: (input: { correct: number }) => ReviewOutcome;
+  completeReview: (input: { correct: number }) => ReviewOutcome & RewardSummary;
+  /** Fin d'un entraînement libre : XP et gemmes réduits, pas de vie. */
+  completeTraining: (input: { correct: number }) => TrainingRewards & RewardSummary;
+  /** Jours manqués : consomme les gels ou constate la perte de la série (idempotent). */
+  checkStreak: () => StreakEvent | null;
+  dismissStreakNotice: () => void;
+  /** Répare la série perdue (400 💎, gratuit avec Pro). */
+  repairStreak: (isPro: boolean) => ShopAction;
+  buyFreeze: () => ShopAction;
+  buyHeartsRefill: (isPro: boolean) => ShopAction;
+  buyOutfit: (id: OutfitId) => ShopAction;
+  equipOutfit: (id: OutfitId | null) => void;
+  /** Coffre des quêtes du jour (les 3 faites) : renvoie les gemmes gagnées, ou null. */
+  openQuestChest: () => number | null;
+  /** Débloque les nouveaux paliers de trophées (gemmes comprises). */
+  unlockTrophies: (metrics: TrophyMetrics) => NewTrophy[];
   refillHearts: () => void;
   /** Recalcule les cœurs (recharge dans le temps). */
   syncHearts: () => void;
@@ -101,7 +175,74 @@ const initialData = (): ProgressData => ({
   energyUntil: null,
   reviewLog: { day: null, count: 0 },
   missedExercises: {},
+  ...initialMotivation(),
 });
+
+const PERSISTED_KEYS = [
+  "completedLessons",
+  "completedGames",
+  "startedModules",
+  "lastModuleId",
+  "passedQuizzes",
+  "xp",
+  "xpByDay",
+  "streak",
+  "hearts",
+  "energyUntil",
+  "reviewLog",
+  "missedExercises",
+  ...LOCAL_ONLY_PROGRESS_KEYS,
+] as const satisfies readonly (keyof ProgressData)[];
+
+function persistedData(state: ProgressStore): ProgressData {
+  const out: Partial<Record<keyof ProgressData, unknown>> = {};
+  for (const key of PERSISTED_KEYS) out[key] = state[key];
+  return out as ProgressData;
+}
+
+const guardOf = (s: ProgressData): StreakGuard => ({
+  streak: s.streak,
+  freezes: s.streakFreezes,
+  protectedDays: s.protectedDays,
+  loss: s.streakLoss,
+});
+
+const guardPatch = (g: StreakGuard): Partial<ProgressData> => ({
+  streak: g.streak,
+  streakFreezes: g.freezes,
+  protectedDays: g.protectedDays,
+  streakLoss: g.loss,
+});
+
+/**
+ * Fin d'une session : gels / perte de série d'abord (jours manqués), puis activité du jour, XP, quêtes
+ * et gemmes. Les récompenses des quêtes terminées s'ajoutent aux gemmes de la session.
+ */
+function rewardSession(
+  state: ProgressData,
+  input: { xp: number; gems: number; events: QuestEvent[] },
+  now: Date,
+): { patch: Partial<ProgressData>; summary: RewardSummary } {
+  const today = dayKey(now);
+  const settled = settleStreak(guardOf(state), now);
+  const streak = applyActivity(settled.guard.streak, now);
+  const events: QuestEvent[] = input.xp > 0 ? [...input.events, { type: "xp", amount: input.xp }] : input.events;
+  const quests = applyQuestEvents(state.quests, events, today);
+  const gems = input.gems + quests.gems;
+  return {
+    patch: {
+      ...guardPatch({ ...settled.guard, streak }),
+      streakNotice: settled.event ?? state.streakNotice,
+      xp: state.xp + input.xp,
+      xpByDay: addXp(state.xpByDay, today, input.xp),
+      quests: quests.state,
+      gems: earnGems(state.gems, gems),
+      activeDays: addActiveDay(state.activeDays, today),
+      learning: { ...state.learning, bestStreak: Math.max(state.learning.bestStreak, streak.count) },
+    },
+    summary: { gems, quests: quests.completed },
+  };
+}
 
 /** Garde 30 jours d'historique d'XP. */
 function addXp(xpByDay: Record<string, number>, day: string, amount: number): Record<string, number> {
@@ -126,71 +267,82 @@ export const useProgress = create<ProgressStore>()(
             : [...state.startedModules, moduleId],
         })),
 
-      completeGame: ({ gameId, xp, score }) =>
-        set((state) => {
-          const now = new Date();
-          const previous = state.completedGames[gameId];
-          return {
-            completedGames: {
-              ...state.completedGames,
-              [gameId]: {
-                completedAt: previous?.completedAt ?? now.toISOString(),
-                bestScore: Math.max(previous?.bestScore ?? 0, score),
-              },
+      completeGame: ({ gameId, xp, score }) => {
+        const state = get();
+        const now = new Date();
+        const previous = state.completedGames[gameId];
+        const perfect = score >= 1;
+        const { patch, summary } = rewardSession(state, { xp, gems: gameGems(), events: [{ type: "game", perfect }] }, now);
+        set({
+          ...patch,
+          completedGames: {
+            ...state.completedGames,
+            [gameId]: {
+              completedAt: previous?.completedAt ?? now.toISOString(),
+              bestScore: Math.max(previous?.bestScore ?? 0, score),
             },
-            xp: state.xp + xp,
-            xpByDay: addXp(state.xpByDay, dayKey(now), xp),
-            streak: applyActivity(state.streak, now),
-          };
-        }),
+          },
+          learning: { ...(patch.learning ?? state.learning), studyMs: state.learning.studyMs + STUDY_GAME_MS },
+        });
+        return summary;
+      },
 
-      completeLesson: ({ lessonId, xp, mistakes }) =>
-        set((state) => {
-          const now = new Date();
-          const previous = state.completedLessons[lessonId];
-          return {
-            completedLessons: {
-              ...state.completedLessons,
-              [lessonId]: {
-                completedAt: previous?.completedAt ?? now.toISOString(),
-                bestMistakes: Math.min(previous?.bestMistakes ?? Infinity, mistakes),
-              },
+      completeLesson: ({ lessonId, xp, mistakes }) => {
+        const state = get();
+        const now = new Date();
+        const previous = state.completedLessons[lessonId];
+        const { patch, summary } = rewardSession(
+          state,
+          { xp, gems: lessonGems(mistakes), events: [{ type: "lesson", perfect: mistakes === 0 }] },
+          now,
+        );
+        set({
+          ...patch,
+          completedLessons: {
+            ...state.completedLessons,
+            [lessonId]: {
+              completedAt: previous?.completedAt ?? now.toISOString(),
+              bestMistakes: Math.min(previous?.bestMistakes ?? Infinity, mistakes),
             },
-            xp: state.xp + xp,
-            xpByDay: addXp(state.xpByDay, dayKey(now), xp),
-            streak: applyActivity(state.streak, now),
-          };
-        }),
+          },
+        });
+        return summary;
+      },
 
-      completeQuiz: ({ moduleId, xp, score, passed }) =>
-        set((state) => {
-          const now = new Date();
-          const previous = state.passedQuizzes[moduleId];
-          return {
-            passedQuizzes:
-              passed || previous
-                ? {
-                    ...state.passedQuizzes,
-                    [moduleId]: {
-                      passedAt: previous?.passedAt ?? now.toISOString(),
-                      score: Math.max(previous?.score ?? 0, score),
-                    },
-                  }
-                : state.passedQuizzes,
-            xp: state.xp + xp,
-            xpByDay: addXp(state.xpByDay, dayKey(now), xp),
-            streak: applyActivity(state.streak, now),
-          };
-        }),
+      completeQuiz: ({ moduleId, xp, score, passed }) => {
+        const state = get();
+        const now = new Date();
+        const previous = state.passedQuizzes[moduleId];
+        const { patch, summary } = rewardSession(state, { xp, gems: quizGems(passed, !!previous), events: [] }, now);
+        set({
+          ...patch,
+          passedQuizzes:
+            passed || previous
+              ? {
+                  ...state.passedQuizzes,
+                  [moduleId]: {
+                    passedAt: previous?.passedAt ?? now.toISOString(),
+                    score: Math.max(previous?.score ?? 0, score),
+                  },
+                }
+              : state.passedQuizzes,
+        });
+        return summary;
+      },
 
       loseHeart: () => set((state) => ({ hearts: loseHeartRule(state.hearts, Date.now()) })),
-      answerExercise: ({ exerciseId, correct, mode, isPro }) =>
+      answerExercise: ({ exerciseId, correct, mode, isPro, firstTry = false }) =>
         set((state) => {
           const now = Date.now();
           const costs = !correct && mistakeCostsHeart({ energyUntil: state.energyUntil, isPro }, mode, now);
+          const quests = applyQuestEvents(state.quests, [{ type: "answer", correct }], dayKey(new Date(now)));
           return {
             missedExercises: recordAnswer(state.missedExercises, exerciseId, correct, mode, now),
             hearts: costs ? loseHeartRule(state.hearts, now) : state.hearts,
+            learning: recordLearningAnswer(state.learning, { correct, firstTry }, now),
+            practicedAt: correct && isPracticeMode(mode) ? { ...state.practicedAt, [exerciseId]: now } : state.practicedAt,
+            quests: quests.state,
+            gems: earnGems(state.gems, quests.gems),
           };
         }),
       grantConsumable: (grant) =>
@@ -202,9 +354,83 @@ export const useProgress = create<ProgressStore>()(
         }),
       completeReview: ({ correct }) => {
         const state = get();
-        const outcome = applyReviewResult(state.hearts, state.reviewLog, correct, Date.now());
-        set({ hearts: outcome.hearts, reviewLog: outcome.log });
-        return outcome;
+        const now = Date.now();
+        const outcome = applyReviewResult(state.hearts, state.reviewLog, correct, now);
+        const quests = applyQuestEvents(state.quests, [{ type: "review" }], dayKey(new Date(now)));
+        set({
+          hearts: outcome.hearts,
+          reviewLog: outcome.log,
+          quests: quests.state,
+          gems: earnGems(state.gems, quests.gems),
+          learning: { ...state.learning, reviewsDone: state.learning.reviewsDone + 1 },
+        });
+        return { ...outcome, gems: quests.gems, quests: quests.completed };
+      },
+      completeTraining: ({ correct }) => {
+        const state = get();
+        const rewards = trainingRewards(correct);
+        const { patch, summary } = rewardSession(state, { xp: rewards.xp, gems: rewards.gems, events: [{ type: "review" }] }, new Date());
+        set({
+          ...patch,
+          learning: { ...(patch.learning ?? state.learning), reviewsDone: state.learning.reviewsDone + 1 },
+        });
+        return { ...rewards, ...summary };
+      },
+      checkStreak: () => {
+        const state = get();
+        const settled = settleStreak(guardOf(state), new Date());
+        if (!settled.event) return null;
+        set({ ...guardPatch(settled.guard), streakNotice: settled.event });
+        return settled.event;
+      },
+      dismissStreakNotice: () => set({ streakNotice: null }),
+      repairStreak: (isPro) => {
+        const state = get();
+        const now = new Date();
+        const repaired = repairStreakRule(guardOf(state), now);
+        if (!repaired) return { ok: false, reason: "unknown" };
+        const spent = spendGems(state.gems, repairCost(isPro));
+        if (!spent.ok) return { ok: false, reason: "insufficient" };
+        set({
+          ...guardPatch(repaired),
+          gems: spent.balance,
+          streakNotice: null,
+          learning: { ...state.learning, bestStreak: Math.max(state.learning.bestStreak, repaired.streak.count) },
+        });
+        return { ok: true };
+      },
+      buyFreeze: () => {
+        const state = get();
+        const result = buyFreeze(state.gems, state.streakFreezes);
+        if (result.ok) set({ gems: result.gems, streakFreezes: result.freezes });
+        return result;
+      },
+      buyHeartsRefill: (isPro) => {
+        const state = get();
+        const result = buyHeartsRefill(state.gems, isPro);
+        if (result.ok) set({ gems: result.gems, hearts: addHearts(state.hearts, result.hearts, Date.now()) });
+        return result;
+      },
+      buyOutfit: (id) => {
+        const state = get();
+        const result = buyOutfit(state.gems, state.outfits, id);
+        if (result.ok) set({ gems: result.gems, outfits: result.owned, equippedOutfit: id });
+        return result;
+      },
+      equipOutfit: (id) => set((state) => ({ equippedOutfit: id === null || state.outfits.includes(id) ? id : state.equippedOutfit })),
+      openQuestChest: () => {
+        const state = get();
+        const opened = openChest(state.quests, dayKey(new Date()));
+        if (!opened) return null;
+        set({ quests: opened.state, gems: earnGems(state.gems, opened.gems) });
+        return opened.gems;
+      },
+      unlockTrophies: (metrics) => {
+        const state = get();
+        const result = evaluateTrophies(state.trophies, metrics, Date.now());
+        if (result.fresh.length === 0) return [];
+        set({ trophies: result.unlocked, gems: earnGems(state.gems, result.gems) });
+        return result.fresh;
       },
       refillHearts: () => set({ hearts: { count: MAX_HEARTS, updatedAt: Date.now() } }),
       syncHearts: () => set((state) => ({ hearts: normalizeHearts(state.hearts, Date.now()) })),
@@ -222,52 +448,11 @@ export const useProgress = create<ProgressStore>()(
     }),
     {
       name: "skalzy.progress.v1",
-      version: 3,
+      version: PROGRESS_VERSION,
       storage,
-      // v1 -> v2 : les modules déjà commencés comptent comme démarrés (freemium).
-      migrate: (persisted, version) => {
-        const data = (persisted ?? {}) as Partial<ProgressData>;
-        if (version < 2) {
-          const prefixes = new Set(Object.keys(data.completedLessons ?? {}).map((id) => id.split("-")[0]));
-          data.startedModules = MODULES.filter((m) => prefixes.has(m.id.split("-")[0])).map((m) => m.id);
-          data.completedGames = {};
-          data.lastModuleId = data.startedModules.at(-1) ?? null;
-        }
-        if (version < 3) {
-          // v2 -> v3 : énergie, révisions, exercices ratés (recharge passée de 30 min à 4 h).
-          data.energyUntil = null;
-          data.reviewLog = { day: null, count: 0 };
-          data.missedExercises = {};
-        }
-        return data as ProgressData;
-      },
-      partialize: ({
-        completedLessons,
-        completedGames,
-        startedModules,
-        lastModuleId,
-        passedQuizzes,
-        xp,
-        xpByDay,
-        streak,
-        hearts,
-        energyUntil,
-        reviewLog,
-        missedExercises,
-      }) => ({
-        completedLessons,
-        completedGames,
-        startedModules,
-        lastModuleId,
-        passedQuizzes,
-        xp,
-        xpByDay,
-        streak,
-        hearts,
-        energyUntil,
-        reviewLog,
-        missedExercises,
-      }),
+      // Migrations v1 -> v4 : src/store/progressMigrations.ts.
+      migrate: migrateProgress,
+      partialize: persistedData,
     },
   ),
 );

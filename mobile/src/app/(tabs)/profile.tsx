@@ -14,6 +14,7 @@ import { Txt } from "../../components/Txt";
 import { openLegalPage } from "../../features/legal/LegalLinks";
 import { NotificationsProfileRows } from "../../features/notifications/NotificationsProfileRows";
 import { formatEnergyEnd } from "../../features/lives/format";
+import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
@@ -99,6 +100,8 @@ export default function Profile() {
         </View>
         <ProgressBar value={level.current / level.needed} accessibilityLabel={`Niveau ${level.level}`} />
       </View>
+
+      <ProfileMotivationRows />
 
       {lives.mode !== "pro" && (
         <Pressable

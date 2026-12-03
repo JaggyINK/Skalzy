@@ -6,7 +6,9 @@ import { Button } from "../components/Button";
 import { Celebration, type CelebrationStat } from "../components/Celebration";
 import { FirstLessonInvite } from "../features/account/FirstLessonInvite";
 import { shouldOfferNotificationsNow } from "../features/notifications/useNotificationPermission";
+import { decodeQuests } from "../features/lesson/useLessonSession";
 import { useReviewAvailability, useLives } from "../features/lives/useLives";
+import { QuestRewards } from "../features/motivation/QuestRewards";
 import { useStats } from "../hooks/useStats";
 import { getModule } from "../lib/content";
 import { REVIEW_PASS_CORRECT } from "../lib/gamification";
@@ -14,7 +16,7 @@ import { useColors } from "../theme/useTheme";
 
 type Params = {
   moduleId: string;
-  kind: "lesson" | "quiz" | "review";
+  kind: "lesson" | "quiz" | "review" | "training";
   xp: string;
   mistakes: string;
   score: string;
@@ -22,6 +24,10 @@ type Params = {
   correct: string;
   total: string;
   rewarded: string;
+  /** Gemmes gagnées (session + quêtes terminées). */
+  gems: string;
+  /** Quêtes terminées pendant la session (voir encodeQuests). */
+  quests: string;
 };
 
 // Revient à l'écran qui a lancé la leçon (accueil, module, ou leçon en pause après une révision).
@@ -32,7 +38,49 @@ const continueAfterLesson = () => (shouldOfferNotificationsNow() ? router.replac
 
 export default function LessonComplete() {
   const params = useLocalSearchParams<Params>();
-  return params.kind === "review" ? <ReviewComplete params={params} /> : <LessonResult params={params} />;
+  if (params.kind === "review") return <ReviewComplete params={params} />;
+  if (params.kind === "training") return <TrainingComplete params={params} />;
+  return <LessonResult params={params} />;
+}
+
+/** Fin d'entraînement libre : XP et gemmes réduits. */
+function TrainingComplete({ params }: { params: Params }) {
+  const c = useColors();
+  const passed = params.passed === "1";
+  const correct = Number(params.correct ?? 0);
+  const total = Number(params.total ?? 0);
+  const xp = Number(params.xp ?? 0);
+  const gems = Number(params.gems ?? 0);
+
+  useEffect(() => {
+    void Haptics.notificationAsync(passed ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning);
+  }, [passed]);
+
+  return (
+    <Celebration
+      title={passed ? "Bien entraîné !" : "Ça rentre !"}
+      subtitle={
+        passed
+          ? "Tes points faibles deviennent des points forts 💪"
+          : "Les exercices ratés reviendront bientôt : c'est comme ça qu'on retient."
+      }
+      pose={passed ? "bravo" : "reflechit"}
+      confetti={passed}
+      stats={[
+        { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "🎯", color: c.accent },
+        { label: "XP", value: xp, prefix: "+", icon: "⚡", color: c.xp },
+        { label: "Gemmes", value: gems, prefix: "+", icon: "💎", color: c.gem },
+      ]}
+      actions={
+        <>
+          <Button label="Continuer" onPress={goNext} />
+          <Button label="Encore un entraînement" variant="secondary" onPress={() => router.replace({ pathname: "/review", params: { mode: "training" } })} />
+        </>
+      }
+    >
+      <QuestRewards quests={decodeQuests(params.quests)} />
+    </Celebration>
+  );
 }
 
 /** Fin de révision : +1 vie si réussie (4/5), sinon on peut retenter. */
@@ -80,7 +128,9 @@ function ReviewComplete({ params }: { params: Params }) {
           )}
         </>
       }
-    />
+    >
+      <QuestRewards quests={decodeQuests(params.quests)} />
+    </Celebration>
   );
 }
 
@@ -93,6 +143,7 @@ function LessonResult({ params }: { params: Params }) {
   const mistakes = Number(params.mistakes ?? 0);
   const xp = Number(params.xp ?? 0);
   const score = Number(params.score ?? 0);
+  const gems = Number(params.gems ?? 0);
 
   useEffect(() => {
     void Haptics.notificationAsync(
@@ -106,14 +157,16 @@ function LessonResult({ params }: { params: Params }) {
       ? `Tu décroches le badge « ${module?.badge.name ?? ""} » 🏅`
       : `${score} % du premier coup. Il en faut 70 % pour le badge : retente quand tu veux !`
     : mistakes === 0
-      ? "Bonus de 5 XP pour la perfection ✨"
+      ? "Bonus de 5 XP et 5 💎 pour la perfection ✨"
       : "Chaque erreur t'a appris un truc. Continue comme ça !";
 
   const stats: CelebrationStat[] = [
     { label: "XP gagnés", value: xp, prefix: "+", icon: "⚡", color: c.xp },
-    { label: "Série", value: streak, suffix: " j", icon: "🔥", color: c.streak },
+    { label: "Gemmes", value: gems, prefix: "+", icon: "💎", color: c.gem },
+    isQuiz
+      ? { label: "Score", value: score, suffix: " %", icon: "🎯", color: c.accent }
+      : { label: "Série", value: streak, suffix: " j", icon: "🔥", color: c.streak },
   ];
-  if (isQuiz) stats.push({ label: "Score", value: score, suffix: " %", icon: "🎯", color: c.accent });
 
   const retryQuiz = () =>
     module && router.replace({ pathname: "/lesson/[moduleId]/[lessonId]", params: { moduleId: module.id, lessonId: "quiz" } });
@@ -132,6 +185,7 @@ function LessonResult({ params }: { params: Params }) {
         </>
       }
     >
+      <QuestRewards quests={decodeQuests(params.quests)} />
       {!isQuiz && <FirstLessonInvite />}
     </Celebration>
   );

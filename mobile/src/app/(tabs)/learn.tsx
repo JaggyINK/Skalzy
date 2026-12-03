@@ -12,6 +12,9 @@ import { ContinueCard } from "../../features/home/ContinueCard";
 import { ModuleCard } from "../../features/home/ModuleCard";
 import { ParcoursChips } from "../../features/home/ParcoursChips";
 import { useEnsureLives } from "../../features/lives/useLives";
+import { QuestsCard } from "../../features/motivation/QuestsCard";
+import { StreakNoticeCard } from "../../features/motivation/StreakNoticeCard";
+import { TrainCard } from "../../features/motivation/TrainCard";
 import { useModuleAccess } from "../../hooks/useModuleAccess";
 import { useStats } from "../../hooks/useStats";
 import { MODULES, PARCOURS, SECTIONS } from "../../lib/content";
@@ -70,6 +73,7 @@ export default function Learn() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
+        <StreakNoticeCard style={styles.padded} />
         {current && (
           <Animated.View entering={FadeInDown.duration(350)} style={styles.padded}>
             <ContinueCard
@@ -83,6 +87,14 @@ export default function Learn() {
             />
           </Animated.View>
         )}
+
+        <Animated.View entering={FadeInDown.delay(40).duration(350)} style={styles.padded}>
+          <QuestsCard />
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(60).duration(350)} style={styles.padded}>
+          <TrainCard />
+        </Animated.View>
 
         {Object.keys(completedLessons).length > 0 && <SaveProgressBanner dismissible style={styles.padded} />}
 
