@@ -95,7 +95,33 @@ Règles pures dans `src/lib/gamification.ts` (tests : `src/__tests__/lives.test.
 
 Captures en dev : `EXPO_PUBLIC_DEV_LIVES=empty|energy|pack` force l'état des vies au lancement.
 
+## Comptes et synchronisation (Supabase)
+
+Configuration : `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_SUPABASE_ANON_KEY` dans `.env.local` (voir `.env.example`).
+Sans ces variables, ou si Supabase est injoignable, l'app reste en **mode invité** (stockage local) et fonctionne normalement.
+Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et `../docs/supabase-setup.md`.
+
+- **Client** (`src/services/supabase/client.ts`) : session chiffrée AES-GCM (clé dans le trousseau via `expo-secure-store`,
+  données chiffrées par `expo-crypto` dans AsyncStorage, car une session dépasse souvent la limite du trousseau) ;
+  rafraîchissement du jeton relancé à chaque retour au premier plan.
+- **Connexion** (`src/app/account/*`, `src/services/auth/`) : Sign in with Apple natif (nonce SHA-256), email + mot de passe,
+  lien magique, mot de passe oublié. Retour des emails par `skalzy://auth/callback` (route `src/app/auth/callback.tsx`).
+- **Sign in with Apple ne marche pas dans Expo Go** (le jeton est émis pour l'app Expo Go, que Supabase refuse) :
+  il faut un build de dev (`npx expo run:ios`) ou EAS (`eas build --profile development`). Dans Expo Go, le bouton Apple
+  s'affiche aussi en anglais (`CFBundleAllowMixedLocalizations` ne s'applique qu'au build natif).
+- **Mode invité** : invitation douce à la fin de la 1re leçon, bannière « Sauvegarde ta progression » (accueil, profil, parrainage).
+- **Synchro** (`src/services/sync/`) : `mapping.ts` (store -> lignes SQL), `merge.ts` (fusion à trois voies, sans perte :
+  union des leçons/quiz/jeux, XP comptés comme des gains depuis la dernière synchro, série fusionnée),
+  `remote.ts` (upserts idempotents), `queue.ts` + `engine.ts` (file d'attente hors ligne, nouvelles tentatives 5 s -> 5 min).
+  Déclencheurs : démarrage, retour au premier plan, fin de leçon / quiz / jeu / révision, changement de réglages.
+  `pro_until`, `energy_until`, le code de parrainage et les crédits sont **lus** sur le serveur, jamais écrits.
+- **Parrainage** : RPC `redeem_referral` quand on est connecté (6 statuts gérés : ok, code_invalide, deja_utilise,
+  propre_code, trop_tard, croise) ; en invité ou hors ligne, validation locale provisoire puis revalidation serveur.
+- **Profil** : pseudo modifiable (même hors ligne), email, état de la sauvegarde, déconnexion, suppression du compte
+  (double confirmation, RPC `delete_my_account`, retour à l'onboarding).
+- Tests : `src/__tests__/sync.test.ts`, `referral-server.test.ts`, `auth.test.ts` (client Supabase simulé : `src/test-utils/fakeSupabase.ts`).
+
 ## Reste à faire (hors MVP)
-Notifications réelles (expo-notifications, l'onboarding est un stub), RevenueCat réel, validation serveur du parrainage,
-universal links (`applinks:skalzy.app`), Supabase + Sign in with Apple,
+Notifications réelles (expo-notifications, l'onboarding est un stub), RevenueCat réel (webhook -> `purchases_ledger`),
+révocation du jeton Apple à la suppression du compte (fonction serveur + clé .p8), universal links (`applinks:skalzy.app`),
 mode sombre, icône d'app, sons.

@@ -14,6 +14,7 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { startAuthSession } from "../services/auth/session";
 import { useStoresHydrated } from "../store/settingsStore";
 import { useColors } from "../theme/useTheme";
 
@@ -38,6 +39,9 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+
+  // Session Supabase, liens magiques et synchro : une fois les stores relus (la fusion en a besoin).
+  useEffect(() => (hydrated ? startAuthSession() : undefined), [hydrated]);
 
   if (!ready) return null;
 
@@ -67,6 +71,8 @@ export default function RootLayout() {
         <Stack.Screen name="out-of-hearts" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="paywall" options={{ presentation: "modal" }} />
         <Stack.Screen name="referral" />
+        <Stack.Screen name="account" options={{ presentation: "modal" }} />
+        <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="r/[code]" options={{ animation: "none" }} />
         <Stack.Screen
           name="lesson-complete"

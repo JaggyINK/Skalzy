@@ -27,7 +27,7 @@ L'application Skalzy est éditée par :
 - Supabase, Inc. (infrastructure cloud opérée sur Amazon Web Services)
 - Adresse : [À COMPLÉTER : adresse postale de Supabase, Inc., à vérifier sur https://supabase.com/privacy]
 - Site : https://supabase.com
-- Région d'hébergement des données : [À COMPLÉTER : région Supabase (Union européenne ou États-Unis)]
+- Région d'hébergement des données : Union européenne
 
 **Distribution de l'application et paiements :**
 

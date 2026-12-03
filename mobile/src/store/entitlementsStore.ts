@@ -6,7 +6,9 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { useNow } from "../hooks/useNow";
 import { extendProUntil, generateReferralCode, newlyCreditedDays } from "../lib/referral";
 import { type PlanId, purchases } from "../services/purchases";
-import { type RedeemResult, referralService } from "../services/referrals";
+import { createServerReferralService, mockReferralService, type RedeemResult } from "../services/referrals";
+import { supabase } from "../services/supabase/client";
+import { useAccount } from "./accountStore";
 
 interface EntitlementsData {
   proPurchased: boolean;
@@ -28,6 +30,12 @@ interface EntitlementsActions {
   syncReferrals: () => Promise<void>;
   redeemReferral: (code: string) => Promise<RedeemResult>;
   setPendingReferralCode: (code: string | null) => void;
+  /** Fin du Pro lue sur le serveur (compte connecté) : remplace la valeur locale. */
+  applyServerProUntil: (proUntil: number | null) => void;
+  /** Code validé ou refusé par le serveur après coup (saisi en invité ou hors ligne). */
+  confirmRedeem: (code: string, result: RedeemResult) => void;
+  /** Déconnexion / suppression du compte : on oublie les droits liés au compte. */
+  clearAccountEntitlements: () => void;
   /** Développement uniquement. */
   resetPurchases: () => void;
 }
@@ -54,24 +62,64 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         return customer.proActive;
       },
       syncReferrals: async () => {
+        const userId = useAccount.getState().userId;
+        if (supabase && userId) {
+          // Compte connecté : le serveur fait foi (jours Pro déjà crédités dans profiles.pro_until).
+          try {
+            const { referrals } = await createServerReferralService(supabase, () => userId).getStats("");
+            set({ creditedReferrals: referrals });
+            useAccount.getState().setReferralCount(referrals);
+          } catch {
+            // Hors ligne : on garde le dernier nombre connu.
+          }
+          return;
+        }
         const { referralCode, creditedReferrals, proUntil } = get();
-        const { referrals } = await referralService.getStats(referralCode);
+        const { referrals } = await mockReferralService.getStats(referralCode);
         const days = newlyCreditedDays(referrals, creditedReferrals);
         if (days > 0) set({ creditedReferrals: referrals, proUntil: extendProUntil(proUntil, days, Date.now()) });
       },
       redeemReferral: async (code) => {
         const { referralCode, redeemedCode } = get();
-        const result = await referralService.redeem({ code, ownCode: referralCode, alreadyRedeemed: redeemedCode !== null });
+        const account = useAccount.getState();
+        const ownCode = account.profile?.referralCode ?? referralCode;
+        if (supabase && account.userId) {
+          const userId = account.userId;
+          const result = await createServerReferralService(supabase, () => userId).redeem({ code, ownCode, alreadyRedeemed: false });
+          if (result.ok) {
+            set((state) => ({
+              redeemedCode: result.code,
+              pendingReferralCode: null,
+              proUntil: result.proUntil ?? extendProUntil(state.proUntil, result.bonusDays, Date.now()),
+            }));
+            account.enqueue({ type: "sync" });
+          }
+          // Hors ligne : validation locale provisoire, revalidée par le serveur au retour du réseau.
+          if (result.ok || result.error !== "network") return result;
+        }
+        const result = await mockReferralService.redeem({ code, ownCode, alreadyRedeemed: redeemedCode !== null });
         if (result.ok) {
           set((state) => ({
             redeemedCode: result.code,
             pendingReferralCode: null,
             proUntil: extendProUntil(state.proUntil, result.bonusDays, Date.now()),
           }));
+          // Invité : attend la création du compte. Connecté hors ligne : attend le réseau.
+          account.enqueue({ type: "redeem", code: result.code });
         }
         return result;
       },
       setPendingReferralCode: (pendingReferralCode) => set({ pendingReferralCode }),
+      applyServerProUntil: (proUntil) => set({ proUntil }),
+      confirmRedeem: (code, result) =>
+        set((state) => {
+          if (result.ok) {
+            return { redeemedCode: result.code, proUntil: result.proUntil ?? state.proUntil };
+          }
+          // Refus définitif : on retire le code provisoire (les jours Pro viennent du serveur).
+          return state.redeemedCode === code ? { redeemedCode: null } : {};
+        }),
+      clearAccountEntitlements: () => set({ proUntil: null, creditedReferrals: 0, redeemedCode: null }),
       resetPurchases: () =>
         set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null }),
     }),
@@ -102,4 +150,15 @@ export function useIsPro(): boolean {
   const proPurchased = useEntitlements((s) => s.proPurchased);
   const proUntil = useEntitlements((s) => s.proUntil);
   return isProAt({ proPurchased, proUntil }, now);
+}
+
+/**
+ * Code de parrainage à partager : celui du profil serveur si connecté (null tant qu'il n'est pas encore lu),
+ * sinon le code local.
+ */
+export function useMyReferralCode(): string | null {
+  const signedIn = useAccount((s) => s.userId !== null);
+  const serverCode = useAccount((s) => s.profile?.referralCode ?? null);
+  const localCode = useEntitlements((s) => s.referralCode);
+  return signedIn ? serverCode : localCode;
 }

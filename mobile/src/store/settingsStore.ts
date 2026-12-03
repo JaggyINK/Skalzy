@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { type ThemeId } from "../theme/themes";
+import { useAccount } from "./accountStore";
 import { useEntitlements } from "./entitlementsStore";
 import { useProgress } from "./progressStore";
 
@@ -70,7 +71,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
   ),
 );
 
-const PERSISTED_STORES = [useSettings, useProgress, useEntitlements] as const;
+const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount] as const;
 
 const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());
 

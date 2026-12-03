@@ -38,13 +38,30 @@ export function isWellFormedCode(code: string): boolean {
   return new RegExp(`^[${ALPHABET}]{${REFERRAL_CODE_LENGTH}}$`).test(code);
 }
 
-export type RedeemError = "malformed" | "own_code" | "already_redeemed" | "unknown_code";
+export type RedeemError =
+  | "malformed"
+  | "own_code"
+  | "already_redeemed"
+  | "unknown_code"
+  /** Code saisi plus de 7 jours après l'inscription (serveur : trop_tard). */
+  | "too_late"
+  /** Parrainage croisé A -> B puis B -> A (serveur : croise). */
+  | "crossed"
+  | "network"
+  | "server";
+
+/** Délai pour saisir un code après l'inscription (règle serveur). */
+export const REFERRAL_WINDOW_DAYS = 7;
 
 export const REDEEM_ERROR_TEXT: Record<RedeemError, string> = {
   malformed: "Ce code n'a pas le bon format (6 caractères).",
   own_code: "C'est ton propre code 😉 Partage-le plutôt à tes amis !",
   already_redeemed: "Tu as déjà utilisé un code de parrainage.",
   unknown_code: "Ce code n'existe pas. Vérifie l'orthographe.",
+  too_late: `Trop tard pour ce compte ⏳ Un code se saisit dans les ${REFERRAL_WINDOW_DAYS} jours après l'inscription. Tu peux toujours inviter tes amis avec le tien !`,
+  crossed: "Vous ne pouvez pas vous parrainer l'un l'autre 🔁 Cette personne a déjà utilisé ton code.",
+  network: "Pas de connexion 📡 Vérifie ton réseau et réessaie.",
+  server: "Oups, Puffy n'a pas pu vérifier ce code. Réessaie dans un instant.",
 };
 
 /** Règles côté client, avant l'appel serveur. */

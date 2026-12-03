@@ -3,6 +3,9 @@ import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
+import { AccountActions } from "../../features/account/AccountActions";
+import { AccountCard } from "../../features/account/AccountCard";
+import { SaveProgressBanner } from "../../features/account/SaveProgressBanner";
 import { ProgressBar } from "../../components/ProgressBar";
 import { ReferralCodeInput } from "../../components/ReferralCodeInput";
 import { Puffy } from "../../components/Puffy";
@@ -14,6 +17,8 @@ import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
 import { formatDuration, MAX_HEARTS } from "../../lib/gamification";
 import { streakPose } from "../../mascot/getPuffy";
+import { isSupabaseConfigured } from "../../services/supabase/config";
+import { useAccount } from "../../store/accountStore";
 import { useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { fonts, radius, space } from "../../theme/tokens";
@@ -26,6 +31,9 @@ export default function Profile() {
   const passedQuizzes = useProgress((s) => s.passedQuizzes);
   const completedCount = useProgress((s) => Object.keys(s.completedLessons).length);
   const reset = useProgress((s) => s.reset);
+  const signedIn = useAccount((s) => s.userId !== null);
+  const pseudo = useAccount((s) => s.profile?.pseudo ?? null);
+  const enqueue = useAccount((s) => s.enqueue);
 
   const isPro = useIsPro();
   const proPurchased = useEntitlements((s) => s.proPurchased);
@@ -40,7 +48,9 @@ export default function Profile() {
   const confirmReset = () =>
     Alert.alert(
       "Réinitialiser la progression ?",
-      "XP, série, leçons et badges seront effacés. Ton thème est conservé.",
+      signedIn
+        ? "XP, série, leçons et badges seront effacés, ici et sur ton compte. Ton thème est conservé."
+        : "XP, série, leçons et badges seront effacés. Ton thème est conservé.",
       [
         { text: "Annuler", style: "cancel" },
         {
@@ -48,6 +58,8 @@ export default function Profile() {
           style: "destructive",
           onPress: () => {
             reset();
+            // Sur un compte, la progression serveur est effacée aussi (sinon la synchro la ramènerait).
+            if (signedIn) enqueue({ type: "resetRemote" });
             router.replace("/learn");
           },
         },
@@ -61,10 +73,12 @@ export default function Profile() {
     >
       <View style={styles.hero}>
         <Puffy size={140} pose={streakPose(streak, streakLost)} />
-        <Txt variant="title" accessibilityRole="header">
-          Ton profil
+        <Txt variant="title" accessibilityRole="header" center numberOfLines={2}>
+          {signedIn && pseudo ? `Salut ${pseudo} !` : "Ton profil"}
         </Txt>
       </View>
+
+      {signedIn ? <AccountCard /> : <SaveProgressBanner />}
 
       <View style={styles.statsGrid}>
         <Stat icon="⚡" label="XP total" value={String(xp)} />
@@ -189,7 +203,19 @@ export default function Profile() {
       </Txt>
       <ThemePicker puffySize={72} />
 
-      <Button label="Réinitialiser la progression" variant="secondary" onPress={confirmReset} style={styles.reset} />
+      {signedIn && (
+        <>
+          <Txt variant="heading" accessibilityRole="header">
+            Compte
+          </Txt>
+          <AccountActions />
+        </>
+      )}
+      {!signedIn && isSupabaseConfigured && (
+        <Button label="J'ai déjà un compte" variant="secondary" onPress={() => router.push({ pathname: "/account/email", params: { mode: "signin" } })} />
+      )}
+
+      <Button label="Réinitialiser la progression" variant="ghost" onPress={confirmReset} style={styles.reset} />
       {__DEV__ && isPro && <Button label="DEV · Repasser en gratuit" variant="ghost" onPress={resetPurchases} />}
       <View style={{ height: insets.bottom + space.xl }} />
     </ScrollView>

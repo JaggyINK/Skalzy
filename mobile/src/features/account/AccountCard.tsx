@@ -1,0 +1,155 @@
+import * as Haptics from "expo-haptics";
+import { useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import Animated, { FadeIn, FadeInDown, LinearTransition } from "react-native-reanimated";
+
+import { Button } from "../../components/Button";
+import { IconButton } from "../../components/IconButton";
+import { Txt } from "../../components/Txt";
+import { useNow } from "../../hooks/useNow";
+import { formatDuration } from "../../lib/gamification";
+import { normalizePseudo, PSEUDO_MAX_LENGTH, validatePseudo } from "../../services/auth/validation";
+import { useAccount } from "../../store/accountStore";
+import { radius, space } from "../../theme/tokens";
+import { useColors } from "../../theme/useTheme";
+import { TextField } from "./TextField";
+
+const PROVIDER_LABEL: Record<string, string> = { apple: "Apple", email: "Email" };
+
+function useSyncLabel(): string {
+  const now = useNow(30_000);
+  const status = useAccount((s) => s.syncStatus);
+  const lastSyncAt = useAccount((s) => s.lastSyncAt);
+  const pending = useAccount((s) => s.queue.length);
+  if (status === "syncing") return "🔄 Sauvegarde en cours…";
+  if (status === "offline") return "📡 Hors ligne : ta progression sera envoyée au retour du réseau";
+  if (status === "error") return "⚠️ Sauvegarde impossible pour l'instant. On réessaie bientôt.";
+  if (pending > 0) return "⏳ Sauvegarde en attente";
+  if (lastSyncAt === null) return "☁️ Progression liée à ton compte";
+  const ago = now - lastSyncAt;
+  return ago < 60_000 ? "✅ Sauvegardé à l'instant" : `✅ Sauvegardé il y a ${formatDuration(ago)}`;
+}
+
+/** Compte connecté : pseudo modifiable, email, état de la sauvegarde, message éventuel du serveur. */
+export function AccountCard() {
+  const c = useColors();
+  const email = useAccount((s) => s.email);
+  const provider = useAccount((s) => s.provider);
+  const pseudo = useAccount((s) => s.profile?.pseudo ?? null);
+  const notice = useAccount((s) => s.notice);
+  const setNotice = useAccount((s) => s.setNotice);
+  const syncLabel = useSyncLabel();
+  const [editing, setEditing] = useState(false);
+
+  return (
+    <Animated.View layout={LinearTransition} style={[styles.card, { borderColor: c.line }]}>
+      {editing ? (
+        <PseudoEditor initial={pseudo ?? ""} onDone={() => setEditing(false)} />
+      ) : (
+        <View style={styles.row}>
+          <View style={styles.flex}>
+            <Txt variant="label" muted>
+              Pseudo
+            </Txt>
+            <Txt variant="heading" numberOfLines={1}>
+              {pseudo ?? "Pas encore de pseudo"}
+            </Txt>
+          </View>
+          <IconButton symbol="pencil" onPress={() => setEditing(true)} accessibilityLabel="Modifier le pseudo" color={c.accent} />
+        </View>
+      )}
+      <View style={[styles.separator, { backgroundColor: c.line }]} />
+      <View style={styles.row}>
+        <View style={styles.flex}>
+          <Txt variant="label" muted>
+            Email
+          </Txt>
+          <Txt variant="body" numberOfLines={1} selectable>
+            {email ?? "Masqué par Apple"}
+          </Txt>
+        </View>
+        {provider && PROVIDER_LABEL[provider] ? (
+          <View style={[styles.badge, { backgroundColor: c.surface }]}>
+            <Txt variant="label" muted>
+              {PROVIDER_LABEL[provider]}
+            </Txt>
+          </View>
+        ) : null}
+      </View>
+      <Txt variant="caption" muted accessibilityLiveRegion="polite">
+        {syncLabel}
+      </Txt>
+      {notice ? (
+        <Animated.View entering={FadeIn} style={[styles.notice, { backgroundColor: c.errorTint }]}>
+          <Txt variant="caption" color={c.errorDark} style={styles.flex}>
+            {notice}
+          </Txt>
+          <IconButton symbol="xmark" size={14} onPress={() => setNotice(null)} accessibilityLabel="Fermer le message" color={c.errorDark} />
+        </Animated.View>
+      ) : null}
+    </Animated.View>
+  );
+}
+
+function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void }) {
+  const setPseudoLocally = useAccount((s) => s.setPseudoLocally);
+  const enqueue = useAccount((s) => s.enqueue);
+  const [value, setValue] = useState(initial);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = () => {
+    const invalid = validatePseudo(value, true);
+    if (invalid) {
+      setError(invalid);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      return;
+    }
+    const pseudo = normalizePseudo(value);
+    // Affiché tout de suite ; envoyé au serveur par la file (même hors ligne).
+    setPseudoLocally(pseudo);
+    enqueue({ type: "profile", patch: { pseudo } });
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    onDone();
+  };
+
+  return (
+    <Animated.View entering={FadeInDown.duration(200)} style={styles.editor}>
+      <TextField
+        label="Ton pseudo"
+        value={value}
+        onChangeText={(t) => {
+          setValue(t);
+          setError(null);
+        }}
+        error={error}
+        maxLength={PSEUDO_MAX_LENGTH + 5}
+        autoCapitalize="words"
+        textContentType="nickname"
+        returnKeyType="done"
+        onSubmitEditing={save}
+        autoFocus
+      />
+      <View style={styles.editorActions}>
+        <Pressable onPress={onDone} accessibilityRole="button" style={styles.cancel} hitSlop={8}>
+          <Txt variant="bodyBold" muted>
+            Annuler
+          </Txt>
+        </Pressable>
+        <Button label="Enregistrer" onPress={save} style={styles.save} />
+      </View>
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.md },
+  row: { flexDirection: "row", alignItems: "center", gap: space.sm },
+  flex: { flex: 1 },
+  separator: { height: 2, borderRadius: 1 },
+  badge: { borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
+  notice: { flexDirection: "row", alignItems: "center", borderRadius: radius.md, paddingLeft: space.md, gap: space.xs },
+  editor: { gap: space.md },
+  editorActions: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: space.lg },
+  cancel: { minHeight: 44, justifyContent: "center" },
+  save: { minWidth: 150 },
+});

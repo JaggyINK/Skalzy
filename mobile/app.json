@@ -4,7 +4,9 @@
     "slug": "skalzy",
     "scheme": "skalzy",
     "version": "0.1.0",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -15,8 +17,10 @@
       "infoPlist": {
         "CFBundleDisplayName": "Skalzy",
         "CFBundleDevelopmentRegion": "fr",
-        "ITSAppUsesNonExemptEncryption": false
-      }
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "usesAppleSignIn": true
     },
     "plugins": [
       "expo-router",
@@ -29,7 +33,9 @@
           "imageWidth": 180,
           "backgroundColor": "#FFFFFF"
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true

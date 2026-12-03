@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { StatsHeader } from "../../components/StatsHeader";
 import { Txt } from "../../components/Txt";
+import { SaveProgressBanner } from "../../features/account/SaveProgressBanner";
 import { ContinueCard } from "../../features/home/ContinueCard";
 import { ModuleCard } from "../../features/home/ModuleCard";
 import { ParcoursChips } from "../../features/home/ParcoursChips";
@@ -76,6 +77,8 @@ export default function Learn() {
             />
           </Animated.View>
         )}
+
+        {Object.keys(completedLessons).length > 0 && <SaveProgressBanner dismissible style={styles.padded} />}
 
         {!isPro && (
           <Animated.View entering={FadeInDown.delay(80).duration(350)} style={styles.padded}>

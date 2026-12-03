@@ -14,7 +14,10 @@ import { Txt } from "../components/Txt";
 import { useNow } from "../hooks/useNow";
 import { REFEREE_BONUS_DAYS, referralLink, shareMessage } from "../lib/referral";
 import { __simulateReferralSignup } from "../services/referrals";
-import { useEntitlements } from "../store/entitlementsStore";
+import { SaveProgressBanner } from "../features/account/SaveProgressBanner";
+import { isSupabaseConfigured } from "../services/supabase/config";
+import { useAccount } from "../store/accountStore";
+import { useEntitlements, useMyReferralCode } from "../store/entitlementsStore";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
@@ -23,7 +26,11 @@ export default function Referral() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const now = useNow(60_000);
-  const code = useEntitlements((s) => s.referralCode);
+  const code = useMyReferralCode();
+  const signedIn = useAccount((s) => s.userId !== null);
+  // Invité avec comptes disponibles : le code local n'existe pas sur le serveur, il faut un compte pour parrainer.
+  const needsAccount = isSupabaseConfigured && !signedIn;
+  const shownCode = code ?? "······";
   const referrals = useEntitlements((s) => s.creditedReferrals);
   const proUntil = useEntitlements((s) => s.proUntil);
   const proPurchased = useEntitlements((s) => s.proPurchased);
@@ -36,6 +43,7 @@ export default function Referral() {
   );
 
   const share = async () => {
+    if (!code) return;
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     await Share.share({ message: shareMessage(code), url: referralLink(code) });
   };
@@ -62,24 +70,35 @@ export default function Referral() {
           </Txt>
         </Animated.View>
 
-        <Animated.View
-          entering={FadeInDown.delay(80)}
-          style={[styles.codeCard, { backgroundColor: c.tint, borderColor: c.primary }]}
-          accessible
-          accessibilityLabel={`Ton code : ${code.split("").join(" ")}`}
-        >
-          <Txt variant="label" muted>
-            Ton code
-          </Txt>
-          <Txt style={[styles.code, { color: c.ink }]} selectable>
-            {code}
-          </Txt>
-          <Txt variant="caption" muted selectable>
-            {referralLink(code).replace("https://", "")}
-          </Txt>
-        </Animated.View>
+        {needsAccount ? (
+          <Animated.View entering={FadeInDown.delay(80)} style={styles.needsAccount}>
+            <SaveProgressBanner />
+            <Txt variant="caption" muted center>
+              Ton code de parrainage personnel est créé avec ton compte (gratuit).
+            </Txt>
+          </Animated.View>
+        ) : (
+          <>
+            <Animated.View
+              entering={FadeInDown.delay(80)}
+              style={[styles.codeCard, { backgroundColor: c.tint, borderColor: c.primary }]}
+              accessible
+              accessibilityLabel={code ? `Ton code : ${code.split("").join(" ")}` : "Ton code arrive, connexion au serveur"}
+            >
+              <Txt variant="label" muted>
+                Ton code
+              </Txt>
+              <Txt style={[styles.code, { color: c.ink }]} selectable>
+                {shownCode}
+              </Txt>
+              <Txt variant="caption" muted selectable>
+                {code ? referralLink(code).replace("https://", "") : "Ton code arrive…"}
+              </Txt>
+            </Animated.View>
 
-        <Button label="Partager mon code" onPress={share} />
+            <Button label="Partager mon code" onPress={share} disabled={!code} />
+          </>
+        )}
 
         <Animated.View entering={FadeInDown.delay(160)} style={[styles.stats, { borderColor: c.line }]}>
           <View style={styles.statRow}>
@@ -102,7 +121,7 @@ export default function Referral() {
 
         <ReferralCodeInput collapsible />
 
-        {__DEV__ && (
+        {__DEV__ && !signedIn && (
           <Button
             label="DEV · Simuler un filleul"
             variant="ghost"
@@ -129,4 +148,5 @@ const styles = StyleSheet.create({
   statValue: { fontFamily: fonts.black, fontSize: 36, lineHeight: 42 },
   flex: { flex: 1 },
   until: { borderRadius: radius.md, padding: space.md },
+  needsAccount: { gap: space.sm },
 });

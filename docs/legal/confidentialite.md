@@ -86,7 +86,7 @@ Elles sont traitées, pour notre compte, par des prestataires techniques (sous-t
 
 | Prestataire | Rôle | Localisation |
 |---|---|---|
-| **Supabase, Inc.** | Hébergement de la base de données, authentification, envoi des emails de connexion | [À COMPLÉTER : région Supabase (UE ou US)] |
+| **Supabase, Inc.** | Hébergement de la base de données, authentification, envoi des emails de connexion | Union européenne (données hébergées dans l’UE) |
 | **RevenueCat, Inc.** | Gestion des abonnements et des achats intégrés (vérification des reçus Apple, statut Pro) | États-Unis |
 | **Expo (650 Industries, Inc.)** | Mises à jour de l'application (EAS Update) et, le cas échéant, relais des notifications push | États-Unis |
 | **PostHog** (optionnel, voir 2.4) | Statistiques d'usage, uniquement avec ton accord | [À COMPLÉTER : région PostHog si activé (UE de préférence)] |
@@ -98,7 +98,7 @@ Nous pouvons aussi communiquer des données si la loi nous y oblige (par exemple
 
 ## 5. Transferts hors de l'Union européenne
 
-Certains prestataires sont situés aux États-Unis (RevenueCat, Expo, et Supabase si la région d'hébergement retenue est américaine). Ces transferts sont encadrés par :
+Certains prestataires sont situés aux États-Unis (RevenueCat, Expo ; Supabase, Inc. est une société américaine, mais tes données sont hébergées dans l’Union européenne). Ces transferts sont encadrés par :
 
 - la décision d'adéquation de la Commission européenne relative au **Data Privacy Framework UE–États-Unis**, lorsque le prestataire y est certifié ;
 - à défaut, les **clauses contractuelles types** adoptées par la Commission européenne (décision 2021/914), intégrées aux contrats de traitement des données (DPA) de ces prestataires, complétées si nécessaire par des mesures de sécurité supplémentaires (chiffrement en transit et au repos).

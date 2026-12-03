@@ -1,0 +1,145 @@
+// Compte Skalzy : session, profil serveur (cache hors ligne), état de la synchro et file d'attente.
+//
+// La session elle-même (jetons) est gérée par supabase-js dans un stockage chiffré
+// (services/supabase/secureStorage.ts). Ici on ne garde que ce qui sert à l'affichage hors ligne.
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+import { isSupabaseConfigured } from "../services/supabase/config";
+import type { SyncStatus } from "../services/sync/engine";
+import type { SyncBase } from "../services/sync/merge";
+import { enqueue, type QueueOp } from "../services/sync/queue";
+
+export interface AccountProfile {
+  pseudo: string | null;
+  referralCode: string;
+  /** Lus sur le serveur, jamais écrits par l'app. */
+  proUntil: number | null;
+  energyUntil: number | null;
+  referredBy: string | null;
+  createdAt: number | null;
+}
+
+export type { SyncStatus };
+
+interface AccountData {
+  userId: string | null;
+  email: string | null;
+  /** "apple" ou "email". */
+  provider: string | null;
+  profile: AccountProfile | null;
+  referralCount: number;
+  lastSyncAt: number | null;
+  /** Dernier état commun avec le serveur (voir sync/merge.ts). */
+  base: SyncBase | null;
+  queue: QueueOp[];
+  /** Invitation « Sauvegarde ta progression » après la 1re leçon : déjà montrée. */
+  invitePromptSeen: boolean;
+  /** Bannière de l'accueil masquée (ms). */
+  bannerDismissedAt: number | null;
+  /** Message à montrer une fois (ex. code de parrainage refusé par le serveur après coup). */
+  notice: string | null;
+}
+
+interface AccountTransient {
+  /** La session a été relue au démarrage (sinon on ne sait pas encore si on est connecté). */
+  sessionChecked: boolean;
+  syncStatus: SyncStatus;
+}
+
+interface AccountActions {
+  setSignedIn: (user: { id: string; email: string | null; provider: string | null }) => void;
+  /** Efface tout ce qui concerne le compte (déconnexion, suppression). */
+  clearAccount: () => void;
+  setProfile: (profile: AccountProfile) => void;
+  setPseudoLocally: (pseudo: string | null) => void;
+  setReferralCount: (count: number) => void;
+  setBase: (base: SyncBase | null) => void;
+  enqueue: (op: QueueOp) => void;
+  setQueue: (queue: QueueOp[]) => void;
+  setSyncStatus: (status: SyncStatus) => void;
+  markSynced: (at: number) => void;
+  setSessionChecked: () => void;
+  markInvitePromptSeen: () => void;
+  dismissBanner: (at: number) => void;
+  setNotice: (notice: string | null) => void;
+}
+
+const initialAccount = {
+  userId: null,
+  email: null,
+  provider: null,
+  profile: null,
+  referralCount: 0,
+  lastSyncAt: null,
+  base: null,
+  queue: [],
+} satisfies Partial<AccountData>;
+
+export const useAccount = create<AccountData & AccountTransient & AccountActions>()(
+  persist(
+    (set) => ({
+      ...initialAccount,
+      invitePromptSeen: false,
+      bannerDismissedAt: null,
+      notice: null,
+      sessionChecked: !isSupabaseConfigured,
+      syncStatus: "idle",
+
+      setSignedIn: ({ id, email, provider }) =>
+        set((state) =>
+          state.userId === id
+            ? { email, provider: provider ?? state.provider }
+            : // Autre compte : la base et la file de l'ancien ne s'appliquent pas.
+              { ...initialAccount, userId: id, email, provider, queue: state.queue.filter((op) => op.type === "redeem") },
+        ),
+      clearAccount: () => set({ ...initialAccount, syncStatus: "idle", notice: null }),
+      setProfile: (profile) => set({ profile }),
+      setPseudoLocally: (pseudo) => set((state) => (state.profile ? { profile: { ...state.profile, pseudo } } : {})),
+      setReferralCount: (referralCount) => set({ referralCount }),
+      setBase: (base) => set({ base }),
+      enqueue: (op) => set((state) => ({ queue: enqueue(state.queue, op) })),
+      setQueue: (queue) => set({ queue }),
+      setSyncStatus: (syncStatus) => set({ syncStatus }),
+      markSynced: (lastSyncAt) => set({ lastSyncAt, syncStatus: "idle" }),
+      setSessionChecked: () => set({ sessionChecked: true }),
+      markInvitePromptSeen: () => set({ invitePromptSeen: true }),
+      dismissBanner: (bannerDismissedAt) => set({ bannerDismissedAt }),
+      setNotice: (notice) => set({ notice }),
+    }),
+    {
+      name: "skalzy.account.v1",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: ({
+        userId,
+        email,
+        provider,
+        profile,
+        referralCount,
+        lastSyncAt,
+        base,
+        queue,
+        invitePromptSeen,
+        bannerDismissedAt,
+        notice,
+      }) => ({
+        userId,
+        email,
+        provider,
+        profile,
+        referralCount,
+        lastSyncAt,
+        base,
+        queue,
+        invitePromptSeen,
+        bannerDismissedAt,
+        notice,
+      }),
+    },
+  ),
+);
+
+/** Connecté (d'après le dernier état connu, y compris hors ligne). */
+export const useIsSignedIn = () => useAccount((s) => s.userId !== null);

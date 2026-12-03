@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import { Button } from "../components/Button";
 import { Celebration, type CelebrationStat } from "../components/Celebration";
+import { FirstLessonInvite } from "../features/account/FirstLessonInvite";
 import { useReviewAvailability, useLives } from "../features/lives/useLives";
 import { useStats } from "../hooks/useStats";
 import { getModule } from "../lib/content";
@@ -126,6 +127,8 @@ function LessonResult({ params }: { params: Params }) {
           {isQuiz && !passed && <Button label="Retenter le quiz" variant="secondary" onPress={retryQuiz} />}
         </>
       }
-    />
+    >
+      {!isQuiz && <FirstLessonInvite />}
+    </Celebration>
   );
 }

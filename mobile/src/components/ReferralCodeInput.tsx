@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
 import { checkRedeem, normalizeReferralCode, REDEEM_ERROR_TEXT, REFEREE_BONUS_DAYS, REFERRAL_CODE_LENGTH } from "../lib/referral";
-import { useEntitlements } from "../store/entitlementsStore";
+import { useAccount } from "../store/accountStore";
+import { useEntitlements, useMyReferralCode } from "../store/entitlementsStore";
 import { fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Button } from "./Button";
@@ -20,7 +21,9 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   const c = useColors();
   const pending = useEntitlements((s) => s.pendingReferralCode);
   const redeemedCode = useEntitlements((s) => s.redeemedCode);
-  const ownCode = useEntitlements((s) => s.referralCode);
+  const ownCode = useMyReferralCode();
+  const referredOnServer = useAccount((s) => !!s.profile?.referredBy);
+  const awaitingServer = useAccount((s) => s.queue.some((op) => op.type === "redeem"));
   const redeem = useEntitlements((s) => s.redeemReferral);
   const [open, setOpen] = useState(!collapsible || !!pending);
   const [code, setCode] = useState(pending ?? "");
@@ -38,12 +41,14 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
     }
   }
 
-  if (redeemedCode) {
+  if (redeemedCode || referredOnServer) {
     return (
       <Animated.View entering={FadeIn} style={[styles.done, { backgroundColor: c.tint, borderColor: c.progress }]}>
-        <Txt variant="bodyBold">🎉 Code {redeemedCode} activé</Txt>
+        <Txt variant="bodyBold">{redeemedCode ? `🎉 Code ${redeemedCode} activé` : "🎉 Parrainage activé"}</Txt>
         <Txt variant="caption" muted>
-          {REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.
+          {awaitingServer
+            ? `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts. Validation finale dès que tu es connecté à ton compte.`
+            : `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.`}
         </Txt>
       </Animated.View>
     );
@@ -60,7 +65,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   }
 
   const submit = async () => {
-    const local = checkRedeem(code, ownCode, false);
+    const local = checkRedeem(code, ownCode ?? "", false);
     if (local) {
       setError(REDEEM_ERROR_TEXT[local]);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);

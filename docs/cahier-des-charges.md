@@ -88,8 +88,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | 🔄 comptes et synchronisation |
-| Développeur backend | Supabase, comptes, synchro | ✅ schéma fait · 🔄 derniers ajustements |
+| Développeur iOS | App Expo | ✅ comptes faits · prochain : RevenueCat, notifications |
+| Développeur backend | Supabase, comptes, synchro | ✅ schéma prêt (à installer par toi) |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -132,7 +132,9 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Base Supabase : schéma, sécurité (RLS), parrainage et suppression de compte côté serveur — 10 tests passés sur Postgres jetable (`supabase/`)
 - [x] Parrainage : fenêtre de 7 jours + anti-parrainage croisé — 12 tests SQL passés
 - [ ] **Toi** : installer le schéma dans Supabase en suivant `docs/supabase-setup.md`
-- [~] Comptes dans l'app : Apple, email, lien magique, invité, synchro, suppression du compte (en cours)
+- [x] Comptes dans l'app : Apple, email + mot de passe, lien magique, mot de passe oublié, mode invité, fusion invité → compte, synchro avec file hors ligne, suppression du compte — 97 tests (client Supabase simulé)
+- [ ] Tester les comptes pour de vrai : après installation du schéma Supabase (lien magique, synchro) et dans un build natif (Sign in with Apple)
+- [ ] Petit défaut : la croix de fermeture de l'écran de connexion déborde sur la barre d'état
 - [x] Mode hors ligne (contenu embarqué)
 - [x] Accueil = menu des parcours et modules (cartes illustrées), plus une liste complète
 - [x] Recherche de modules (titre, thèmes, mots-clés) — onglet Explorer
@@ -176,6 +178,7 @@ Motivation façon Duolingo :
 - [ ] **Toi** : App ID `app.skalzy.ios`, app dans App Store Connect, contrat Paid Apps + banque + fiscalité
 - [ ] **Toi** : créer les 2 abonnements + 4 consommables, clé In-App Purchase (.p8) pour RevenueCat
 - [ ] **Toi** : RevenueCat (entitlement `pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
+- [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)
 - [ ] Brancher RevenueCat dans l'app (remplacer les achats simulés)
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
@@ -189,7 +192,8 @@ Motivation façon Duolingo :
 
 ### Phase 6 — Lancement
 - [x] Brouillons : mentions légales, politique de confidentialité, CGU/CGV (`docs/legal/`) — repères [À COMPLÉTER] à remplir
-- [ ] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, région Supabase, médiateur de la consommation ; faire relire par un professionnel
+- [x] Région Supabase : Union européenne (reportée dans les documents légaux)
+- [ ] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, médiateur de la consommation ; faire relire par un professionnel
 - [ ] Dans l'app, pour coller aux CGU : case de renonciation à la rétractation avant l'achat, consentement avant analytics, liens vers CGU/confidentialité, révocation du jeton Apple à la suppression du compte
 - [ ] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité
 - [ ] **Toi** : créer la micro-entreprise (SIRET) avant de vendre, puis compléter adresse + SIRET dans les documents légaux
