@@ -11,6 +11,7 @@ import { useProgress } from "../../store/progressStore";
 import type { Card, Exercise, Module } from "../../types/content";
 import { type ExerciseResponse, gradeExercise } from "./engine/grading";
 import { createSession, currentStep, firstTryScore, isFinished, progressOf, sessionReducer } from "./engine/session";
+import { playSound } from "../../services/sounds";
 
 export const QUIZ_ID = "quiz";
 
@@ -95,6 +96,7 @@ export function useLessonSession(source: LessonSource) {
       void Haptics.notificationAsync(
         result.correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error,
       );
+      playSound(result.correct ? "correct" : "wrong");
       // Vie retirée selon les règles (révision, énergie et Pro : gratuit) ; ratés mémorisés pour la révision ;
       // précision du premier coup et quêtes (bonnes réponses, d'affilée).
       answerExercise({ exerciseId: exercise.id, correct: result.correct, mode: source.kind, isPro, firstTry });

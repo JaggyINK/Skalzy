@@ -9,7 +9,8 @@ import { useNow } from "../../hooks/useNow";
 import { formatDuration, livesStatus, type LivesStatus, MAX_HEARTS } from "../../lib/gamification";
 import { useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
-import { fonts, HIT, radius, space } from "../../theme/tokens";
+import { FONT_SCALE, fonts, HIT, radius, space } from "../../theme/tokens";
+import { SHADOW } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
 import { formatEnergyEnd } from "./format";
 import { useLives } from "./useLives";
@@ -62,14 +63,14 @@ export const LivesPill = memo(function LivesPill() {
         style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
       >
         <View>
-          <Txt style={styles.icon}>❤️</Txt>
+          <Txt style={styles.icon} maxFontSizeMultiplier={FONT_SCALE.compact}>❤️</Txt>
           {lives.mode === "energy" && (
             <View style={[styles.energyBadge, { backgroundColor: c.xp, borderColor: c.bg }]}>
-              <Txt style={styles.energyBadgeText}>⚡</Txt>
+              <Txt style={styles.energyBadgeText} maxFontSizeMultiplier={FONT_SCALE.badge}>⚡</Txt>
             </View>
           )}
         </View>
-        <Txt style={[styles.value, lives.unlimited && styles.infinity, lives.mode === "energy" && styles.afterBadge]} color={c.heart}>
+        <Txt style={[styles.value, lives.unlimited && styles.infinity, lives.mode === "energy" && styles.afterBadge]} color={c.heart} maxFontSizeMultiplier={FONT_SCALE.compact}>
           {lives.unlimited ? "∞" : lives.count}
         </Txt>
       </Pressable>
@@ -107,14 +108,14 @@ function LivesBubble() {
     <Animated.View
       entering={ZoomIn.springify().damping(16)}
       exiting={FadeOut.duration(150)}
-      style={[styles.bubble, { backgroundColor: c.ink }]}
+      style={[styles.bubble, { backgroundColor: c.inverseBg }]}
       accessibilityLiveRegion="polite"
     >
-      <View style={[styles.arrow, { backgroundColor: c.ink }]} />
-      <Txt style={styles.bubbleTitle} color={c.bg}>
+      <View style={[styles.arrow, { backgroundColor: c.inverseBg }]} />
+      <Txt style={styles.bubbleTitle} color={c.inverseInk}>
         {title}
       </Txt>
-      <Txt variant="caption" color={c.line}>
+      <Txt variant="caption" color={c.inverseMuted}>
         {detail}
       </Txt>
     </Animated.View>
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingVertical: space.sm,
     gap: 2,
-    shadowColor: "#000",
+    shadowColor: SHADOW,
     shadowOpacity: 0.18,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },

@@ -4,6 +4,7 @@ import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { PuffyPose } from "../mascot/getPuffy";
+import { readableOn } from "../theme/contrast";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { AnimatedNumber } from "./AnimatedNumber";
@@ -58,7 +59,7 @@ export function Celebration({ title, subtitle, pose, confetti, stats, actions, c
               accessibilityLabel={`${stat.label} : ${stat.prefix ?? ""}${stat.value}${stat.suffix ?? ""}`}
             >
               <View style={[styles.statHead, { backgroundColor: stat.color }]}>
-                <Txt variant="label" color="#FFFFFF" numberOfLines={1}>
+                <Txt variant="label" color={readableOn(stat.color)} numberOfLines={1}>
                   {stat.label}
                 </Txt>
               </View>

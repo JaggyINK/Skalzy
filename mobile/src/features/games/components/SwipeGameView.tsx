@@ -22,6 +22,7 @@ import { useColors } from "../../../theme/useTheme";
 import type { SwipeCard, SwipeGame } from "../../../types/content";
 import { gradeSwipe, type Side, swipeDecision } from "../engine/swipe";
 import type { GameProps } from "./types";
+import { playSound } from "../../../services/sounds";
 
 /** Tri express : glisser chaque carte à gauche ou à droite (boutons pour VoiceOver). */
 export function SwipeGameView({ game, onFinish }: GameProps<SwipeGame>) {
@@ -37,6 +38,7 @@ export function SwipeGameView({ game, onFinish }: GameProps<SwipeGame>) {
       if (!card || feedback) return;
       const ok = gradeSwipe(card, side);
       void Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
+      playSound(ok ? "correct" : "wrong");
       if (ok) setCorrect((n) => n + 1);
       setFeedback({ ok, card });
     },
@@ -99,8 +101,22 @@ export function SwipeGameView({ game, onFinish }: GameProps<SwipeGame>) {
         <Button label={index + 1 >= total ? "Voir mon score" : "Carte suivante"} onPress={next} />
       ) : (
         <View style={styles.buttons}>
-          <Button label={`← ${game.leftLabel}`} variant="secondary" onPress={() => decide("left")} style={styles.flex} />
-          <Button label={`${game.rightLabel} →`} variant="secondary" onPress={() => decide("right")} style={styles.flex} />
+          <Button
+            label={`← ${game.leftLabel}`}
+            accessibilityLabel={`Gauche : ${game.leftLabel}`}
+            accessibilityHint="Range la carte à gauche, sans glisser"
+            variant="secondary"
+            onPress={() => decide("left")}
+            style={styles.flex}
+          />
+          <Button
+            label={`${game.rightLabel} →`}
+            accessibilityLabel={`Droite : ${game.rightLabel}`}
+            accessibilityHint="Range la carte à droite, sans glisser"
+            variant="secondary"
+            onPress={() => decide("right")}
+            style={styles.flex}
+          />
         </View>
       )}
     </View>
@@ -160,7 +176,16 @@ function TopCard({ card, leftLabel, rightLabel, onDecide }: TopCardProps) {
       <Animated.View
         style={[styles.card, styles.top, { backgroundColor: c.bg, borderColor: c.line }, cardStyle]}
         accessible
-        accessibilityLabel={`${card.text}. Utilise les boutons ${leftLabel} ou ${rightLabel}.`}
+        accessibilityLabel={card.text}
+        accessibilityHint={`Balaie vers le haut ou le bas pour choisir ${leftLabel} ou ${rightLabel}, ou utilise les boutons Gauche et Droite.`}
+        accessibilityActions={[
+          { name: "left", label: `Gauche : ${leftLabel}` },
+          { name: "right", label: `Droite : ${rightLabel}` },
+        ]}
+        onAccessibilityAction={(e) => {
+          const side = e.nativeEvent.actionName;
+          if (side === "left" || side === "right") onDecide(side);
+        }}
       >
         <Animated.View style={[styles.tag, styles.tagLeft, { borderColor: c.accent }, leftTag]}>
           <Txt style={[styles.tagText, { color: c.accent }]}>{leftLabel}</Txt>
@@ -171,8 +196,8 @@ function TopCard({ card, leftLabel, rightLabel, onDecide }: TopCardProps) {
         <Txt variant="title" center>
           {card.text}
         </Txt>
-        <Txt variant="caption" muted center>
-          Glisse à gauche ou à droite
+        <Txt variant="caption" muted center importantForAccessibility="no">
+          Glisse à gauche ou à droite, ou touche un bouton
         </Txt>
       </Animated.View>
     </GestureDetector>

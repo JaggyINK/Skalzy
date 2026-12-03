@@ -21,8 +21,9 @@ import { dayKey, formatDuration } from "../../lib/gamification";
 import { addDays, startOfDay } from "../../lib/motivation/days";
 import { canOpenChest, questStateFor, questViews, type QuestView } from "../../lib/motivation/quests";
 import { useProgress } from "../../store/progressStore";
-import { fonts, radius, space } from "../../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { playSound } from "../../services/sounds";
 
 /** Carte « Quêtes du jour » de l'accueil : 3 quêtes, progression, récompenses et coffre bonus. */
 export const QuestsCard = memo(function QuestsCard() {
@@ -61,7 +62,7 @@ const QuestRow = memo(function QuestRow({ quest }: { quest: QuestView }) {
       accessibilityLabel={`${quest.title} : ${quest.progress} sur ${quest.target}. Récompense ${quest.reward} gemmes${quest.done ? ", terminée" : ""}`}
     >
       <View style={[styles.questIcon, { backgroundColor: quest.done ? c.tint : c.surface }]}>
-        <Txt style={styles.questEmoji}>{quest.done ? "✅" : quest.icon}</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.questEmoji}>{quest.done ? "✅" : quest.icon}</Txt>
       </View>
       <View style={styles.flex}>
         <Txt variant="bodyBold" numberOfLines={2} style={quest.done && { color: c.muted }}>
@@ -119,6 +120,7 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
     const gems = openQuestChest();
     if (gems === null) return;
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    playSound("chest");
     if (!reduceMotion) pop.set(withSequence(withTiming(1.35, { duration: 140 }), withSpring(1, { damping: 6 })));
     setWon(gems);
   }, [openQuestChest, reduceMotion, pop]);

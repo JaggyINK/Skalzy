@@ -6,7 +6,9 @@ import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 import { Button } from "../../../components/Button";
 import { Markdown } from "../../../components/Markdown";
 import { Txt } from "../../../components/Txt";
-import { fonts, radius, space } from "../../../theme/tokens";
+import { MOCK_PAGE } from "../../../theme/themes";
+import { readableOn } from "../../../theme/contrast";
+import { FONT_SCALE, fonts, radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { MockBlock, MockKind, SpotErrorGame } from "../../../types/content";
 import { ContextCard } from "../../lesson/exercises/ContextCard";
@@ -64,7 +66,7 @@ export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) 
           : `Touche ${n > 1 ? `les ${n} éléments fautifs` : "l'élément fautif"} (${selected.size} sélectionné${selected.size > 1 ? "s" : ""})`}
       </Txt>
 
-      <View style={[styles.mock, { borderColor: c.line, backgroundColor: "#FFFFFF" }]}>
+      <View style={[styles.mock, { borderColor: c.line, backgroundColor: MOCK_PAGE.bg }]}>
         <View style={[styles.chrome, { backgroundColor: c.surface, borderBottomColor: c.line }]}>
           <Txt variant="caption" muted numberOfLines={1}>
             {chrome.icon} {chrome.label}
@@ -156,7 +158,7 @@ function BlockView({ block, selected, verdict, onPress }: BlockViewProps) {
           style={[styles.verdict, { backgroundColor: ring }]}
           importantForAccessibility="no-hide-descendants"
         >
-          <Txt style={styles.verdictText} color="#FFFFFF">
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.verdictText} color={readableOn(ring)}>
             {verdict === "found" ? "✓" : verdict === "missed" ? "!" : "✗"}
           </Txt>
         </Animated.View>
@@ -185,33 +187,33 @@ function BlockContent({ block, strike }: { block: MockBlock; strike: boolean }) 
       return (
         <View style={styles.image}>
           <Txt style={styles.imageIcon}>🖼️</Txt>
-          <Txt variant="caption" center color="#5B5B66" style={[styles.imageText, deco]}>
+          <Txt variant="caption" center color={MOCK_PAGE.imageText} style={[styles.imageText, deco]}>
             {block.text}
           </Txt>
         </View>
       );
     case "title":
       return (
-        <Txt style={[styles.mockTitle, deco]} color="#15151A">
+        <Txt style={[styles.mockTitle, deco]} color={MOCK_PAGE.title}>
           {block.text}
         </Txt>
       );
     case "subtitle":
       return (
-        <Txt style={[styles.mockSubtitle, deco]} color="#3A3A44">
+        <Txt style={[styles.mockSubtitle, deco]} color={MOCK_PAGE.subtitle}>
           {block.text}
         </Txt>
       );
     case "price":
       return (
-        <Txt style={[styles.mockPrice, deco]} color="#15151A">
+        <Txt style={[styles.mockPrice, deco]} color={MOCK_PAGE.title}>
           {block.text}
         </Txt>
       );
     case "badge":
       return (
         <View style={styles.badge}>
-          <Txt style={[styles.badgeText, deco]} color="#7A4B00">
+          <Txt style={[styles.badgeText, deco]} color={MOCK_PAGE.badgeText}>
             {block.text}
           </Txt>
         </View>
@@ -219,7 +221,7 @@ function BlockContent({ block, strike }: { block: MockBlock; strike: boolean }) 
     case "button":
       return (
         <View style={styles.cta}>
-          <Txt style={[styles.ctaText, deco]} color="#FFFFFF">
+          <Txt style={[styles.ctaText, deco]} color={MOCK_PAGE.ctaText}>
             {block.text}
           </Txt>
         </View>
@@ -227,21 +229,21 @@ function BlockContent({ block, strike }: { block: MockBlock; strike: boolean }) 
     case "review":
       return (
         <View style={styles.review}>
-          <Txt variant="caption" color="#3A3A44" style={deco}>
+          <Txt variant="caption" color={MOCK_PAGE.subtitle} style={deco}>
             {block.text}
           </Txt>
         </View>
       );
     case "meta":
       return (
-        <Txt variant="caption" color="#7A7A85" style={deco}>
+        <Txt variant="caption" color={MOCK_PAGE.faint} style={deco}>
           {block.text}
         </Txt>
       );
     case "text":
     default:
       return (
-        <Txt variant="caption" color="#2A2A33" style={[styles.mockText, deco]}>
+        <Txt variant="caption" color={MOCK_PAGE.body} style={[styles.mockText, deco]}>
           {block.text}
         </Txt>
       );
@@ -257,7 +259,7 @@ const styles = StyleSheet.create({
   image: {
     height: 130,
     borderRadius: 8,
-    backgroundColor: "#ECECF1",
+    backgroundColor: MOCK_PAGE.image,
     alignItems: "center",
     justifyContent: "center",
     padding: space.md,
@@ -269,11 +271,11 @@ const styles = StyleSheet.create({
   mockSubtitle: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 21 },
   mockPrice: { fontFamily: fonts.black, fontSize: 22, lineHeight: 28 },
   mockText: { lineHeight: 20 },
-  badge: { alignSelf: "flex-start", backgroundColor: "#FFF1CC", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
+  badge: { alignSelf: "flex-start", backgroundColor: MOCK_PAGE.badge, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
   badgeText: { fontFamily: fonts.extrabold, fontSize: 13 },
-  cta: { backgroundColor: "#15151A", borderRadius: 10, paddingVertical: 12, alignItems: "center" },
+  cta: { backgroundColor: MOCK_PAGE.cta, borderRadius: 10, paddingVertical: 12, alignItems: "center" },
   ctaText: { fontFamily: fonts.extrabold, fontSize: 15 },
-  review: { backgroundColor: "#F6F6F8", borderRadius: 8, padding: 8 },
+  review: { backgroundColor: MOCK_PAGE.review, borderRadius: 8, padding: 8 },
   verdict: {
     position: "absolute",
     top: -8,

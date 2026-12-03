@@ -23,7 +23,9 @@ import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { formatCountdown, formatDuration, REVIEW_PASS_CORRECT, REVIEW_SIZE } from "../../lib/gamification";
 import type { Consumable, ConsumableId, Plan } from "../../services/purchases";
-import { fonts, radius, space } from "../../theme/tokens";
+import { readableOn } from "../../theme/contrast";
+import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
+import { SHINE_SOFT } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
 import { LegalLinks } from "../legal/LegalLinks";
 import { useConsumables, usePlans } from "../purchases/useCatalog";
@@ -207,8 +209,8 @@ function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan 
       accessibilityRole="button"
       accessibilityLabel={`Skalzy Pro : vies illimitées et tous les modules. ${offer}`}
       accessibilityHint="Ouvre l'offre Skalzy Pro"
-      face={c.ink}
-      edge="#000000"
+      face={c.inverseBg}
+      edge={c.inverseEdge}
       borderRadius={radius.lg}
       depth={5}
       faceStyle={styles.pro}
@@ -216,19 +218,19 @@ function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan 
       {!reduceMotion && <Animated.View pointerEvents="none" style={[styles.shine, shineAnim]} />}
       <View style={styles.proTop}>
         <View style={[styles.proBadge, { backgroundColor: c.streak }]}>
-          <Txt style={styles.proBadgeText} color="#FFFFFF">
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.proBadgeText} color={readableOn(c.streak)}>
             RECOMMANDÉ
           </Txt>
         </View>
         <Txt style={styles.proStar}>⭐</Txt>
       </View>
-      <Txt variant="display" color={c.bg}>
-        Skalzy <Txt variant="display" color={c.progress}>Pro</Txt>
+      <Txt variant="display" color={c.inverseInk}>
+        Skalzy <Txt variant="display" color={c.inverseAccent}>Pro</Txt>
       </Txt>
-      <Txt variant="bodyBold" color={c.bg}>
+      <Txt variant="bodyBold" color={c.inverseInk}>
         Vies illimitées + tous les modules
       </Txt>
-      <Txt variant="caption" color={c.line}>
+      <Txt variant="caption" color={c.inverseMuted}>
         {offer}
       </Txt>
       <View style={[styles.proCta, { backgroundColor: c.primary }]}>
@@ -272,7 +274,7 @@ const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTile
       >
         {product.highlight && (
           <View style={[styles.ribbon, { backgroundColor: c.streak }]}>
-            <Txt style={styles.ribbonText} color="#FFFFFF">
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.ribbonText} color={readableOn(c.streak)}>
               {product.highlight}
             </Txt>
           </View>
@@ -324,7 +326,7 @@ const styles = StyleSheet.create({
   countdown: { flexDirection: "row", alignItems: "baseline", gap: space.sm, borderRadius: radius.pill, paddingHorizontal: space.lg, paddingVertical: space.sm },
   countdownValue: { fontFamily: fonts.black, fontSize: 20, lineHeight: 26, fontVariant: ["tabular-nums"] },
   pro: { padding: space.lg, gap: space.xs, overflow: "hidden" },
-  shine: { position: "absolute", top: -60, bottom: -60, left: 0, width: 46, backgroundColor: "rgba(255,255,255,0.07)" },
+  shine: { position: "absolute", top: -60, bottom: -60, left: 0, width: 46, backgroundColor: SHINE_SOFT },
   proTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: space.xs },
   proBadge: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
   proBadgeText: { fontFamily: fonts.black, fontSize: 11, letterSpacing: 0.8 },

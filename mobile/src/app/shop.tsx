@@ -25,7 +25,7 @@ import {
 } from "../lib/motivation/shop";
 import { useIsPro } from "../store/entitlementsStore";
 import { type ShopAction, useProgress } from "../store/progressStore";
-import { fonts, radius, space } from "../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 /** Confirme un achat en gemmes, puis l'exécute (haptique et message d'erreur en français). */
@@ -225,7 +225,7 @@ function ShopRow({
       style={({ pressed }) => [styles.row, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
     >
       <View style={[styles.rowIcon, { backgroundColor: c.surface }]}>
-        <Txt style={styles.rowEmoji}>{icon}</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.rowEmoji}>{icon}</Txt>
       </View>
       <View style={styles.flex}>
         <Txt variant="bodyBold">{title}</Txt>
@@ -234,7 +234,7 @@ function ShopRow({
         </Txt>
       </View>
       <View style={[styles.price, { backgroundColor: disabled ? c.surface : affordable ? c.gem : c.surface }]}>
-        <Txt style={styles.priceText} color={disabled ? c.muted : affordable ? "#FFFFFF" : c.muted}>
+        <Txt style={styles.priceText} color={disabled ? c.muted : affordable ? c.onColor : c.muted}>
           {price}
         </Txt>
       </View>

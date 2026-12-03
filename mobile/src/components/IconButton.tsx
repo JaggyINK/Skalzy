@@ -10,16 +10,21 @@ interface IconButtonProps {
   accessibilityLabel: string;
   color?: string;
   size?: number;
+  disabled?: boolean;
+  accessibilityHint?: string;
 }
 
 /** Bouton icône SF Symbol avec une cible tactile de 44 pt. */
-export function IconButton({ symbol, onPress, accessibilityLabel, color, size = 22 }: IconButtonProps) {
+export function IconButton({ symbol, onPress, accessibilityLabel, accessibilityHint, color, size = 22, disabled }: IconButtonProps) {
   const c = useColors();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
       hitSlop={6}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >

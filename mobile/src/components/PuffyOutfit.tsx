@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { getOutfit, type OutfitId } from "../lib/motivation/shop";
 import type { PuffyPose } from "../mascot/getPuffy";
+import { GLYPH_SHADOW } from "../theme/themes";
 
 /**
  * Repères de chaque pose, en fraction de la taille de l'image : centre des yeux, haut du corps
@@ -70,5 +71,5 @@ export const PuffyOutfit = memo(function PuffyOutfit({ outfit, pose, size }: { o
 
 const styles = StyleSheet.create({
   box: { position: "absolute", alignItems: "center", justifyContent: "center" },
-  glyph: { textAlign: "center", textShadowColor: "rgba(0,0,0,0.15)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
+  glyph: { textAlign: "center", textShadowColor: GLYPH_SHADOW, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
 });

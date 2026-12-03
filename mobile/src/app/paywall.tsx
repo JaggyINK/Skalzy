@@ -19,7 +19,8 @@ import { FREE_MODULE_LIMIT } from "../lib/freemium";
 import { subscriptionDisclosure } from "../lib/legal";
 import type { PlanId } from "../services/purchases";
 import { useEntitlements, useIsPro } from "../store/entitlementsStore";
-import { fonts, radius, space } from "../theme/tokens";
+import { readableOn } from "../theme/contrast";
+import { FONT_SCALE, fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 const REASONS: Record<string, string> = {
@@ -122,7 +123,7 @@ export default function Paywall() {
           {BENEFITS.map((b, i) => (
             <Animated.View key={b.title} entering={FadeInDown.delay(80 + i * 70)} style={styles.benefit}>
               <View style={[styles.benefitIcon, { backgroundColor: c.tint }]}>
-                <Txt style={styles.benefitEmoji}>{b.icon}</Txt>
+                <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.benefitEmoji}>{b.icon}</Txt>
               </View>
               <View style={styles.flex}>
                 <Txt variant="bodyBold">{b.title}</Txt>
@@ -156,7 +157,7 @@ export default function Paywall() {
                 >
                   {p.savingsLabel && (
                     <View style={[styles.ribbon, { backgroundColor: c.streak }]}>
-                      <Txt style={styles.ribbonText} color="#FFFFFF">
+                      <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.ribbonText} color={readableOn(c.streak)}>
                         {p.savingsLabel} · LE PLUS CHOISI
                       </Txt>
                     </View>
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
   center: { alignItems: "center", justifyContent: "center", gap: space.lg, paddingHorizontal: space.xl },
   fullWidth: { alignSelf: "stretch" },
   nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: space.sm, paddingTop: space.sm },
-  restoreTop: { padding: space.md },
+  restoreTop: { padding: space.md, minHeight: HIT, justifyContent: "center" },
   scroll: { paddingHorizontal: space.xl, paddingBottom: space.xl, gap: space.lg },
   hero: { alignItems: "center", gap: space.sm },
   benefits: { gap: space.sm },

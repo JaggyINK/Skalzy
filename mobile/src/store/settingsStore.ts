@@ -19,6 +19,14 @@ export const GOALS: readonly { id: GoalId; emoji: string; label: string }[] = [
   { id: "curieux", emoji: "🤓", label: "Juste comprendre le e-commerce" },
 ];
 
+/** Apparence : « auto » suit le réglage d'iOS. */
+export type Appearance = "auto" | "light" | "dark";
+export const APPEARANCES: readonly { id: Appearance; label: string }[] = [
+  { id: "auto", label: "Automatique" },
+  { id: "light", label: "Clair" },
+  { id: "dark", label: "Sombre" },
+];
+
 export const DAILY_MINUTES = [5, 10, 15, 20] as const;
 export type DailyMinutes = (typeof DAILY_MINUTES)[number];
 
@@ -27,12 +35,16 @@ interface SettingsData {
   themeId: ThemeId;
   goal: GoalId | null;
   dailyMinutes: DailyMinutes;
+  appearance: Appearance;
+  soundsEnabled: boolean;
 }
 
 interface SettingsActions {
   setTheme: (themeId: ThemeId) => void;
   setGoal: (goal: GoalId) => void;
   setDailyMinutes: (minutes: DailyMinutes) => void;
+  setAppearance: (appearance: Appearance) => void;
+  setSoundsEnabled: (enabled: boolean) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
 }
@@ -42,6 +54,8 @@ const initial: SettingsData = {
   themeId: "menthe",
   goal: null,
   dailyMinutes: 10,
+  appearance: "auto",
+  soundsEnabled: true,
 };
 
 export const useSettings = create<SettingsData & SettingsActions>()(
@@ -51,6 +65,8 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       setTheme: (themeId) => set({ themeId }),
       setGoal: (goal) => set({ goal }),
       setDailyMinutes: (dailyMinutes) => set({ dailyMinutes }),
+      setAppearance: (appearance) => set({ appearance }),
+      setSoundsEnabled: (soundsEnabled) => set({ soundsEnabled }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
     }),
@@ -58,11 +74,14 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       name: "skalzy.settings.v1",
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, themeId, goal, dailyMinutes }) => ({
+      // Les champs ajoutés après coup (apparence, sons) prennent leur valeur par défaut à la relecture.
+      partialize: ({ onboarded, themeId, goal, dailyMinutes, appearance, soundsEnabled }) => ({
         onboarded,
         themeId,
         goal,
         dailyMinutes,
+        appearance,
+        soundsEnabled,
       }),
     },
   ),

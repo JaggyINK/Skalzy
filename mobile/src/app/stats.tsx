@@ -8,7 +8,8 @@ import { ScreenNav } from "../features/motivation/ScreenNav";
 import { MODULE_TOTAL, useLearningOverview } from "../features/motivation/useMotivationData";
 import { useReduceMotion } from "../hooks/useReduceMotion";
 import { type CalendarCell, type DayXp, formatStudyTime } from "../lib/motivation/stats";
-import { fonts, radius, space } from "../theme/tokens";
+import { readableOn } from "../theme/contrast";
+import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 const CHART_HEIGHT = 120;
@@ -111,7 +112,7 @@ const DayCell = memo(function DayCell({ cell }: { cell: CalendarCell }) {
   if (!cell.day) return <View style={styles.weekCell} />;
   const fill =
     cell.status === "active" ? c.streak : cell.status === "protected" ? c.freeze : cell.status === "missed" ? c.surface : "transparent";
-  const text = cell.status === "active" || cell.status === "protected" ? "#FFFFFF" : cell.status === "future" || cell.status === "empty" ? c.line : c.ink;
+  const text = cell.status === "active" || cell.status === "protected" ? readableOn(fill) : cell.status === "future" || cell.status === "empty" ? c.line : c.ink;
   const status = {
     active: "leçon faite",
     protected: "protégé par un gel",
@@ -129,7 +130,7 @@ const DayCell = memo(function DayCell({ cell }: { cell: CalendarCell }) {
           cell.status === "today" && { borderWidth: 2, borderColor: c.streak },
         ]}
       >
-        <Txt style={styles.dayText} color={text}>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.dayText} color={text}>
           {cell.status === "protected" ? "🧊" : cell.date}
         </Txt>
       </View>

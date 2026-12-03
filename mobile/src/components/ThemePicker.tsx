@@ -2,8 +2,9 @@ import * as Haptics from "expo-haptics";
 import { StyleSheet, View } from "react-native";
 
 import { useSettings } from "../store/settingsStore";
-import { THEME_IDS, THEMES } from "../theme/themes";
+import { getTheme, THEME_IDS } from "../theme/themes";
 import { fonts, radius } from "../theme/tokens";
+import { useColorSchemeSetting } from "../theme/useTheme";
 import { Pressable3D } from "./Pressable3D";
 import { Puffy } from "./Puffy";
 import { Txt } from "./Txt";
@@ -16,11 +17,12 @@ interface ThemePickerProps {
 export function ThemePicker({ puffySize = 92 }: ThemePickerProps) {
   const themeId = useSettings((s) => s.themeId);
   const setTheme = useSettings((s) => s.setTheme);
+  const scheme = useColorSchemeSetting();
 
   return (
     <View style={styles.grid} accessibilityRole="radiogroup">
       {THEME_IDS.map((id) => {
-        const theme = THEMES[id];
+        const theme = getTheme(id, scheme);
         const selected = id === themeId;
         const t = theme.colors;
         const accent = t.progress;

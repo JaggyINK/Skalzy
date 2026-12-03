@@ -13,6 +13,7 @@ import { useStats } from "../hooks/useStats";
 import { getModule } from "../lib/content";
 import { REVIEW_PASS_CORRECT } from "../lib/gamification";
 import { useColors } from "../theme/useTheme";
+import { playSound } from "../services/sounds";
 
 type Params = {
   moduleId: string;
@@ -54,6 +55,7 @@ function TrainingComplete({ params }: { params: Params }) {
 
   useEffect(() => {
     void Haptics.notificationAsync(passed ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning);
+    if (passed) playSound("lessonComplete");
   }, [passed]);
 
   return (
@@ -97,6 +99,7 @@ function ReviewComplete({ params }: { params: Params }) {
     void Haptics.notificationAsync(
       rewarded ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning,
     );
+    playSound("lessonComplete");
   }, [rewarded]);
 
   const title = rewarded ? "+1 vie !" : passed ? "Révision réussie !" : "Presque !";
@@ -149,6 +152,7 @@ function LessonResult({ params }: { params: Params }) {
     void Haptics.notificationAsync(
       passed ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning,
     );
+    if (passed) playSound("lessonComplete");
   }, [passed]);
 
   const title = isQuiz ? (passed ? "Quiz réussi !" : "Presque !") : mistakes === 0 ? "Sans faute !" : "Leçon terminée !";

@@ -54,7 +54,6 @@ export default function Explore() {
             onPress={() => setQuery("")}
             accessibilityRole="button"
             accessibilityLabel="Effacer la recherche"
-            hitSlop={10}
             style={styles.clear}
           >
             <SymbolView name="xmark.circle.fill" tintColor={c.muted} size={18} type="monochrome" />
@@ -151,10 +150,10 @@ const styles = StyleSheet.create({
     minHeight: HIT + 6,
   },
   input: { flex: 1, fontFamily: fonts.semibold, fontSize: 17, paddingVertical: 10 },
-  clear: { padding: 4 },
+  clear: { width: HIT, height: HIT, alignItems: "center", justifyContent: "center" },
   suggestions: { padding: space.lg, gap: space.sm },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
-  chip: { borderWidth: 2, borderRadius: radius.pill, paddingHorizontal: 14, minHeight: 40, justifyContent: "center" },
+  chip: { borderWidth: 2, borderRadius: radius.pill, paddingHorizontal: 14, minHeight: HIT, justifyContent: "center" },
   chipText: { fontFamily: fonts.bold },
   empty: { flex: 1, alignItems: "center", justifyContent: "center", padding: space.xl, gap: space.md, paddingBottom: 120 },
   list: { padding: space.lg, gap: space.sm },

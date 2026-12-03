@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { fonts, HIT } from "../theme/tokens";
+import { FONT_SCALE, fonts, HIT } from "../theme/tokens";
 import { Txt } from "./Txt";
 
 interface StatPillProps {
@@ -14,8 +14,10 @@ interface StatPillProps {
 export const StatPill = memo(function StatPill({ icon, value, color, accessibilityLabel }: StatPillProps) {
   return (
     <View style={styles.pill} accessible accessibilityLabel={accessibilityLabel}>
-      <Txt style={styles.icon}>{icon}</Txt>
-      <Txt style={styles.value} color={color}>
+      <Txt style={styles.icon} maxFontSizeMultiplier={FONT_SCALE.compact}>
+        {icon}
+      </Txt>
+      <Txt style={styles.value} color={color} maxFontSizeMultiplier={FONT_SCALE.compact}>
         {value}
       </Txt>
     </View>

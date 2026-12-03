@@ -9,16 +9,21 @@
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "backgroundColor": "#FFFFFF",
     "ios": {
       "bundleIdentifier": "app.skalzy.ios",
+      "buildNumber": "1",
+      "appleTeamId": "6DKW9Y76F7",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDisplayName": "Skalzy",
         "CFBundleDevelopmentRegion": "fr",
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "fr"
+        ]
       },
       "usesAppleSignIn": true
     },
@@ -31,7 +36,11 @@
         {
           "image": "./assets/mascot/puffy-menthe.png",
           "imageWidth": 180,
-          "backgroundColor": "#FFFFFF"
+          "backgroundColor": "#FFFFFF",
+          "dark": {
+            "image": "./assets/mascot/puffy-menthe.png",
+            "backgroundColor": "#0E1813"
+          }
         }
       ],
       "expo-secure-store",
@@ -42,10 +51,22 @@
         {
           "enableRemoteNotifications": false
         }
-      ]
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "locales": {
+      "fr": "./locales/fr.json"
     }
   }
 }

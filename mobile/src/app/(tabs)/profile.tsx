@@ -12,6 +12,7 @@ import { Puffy } from "../../components/Puffy";
 import { ThemePicker } from "../../components/ThemePicker";
 import { Txt } from "../../components/Txt";
 import { openLegalPage } from "../../features/legal/LegalLinks";
+import { PreferencesRows } from "../../features/settings/PreferencesRows";
 import { NotificationsProfileRows } from "../../features/notifications/NotificationsProfileRows";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
@@ -141,19 +142,19 @@ export default function Profile() {
       <Pressable
         onPress={() => router.push("/paywall")}
         accessibilityRole="button"
-        style={[styles.proCard, { backgroundColor: isPro ? c.tint : c.ink }]}
+        style={[styles.proCard, { backgroundColor: isPro ? c.tint : c.inverseBg }]}
       >
         <Txt style={styles.proIcon}>{isPro ? "⭐" : "🚀"}</Txt>
         <View style={styles.flex}>
-          <Txt variant="bodyBold" color={isPro ? c.ink : c.bg}>
+          <Txt variant="bodyBold" color={isPro ? c.ink : c.inverseInk}>
             {isPro ? (untilText ? `Pro jusqu'au ${untilText}` : "Skalzy Pro actif") : "Passer à Skalzy Pro"}
           </Txt>
-          <Txt variant="caption" color={isPro ? c.muted : c.line}>
+          <Txt variant="caption" color={isPro ? c.muted : c.inverseMuted}>
             {isPro ? "Tous les modules, vies illimitées" : "Tous les modules, mini-jeux et vies illimitées"}
           </Txt>
         </View>
         {!isPro && (
-          <Txt variant="label" color={c.progress}>
+          <Txt variant="label" color={c.inverseAccent}>
             Voir ›
           </Txt>
         )}
@@ -213,6 +214,11 @@ export default function Profile() {
         Thème
       </Txt>
       <ThemePicker puffySize={72} />
+
+      <Txt variant="heading" accessibilityRole="header">
+        Préférences
+      </Txt>
+      <PreferencesRows />
 
       {signedIn && (
         <>

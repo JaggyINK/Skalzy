@@ -16,8 +16,9 @@ import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { formatGems } from "../../lib/motivation/gems";
 import { useProgress } from "../../store/progressStore";
-import { fonts, HIT } from "../../theme/tokens";
+import { FONT_SCALE, fonts, HIT } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { playSound } from "../../services/sounds";
 
 /** Gemmes 💎 de l'en-tête : « +N » qui s'envole et petit rebond à chaque gain ; un appui ouvre la boutique. */
 export const GemsPill = memo(function GemsPill() {
@@ -38,6 +39,7 @@ export const GemsPill = memo(function GemsPill() {
 
   useEffect(() => {
     if (!gain) return;
+    playSound("gems");
     if (reduceMotion) {
       fade.set(withSequence(withTiming(1, { duration: 120 }), withDelay(900, withTiming(0, { duration: 200 }))));
       return;
@@ -64,15 +66,15 @@ export const GemsPill = memo(function GemsPill() {
       style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
     >
       <Animated.View style={iconStyle}>
-        <Txt style={styles.icon}>💎</Txt>
+        <Txt style={styles.icon} maxFontSizeMultiplier={FONT_SCALE.compact}>💎</Txt>
       </Animated.View>
-      <Txt style={styles.value} color={c.gem}>
+      <Txt style={styles.value} color={c.gem} maxFontSizeMultiplier={FONT_SCALE.compact}>
         {formatGems(gems)}
       </Txt>
       {gain && (
         <Animated.View pointerEvents="none" style={[styles.gain, gainStyle]} importantForAccessibility="no-hide-descendants">
           <View style={[styles.gainBubble, { backgroundColor: c.gem }]}>
-            <Txt style={styles.gainText} color="#FFFFFF">
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.gainText} color={c.onColor}>
               +{gain.amount}
             </Txt>
           </View>

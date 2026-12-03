@@ -9,7 +9,7 @@ import { ScreenNav } from "../features/motivation/ScreenNav";
 import { useTrophyMetrics } from "../features/motivation/useMotivationData";
 import { TIER_COLORS, TIER_GEMS, TIER_MEDALS, TIER_NAMES, TROPHIES, type TrophyView, trophyViews } from "../lib/motivation/trophies";
 import { useProgress } from "../store/progressStore";
-import { fonts, radius, space } from "../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 /** Trophées à paliers : palier atteint, avancement vers le suivant, gemmes à gagner. */
@@ -60,10 +60,10 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
   return (
     <View style={[styles.card, { borderColor: tier > 0 ? medalColor : c.line }]} accessible accessibilityLabel={label}>
       <View style={[styles.medal, { backgroundColor: tier > 0 ? medalColor : c.surface }]}>
-        <Txt style={[styles.medalIcon, tier === 0 && styles.locked]}>{def.icon}</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={[styles.medalIcon, tier === 0 && styles.locked]}>{def.icon}</Txt>
         {tier > 0 && (
           <View style={[styles.medalBadge, { backgroundColor: c.bg, borderColor: medalColor }]}>
-            <Txt style={styles.medalBadgeText}>{TIER_MEDALS[tierIndex]}</Txt>
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.medalBadgeText}>{TIER_MEDALS[tierIndex]}</Txt>
           </View>
         )}
       </View>
@@ -81,7 +81,7 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
         </Txt>
         <View style={styles.progressRow}>
           <ProgressBar value={ratio} height={10} color={next === null ? medalColor : c.xp} style={styles.flex} />
-          <Txt variant="caption" muted style={styles.count}>
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} variant="caption" muted style={styles.count}>
             {next !== null ? `${Math.min(value, next).toLocaleString("fr-FR")}/${next.toLocaleString("fr-FR")}` : "Max"}
           </Txt>
         </View>

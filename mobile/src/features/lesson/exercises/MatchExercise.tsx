@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { ChoiceTile, type TileState } from "../../../components/ChoiceTile";
 import { Markdown } from "../../../components/Markdown";
 import { Txt } from "../../../components/Txt";
-import { fonts, space } from "../../../theme/tokens";
+import { FONT_SCALE, fonts, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { MatchExercise as MatchType } from "../../../types/content";
 import { isValidPair } from "../engine/grading";
@@ -88,7 +88,7 @@ export function MatchExercise({ exercise, onChange, result }: ExerciseProps<Matc
             <View style={styles.tileRow}>
               {index !== -1 && (
                 <View style={[styles.number, { backgroundColor: c.primary }]}>
-                  <Txt style={styles.numberText} color={c.onPrimary}>
+                  <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.numberText} color={c.onPrimary}>
                     {index + 1}
                   </Txt>
                 </View>

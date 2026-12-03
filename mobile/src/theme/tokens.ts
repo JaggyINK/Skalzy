@@ -15,3 +15,9 @@ export const DEPTH = 4;
 
 /** Cible tactile minimale (HIG). */
 export const HIT = 44;
+
+/**
+ * Plafonds de la taille de texte dynamique (Dynamic Type) : le texte courant grandit jusqu'à 1,8×,
+ * les éléments compacts (en-tête de stats, pastilles, icônes dans un cercle) moins, pour ne pas casser la mise en page.
+ */
+export const FONT_SCALE = { body: 1.8, title: 1.4, compact: 1.35, badge: 1.2 } as const;

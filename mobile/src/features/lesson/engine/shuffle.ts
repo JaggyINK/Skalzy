@@ -28,3 +28,13 @@ export function shuffleNotInOrder<T>(items: readonly T[], rng: Rng = Math.random
   const rotated = [...items.slice(1), items[0]];
   return sameSequence(rotated, items) ? items.slice().reverse() : rotated;
 }
+
+/** Déplace l'élément `from` à la position `to` (bornée), sans modifier le tableau d'origine. */
+export function moveItem<T>(items: readonly T[], from: number, to: number): T[] {
+  const out = items.slice();
+  if (from < 0 || from >= out.length) return out;
+  const target = Math.min(out.length - 1, Math.max(0, to));
+  const [item] = out.splice(from, 1);
+  out.splice(target, 0, item);
+  return out;
+}

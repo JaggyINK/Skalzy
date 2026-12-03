@@ -9,8 +9,10 @@ import { Confetti } from "../../components/Confetti";
 import { Txt } from "../../components/Txt";
 import { getTrophy, type NewTrophy, TIER_COLORS, TIER_MEDALS, TIER_NAMES } from "../../lib/motivation/trophies";
 import { useCelebrations } from "../../store/celebrationsStore";
-import { fonts, radius, space } from "../../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
+import { SHADOW } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
+import { playSound } from "../../services/sounds";
 
 const VISIBLE_MS = 4000;
 
@@ -45,6 +47,7 @@ function Banner({ batch }: { batch: NewTrophy[] }) {
 
   useEffect(() => {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    playSound("trophy");
     const id = setTimeout(() => dismiss(batch), VISIBLE_MS);
     return () => clearTimeout(id);
   }, [dismiss, batch]);
@@ -68,7 +71,7 @@ function Banner({ batch }: { batch: NewTrophy[] }) {
           style={[styles.card, { backgroundColor: c.bg, borderColor: tierColor }]}
         >
           <View style={[styles.medal, { backgroundColor: tierColor }]}>
-            <Txt style={styles.icon}>{def.icon}</Txt>
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.icon}>{def.icon}</Txt>
           </View>
           <View style={styles.flex}>
             <Txt variant="label" color={tierColor}>
@@ -83,7 +86,7 @@ function Banner({ batch }: { batch: NewTrophy[] }) {
             </Txt>
           </View>
           <View style={[styles.gems, { backgroundColor: c.gem }]}>
-            <Txt style={styles.gemsText} color="#FFFFFF">
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.gemsText} color={c.onColor}>
               +{gems} 💎
             </Txt>
           </View>
@@ -102,7 +105,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: radius.lg,
     padding: space.md,
-    shadowColor: "#000",
+    shadowColor: SHADOW,
     shadowOpacity: 0.18,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },

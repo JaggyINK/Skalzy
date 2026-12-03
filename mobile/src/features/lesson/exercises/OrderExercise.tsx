@@ -3,12 +3,13 @@ import { StyleSheet, View } from "react-native";
 import Animated, { LinearTransition } from "react-native-reanimated";
 
 import { ChoiceTile, type TileState } from "../../../components/ChoiceTile";
+import { IconButton } from "../../../components/IconButton";
 import { Markdown } from "../../../components/Markdown";
 import { Txt } from "../../../components/Txt";
 import { radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { OrderExercise as OrderType } from "../../../types/content";
-import { shuffleNotInOrder } from "../engine/shuffle";
+import { moveItem, shuffleNotInOrder } from "../engine/shuffle";
 import type { ExerciseProps } from "./types";
 
 interface Item {
@@ -16,7 +17,10 @@ interface Item {
   text: string;
 }
 
-/** Remettre dans l'ordre : on touche les éléments mélangés pour les placer, on retouche pour les retirer. */
+/**
+ * Remettre dans l'ordre : on touche les éléments mélangés pour les placer, on retouche pour les retirer.
+ * Les flèches monter / descendre (et les actions VoiceOver du même nom) réordonnent sans geste.
+ */
 export function OrderExercise({ exercise, onChange, result }: ExerciseProps<OrderType>) {
   const c = useColors();
   // Mélange garanti différent de l'ordre correct. Les clés distinguent les doublons éventuels.
@@ -32,6 +36,7 @@ export function OrderExercise({ exercise, onChange, result }: ExerciseProps<Orde
 
   const place = (item: Item) => !result && update([...placed, item]);
   const remove = (item: Item) => !result && update(placed.filter((p) => p.key !== item.key));
+  const move = (index: number, delta: -1 | 1) => !result && update(moveItem(placed, index, index + delta));
 
   const placedState = (item: Item, index: number): TileState => {
     if (!result) return "selected";
@@ -63,12 +68,46 @@ export function OrderExercise({ exercise, onChange, result }: ExerciseProps<Orde
               style={styles.flex}
               compact
               label={item.text}
-              accessibilityLabel={`Position ${index + 1} : ${item.text}`}
-              accessibilityHint={result ? undefined : "Retire cet élément"}
+              accessibilityLabel={`Position ${index + 1} sur ${pool.length} : ${item.text}`}
+              accessibilityHint={result ? undefined : "Retire cet élément. Actions : monter, descendre."}
+              accessibilityActions={
+                result
+                  ? undefined
+                  : [
+                      ...(index > 0 ? [{ name: "moveUp", label: "Monter" }] : []),
+                      ...(index < placed.length - 1 ? [{ name: "moveDown", label: "Descendre" }] : []),
+                      { name: "activate", label: "Retirer" },
+                    ]
+              }
+              onAccessibilityAction={(e) => {
+                if (e.nativeEvent.actionName === "moveUp") move(index, -1);
+                else if (e.nativeEvent.actionName === "moveDown") move(index, 1);
+                else if (e.nativeEvent.actionName === "activate") remove(item);
+              }}
               state={placedState(item, index)}
               disabled={!!result}
               onPress={() => remove(item)}
             />
+            {!result && placed.length > 1 && (
+              <View style={styles.arrows}>
+                <IconButton
+                  symbol="chevron.up"
+                  size={18}
+                  color={index > 0 ? c.accent : c.line}
+                  disabled={index === 0}
+                  onPress={() => move(index, -1)}
+                  accessibilityLabel={`Monter ${item.text}`}
+                />
+                <IconButton
+                  symbol="chevron.down"
+                  size={18}
+                  color={index < placed.length - 1 ? c.accent : c.line}
+                  disabled={index === placed.length - 1}
+                  onPress={() => move(index, 1)}
+                  accessibilityLabel={`Descendre ${item.text}`}
+                />
+              </View>
+            )}
           </Animated.View>
         ))}
       </View>
@@ -105,4 +144,5 @@ const styles = StyleSheet.create({
   rank: { width: 20, textAlign: "center" },
   flex: { flex: 1 },
   pool: { gap: space.sm },
+  arrows: { flexDirection: "row" },
 });

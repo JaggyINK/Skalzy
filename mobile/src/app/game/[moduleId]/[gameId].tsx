@@ -27,6 +27,7 @@ import { useProgress } from "../../../store/progressStore";
 import { space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { Game } from "../../../types/content";
+import { playSound } from "../../../services/sounds";
 
 const DEMO_MODULE = "demo";
 
@@ -65,6 +66,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
     (outcome: GameOutcome) => {
       const rewards = demo ? { gems: gameGems(), quests: [] } : completeGame({ gameId: game.id, xp: game.xp, score: outcome.score });
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      playSound("lessonComplete");
       setPhase({ kind: "done", outcome, rewards });
     },
     [completeGame, demo, game],

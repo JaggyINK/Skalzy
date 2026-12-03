@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 
+import { SHINE } from "../theme/themes";
 import { useColors } from "../theme/useTheme";
 
 interface ProgressBarProps {
@@ -42,5 +43,5 @@ export function ProgressBar({ value, height = 16, color, style, accessibilityLab
 const styles = StyleSheet.create({
   track: { flex: 1, overflow: "hidden" },
   fill: { height: "100%", minWidth: 0 },
-  shine: { position: "absolute", left: 8, right: 8, backgroundColor: "rgba(255,255,255,0.3)" },
+  shine: { position: "absolute", left: 8, right: 8, backgroundColor: SHINE },
 });

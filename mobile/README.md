@@ -34,8 +34,11 @@ Le script tourne automatiquement en `postinstall`, `prestart` et `preios`. Les f
 
 ```bash
 npm run typecheck      # tsc --noEmit
-npm test               # jest-expo : correction des 7 types, session, série/cœurs, motivation, markdown, tout le contenu
+npm test               # jest-expo : correction des 7 types, session, série/cœurs, motivation, markdown, tout le contenu,
+                       # contrastes des 8 palettes, sons, accessibilité des composants partagés
+npx expo lint
 npx expo export --platform ios
+npx expo-doctor
 ```
 
 ## Organisation
@@ -214,7 +217,121 @@ Ces données sont **locales** pour l'instant (`LOCAL_ONLY_PROGRESS_KEYS`, exclue
 - `exercise_practice (user_id, exercise_id, practiced_at)` : max (répétition espacée).
 - RLS : lecture/écriture par `auth.uid()`, comme les autres tables ; écriture des gemmes et des gels réservée aux RPC.
 
+## Finitions : mode sombre, sons, accessibilité
+
+### Mode sombre
+- `src/theme/themes.ts` : chaque thème (Menthe, Indigo, Corail, Noir & Lime) a une variante claire (`THEMES`) et sombre
+  (`DARK_THEMES`) ; `getTheme(id, scheme)`. Jetons ajoutés : `onProgress`, `onError`, `onXp`, `success`, `xpDark`,
+  `onColor`, `inverse*` (carte Pro, bulle d'aide), `scrim`. Constantes hors palette : `TIER_COLORS`, `SHADOW`, `SHINE`,
+  `MOCK_PAGE` (la maquette de page du mini-jeu « Repère l'erreur » reste claire exprès : c'est une page web).
+- Réglage **Profil → Préférences → Apparence** : Automatique (suit iOS, par défaut), Clair, Sombre
+  (`settingsStore.appearance`, `useTheme` + `resolveScheme`). Le choix est aussi poussé à iOS (`Appearance.setColorScheme`)
+  pour les alertes, le clavier et les interrupteurs ; la barre d'état passe en clair sur fond sombre.
+- `app.json` : `userInterfaceStyle: "automatic"`, écran de lancement sombre (`expo-splash-screen` → `dark`).
+- Contraste WCAG AA vérifié par `src/__tests__/theme.test.ts` (texte / fond, texte sur bouton, carte inversée…,
+  8 palettes) ; `readableOn(fond)` (`src/theme/contrast.ts`) choisit blanc ou noir sur les pastilles de couleur variable.
+- Règle : **aucune couleur en dur hors de `src/theme/`** (`grep -rnE '#[0-9A-Fa-f]{3,8}' src | grep -v src/theme` ne renvoie que des tests).
+
+### Sons
+- `scripts/generate-sounds.mjs` **synthétise** les 7 sons (rien n'est téléchargé) : sinus + harmoniques douces, enveloppes
+  ADSR, petits arpèges. WAV PCM 16 bits mono 44,1 kHz, < 1 s et < 60 000 octets chacun (≈ 0,68 s maximum à ce format).
+  `node scripts/generate-sounds.mjs` réécrit `assets/sounds/` : `correct`, `wrong`, `lessonComplete`, `gems`, `chest`, `trophy`, `tap`.
+- Lecture : `src/services/sounds/` avec **expo-audio** (`createAudioPlayer`, préchargés au démarrage, libérés à la fermeture).
+  Session audio `playsInSilentMode: false` (muet avec l'interrupteur silencieux) et `interruptionMode: "mixWithOthers"`
+  (la musique de l'utilisateur continue). Plugin `expo-audio` sans micro ni lecture en arrière-plan.
+- Branchés sur : bonne / mauvaise réponse (leçons, tri express, chrono), fin de leçon / quiz / révision / mini-jeu,
+  gemmes gagnées (pastille d'en-tête), coffre des quêtes, trophée, tap léger sur les tuiles de réponse.
+- **Profil → Préférences → Sons** pour tout couper (`settingsStore.soundsEnabled`).
+- `expo-audio` est un module natif : il faut un build de dev (voir plus bas), pas Expo Go.
+
+### Accessibilité
+- Rôles et libellés VoiceOver sur les éléments interactifs ; `Button` accepte un `accessibilityLabel` distinct du texte
+  visible (emoji, flèches).
+- **Tri express** : boutons « Gauche : … » / « Droite : … » sous la carte (aucun geste nécessaire) et actions VoiceOver
+  sur la carte (balayer vers le haut / bas).
+- **Remettre dans l'ordre** : flèches monter / descendre (44 pt) sur chaque élément placé, plus les actions VoiceOver
+  « Monter », « Descendre », « Retirer » (`moveItem` dans `engine/shuffle.ts`).
+- **Dynamic Type** : plafonds dans `FONT_SCALE` (`theme/tokens.ts`) — texte 1,8×, titres 1,4×, en-tête de stats 1,35×,
+  pastilles et icônes dans un cercle 1,2×.
+- Cibles de 44 pt minimum (`HIT`) : recherche, puces, liens légaux, « Restaurer », flèches.
+- Tests : `src/__tests__/a11y-components.test.tsx` (Button, ChoiceTile, IconButton, SegmentedControl, StatPill,
+  ProgressBar, Txt en sombre) avec `@testing-library/react-native`.
+
+## Installer Skalzy sur ton iPhone
+
+Expo Go ne suffit plus (sons, Sign in with Apple, achats) : on fabrique **ta propre app de développement** avec
+EAS, le service de build d'Expo, dans le cloud. Pas besoin de Xcode.
+
+> Tape chaque commande dans le terminal de Claude Code **avec le `!` devant** (exemple : `! eas login`) : elle
+> s'exécute chez toi et je vois le résultat. Toutes se lancent depuis le dossier `mobile/`.
+
+### 1. Une seule fois : préparer
+1. Installe l'outil EAS : `! npm i -g eas-cli`
+2. Connecte-toi à ton compte Expo (crée-le sur expo.dev si besoin) : `! eas login`
+3. Lie le projet à ton compte : `! eas init`
+   Il ajoute un identifiant de projet (`extra.eas.projectId`) dans `app.json` : c'est normal, garde-le.
+4. Déclare les clés publiques dans EAS (le fichier `.env.local` reste sur ton Mac et **n'est jamais envoyé** :
+   il est dans `.gitignore`, et EAS n'envoie pas les fichiers ignorés). Elles sont publiques (elles finissent dans l'app),
+   donc la visibilité « plain text » suffit. Remplace `…` par les valeurs de ton `.env.local` :
+   ```
+   ! eas env:create --name EXPO_PUBLIC_SUPABASE_URL --value "https://kkxafwuxslvpxiekmnxy.supabase.co" --environment development --environment preview --environment production --visibility plaintext
+   ! eas env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "…" --environment development --environment preview --environment production --visibility plaintext
+   ! eas env:create --name EXPO_PUBLIC_REVENUECAT_API_KEY --value "test_…" --environment development --environment preview --visibility plaintext
+   ! eas env:create --name EXPO_PUBLIC_REVENUECAT_API_KEY --value "appl_…" --environment production --visibility plaintext
+   ```
+   Dans les versions récentes d'eas-cli, `env:create` est remplacée par **`eas env:set`** (mêmes options) : si la
+   commande affiche « deprecated », utilise `eas env:set`. Vérifie avec `! eas env:list --environment development`.
+   Chaque profil de `eas.json` lit son environnement (`"environment": "development" | "preview" | "production"`) :
+   **aucune clé n'est écrite dans `eas.json`**. La clé RevenueCat de production (`appl_…`) arrive quand RevenueCat est prêt ;
+   sans elle, le build de production n'a pas d'achats réels.
+5. Enregistre ton iPhone (Apple n'installe une app de test que sur les appareils déclarés) : `! eas device:create`
+   Choisis « Website », ouvre le lien ou le QR code **sur l'iPhone**, installe le profil proposé
+   (Réglages → Général → VPN et gestion de l'appareil si iOS le demande).
+6. Sur l'iPhone, active le **mode développeur** : Réglages → Confidentialité et sécurité → Mode développeur → activer,
+   puis redémarre (iOS te le propose après la 1re installation).
+
+### 2. Fabriquer l'app de développement
+```
+! eas build --profile development --platform ios
+```
+- EAS te demande de te connecter à ton compte Apple Developer (équipe `6DKW9Y76F7`) et propose de créer
+  les certificats et le profil de provisionnement : réponds **oui** à tout, il s'en occupe.
+- Le build prend 10 à 20 minutes. À la fin, un **QR code** et un lien s'affichent (aussi sur expo.dev → Builds).
+- Scanne le QR code avec l'appareil photo de l'iPhone → « Installer ». L'icône Skalzy apparaît sur l'écran d'accueil.
+- À refaire **seulement** quand on ajoute un module natif (comme `expo-audio`) ou qu'on change `app.json`.
+  Pour le code TypeScript, l'étape 3 suffit.
+
+### 3. Lancer l'app au quotidien
+```
+! npx expo start --dev-client
+```
+L'iPhone et le Mac sur le même Wi-Fi : ouvre l'app Skalzy (de développement), elle trouve le serveur
+(ou scanne le QR code du terminal). Les modifications du code s'affichent en direct.
+En local, les clés viennent de `.env.local`.
+
+### 4. Version de test pour d'autres personnes (facultatif)
+`! eas build --profile preview --platform ios` : une app autonome (sans serveur de dev), installable par QR code
+sur les iPhone enregistrés avec `eas device:create`.
+
+### 5. TestFlight puis App Store
+```
+! eas build --profile production --platform ios
+! eas submit --platform ios --profile production
+```
+- `production` : distribution **store**, numéro de build incrémenté tout seul (`autoIncrement`, il modifie
+  `ios.buildNumber` dans `app.json` : garde ce changement dans Git).
+- `eas submit` envoie le build à App Store Connect (app `6842653521`, déjà renseignée dans `eas.json`).
+  Astuce : `! eas build --profile production --platform ios --auto-submit` fait les deux d'un coup.
+- Après 5 à 30 minutes de traitement par Apple, le build apparaît dans App Store Connect → TestFlight.
+  Ajoute-toi comme testeuse interne, installe l'app **TestFlight** sur l'iPhone et accepte l'invitation.
+- `ITSAppUsesNonExemptEncryption: false` est déjà dans `app.json` : pas de question sur le chiffrement à chaque build.
+
+### Réglages iOS déjà en place (`app.json`)
+`bundleIdentifier` `app.skalzy.ios`, `buildNumber`, `appleTeamId` `6DKW9Y76F7`, langue de développement `fr`,
+`CFBundleLocalizations: ["fr"]` et `locales.fr` (`locales/fr.json`) : l'app est déclarée en français, donc le bouton
+« Se connecter avec Apple » et les textes système s'affichent en français dans le build natif.
+
 ## Reste à faire (hors MVP)
 Notifications push serveur (filleul inscrit, nouveau module : jeton APNs + Edge Function), synchro du centre d'alertes, webhook RevenueCat -> `purchases_ledger`,
 révocation du jeton Apple à la suppression du compte (fonction serveur + clé .p8), universal links (`applinks:skalzy.app`),
-mode sombre, icône d'app, sons.
+icône d'app. Sons, mode sombre et accessibilité : à valider sur un vrai iPhone (VoiceOver, Dynamic Type au maximum, interrupteur silencieux).

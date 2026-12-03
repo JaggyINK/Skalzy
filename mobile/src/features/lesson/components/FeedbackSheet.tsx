@@ -7,6 +7,7 @@ import { Markdown } from "../../../components/Markdown";
 import { Puffy } from "../../../components/Puffy";
 import { Txt } from "../../../components/Txt";
 import { radius, space } from "../../../theme/tokens";
+import { SHADOW } from "../../../theme/themes";
 import { useColors } from "../../../theme/useTheme";
 import type { GradeResult } from "../engine/grading";
 
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.xl,
     paddingTop: space.lg,
     gap: space.md,
-    shadowColor: "#000",
+    shadowColor: SHADOW,
     shadowOpacity: 0.08,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: -4 },

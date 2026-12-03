@@ -13,7 +13,7 @@ import Animated, {
 import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { WITHDRAWAL_WAIVER_TEXT } from "../../lib/legal";
-import { radius, space } from "../../theme/tokens";
+import { FONT_SCALE, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
 interface WaiverCheckboxProps {
@@ -67,7 +67,7 @@ export const WaiverCheckbox = memo(function WaiverCheckbox({ checked, onChange, 
           {checked && <SymbolView name="checkmark" tintColor={c.onPrimary} size={14} weight="heavy" type="monochrome" />}
         </Animated.View>
         <View style={styles.flex}>
-          <Txt variant="caption" color={warn ? c.errorDark : c.ink} style={styles.text}>
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} variant="caption" color={warn ? c.errorDark : c.ink} style={styles.text}>
             {WITHDRAWAL_WAIVER_TEXT}
           </Txt>
         </View>

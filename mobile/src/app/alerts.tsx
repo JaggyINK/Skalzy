@@ -11,7 +11,7 @@ import { openAppPath } from "../features/notifications/openAppPath";
 import { useNow } from "../hooks/useNow";
 import { ALERT_ICONS, type AppAlert, formatRelative } from "../lib/alerts";
 import { useAlerts } from "../store/alertsStore";
-import { radius, space } from "../theme/tokens";
+import { FONT_SCALE, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 /** Centre d'alertes : événements récents (badges, parrainage, vies, énergie). Tout est marqué lu à l'ouverture. */
@@ -85,7 +85,7 @@ function AlertRow({ alert, unread, now, onPress }: { alert: AppAlert; unread: bo
       ]}
     >
       <View style={[styles.iconWrap, { backgroundColor: c.surface }]}>
-        <Txt style={styles.icon}>{ALERT_ICONS[alert.kind]}</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.icon}>{ALERT_ICONS[alert.kind]}</Txt>
       </View>
       <View style={styles.texts}>
         <Txt variant="bodyBold" numberOfLines={2}>

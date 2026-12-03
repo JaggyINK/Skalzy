@@ -8,7 +8,7 @@ import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { badgeLabel } from "../../lib/alerts";
 import { useUnreadAlerts } from "../../store/alertsStore";
-import { fonts, HIT } from "../../theme/tokens";
+import { FONT_SCALE, fonts, HIT } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
 /** Cloche de l'en-tête de l'accueil, avec le nombre d'alertes non lues (petit rebond quand il augmente). */
@@ -37,7 +37,7 @@ export function AlertsBell() {
       {unread > 0 && (
         <Animated.View style={[styles.badge, { backgroundColor: c.heart, borderColor: c.bg }, badgeStyle]}>
           <View>
-            <Txt style={styles.badgeText} color="#FFFFFF" maxFontSizeMultiplier={1.2}>
+            <Txt style={styles.badgeText} color={c.onColor} maxFontSizeMultiplier={FONT_SCALE.badge}>
               {badgeLabel(unread)}
             </Txt>
           </View>

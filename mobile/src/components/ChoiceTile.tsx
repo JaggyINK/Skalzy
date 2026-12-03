@@ -1,11 +1,12 @@
 import * as Haptics from "expo-haptics";
 import { memo, type ReactNode, useCallback } from "react";
-import { type StyleProp, StyleSheet, type ViewStyle } from "react-native";
+import { type AccessibilityActionEvent, type AccessibilityActionInfo, type StyleProp, StyleSheet, type ViewStyle } from "react-native";
 
 import { HIT, radius } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Pressable3D } from "./Pressable3D";
 import { Txt } from "./Txt";
+import { playSound } from "../services/sounds";
 
 export type TileState = "idle" | "selected" | "correct" | "wrong" | "dimmed";
 
@@ -20,6 +21,9 @@ interface ChoiceTileProps {
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   accessibilityHint?: string;
+  /** Actions VoiceOver personnalisées (ex. monter / descendre). */
+  accessibilityActions?: readonly AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
 }
 
 /** Tuile de réponse sélectionnable, avec bordure basse « 3D ». */
@@ -34,6 +38,8 @@ export const ChoiceTile = memo(function ChoiceTile({
   style,
   accessibilityLabel,
   accessibilityHint,
+  accessibilityActions,
+  onAccessibilityAction,
 }: ChoiceTileProps) {
   const c = useColors();
 
@@ -47,6 +53,7 @@ export const ChoiceTile = memo(function ChoiceTile({
 
   const handlePress = useCallback(() => {
     void Haptics.selectionAsync();
+    playSound("tap");
     onPress?.();
   }, [onPress]);
 
@@ -56,6 +63,8 @@ export const ChoiceTile = memo(function ChoiceTile({
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ selected: state === "selected", disabled: !!disabled }}
+      accessibilityActions={accessibilityActions}
+      onAccessibilityAction={onAccessibilityAction}
       onPress={handlePress}
       disabled={disabled}
       face={palette.face}
@@ -67,7 +76,7 @@ export const ChoiceTile = memo(function ChoiceTile({
       faceStyle={[styles.face, compact && styles.compact, center && styles.center]}
     >
       {children ?? (
-        <Txt variant="body" color={palette.text} center={center}>
+        <Txt variant="body" color={palette.text} center={center} maxFontSizeMultiplier={1.6}>
           {label}
         </Txt>
       )}

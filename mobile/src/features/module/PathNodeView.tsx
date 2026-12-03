@@ -6,7 +6,7 @@ import { Pressable3D } from "../../components/Pressable3D";
 import { Txt } from "../../components/Txt";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import type { NodeStatus } from "../../lib/progression";
-import { fonts } from "../../theme/tokens";
+import { FONT_SCALE, fonts } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
 interface PathNodeViewProps {
@@ -39,8 +39,8 @@ export const PathNodeView = memo(function PathNodeView({
   const isGame = kind === "game";
 
   const face = locked ? c.surface : status === "completed" ? c.progress : isGame ? c.xp : c.primary;
-  const edge = locked ? c.line : status === "completed" ? c.progressDark : isGame ? "#C99400" : c.primaryDark;
-  const iconColor = locked ? c.muted : status === "completed" ? c.ink : isGame ? c.ink : c.onPrimary;
+  const edge = locked ? c.line : status === "completed" ? c.progressDark : isGame ? c.xpDark : c.primaryDark;
+  const iconColor = locked ? c.muted : status === "completed" ? c.onProgress : isGame ? c.onXp : c.onPrimary;
 
   return (
     <View style={[styles.wrap, { transform: [{ translateX: offsetX }] }]}>
@@ -57,7 +57,7 @@ export const PathNodeView = memo(function PathNodeView({
         borderRadius={isGame ? 24 : size / 2}
         faceStyle={[styles.node, { width: size, height: size }]}
       >
-        <Txt style={[styles.icon, { color: iconColor, opacity: locked ? 0.5 : 1 }]}>{locked ? "🔒" : icon}</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={[styles.icon, { color: iconColor, opacity: locked ? 0.5 : 1 }]}>{locked ? "🔒" : icon}</Txt>
       </Pressable3D>
       <Txt variant="caption" center numberOfLines={2} style={styles.title} muted={locked}>
         {title}

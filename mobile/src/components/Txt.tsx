@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { StyleSheet, Text, type TextProps } from "react-native";
 
-import { fonts } from "../theme/tokens";
+import { FONT_SCALE, fonts } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
 export type TxtVariant = "display" | "title" | "heading" | "body" | "bodyBold" | "caption" | "label";
@@ -18,7 +18,7 @@ export const Txt = memo(function Txt({ variant = "body", color, muted, center, s
   const colors = useColors();
   return (
     <Text
-      maxFontSizeMultiplier={variant === "display" || variant === "title" ? 1.4 : 1.8}
+      maxFontSizeMultiplier={variant === "display" || variant === "title" ? FONT_SCALE.title : FONT_SCALE.body}
       {...rest}
       style={[
         styles[variant],

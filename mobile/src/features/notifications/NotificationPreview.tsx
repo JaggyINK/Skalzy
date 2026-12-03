@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 
 import { Txt } from "../../components/Txt";
-import { fonts, radius, space } from "../../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
 interface NotificationPreviewProps {
@@ -19,7 +19,7 @@ export function NotificationPreview({ title, body }: NotificationPreviewProps) {
       accessibilityLabel={`Exemple de notification : ${title}. ${body}`}
     >
       <View style={[styles.icon, { backgroundColor: c.primary }]}>
-        <Txt style={styles.iconText}>🐡</Txt>
+        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.iconText}>🐡</Txt>
       </View>
       <View style={styles.texts}>
         <View style={styles.meta}>

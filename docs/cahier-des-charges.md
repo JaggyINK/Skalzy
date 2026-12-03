@@ -88,7 +88,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | ✅ comptes, achats, notifications, vague 1 Duolingo |
+| Développeur iOS | App Expo | ✅ jusqu'aux finitions (sombre, sons, accessibilité, EAS) |
 | Développeur backend | Supabase, comptes, synchro | ✅ schéma prêt (à installer par toi) |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
@@ -115,7 +115,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 ### Phase 2 — Identité visuelle
 - [x] Mascotte : Puffy, rendu 3D dans les 4 couleurs (`assets/mascot/puffy-*.png`)
 - [x] Palettes : les 4 sont gardées, au choix de l'utilisateur
-- [ ] Logo + icône d'app
+- [x] Icône d'app : Puffy diplômé qui sort d'un sac « S » corail (`assets/icon/skalzy-icon-1024.png`) — e-commerce + apprentissage + marque
 - [x] 24 poses de Puffy (6 poses × 4 couleurs) : bravo, oups, fête, réfléchit, gonflé, dégonflé (`assets/mascot/poses/`)
 - [ ] Design system : couleurs, typographie, composants
 
@@ -144,8 +144,11 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Animations : entrées d'écran, Puffy qui rebondit, confettis, transitions
 - [x] Version gratuite limitée à 3 modules + paywall Skalzy Pro (9,99 €/mois · 59,99 €/an) — achats simulés, RevenueCat en phase 4
 - [x] Parrainage : 1 filleul = 1 jour Pro, filleul = 3 jours Pro (écran + partage ; validation côté serveur en phase 4)
-- [ ] Build natif (nécessite CocoaPods : Ruby ≥ 3.3 / Homebrew)
-- [ ] Icône d'app, mode sombre, sons
+- [x] Configuration EAS (dev / preview / production), expo-dev-client, expo-doctor 20/20
+- [ ] **Toi** : créer un compte expo.dev puis installer l'app sur ton iPhone (README › « Installer Skalzy sur ton iPhone »)
+- [x] Mode sombre (4 thèmes × clair/sombre, contrastes AA testés), sons synthétisés désactivables, accessibilité (VoiceOver, Dynamic Type, cibles 44 pt) — 230 tests
+- [ ] Contraste AA des pastilles série/XP de l'en-tête en mode clair
+- [ ] Écouter les sons et tester VoiceOver / texte agrandi sur un vrai iPhone
 
 ### Phase 3 bis — Un « Duolingo complet »
 Comptes et identification :
@@ -171,7 +174,8 @@ Motivation façon Duolingo :
 - [ ] Amis : ajouter, suivre la série, encourager ; classement entre amis
 - [x] Écran stats : XP des 7 jours, calendrier de série, précision, temps, modules terminés — vague 1 : 36 tests (194 au total)
 - [ ] Synchroniser gemmes, gels, trophées, tenues et quêtes avec Supabase (tables + dépense de gemmes côté serveur)
-- [ ] Sons et musiques légères (désactivables), widgets iOS (série du jour), mode sombre
+- [x] Sons (désactivables) et mode sombre
+- [ ] Widgets iOS (série du jour)
 
 ### Phase 4 — Backend & monétisation
 - [ ] Supabase : schéma de base (profils, progression, parrainages), sécurité RLS, synchronisation

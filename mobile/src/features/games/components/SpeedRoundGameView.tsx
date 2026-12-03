@@ -14,16 +14,16 @@ import Animated, {
 
 import { Button } from "../../../components/Button";
 import { Txt } from "../../../components/Txt";
-import { fonts, radius, space } from "../../../theme/tokens";
+import { readableOn } from "../../../theme/contrast";
+import { FONT_SCALE, fonts, radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { SpeedRoundGame } from "../../../types/content";
 import { shuffle } from "../../lesson/engine/shuffle";
 import { answerSpeed, comboMultiplier, initialSpeedState, type SpeedState } from "../engine/speedRound";
 import type { GameProps } from "./types";
+import { playSound } from "../../../services/sounds";
 
 /** Vert « Vrai » fixe : il doit se distinguer du rouge « Faux » quel que soit le thème. */
-const TRUE_GREEN = "#1FA971";
-const TRUE_GREEN_DARK = "#167F55";
 
 /** Chrono : vrai ou faux le plus vite possible, avec combo. */
 export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>) {
@@ -73,6 +73,7 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
     const next = answerSpeed(state, statement.answer, value);
     setState(next);
     void Haptics.notificationAsync(next.lastCorrect ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
+    playSound(next.lastCorrect ? "correct" : "wrong");
     flash.value = withSequence(withTiming(next.lastCorrect ? 1 : -1, { duration: 80 }), withTiming(0, { duration: 260 }));
     if (next.lastCorrect && next.combo >= 2) {
       comboScale.value = withSequence(withTiming(1.35, { duration: 90 }), withSpring(1, { damping: 6 }));
@@ -98,7 +99,7 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
           ⏱️ {secondsLeft}s
         </Txt>
         <Animated.View style={[styles.combo, { backgroundColor: state.combo >= 3 ? c.streak : c.surface }, comboStyle]}>
-          <Txt style={styles.comboText} color={state.combo >= 3 ? "#FFFFFF" : c.muted}>
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.comboText} color={state.combo >= 3 ? readableOn(c.streak) : c.muted}>
             🔥 ×{multiplier}
           </Txt>
         </Animated.View>
@@ -131,14 +132,16 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
       <View style={styles.buttons}>
         <Button
           label="👎 Faux"
+          accessibilityLabel="Faux"
           onPress={() => answer(false)}
-          colorsOverride={{ face: c.error, edge: c.errorDark, text: "#FFFFFF" }}
+          colorsOverride={{ face: c.error, edge: c.errorDark, text: c.onError }}
           style={styles.flex}
         />
         <Button
           label="👍 Vrai"
+          accessibilityLabel="Vrai"
           onPress={() => answer(true)}
-          colorsOverride={{ face: TRUE_GREEN, edge: TRUE_GREEN_DARK, text: "#FFFFFF" }}
+          colorsOverride={{ face: c.success, edge: c.successDark, text: c.onColor }}
           style={styles.flex}
         />
       </View>

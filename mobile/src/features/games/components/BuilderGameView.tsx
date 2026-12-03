@@ -7,7 +7,8 @@ import { Button } from "../../../components/Button";
 import { ChoiceTile } from "../../../components/ChoiceTile";
 import { Markdown } from "../../../components/Markdown";
 import { Txt } from "../../../components/Txt";
-import { fonts, radius, space } from "../../../theme/tokens";
+import { readableOn } from "../../../theme/contrast";
+import { FONT_SCALE, fonts, radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { BuilderGame } from "../../../types/content";
 import { ContextCard } from "../../lesson/exercises/ContextCard";
@@ -72,7 +73,7 @@ export function BuilderGameView({ game, onFinish }: GameProps<BuilderGame>) {
               >
                 <View style={styles.slotHead}>
                   <View style={[styles.slotNum, { backgroundColor: border }]}>
-                    <Txt style={styles.slotNumText} color={isActive || verdict !== undefined ? "#FFFFFF" : c.muted}>
+                    <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.slotNumText} color={isActive || verdict !== undefined ? readableOn(border) : c.muted}>
                       {verdict === true ? "✓" : verdict === false ? "✗" : i + 1}
                     </Txt>
                   </View>
@@ -127,7 +128,12 @@ export function BuilderGameView({ game, onFinish }: GameProps<BuilderGame>) {
           <View style={styles.options}>
             {options[active].map((text, j) => (
               <Animated.View key={`${active}-${j}`} entering={FadeInDown.delay(j * 60)}>
-                <ChoiceTile label={text} state={chosen[active] === text ? "selected" : "idle"} onPress={() => pick(text)} />
+                <ChoiceTile
+                  label={text}
+                  state={chosen[active] === text ? "selected" : "idle"}
+                  onPress={() => pick(text)}
+                  accessibilityHint={`Place cette pièce dans « ${game.slots[active].label} »`}
+                />
               </Animated.View>
             ))}
           </View>

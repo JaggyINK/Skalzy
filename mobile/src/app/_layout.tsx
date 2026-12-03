@@ -11,6 +11,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
+import { Appearance } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -20,8 +21,9 @@ import { startAuthSession } from "../services/auth/session";
 import { startMotivationSession } from "../services/motivation/session";
 import { startNotificationsSession } from "../services/notifications/session";
 import { startPurchasesSession } from "../services/purchases/session";
-import { useStoresHydrated } from "../store/settingsStore";
-import { useColors } from "../theme/useTheme";
+import { startSounds } from "../services/sounds";
+import { useSettings, useStoresHydrated } from "../store/settingsStore";
+import { useColors, useColorSchemeSetting } from "../theme/useTheme";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -35,7 +37,14 @@ export default function RootLayout() {
   });
   const hydrated = useStoresHydrated();
   const c = useColors();
+  const scheme = useColorSchemeSetting();
+  const appearance = useSettings((s) => s.appearance);
   const ready = fontsLoaded && hydrated;
+
+  // Composants natifs (alertes, clavier, interrupteurs) alignés sur le réglage du profil.
+  useEffect(() => {
+    Appearance.setColorScheme(appearance === "auto" ? "unspecified" : appearance);
+  }, [appearance]);
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(c.bg);
@@ -53,6 +62,8 @@ export default function RootLayout() {
   useEffect(() => (hydrated ? startNotificationsSession() : undefined), [hydrated]);
   // Gels de série (jours manqués) et trophées.
   useEffect(() => (hydrated ? startMotivationSession() : undefined), [hydrated]);
+  // Sons : session audio « ambiante » (mode silencieux respecté, musique non coupée) et lecteurs préchargés.
+  useEffect(() => (hydrated ? startSounds() : undefined), [hydrated]);
   useNotificationTaps(ready);
 
   if (!ready) return null;
@@ -60,7 +71,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,

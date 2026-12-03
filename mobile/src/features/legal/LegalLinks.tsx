@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { Txt } from "../../components/Txt";
 import { LEGAL_URLS, type LegalPage } from "../../lib/legal";
-import { space } from "../../theme/tokens";
+import { HIT, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
 /** Ouvre une page légale dans le navigateur intégré (SFSafariViewController). */
@@ -42,7 +42,7 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   links: { flexDirection: "row", justifyContent: "center", flexWrap: "wrap", columnGap: space.lg },
-  hit: { minHeight: 32, justifyContent: "center" },
+  hit: { minHeight: HIT, justifyContent: "center" },
   pressed: { opacity: 0.5 },
   underline: { textDecorationLine: "underline", fontSize: 12 },
 });

@@ -19,7 +19,7 @@ export interface TrophyDef {
 export const TIER_NAMES = ["Bronze", "Argent", "Or", "Diamant"] as const;
 export const TIER_MEDALS = ["🥉", "🥈", "🥇", "💠"] as const;
 /** Couleurs des paliers (bronze, argent, or, diamant). */
-export const TIER_COLORS = ["#C98A4B", "#9AA6B2", "#F5B400", "#3FB6E8"] as const;
+export { TIER_COLORS } from "../../theme/themes";
 /** Gemmes gagnées par palier débloqué. */
 export const TIER_GEMS = [10, 25, 50, 100] as const;
 

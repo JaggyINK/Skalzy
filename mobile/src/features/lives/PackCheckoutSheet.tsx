@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
 import type { Consumable, ConsumablePurchaseResult } from "../../services/purchases";
-import { fonts, radius, space } from "../../theme/tokens";
+import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { LegalLinks } from "../legal/LegalLinks";
 import { useWaiverGate } from "../purchases/useWaiverGate";
@@ -48,7 +48,7 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
 
   return (
     <Modal visible={product !== null} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <Pressable style={styles.backdrop} onPress={busy ? undefined : onClose} accessibilityLabel="Fermer" accessibilityRole="button" />
+      <Pressable style={[styles.backdrop, { backgroundColor: c.scrim }]} onPress={busy ? undefined : onClose} accessibilityLabel="Fermer" accessibilityRole="button" />
       {product && (
         <Animated.View
           entering={SlideInDown.springify().damping(18).stiffness(180)}
@@ -58,7 +58,7 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
           <View style={[styles.grabber, { backgroundColor: c.line }]} />
           <Animated.View entering={FadeIn.delay(80)} style={styles.summary}>
             <View style={[styles.icon, { backgroundColor: isEnergy ? c.surface : c.errorTint }]}>
-              <Txt style={styles.iconText}>{isEnergy ? "⚡" : "❤️"}</Txt>
+              <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.iconText}>{isEnergy ? "⚡" : "❤️"}</Txt>
             </View>
             <View style={styles.flex}>
               <Txt variant="heading" accessibilityRole="header">
@@ -92,7 +92,7 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
 }
 
 const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(0,0,0,0.4)" },
+  backdrop: { ...StyleSheet.absoluteFill },
   sheet: {
     position: "absolute",
     left: 0,

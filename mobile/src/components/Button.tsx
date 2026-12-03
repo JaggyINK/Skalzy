@@ -14,6 +14,8 @@ interface ButtonProps {
   onPress: () => void;
   variant?: ButtonVariant;
   disabled?: boolean;
+  /** Libellé VoiceOver si le texte visible contient des emoji ou des flèches. */
+  accessibilityLabel?: string;
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
   /** Remplace les couleurs du thème (ex. bouton sur la feuille de retour). */
@@ -25,6 +27,7 @@ export function Button({
   onPress,
   variant = "primary",
   disabled,
+  accessibilityLabel,
   accessibilityHint,
   style,
   colorsOverride,
@@ -38,7 +41,7 @@ export function Button({
       case "primary":
         return { face: c.primary, edge: c.primaryDark, text: c.onPrimary, border: c.primary };
       case "danger":
-        return { face: c.error, edge: c.errorDark, text: "#FFFFFF", border: c.error };
+        return { face: c.error, edge: c.errorDark, text: c.onError, border: c.error };
       case "secondary":
         return { face: c.bg, edge: c.line, text: c.ink, border: c.line };
       case "ghost":
@@ -54,7 +57,7 @@ export function Button({
   return (
     <Pressable3D
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
@@ -68,7 +71,7 @@ export function Button({
       style={style}
       faceStyle={styles.face}
     >
-      <Txt style={styles.label} color={palette.text} numberOfLines={2} center>
+      <Txt style={styles.label} color={palette.text} numberOfLines={2} center maxFontSizeMultiplier={1.5}>
         {label}
       </Txt>
     </Pressable3D>
