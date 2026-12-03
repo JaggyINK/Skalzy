@@ -163,7 +163,7 @@ export default function Profile() {
       {badges.length === 0 ? (
         <View style={[styles.box, { borderColor: c.line, backgroundColor: c.surface }]}>
           <Txt variant="caption" muted center>
-            Réussis le quiz final d'un module pour gagner ton premier badge.
+            Réussis le quiz final d’un module pour gagner ton premier badge.
           </Txt>
         </View>
       ) : (

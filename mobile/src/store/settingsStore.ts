@@ -70,14 +70,16 @@ export const useSettings = create<SettingsData & SettingsActions>()(
   ),
 );
 
+const PERSISTED_STORES = [useSettings, useProgress, useEntitlements] as const;
+
+const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());
+
 /** Vrai quand les stores persistés sont relus depuis le disque. */
 export function useStoresHydrated(): boolean {
-  const stores = [useSettings, useProgress, useEntitlements] as const;
-  const all = () => stores.every((store) => store.persist.hasHydrated());
-  const [hydrated, setHydrated] = useState(all);
+  const [hydrated, setHydrated] = useState(areAllStoresHydrated);
   useEffect(() => {
-    const check = () => setHydrated(all());
-    const unsubs = stores.map((store) => store.persist.onFinishHydration(check));
+    const check = () => setHydrated(areAllStoresHydrated());
+    const unsubs = PERSISTED_STORES.map((store) => store.persist.onFinishHydration(check));
     check();
     return () => unsubs.forEach((unsub) => unsub());
   }, []);

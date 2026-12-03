@@ -88,8 +88,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | 🔄 système de vies et packs en cours |
-| Développeur backend | Supabase, comptes, synchro | ⬜ prochaine étape |
+| Développeur iOS | App Expo | ✅ prêt pour les comptes |
+| Développeur backend | Supabase, comptes, synchro | 🔄 schéma de base en cours |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -126,8 +126,10 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Moteur de leçon : cartes + 7 types d'exercices + retours (haptique, Puffy)
 - [x] Fin de leçon : XP, série, mascotte
 - [x] Profil : XP, niveau, série, badges, changement de thème
-- [~] Vies : 5 max, recharge 1 / 4 h, révision = +1 vie (3/jour), écran « Plus de vies » (en cours)
-- [~] Packs de vies (5 / 15) et d'énergie (24 h / 7 j) — achats simulés (en cours)
+- [x] Vies : 5 max, recharge 1 / 4 h, révision = +1 vie (3/jour), écran « Plus de vies » — 21 tests
+- [x] Packs de vies (5 / 15) et d'énergie (24 h / 7 j) — achats simulés, prêts pour RevenueCat
+- [x] Qualité du code : linter à 0 erreur / 0 warning (sans désactivation de règles)
+- [~] Base Supabase : schéma, sécurité (RLS), parrainage côté serveur (en cours)
 - [x] Mode hors ligne (contenu embarqué)
 - [x] Accueil = menu des parcours et modules (cartes illustrées), plus une liste complète
 - [x] Recherche de modules (titre, thèmes, mots-clés) — onglet Explorer

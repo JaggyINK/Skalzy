@@ -57,7 +57,7 @@ export default function Referral() {
             Invite tes amis
           </Txt>
           <Txt variant="body" muted center>
-            Chaque ami inscrit avec ton code t'offre <Txt variant="bodyBold">1 jour de Skalzy Pro</Txt>, cumulable. Lui gagne{" "}
+            Chaque ami inscrit avec ton code t’offre <Txt variant="bodyBold">1 jour de Skalzy Pro</Txt>, cumulable. Lui gagne{" "}
             <Txt variant="bodyBold">{REFEREE_BONUS_DAYS} jours</Txt> de Pro.
           </Txt>
         </Animated.View>
@@ -90,12 +90,12 @@ export default function Referral() {
           </View>
           {activeGift && !proPurchased && (
             <View style={[styles.until, { backgroundColor: c.tint }]}>
-              <Txt variant="bodyBold">⭐ Pro jusqu'au {until}</Txt>
+              <Txt variant="bodyBold">⭐ Pro jusqu’au {until}</Txt>
             </View>
           )}
           {proPurchased && (
             <Txt variant="caption" muted>
-              Tu es déjà abonné : les jours offerts s'ajouteront si ton abonnement s'arrête.
+              Tu es déjà abonné : les jours offerts s’ajouteront si ton abonnement s’arrête.
             </Txt>
           )}
         </Animated.View>

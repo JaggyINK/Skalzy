@@ -1,6 +1,9 @@
-import { MODULES, SECTIONS } from "../lib/content";
+import { gamesOf } from "../features/games/engine";
+import { compileSimulator, defaultValues, isInTarget } from "../features/games/engine/simulator";
 import { gradeExercise } from "../features/lesson/engine/grading";
 import { shuffle } from "../features/lesson/engine/shuffle";
+import { MODULES, SECTIONS } from "../lib/content";
+import { parseFormula } from "../lib/formula";
 import type { Exercise } from "../types/content";
 
 /** Réponse parfaite construite à partir du contenu (après mélange, comme dans l'app). */
@@ -36,10 +39,6 @@ describe("contenu embarqué", () => {
     }
   });
 });
-
-import { gamesOf } from "../features/games/engine";
-import { compileSimulator, defaultValues, isInTarget } from "../features/games/engine/simulator";
-import { parseFormula } from "../lib/formula";
 
 describe("mini-jeux du contenu", () => {
   const games = MODULES.flatMap((m) => gamesOf(m).map((g) => ({ m, g })));

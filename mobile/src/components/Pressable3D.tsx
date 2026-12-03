@@ -39,20 +39,20 @@ export function Pressable3D({
 
   const handleIn = useCallback<NonNullable<PressableProps["onPressIn"]>>(
     (e) => {
-      pressed.value = withTiming(1, { duration: 60 });
+      pressed.set(withTiming(1, { duration: 60 }));
       onPressIn?.(e);
     },
     [onPressIn, pressed],
   );
   const handleOut = useCallback<NonNullable<PressableProps["onPressOut"]>>(
     (e) => {
-      pressed.value = withTiming(0, { duration: 110 });
+      pressed.set(withTiming(0, { duration: 110 }));
       onPressOut?.(e);
     },
     [onPressOut, pressed],
   );
 
-  const faceAnim = useAnimatedStyle(() => ({ transform: [{ translateY: pressed.value * depth }] }));
+  const faceAnim = useAnimatedStyle(() => ({ transform: [{ translateY: pressed.get() * depth }] }));
 
   return (
     <Pressable

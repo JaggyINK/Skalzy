@@ -9,10 +9,8 @@ export function useCountUp(target: number, durationMs = 700, delayMs = 0): numbe
   const fromRef = useRef(0);
 
   useEffect(() => {
-    if (reduce) {
-      setValue(target);
-      return;
-    }
+    // Animations réduites : la valeur affichée est dérivée directement de la cible (voir le return).
+    if (reduce) return;
     const from = fromRef.current;
     let frame = 0;
     let start = 0;
@@ -34,5 +32,5 @@ export function useCountUp(target: number, durationMs = 700, delayMs = 0): numbe
     };
   }, [target, durationMs, delayMs, reduce]);
 
-  return value;
+  return reduce ? target : value;
 }

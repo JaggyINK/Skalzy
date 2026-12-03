@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 
@@ -26,7 +26,6 @@ export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) 
   const c = useColors();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<SpotErrorResult | null>(null);
-  const whyById = useMemo(() => new Map(game.errors.map((e) => [e.blockId, e.why])), [game.errors]);
   const chrome = MOCK_CHROME[game.mock] ?? MOCK_CHROME.landing;
 
   const toggle = (id: string) => {

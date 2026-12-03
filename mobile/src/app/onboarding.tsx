@@ -69,7 +69,7 @@ export default function Onboarding() {
             <View style={styles.welcome}>
               <Puffy size={220} accessibilityLabel="Puffy, le poisson-globe mascotte de Skalzy" />
               <Txt variant="display" center>
-                Salut, moi c'est Puffy !
+                Salut, moi c’est Puffy !
               </Txt>
               <Txt variant="body" muted center>
                 Avec Skalzy, tu apprends à lancer et faire grandir ton business en ligne, 5 minutes par jour.

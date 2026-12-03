@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
@@ -27,13 +27,16 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Un code peut arriver après coup par un lien skalzy.app/r/<code>.
-  useEffect(() => {
+  // Un code peut arriver après coup par un lien skalzy.app/r/<code> :
+  // on ajuste l'état pendant le rendu plutôt que dans un effet (pas de rendu en cascade).
+  const [previousPending, setPreviousPending] = useState(pending);
+  if (pending !== previousPending) {
+    setPreviousPending(pending);
     if (pending) {
       setCode(pending);
       setOpen(true);
     }
-  }, [pending]);
+  }
 
   if (redeemedCode) {
     return (
@@ -50,7 +53,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
     return (
       <Pressable onPress={() => setOpen(true)} accessibilityRole="button" style={styles.link} hitSlop={8}>
         <Txt variant="bodyBold" color={c.accent} center>
-          🎁 J'ai un code de parrainage
+          🎁 J’ai un code de parrainage
         </Txt>
       </Pressable>
     );
@@ -75,7 +78,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
 
   return (
     <Animated.View entering={FadeInDown} style={[styles.box, { borderColor: c.line, backgroundColor: c.surface }]}>
-      <Txt variant="bodyBold">🎁 J'ai un code de parrainage</Txt>
+      <Txt variant="bodyBold">🎁 J’ai un code de parrainage</Txt>
       <Txt variant="caption" muted>
         Tu gagnes {REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.
       </Txt>

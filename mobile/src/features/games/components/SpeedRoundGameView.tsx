@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
@@ -56,11 +56,14 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
     return () => clearInterval(id);
   }, [game.durationSec, timer]);
 
+  // Effect Event : lit l'état le plus récent sans relancer l'effet à chaque réponse.
+  const endOnTimeUp = useEffectEvent(() => {
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+    end(state);
+  });
+
   useEffect(() => {
-    if (secondsLeft === 0) {
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-      end(state);
-    }
+    if (secondsLeft === 0) endOnTimeUp();
   }, [secondsLeft]);
 
   const answer = (value: boolean) => {
