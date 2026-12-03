@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatsHeader } from "../../components/StatsHeader";
 import { Txt } from "../../components/Txt";
 import { SaveProgressBanner } from "../../features/account/SaveProgressBanner";
+import { AlertsBell } from "../../features/alerts/AlertsBell";
 import { ContinueCard } from "../../features/home/ContinueCard";
 import { ModuleCard } from "../../features/home/ModuleCard";
 import { ParcoursChips } from "../../features/home/ParcoursChips";
@@ -60,7 +61,12 @@ export default function Learn() {
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       <View style={[styles.header, { paddingTop: insets.top, backgroundColor: c.bg, borderBottomColor: c.line }]}>
-        <StatsHeader />
+        <View style={styles.headerRow}>
+          <View style={styles.flex}>
+            <StatsHeader />
+          </View>
+          <AlertsBell />
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
@@ -130,6 +136,7 @@ export default function Learn() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  headerRow: { flexDirection: "row", alignItems: "center", gap: space.xs },
   header: { paddingHorizontal: space.lg, paddingBottom: space.xs, borderBottomWidth: StyleSheet.hairlineWidth, zIndex: 2 },
   scroll: { paddingVertical: space.lg, paddingBottom: space.xxl * 2, gap: space.lg },
   padded: { paddingHorizontal: space.lg },

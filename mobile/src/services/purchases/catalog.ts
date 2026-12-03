@@ -30,6 +30,8 @@ export interface CustomerInfo {
   activePlan: PlanId | null;
   /** Fin de la période en cours (ms), si connue. */
   proExpiresAt?: number | null;
+  /** Fin de l'essai gratuit (ms) si l'abonnement est en période d'essai (RevenueCat `periodType` TRIAL). */
+  trialEndsAt?: number | null;
 }
 
 export interface PurchaseResult {

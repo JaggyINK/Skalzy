@@ -12,6 +12,7 @@ import { Puffy } from "../../components/Puffy";
 import { ThemePicker } from "../../components/ThemePicker";
 import { Txt } from "../../components/Txt";
 import { openLegalPage } from "../../features/legal/LegalLinks";
+import { NotificationsProfileRows } from "../../features/notifications/NotificationsProfileRows";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
@@ -199,6 +200,11 @@ export default function Profile() {
           ))}
         </View>
       )}
+
+      <Txt variant="heading" accessibilityRole="header">
+        Notifications
+      </Txt>
+      <NotificationsProfileRows />
 
       <Txt variant="heading" accessibilityRole="header">
         Thème

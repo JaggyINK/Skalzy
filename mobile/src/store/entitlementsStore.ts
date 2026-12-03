@@ -23,6 +23,8 @@ interface EntitlementsData {
   redeemedCode: string | null;
   /** Code reçu par un lien skalzy.app/r/<code>, prérempli dans le champ. */
   pendingReferralCode: string | null;
+  /** Fin de l'essai gratuit Pro (RevenueCat), si l'abonnement est en essai. */
+  trialEndsAt: number | null;
 }
 
 export interface PurchaseOutcome {
@@ -66,6 +68,7 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
       proUntil: null,
       redeemedCode: null,
       pendingReferralCode: null,
+      trialEndsAt: null,
 
       purchase: async (planId) => {
         const { ok, cancelled, pending, message, customer } = await purchases.purchase(planId);
@@ -78,7 +81,8 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         get().applyCustomerInfo(customer);
         return { active: customer.proActive };
       },
-      applyCustomerInfo: (customer) => set({ proPurchased: customer.proActive, plan: customer.activePlan }),
+      applyCustomerInfo: (customer) =>
+        set({ proPurchased: customer.proActive, plan: customer.activePlan, trialEndsAt: customer.trialEndsAt ?? null }),
       syncReferrals: async () => {
         const userId = useAccount.getState().userId;
         if (supabase && userId) {
@@ -139,13 +143,13 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         }),
       clearAccountEntitlements: () => set({ proUntil: null, creditedReferrals: 0, redeemedCode: null }),
       resetPurchases: () =>
-        set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null }),
+        set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null, trialEndsAt: null }),
     }),
     {
       name: "skalzy.entitlements.v1",
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ proPurchased, plan, referralCode, creditedReferrals, proUntil, redeemedCode, pendingReferralCode }) => ({
+      partialize: ({ proPurchased, plan, referralCode, creditedReferrals, proUntil, redeemedCode, pendingReferralCode, trialEndsAt }) => ({
         proPurchased,
         plan,
         referralCode,
@@ -153,6 +157,7 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         proUntil,
         redeemedCode,
         pendingReferralCode,
+        trialEndsAt,
       }),
     },
   ),

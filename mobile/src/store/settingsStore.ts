@@ -5,7 +5,9 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import { type ThemeId } from "../theme/themes";
 import { useAccount } from "./accountStore";
+import { useAlerts } from "./alertsStore";
 import { useEntitlements } from "./entitlementsStore";
+import { useNotifications } from "./notificationsStore";
 import { useProgress } from "./progressStore";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
@@ -25,14 +27,12 @@ interface SettingsData {
   themeId: ThemeId;
   goal: GoalId | null;
   dailyMinutes: DailyMinutes;
-  notificationsEnabled: boolean;
 }
 
 interface SettingsActions {
   setTheme: (themeId: ThemeId) => void;
   setGoal: (goal: GoalId) => void;
   setDailyMinutes: (minutes: DailyMinutes) => void;
-  setNotificationsEnabled: (enabled: boolean) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
 }
@@ -42,7 +42,6 @@ const initial: SettingsData = {
   themeId: "menthe",
   goal: null,
   dailyMinutes: 10,
-  notificationsEnabled: false,
 };
 
 export const useSettings = create<SettingsData & SettingsActions>()(
@@ -52,7 +51,6 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       setTheme: (themeId) => set({ themeId }),
       setGoal: (goal) => set({ goal }),
       setDailyMinutes: (dailyMinutes) => set({ dailyMinutes }),
-      setNotificationsEnabled: (notificationsEnabled) => set({ notificationsEnabled }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
     }),
@@ -60,18 +58,17 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       name: "skalzy.settings.v1",
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, themeId, goal, dailyMinutes, notificationsEnabled }) => ({
+      partialize: ({ onboarded, themeId, goal, dailyMinutes }) => ({
         onboarded,
         themeId,
         goal,
         dailyMinutes,
-        notificationsEnabled,
       }),
     },
   ),
 );
 
-const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount] as const;
+const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount, useNotifications, useAlerts] as const;
 
 const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());
 

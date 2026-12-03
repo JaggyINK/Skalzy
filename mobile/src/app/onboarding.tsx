@@ -16,7 +16,8 @@ import { DAILY_MINUTES, GOALS, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 
-const STEPS = ["welcome", "goal", "pace", "theme", "notifications"] as const;
+// Les notifications ne sont plus demandées ici : Puffy les propose après la 1re leçon.
+const STEPS = ["welcome", "goal", "pace", "theme"] as const;
 type Step = (typeof STEPS)[number];
 
 const PACE_LABELS: Record<number, string> = {
@@ -36,12 +37,9 @@ export default function Onboarding() {
   const setGoal = useSettings((s) => s.setGoal);
   const dailyMinutes = useSettings((s) => s.dailyMinutes);
   const setDailyMinutes = useSettings((s) => s.setDailyMinutes);
-  const setNotificationsEnabled = useSettings((s) => s.setNotificationsEnabled);
   const completeOnboarding = useSettings((s) => s.completeOnboarding);
 
-  const finish = (notifications: boolean) => {
-    // TODO(notifications) : demander l'autorisation avec expo-notifications et planifier le rappel.
-    setNotificationsEnabled(notifications);
+  const finish = () => {
     completeOnboarding();
     router.replace("/learn");
   };
@@ -124,27 +122,12 @@ export default function Onboarding() {
               <ThemePicker />
             </>
           )}
-
-          {step === "notifications" && (
-            <View style={styles.welcome}>
-              <Puffy size={180} pose="bravo" />
-              <Txt variant="title" center>
-                Un petit rappel chaque jour ?
-              </Txt>
-              <Txt variant="body" muted center>
-                Je te fais signe pour garder ta série 🔥. Pas de spam, promis.
-              </Txt>
-            </View>
-          )}
         </Animated.View>
       </ScrollView>
 
       <View style={styles.footer}>
-        {step === "notifications" ? (
-          <>
-            <Button label="Activer les rappels" onPress={() => finish(true)} />
-            <Button label="Plus tard" variant="ghost" onPress={() => finish(false)} />
-          </>
+        {step === "theme" ? (
+          <Button label="C'est parti !" onPress={finish} />
         ) : (
           <Button label={step === "welcome" ? "C'est parti" : "Continuer"} onPress={next} disabled={!canContinue} />
         )}

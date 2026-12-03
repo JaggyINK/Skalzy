@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Button } from "../components/Button";
 import { Celebration, type CelebrationStat } from "../components/Celebration";
 import { FirstLessonInvite } from "../features/account/FirstLessonInvite";
+import { shouldOfferNotificationsNow } from "../features/notifications/useNotificationPermission";
 import { useReviewAvailability, useLives } from "../features/lives/useLives";
 import { useStats } from "../hooks/useStats";
 import { getModule } from "../lib/content";
@@ -25,6 +26,9 @@ type Params = {
 
 // Revient à l'écran qui a lancé la leçon (accueil, module, ou leçon en pause après une révision).
 const goNext = () => (router.canGoBack() ? router.back() : router.replace("/learn"));
+
+/** Après une leçon : Puffy propose les rappels (1re leçon, puis pas avant 7 jours après un refus). */
+const continueAfterLesson = () => (shouldOfferNotificationsNow() ? router.replace("/notifications-prompt") : goNext());
 
 export default function LessonComplete() {
   const params = useLocalSearchParams<Params>();
@@ -123,7 +127,7 @@ function LessonResult({ params }: { params: Params }) {
       stats={stats}
       actions={
         <>
-          <Button label="Continuer" onPress={goNext} />
+          <Button label="Continuer" onPress={continueAfterLesson} />
           {isQuiz && !passed && <Button label="Retenter le quiz" variant="secondary" onPress={retryQuiz} />}
         </>
       }

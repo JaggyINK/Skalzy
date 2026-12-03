@@ -14,7 +14,9 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { useNotificationTaps } from "../features/notifications/useNotificationTaps";
 import { startAuthSession } from "../services/auth/session";
+import { startNotificationsSession } from "../services/notifications/session";
 import { startPurchasesSession } from "../services/purchases/session";
 import { useStoresHydrated } from "../store/settingsStore";
 import { useColors } from "../theme/useTheme";
@@ -45,6 +47,9 @@ export default function RootLayout() {
   useEffect(() => (hydrated ? startAuthSession() : undefined), [hydrated]);
   // RevenueCat : identité (id Supabase ou anonyme) et droits Pro, une fois le compte relu.
   useEffect(() => (hydrated ? startPurchasesSession() : undefined), [hydrated]);
+  // Notifications locales (planification) et centre d'alertes.
+  useEffect(() => (hydrated ? startNotificationsSession() : undefined), [hydrated]);
+  useNotificationTaps(ready);
 
   if (!ready) return null;
 
@@ -74,6 +79,12 @@ export default function RootLayout() {
         <Stack.Screen name="out-of-hearts" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="paywall" options={{ presentation: "modal" }} />
         <Stack.Screen name="referral" />
+        <Stack.Screen
+          name="notifications-prompt"
+          options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }}
+        />
+        <Stack.Screen name="notifications-settings" />
+        <Stack.Screen name="alerts" options={{ presentation: "modal" }} />
         <Stack.Screen name="account" options={{ presentation: "modal" }} />
         <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="r/[code]" options={{ animation: "none" }} />

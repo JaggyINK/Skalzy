@@ -140,7 +140,45 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
 Captures en dev : `EXPO_PUBLIC_DEV_CHECKOUT=hearts5` (avec `EXPO_PUBLIC_DEV_LIVES=empty` et `EXPO_PUBLIC_DEV_ROUTE=/out-of-hearts`)
 ouvre directement la feuille d'achat d'un pack.
 
+## Notifications locales et centre d'alertes
+
+Notifications **locales** uniquement (`expo-notifications`, plugin avec `enableRemoteNotifications: false` :
+à passer à `true` le jour où un serveur push arrive). Aucune donnée ne quitte l'iPhone.
+
+- **Autorisation au bon moment** : plus rien à l'onboarding. Après une leçon terminée, « Continuer » ouvre
+  l'écran de Puffy (`/notifications-prompt`, « Je peux te rappeler ta série ? ») puis la demande iOS.
+  Refus (« Pas maintenant » ou iOS) : pas de nouvelle proposition avant 7 jours (`src/lib/notifications/permission.ts`).
+  Si iOS a déjà refusé, le bouton ouvre les Réglages iOS (aussi dans Profil → Notifications).
+- **Planification pure** : `src/lib/notifications/planner.ts` (`planNotifications(état) -> liste`), puis
+  `src/services/notifications/` annule tout et reprogramme (déclencheurs à date fixe, 7 jours d'avance).
+  Appelée au démarrage, au retour au premier plan et à chaque changement de progression (leçon, jeu, révision),
+  de droits (achat, Pro), de vies / énergie (pack) ou de réglages (abonnements aux stores, anti-rebond 0,8 s).
+- **Types** : rappel quotidien (heure réglable 8:00–21:30, 19:00 par défaut, annulé si l'objectif du jour est atteint),
+  série en danger (21:00 si série ≥ 1 et pas de leçon ce jour-là), vies rechargées (retour à 5 par la recharge de 4 h,
+  version gratuite seulement, rien en Pro ni pendant l'énergie), fin d'énergie (1 h avant), récap hebdo (dimanche 18:00,
+  XP lundi–dimanche), fin d'essai (2 jours avant ; lu sur RevenueCat : entitlement `pro` en `periodType` TRIAL).
+- **Garde-fous** : 2 notifications par jour au plus (celles déjà parties comptent ; priorité essai > série > récap >
+  rappel > vies > énergie), rien entre 22:00 et 8:00 (les vies passent à 8:00, l'énergie et l'essai la veille à 21:30).
+  Messages de Puffy : plusieurs formulations par type (`messages.ts`), jamais deux fois la même de suite.
+- **Taper une notification** ouvre `skalzy://…` (leçon en cours, accueil, profil, paywall) ; à 0 vie, une leçon
+  ouvre « Plus de vies » (`src/features/notifications/useNotificationTaps.ts`).
+- **Réglages** : `/notifications-settings` (un interrupteur par type + heure), persistés dans `src/store/notificationsStore.ts`.
+- **Centre d'alertes** : cloche avec badge dans l'en-tête de l'accueil, écran `/alerts`. Journal local
+  (`src/store/alertsStore.ts`, `src/lib/alerts.ts`) : badge gagné, filleul inscrit / jours Pro, vies rechargées,
+  énergie terminée. Identifiants stables, donc synchronisable plus tard sans doublon.
+- Tests : `src/__tests__/notifications.test.ts`.
+
+Captures en dev : `EXPO_PUBLIC_DEV_ROUTE=/notifications-prompt` ou `/notifications-settings` ; `EXPO_PUBLIC_DEV_ALERTS=demo`
+remplit le centre d'alertes. Captures : `../docs/screenshots/v6/`.
+
+**À vérifier sur un vrai appareil** (build de dev ou TestFlight, pas vérifiable par les tests ni l'export) :
+la vraie demande iOS et le refus définitif, la réception des notifications à l'heure (app fermée, appareil verrouillé,
+mode Concentration), le tap qui ouvre le bon écran à froid comme à chaud, le retour depuis les Réglages iOS,
+le changement de fuseau horaire / heure d'été, la fin d'essai réelle (sandbox StoreKit), et la limite iOS de 64
+notifications en attente (le plan en programme au plus ~20). Dans Expo Go, les notifications locales marchent
+mais avec des avertissements (« not fully supported »).
+
 ## Reste à faire (hors MVP)
-Notifications réelles (expo-notifications, l'onboarding est un stub), webhook RevenueCat -> `purchases_ledger`,
+Notifications push serveur (filleul inscrit, nouveau module : jeton APNs + Edge Function), synchro du centre d'alertes, webhook RevenueCat -> `purchases_ledger`,
 révocation du jeton Apple à la suppression du compte (fonction serveur + clé .p8), universal links (`applinks:skalzy.app`),
 mode sombre, icône d'app, sons.

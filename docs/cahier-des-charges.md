@@ -88,7 +88,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
-| Développeur iOS | App Expo | ✅ comptes + RevenueCat · 🔄 notifications |
+| Développeur iOS | App Expo | ✅ comptes, achats, notifications · 🔄 fonctions Duolingo |
 | Développeur backend | Supabase, comptes, synchro | ✅ schéma prêt (à installer par toi) |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
@@ -154,11 +154,12 @@ Comptes et identification :
 - [ ] Profil : pseudo, avatar (Puffy de sa couleur + accessoires), suppression du compte (obligatoire App Store)
 
 Notifications et alertes (si autorisées) :
-- [ ] Demande d'autorisation au bon moment (après la 1ère leçon, pas au lancement)
-- [ ] Rappel quotidien à l'heure choisie, rappel « ta série est en danger » le soir, cœurs rechargés
-- [ ] Récap hebdo, nouveau module dispo, filleul inscrit (jour Pro gagné), fin d'essai gratuit
-- [ ] Réglages fins par type de notification + messages de Puffy au ton Duolingo
-- [ ] Centre d'alertes dans l'app (badges, ligues, parrainage)
+- [x] Demande d'autorisation au bon moment (après la 1ère leçon, écran de Puffy ; pas de relance avant 7 jours après un refus)
+- [x] Rappel quotidien à l'heure choisie, série en danger à 21:00, vies rechargées, fin d'énergie, récap du dimanche, fin d'essai — max 2/jour, rien de 22:00 à 8:00 — 42 tests
+- [x] Réglages par type de notification + messages de Puffy variés (jamais deux fois de suite le même)
+- [x] Centre d'alertes dans l'app (cloche + badge) : badges, parrainage, vies, énergie
+- [ ] Vérifier les notifications sur un vrai iPhone (heure d'arrivée app fermée, tap, changement d'heure)
+- [ ] Notifications push serveur (nouveau module dispo, filleul inscrit) — clé APNs + serveur, plus tard
 
 Motivation façon Duolingo :
 - [ ] Objectif quotidien d'XP + **quêtes du jour** (ex. « Termine 2 leçons », « Fais un mini-jeu sans erreur »)

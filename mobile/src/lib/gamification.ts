@@ -93,6 +93,15 @@ export function msUntilNextHeart(hearts: Hearts, now: number): number | null {
   return HEART_REGEN_MS - (now - current.updatedAt);
 }
 
+/**
+ * Instant (ms) où la recharge naturelle ramène les vies à MAX_HEARTS, ou null si elles y sont déjà
+ * (ou au-dessus grâce à un pack). Peut être dans le passé si la recharge est déjà finie.
+ */
+export function heartsFullAt(hearts: Hearts): number | null {
+  if (hearts.count >= MAX_HEARTS) return null;
+  return hearts.updatedAt + (MAX_HEARTS - Math.max(0, hearts.count)) * HEART_REGEN_MS;
+}
+
 // --- Énergie (vies illimitées temporaires) -----------------------------------
 
 export const ENERGY_24H_MS = DAY_MS;

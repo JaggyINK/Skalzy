@@ -69,6 +69,8 @@ export function toCustomerInfo(info: Pick<RcCustomerInfo, "entitlements">): Cust
     proActive,
     activePlan: proActive ? planFromProductId(pro.productIdentifier) : null,
     proExpiresAt: proActive ? (pro.expirationDateMillis ?? null) : null,
+    // Essai gratuit : la fin de période est la fin de l'essai (champ absent hors essai).
+    ...(proActive && pro.periodType === "TRIAL" ? { trialEndsAt: pro.expirationDateMillis ?? null } : {}),
   };
 }
 
