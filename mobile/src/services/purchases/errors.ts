@@ -27,6 +27,7 @@ export const PURCHASE_MESSAGES = {
   unavailable: "Cette offre n'est pas disponible pour le moment. Réessaie un peu plus tard.",
   unavailableInExpoGo:
     "Les packs ne s'achètent pas dans Expo Go : installe l'app (build de dev, TestFlight ou App Store) pour les tester.",
+  previewNoEntitlement: "Dans Expo Go, les achats sont simulés : utilise “Outils de test → Activer Pro”",
   notActivated:
     "Paiement reçu, mais Skalzy Pro n'est pas encore activé. Réessaie « Restaurer mes achats » dans un instant.",
   generic: "Oups, l'achat n'a pas abouti 😕 Réessaie, ou écris-nous à app.skalzy@gmail.com.",

@@ -138,10 +138,57 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
   horodatée en local (`src/store/consentStore.ts`). Liens CGU / Confidentialité / mentions légales : `src/lib/legal.ts`.
 - **Expo Go** : le SDK passe en « Preview API Mode » avec la clé `test_` (Test Store) : offering et achat simulé de
   l'abonnement marchent ; `getProducts` et l'achat des packs non (message dédié). Le reste demande un build de dev.
+- **Expo Go, abonnement** : l'achat simulé se termine **sans** entitlement `pro` (le Pro ne s'active jamais) : l'app
+  affiche « Dans Expo Go, les achats sont simulés : utilise “Outils de test → Activer Pro” ».
 - **Production** : remplacer la clé `test_` par la clé iOS `appl_…` (le Test Store est refusé en release).
 
 Captures en dev : `EXPO_PUBLIC_DEV_CHECKOUT=hearts5` (avec `EXPO_PUBLIC_DEV_LIVES=empty` et `EXPO_PUBLIC_DEV_ROUTE=/out-of-hearts`)
 ouvre directement la feuille d'achat d'un pack.
+
+## Outils de test
+
+Menu **« Outils de test »** pour tester toute l'app sans achat réel (`src/app/test-tools/`, `src/features/testTools/`).
+Accès : section en bas du **Profil**, ou **appui long de 2 s** sur la version de l'app (tout en bas du Profil).
+
+**Visibilité** (`src/lib/testTools.ts`, testée dans `src/__tests__/testTools.test.ts`) :
+- toujours en développement (`__DEV__` : Expo Go, build de dev) ;
+- dans un build release **seulement** si `EXPO_PUBLIC_TEST_TOOLS=1` au moment du build (valeur exacte `1`) ;
+- **jamais** dans un build de production sans cette variable : la section, l'appui long et les écrans disparaissent
+  (un lien direct vers `/test-tools` renvoie à l'accueil), et les flags locaux (Pro simulé, modules ouverts) sont ignorés.
+
+| Variable | Valeurs | Effet |
+|---|---|---|
+| `EXPO_PUBLIC_TEST_TOOLS` | `1` / vide | `1` : Outils de test visibles même hors développement (builds TestFlight internes). |
+
+En local, mets `EXPO_PUBLIC_TEST_TOOLS=1` dans `.env.local` (hors Git). Après un changement de variable, relance
+Metro avec `npx expo start --clear` (les `EXPO_PUBLIC_*` sont écrites dans le bundle).
+
+Actions (chacune avec une confirmation et un toast de résultat) :
+- **Skalzy Pro (test)** : active / désactive un Pro simulé local ; pastille « Pro (test) » sur la carte Pro du Profil.
+  Il s'ajoute au calcul du Pro (`isProAt`, `src/lib/pro.ts`) **uniquement** quand les outils sont disponibles.
+- **Vies** : 0 vie (énergie coupée), 5 vies avec recharge terminée, énergie 24 h.
+- **Gemmes** : +500, en local seulement (compte en mode serveur : impossible, message affiché).
+- **Modules** : tout débloquer gratuitement / remettre la limite à 3 (les 3 premiers modules démarrés restent ouverts).
+- **Série** : 7 ou 30 jours (Puffy gonflé), journée manquée (gel consommé s'il en reste, sinon série perdue).
+- **Aller directement** : liste des 78 mini-jeux groupés par module, écran de fin de leçon.
+- **Notifications** : une notification de chaque type, tout de suite.
+- **État technique** : version, build, Supabase configuré ou non, mode RevenueCat (aperçu / réel / simulé), id utilisateur.
+- **Nouveau départ** : voir ci-dessous.
+
+### Nouveau départ et « Réinitialiser la progression »
+Les deux boutons appellent le même code, `startFresh` (`src/services/reset/index.ts`), puis reviennent à l'écran de
+bienvenue, exactement comme une première installation. Inventaire de ce qui est effacé :
+- tous les stores persistés (AsyncStorage), listés dans `PERSISTED_STORES` (`src/store/settingsStore.ts`) :
+  `skalzy.settings.v1` (réglages, thème, onboarding), `skalzy.progress.v1` (progression, vies, gemmes, quêtes, trophées,
+  série, tenues), `skalzy.entitlements.v1` (droits, parrainage, Pro de test), `skalzy.account.v1` (compte, cache et file
+  de synchro), `skalzy.notifications.v1`, `skalzy.alerts.v1`, `skalzy.social.v1`, `skalzy.consent.v1` (renonciations) ;
+- toute autre clé `skalzy.*` d'AsyncStorage, dont la session Supabase chiffrée (`skalzy.secure.*`) ;
+- la clé de chiffrement de la session dans le trousseau iOS (SecureStore `skalzy.session-key.v1`) ;
+- la session Supabase (déconnexion locale), les notifications programmées et affichées.
+« Réinitialiser la progression » sur un compte connecté efface d'abord la progression du serveur (hors ligne : rien n'est
+effacé, message affiché) ; « Nouveau départ » laisse le compte serveur intact. Un nouveau store persisté doit être ajouté
+à `PERSISTED_STORES` : `src/__tests__/reset.test.ts` échoue sinon. L'autorisation iOS des notifications, elle, ne peut
+pas être retirée par l'app (seulement en supprimant l'app).
 
 ## Notifications locales et centre d'alertes
 
@@ -357,6 +404,18 @@ sur les iPhone enregistrés avec `eas device:create`.
 - Après 5 à 30 minutes de traitement par Apple, le build apparaît dans App Store Connect → TestFlight.
   Ajoute-toi comme testeuse interne, installe l'app **TestFlight** sur l'iPhone et accepte l'invitation.
 - `ITSAppUsesNonExemptEncryption: false` est déjà dans `app.json` : pas de question sur le chiffrement à chaque build.
+
+### 6. TestFlight interne avec les Outils de test
+Pour que les testeuses internes aient le menu « Outils de test » (Pro simulé, nouveau départ…) dans un vrai build :
+```
+! eas build --profile testflight --platform ios --auto-submit-with-profile=production
+```
+- Le profil `testflight` (`eas.json`) reprend `production` et ajoute `EXPO_PUBLIC_TEST_TOOLS=1`. Le profil `production`
+  force `EXPO_PUBLIC_TEST_TOOLS=0` : un build App Store n'a **jamais** les outils, même si la variable traîne ailleurs.
+- `.env.local` n'est jamais envoyé à EAS (fichier ignoré) : la variable vient uniquement du profil.
+- Dans App Store Connect → TestFlight, donne ce build **au groupe interne uniquement**, et ne l'envoie **jamais** en
+  revue App Store : pour la publication, refais un build avec `--profile production`.
+- Vérifie dans l'app : Profil → section « Outils de test » présente ; sur le build `production`, elle est absente.
 
 ### Réglages iOS déjà en place (`app.json`)
 `bundleIdentifier` `app.skalzy.ios`, `buildNumber`, `appleTeamId` `6DKW9Y76F7`, langue de développement `fr`,

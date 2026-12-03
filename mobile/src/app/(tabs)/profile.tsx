@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
@@ -17,6 +17,9 @@ import { NotificationsProfileRows } from "../../features/notifications/Notificat
 import { formatEnergyEnd } from "../../features/lives/format";
 import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
 import { FriendsProfileRow } from "../../features/social/FriendsProfileRow";
+import { freshStart } from "../../features/testTools/actions";
+import { confirmAndRun, restartAtWelcome } from "../../features/testTools/confirm";
+import { AppVersion, TestProBadge, TestToolsProfileSection } from "../../features/testTools/ProfileTestTools";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
@@ -36,41 +39,31 @@ export default function Profile() {
   const { xp, level, streak, streakLost } = useStats();
   const passedQuizzes = useProgress((s) => s.passedQuizzes);
   const completedCount = useProgress((s) => Object.keys(s.completedLessons).length);
-  const reset = useProgress((s) => s.reset);
   const signedIn = useAccount((s) => s.userId !== null);
   const pseudo = useAccount((s) => s.profile?.pseudo ?? null);
-  const enqueue = useAccount((s) => s.enqueue);
 
   const isPro = useIsPro();
   const proPurchased = useEntitlements((s) => s.proPurchased);
   const proUntil = useEntitlements((s) => s.proUntil);
-  const resetPurchases = useEntitlements((s) => s.resetPurchases);
   const untilText =
     !proPurchased && proUntil ? new Date(proUntil).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : null;
 
   const lives = useLives();
   const badges = MODULES.filter((m) => m.id in passedQuizzes);
 
+  // Même code que « Nouveau départ » (Outils de test) : tout est effacé, retour à l'écran de bienvenue.
+  // Sur un compte, la progression serveur est effacée d'abord (sinon une reconnexion la ramènerait).
   const confirmReset = () =>
-    Alert.alert(
-      "Réinitialiser la progression ?",
-      signedIn
-        ? "XP, série, leçons et badges seront effacés, ici et sur ton compte. Ton thème est conservé."
-        : "XP, série, leçons et badges seront effacés. Ton thème est conservé.",
-      [
-        { text: "Annuler", style: "cancel" },
-        {
-          text: "Réinitialiser",
-          style: "destructive",
-          onPress: () => {
-            reset();
-            // Sur un compte, la progression serveur est effacée aussi (sinon la synchro la ramènerait).
-            if (signedIn) enqueue({ type: "resetRemote" });
-            router.replace("/learn");
-          },
-        },
-      ],
-    );
+    confirmAndRun({
+      title: "Réinitialiser la progression ?",
+      message: signedIn
+        ? "Tout sera effacé : progression, réglages, thème, gemmes, quêtes, trophées, alertes et notifications, ici et sur ton compte. Tu seras déconnectée et tu repartiras de l'écran de bienvenue."
+        : "Tout sera effacé : progression, réglages, thème, gemmes, quêtes, trophées, alertes et notifications. Tu repartiras de l'écran de bienvenue.",
+      confirmLabel: "Réinitialiser",
+      destructive: true,
+      run: () => freshStart({ resetRemote: signedIn }),
+      onSuccess: restartAtWelcome,
+    });
 
   return (
     <ScrollView
@@ -153,6 +146,7 @@ export default function Profile() {
           <Txt variant="caption" color={isPro ? c.muted : c.inverseMuted}>
             {isPro ? "Tous les modules, vies illimitées" : "Tous les modules, mini-jeux et vies illimitées"}
           </Txt>
+          <TestProBadge />
         </View>
         {!isPro && (
           <Txt variant="label" color={c.inverseAccent}>
@@ -247,8 +241,10 @@ export default function Profile() {
         ))}
       </View>
 
+      <TestToolsProfileSection />
+
       <Button label="Réinitialiser la progression" variant="ghost" onPress={confirmReset} style={styles.reset} />
-      {__DEV__ && isPro && <Button label="DEV · Repasser en gratuit" variant="ghost" onPress={resetPurchases} />}
+      <AppVersion />
       <View style={{ height: insets.bottom + space.xl }} />
     </ScrollView>
   );

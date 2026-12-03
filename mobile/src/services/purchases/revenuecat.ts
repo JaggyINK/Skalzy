@@ -195,7 +195,10 @@ export function createRevenueCatPurchases({
         if (!pkg) return { ok: false, message: PURCHASE_MESSAGES.unavailable, customer: none };
         const { customerInfo } = await sdk.purchasePackage(pkg);
         const customer = toCustomerInfo(customerInfo);
-        return customer.proActive ? { ok: true, customer } : { ok: false, message: PURCHASE_MESSAGES.notActivated, customer };
+        if (customer.proActive) return { ok: true, customer };
+        // Expo Go : le « Preview API Mode » simule l'achat mais n'active jamais l'entitlement.
+        if (!nativeStoreAvailable) return { ok: false, preview: true, message: PURCHASE_MESSAGES.previewNoEntitlement, customer };
+        return { ok: false, message: PURCHASE_MESSAGES.notActivated, customer };
       } catch (error) {
         return { ok: false, ...describePurchaseError(error), customer: none };
       }

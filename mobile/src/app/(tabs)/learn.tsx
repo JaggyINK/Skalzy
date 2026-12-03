@@ -34,7 +34,7 @@ export default function Learn() {
   const passedQuizzes = useProgress((s) => s.passedQuizzes);
   const lastModuleId = useProgress((s) => s.lastModuleId);
   const { streak, streakLost, xpToday, dailyGoal } = useStats();
-  const { isPro, startedModules, accessOf, ensureStarted } = useModuleAccess();
+  const { allUnlocked, startedModules, accessOf, ensureStarted } = useModuleAccess();
   const ensureLives = useEnsureLives();
 
   const progress = useMemo(
@@ -98,7 +98,7 @@ export default function Learn() {
 
         {Object.keys(completedLessons).length > 0 && <SaveProgressBanner dismissible style={styles.padded} />}
 
-        {!isPro && (
+        {!allUnlocked && (
           <Animated.View entering={FadeInDown.delay(80).duration(350)} style={styles.padded}>
             <Pressable
               onPress={() => router.push("/paywall")}

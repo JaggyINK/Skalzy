@@ -204,6 +204,8 @@ Motivation façon Duolingo :
 - [ ] Analytics
 
 ### Phase 5 — Qualité
+- [x] Menu « Outils de test » (Pro simulé, nouveau départ, vies, gemmes, accès direct aux mini-jeux) — visible en dev et en TestFlight interne seulement
+- [ ] **Toi** : compte expo.dev + `eas build` (simulateur puis iPhone), puis TestFlight
 - [ ] Tests sur simulateurs et vrais iPhone
 - [ ] Accessibilité (VoiceOver, texte dynamique, contraste)
 - [ ] Bêta TestFlight avec 20 à 50 testeurs

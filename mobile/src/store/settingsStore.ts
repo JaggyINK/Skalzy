@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { type ThemeId } from "../theme/themes";
 import { useAccount } from "./accountStore";
 import { useAlerts } from "./alertsStore";
+import { useConsent } from "./consentStore";
 import { useEntitlements } from "./entitlementsStore";
 import { useNotifications } from "./notificationsStore";
 import { useProgress } from "./progressStore";
@@ -88,7 +89,21 @@ export const useSettings = create<SettingsData & SettingsActions>()(
   ),
 );
 
-const PERSISTED_STORES = [useSettings, useProgress, useEntitlements, useAccount, useNotifications, useAlerts, useSocial] as const;
+/**
+ * Inventaire de TOUS les stores persistés (AsyncStorage) : relus au démarrage, et tous effacés par
+ * « Nouveau départ » / « Réinitialiser la progression » (services/reset). Un nouveau store persisté va ici
+ * (le test src/__tests__/reset.test.ts échoue sinon).
+ */
+export const PERSISTED_STORES = [
+  useSettings,
+  useProgress,
+  useEntitlements,
+  useAccount,
+  useNotifications,
+  useAlerts,
+  useSocial,
+  useConsent,
+] as const;
 
 const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());
 

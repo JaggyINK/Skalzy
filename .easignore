@@ -1,0 +1,34 @@
+# Fichiers exclus de l'archive envoyée à EAS Build.
+# Ce fichier remplace .gitignore pour EAS : il doit donc reprendre ses règles.
+
+# Dépendances et builds
+node_modules/
+**/node_modules/
+dist/
+mobile/.expo/
+mobile/ios/
+
+# Secrets : jamais envoyés (les clés passent par les variables d'environnement EAS)
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Régénérés pendant le build par mobile/scripts/sync-content.mjs
+mobile/src/content/
+mobile/src/mascot/poses.generated.ts
+mobile/assets/mascot/poses/
+
+# Inutiles pour fabriquer l'app (content/, assets/mascot et assets/modules restent : le build en a besoin)
+docs/
+supabase/
+assets/mascot/drafts/
+assets/app-store/
+assets/icon/propositions/
+CLAUDE.md
+.claude/
+**/.claude/
+
+# macOS
+.DS_Store

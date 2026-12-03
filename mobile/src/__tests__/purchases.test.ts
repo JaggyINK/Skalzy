@@ -6,6 +6,7 @@ import {
   PLANS,
   PURCHASE_MESSAGES,
   type PurchasesService,
+  purchasesModeOf,
   selectPurchasesService,
   toCustomerInfo,
 } from "../services/purchases";
@@ -180,6 +181,28 @@ describe("couche RevenueCat", () => {
     expect(await service.purchase("monthly")).toMatchObject({ ok: false, pending: true, message: PURCHASE_MESSAGES.pending });
     (sdk.purchasePackage as jest.Mock).mockRejectedValueOnce({ code: "35" });
     expect(await service.purchase("monthly")).toMatchObject({ ok: false, message: PURCHASE_MESSAGES.network });
+  });
+
+  it("Expo Go (mode aperçu) : achat terminé sans entitlement -> message vers les Outils de test", async () => {
+    const { sdk } = fakeSdk({ purchasePackage: jest.fn(async () => ({ customerInfo: rcInfo() }) as never) });
+    const result = await rcService(sdk, { native: false }).purchase("annual");
+    expect(result).toMatchObject({ ok: false, preview: true, customer: { proActive: false } });
+    expect(result.message).toBe("Dans Expo Go, les achats sont simulés : utilise “Outils de test → Activer Pro”");
+
+    // Build natif : l'ancien message (paiement reçu, Pro pas encore actif) reste.
+    const { sdk: nativeSdk } = fakeSdk({ purchasePackage: jest.fn(async () => ({ customerInfo: rcInfo() }) as never) });
+    expect(await rcService(nativeSdk).purchase("annual")).toEqual({
+      ok: false,
+      message: PURCHASE_MESSAGES.notActivated,
+      customer: { proActive: false, activePlan: null, proExpiresAt: null },
+    });
+  });
+
+  it("mode des achats affiché dans les Outils de test", () => {
+    expect(purchasesModeOf("mock", false)).toBe("simulé");
+    expect(purchasesModeOf("mock", true)).toBe("simulé");
+    expect(purchasesModeOf("revenuecat", true)).toBe("aperçu");
+    expect(purchasesModeOf("revenuecat", false)).toBe("réel");
   });
 
   it("achat d'un pack : transaction renvoyée ; indisponible dans Expo Go", async () => {

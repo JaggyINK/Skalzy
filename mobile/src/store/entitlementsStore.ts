@@ -4,7 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { useNow } from "../hooks/useNow";
-import { isProAt } from "../lib/pro";
+import { isProAt, isTestProActive } from "../lib/pro";
+import { TEST_TOOLS_ENABLED } from "../lib/testTools";
 import { extendProUntil, generateReferralCode, newlyCreditedDays } from "../lib/referral";
 import { type CustomerInfo, type PlanId, PURCHASE_MESSAGES, purchases } from "../services/purchases";
 import { createServerReferralService, mockReferralService, type RedeemResult } from "../services/referrals";
@@ -25,12 +26,18 @@ interface EntitlementsData {
   pendingReferralCode: string | null;
   /** Fin de l'essai gratuit Pro (RevenueCat), si l'abonnement est en essai. */
   trialEndsAt: number | null;
+  /** Outils de test : Skalzy Pro simulé (pris en compte seulement si les outils sont disponibles). */
+  testPro: boolean;
+  /** Outils de test : tous les modules ouverts sans Pro (limite gratuite levée). */
+  testModulesUnlocked: boolean;
 }
 
 export interface PurchaseOutcome {
   ok: boolean;
   cancelled?: boolean;
   pending?: boolean;
+  /** Expo Go : achat simulé sans Pro (voir PURCHASE_MESSAGES.previewNoEntitlement). */
+  preview?: boolean;
   /** Message à montrer (erreur, achat en attente). */
   message?: string;
 }
@@ -56,6 +63,9 @@ interface EntitlementsActions {
   clearAccountEntitlements: () => void;
   /** Développement uniquement. */
   resetPurchases: () => void;
+  /** Outils de test uniquement. */
+  setTestPro: (on: boolean) => void;
+  setTestModulesUnlocked: (on: boolean) => void;
 }
 
 export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
@@ -69,11 +79,13 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
       redeemedCode: null,
       pendingReferralCode: null,
       trialEndsAt: null,
+      testPro: false,
+      testModulesUnlocked: false,
 
       purchase: async (planId) => {
-        const { ok, cancelled, pending, message, customer } = await purchases.purchase(planId);
+        const { ok, cancelled, pending, preview, message, customer } = await purchases.purchase(planId);
         if (ok) get().applyCustomerInfo(customer);
-        return { ok, cancelled, pending, message };
+        return { ok, cancelled, pending, preview, message };
       },
       restore: async () => {
         const { customer, message } = await purchases.restore();
@@ -143,13 +155,15 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         }),
       clearAccountEntitlements: () => set({ proUntil: null, creditedReferrals: 0, redeemedCode: null }),
       resetPurchases: () =>
-        set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null, trialEndsAt: null }),
+        set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null, trialEndsAt: null, testPro: false }),
+      setTestPro: (testPro) => set({ testPro }),
+      setTestModulesUnlocked: (testModulesUnlocked) => set({ testModulesUnlocked }),
     }),
     {
       name: "skalzy.entitlements.v1",
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ proPurchased, plan, referralCode, creditedReferrals, proUntil, redeemedCode, pendingReferralCode, trialEndsAt }) => ({
+      partialize: ({
         proPurchased,
         plan,
         referralCode,
@@ -158,6 +172,19 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         redeemedCode,
         pendingReferralCode,
         trialEndsAt,
+        testPro,
+        testModulesUnlocked,
+      }) => ({
+        proPurchased,
+        plan,
+        referralCode,
+        creditedReferrals,
+        proUntil,
+        redeemedCode,
+        pendingReferralCode,
+        trialEndsAt,
+        testPro,
+        testModulesUnlocked,
       }),
     },
   ),
@@ -165,12 +192,27 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
 
 export { isProAt };
 
-/** Pro actif (abonnement ou jours offerts), réévalué dans le temps. */
+/** Pro actif (abonnement, jours offerts ou Pro des Outils de test), réévalué dans le temps. */
 export function useIsPro(): boolean {
   const now = useNow(60_000);
   const proPurchased = useEntitlements((s) => s.proPurchased);
   const proUntil = useEntitlements((s) => s.proUntil);
-  return isProAt({ proPurchased, proUntil }, now);
+  const testPro = useEntitlements((s) => s.testPro);
+  return isProAt({ proPurchased, proUntil, testPro }, now);
+}
+
+/** « Pro (test) » actif (Outils de test disponibles et Pro simulé activé). */
+export function useIsTestPro(): boolean {
+  return useEntitlements((s) => isTestProActive(s));
+}
+
+/** Limite gratuite levée par les Outils de test (seulement quand ils sont disponibles). */
+export function areModulesUnlockedForTests(state: { testModulesUnlocked: boolean }, testToolsEnabled = TEST_TOOLS_ENABLED): boolean {
+  return testToolsEnabled && state.testModulesUnlocked;
+}
+
+export function useTestModulesUnlocked(): boolean {
+  return useEntitlements((s) => areModulesUnlockedForTests(s));
 }
 
 /**

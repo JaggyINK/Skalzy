@@ -15,6 +15,7 @@ import { Appearance } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { ToastHost } from "../components/Toast";
 import { TrophyCelebration } from "../features/motivation/TrophyCelebration";
 import { useNotificationTaps } from "../features/notifications/useNotificationTaps";
 import { startAuthSession } from "../services/auth/session";
@@ -110,12 +111,16 @@ export default function RootLayout() {
         <Stack.Screen name="account" options={{ presentation: "modal" }} />
         <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="r/[code]" options={{ animation: "none" }} />
+        {/* Outils de test : l'écran lui-même redirige vers l'accueil quand ils ne sont pas disponibles. */}
+        <Stack.Screen name="test-tools/index" />
+        <Stack.Screen name="test-tools/games" />
         <Stack.Screen
           name="lesson-complete"
           options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }}
         />
       </Stack>
       <TrophyCelebration />
+      <ToastHost />
     </SafeAreaProvider>
     </GestureHandlerRootView>
   );

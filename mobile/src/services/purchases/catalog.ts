@@ -41,6 +41,8 @@ export interface PurchaseResult {
   pending?: boolean;
   /** Message à montrer (en français), absent pour un succès ou une annulation. */
   message?: string;
+  /** Expo Go (mode aperçu RevenueCat) : achat simulé terminé sans entitlement, le Pro ne s'active jamais. */
+  preview?: boolean;
   customer: CustomerInfo;
 }
 

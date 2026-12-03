@@ -64,6 +64,21 @@ export async function applyPlan(plan: readonly PlannedNotification[]): Promise<v
   }
 }
 
+/** Annule tout ce qui est programmé et retire les notifications déjà affichées (« Nouveau départ »). */
+export async function clearAllNotifications(): Promise<void> {
+  await Notifications.cancelAllScheduledNotificationsAsync();
+  await Notifications.dismissAllNotificationsAsync();
+}
+
+/** Affiche une notification tout de suite (Outils de test). Un tap ouvre `url` comme une vraie notification. */
+export async function presentNow(n: Pick<PlannedNotification, "id" | "kind" | "title" | "body" | "url">): Promise<void> {
+  await Notifications.scheduleNotificationAsync({
+    identifier: n.id,
+    content: { title: n.title, body: n.body, sound: "default", data: { url: n.url, kind: n.kind } },
+    trigger: null,
+  });
+}
+
 /**
  * Taps sur une notification -> chemin expo-router. Couvre aussi le lancement à froid
  * (dernière réponse lue au démarrage). Renvoie la fonction de désabonnement.

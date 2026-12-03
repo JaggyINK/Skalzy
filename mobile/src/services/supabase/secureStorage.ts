@@ -33,6 +33,17 @@ function getKey(): Promise<AESEncryptionKey> {
   return keyPromise;
 }
 
+/** Préfixe des clés AsyncStorage de la session chiffrée. */
+export const SECURE_SESSION_PREFIX = PREFIX;
+/** Nom de la clé AES dans le trousseau iOS (expo-secure-store). */
+export const SESSION_KEY_NAME = KEY_NAME;
+
+/** Oublie la clé de chiffrement (trousseau + mémoire) : une nouvelle sera créée au besoin (« Nouveau départ »). */
+export async function forgetSessionKey(): Promise<void> {
+  keyPromise = null;
+  await SecureStore.deleteItemAsync(KEY_NAME);
+}
+
 /** Adaptateur `auth.storage` de supabase-js. */
 export const secureSessionStorage = {
   async getItem(name: string): Promise<string | null> {

@@ -67,6 +67,17 @@
     },
     "locales": {
       "fr": "./locales/fr.json"
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3f0324e4-ff7b-43f2-958a-81c9d5ad347a"
+      }
+    },
+    "owner": "jaggyink"
   }
 }

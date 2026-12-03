@@ -43,3 +43,13 @@ export const purchases: PurchasesService = selectPurchasesService({
     }),
   mock: () => createMockPurchases({ confirm: alertConfirm }),
 });
+
+/** Mode des achats affiché dans les Outils de test. */
+export type PurchasesMode = "aperçu" | "réel" | "simulé";
+
+export function purchasesModeOf(source: PurchasesService["source"], expoGo: boolean): PurchasesMode {
+  if (source === "mock") return "simulé";
+  return expoGo ? "aperçu" : "réel";
+}
+
+export const purchasesMode: PurchasesMode = purchasesModeOf(purchases.source, isExpoGo);

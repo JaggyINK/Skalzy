@@ -67,7 +67,7 @@ export default function Paywall() {
     }
     if (outcome.message) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-      Alert.alert(outcome.pending ? "Achat en attente" : "Achat non abouti", outcome.message);
+      Alert.alert(outcome.pending ? "Achat en attente" : outcome.preview ? "Achat simulé 🧪" : "Achat non abouti", outcome.message);
     }
   };
 

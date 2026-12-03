@@ -119,7 +119,8 @@ export function startNotificationsSession(): () => void {
     if (
       state.proPurchased !== previous.proPurchased ||
       state.proUntil !== previous.proUntil ||
-      state.trialEndsAt !== previous.trialEndsAt
+      state.trialEndsAt !== previous.trialEndsAt ||
+      state.testPro !== previous.testPro
     ) {
       rescheduleNotifications();
     }
