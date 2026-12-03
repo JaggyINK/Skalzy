@@ -57,7 +57,7 @@ src/theme/               4 thèmes (menthe, indigo, corail, lime) + tokens
 - `order` : items mélangés, jamais dans le bon ordre.
 - `match` : paires comparées **par leur texte** (multiensemble), une valeur de droite peut se répéter.
 - `calc` : virgule ou point, espaces de milliers, tolérance du contenu.
-- Une erreur coûte un cœur (5 max, +1 toutes les 30 min) ; l'exercice raté revient en fin de leçon.
+- Une erreur coûte une vie ; l'exercice raté revient en fin de leçon (et il est mémorisé pour la révision).
 - Quiz final : 70 % de bonnes réponses du premier coup pour obtenir le badge.
 
 ### Remplacer le stockage local par Supabase
@@ -80,6 +80,20 @@ ou les actions par des appels Supabase ne touche pas aux écrans.
   tout respecte « Réduire les animations » (`useReduceMotion`).
 
 Captures en dev : `EXPO_PUBLIC_DEV_ROUTE="/paywall" npx expo start` ouvre directement la route voulue.
+
+## Vies (version gratuite)
+
+Règles pures dans `src/lib/gamification.ts` (tests : `src/__tests__/lives.test.ts`), état dans `progressStore`
+(`hearts`, `energyUntil`, `reviewLog`, `missedExercises`), écrans dans `src/features/lives/`.
+- 5 vies en recharge naturelle, +1 toutes les 4 h (calcul fermé, juste après une longue absence).
+- Packs de vies +5 / +15 (le stock peut dépasser 5 ; recharge en pause au-dessus de 5).
+- Énergie 24 h / 7 jours : vies illimitées, un rachat s'ajoute à la fin actuelle.
+- Révision (`/review`) : 5 exercices déjà vus, ratés en priorité ; 4/5 = +1 vie, 3 par jour, plafond 5, erreurs gratuites.
+- Skalzy Pro prioritaire sur tout le reste.
+- « Plus de vies » : par-dessus la leçon à 0 vie, ou route `/out-of-hearts` quand on veut en commencer une à 0.
+- Produits consommables : `app.skalzy.ios.hearts5`, `.hearts15`, `.energy24h`, `.energy7d` (mock : achat après confirmation, sans débit).
+
+Captures en dev : `EXPO_PUBLIC_DEV_LIVES=empty|energy|pack` force l'état des vies au lancement.
 
 ## Reste à faire (hors MVP)
 Notifications réelles (expo-notifications, l'onboarding est un stub), RevenueCat réel, validation serveur du parrainage,

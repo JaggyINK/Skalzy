@@ -1,4 +1,6 @@
-# Skalzy — Cahier des charges (v0.2)
+# Skalzy — Cahier des charges (v0.3)
+
+_Dernière mise à jour : 03/12/2026. Légende : [x] fait et vérifié · [~] en cours · [ ] à faire._
 
 > Application **iOS** d'apprentissage de l'e-commerce, au format Mimo / Duolingo :
 > leçons courtes, exercices interactifs, gamification.
@@ -15,7 +17,7 @@
 | Thèmes | **4 thèmes au choix de l'utilisateur** (onboarding + réglages) : Menthe, Indigo, Corail, Noir & Lime. Le thème change les couleurs de l'app ET la couleur de Puffy |
 | Mascotte | **Puffy le poisson-globe**, en 3D, décliné dans les 4 couleurs (`assets/mascot/`). Il gonfle quand la série grandit |
 | Contenu | 26 modules, tous complets dès le lancement |
-| Domaines | skalzy.com, skalzy.app — libres au 03/12/2026, **non réservés** |
+| Domaines | skalzy.com, skalzy.fr, skalzy.app — disponibles, **non réservés** |
 
 Promesse : « Apprends à lancer et scaler ton business en ligne, 5 minutes par jour. »
 Cible : débutants 18-35 ans qui veulent lancer un business en ligne.
@@ -83,11 +85,11 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 
 | Agent | Rôle | Statut |
 |---|---|---|
-| Rédacteurs (×9) | Écrivent les 26 modules au format JSON | 🔄 en cours |
-| Vérificateur | Exactitude, cohérence, ton, points datés (`toVerify`) | ⬜ |
-| Designer UX/UI | Mascotte, palette, écrans, animations | 🔄 propositions |
-| Développeur iOS | App Expo | ⬜ |
-| Développeur backend | Supabase, progression, gamification | ⬜ |
+| Rédacteurs | 26 modules + 78 mini-jeux | ✅ terminé |
+| Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
+| Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
+| Développeur iOS | App Expo | 🔄 système de vies et packs en cours |
+| Développeur backend | Supabase, comptes, synchro | ⬜ prochaine étape |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -97,10 +99,12 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Décisions : iOS, FR puis EN, ton Duolingo, style épuré
 - [x] Programme détaillé des 26 modules (`content/curriculum.json`)
 - [x] Format des leçons et exercices (`content/SCHEMA.md`) + validateur (`scripts/validate-content.mjs`)
-- [ ] **Toi** : réserver skalzy.com + skalzy.app
-- [ ] **Toi** : vérifier la marque sur INPI / TMview, puis déposer « Skalzy » (classes 9 et 41)
-- [ ] **Toi** : créer le compte Apple Developer (99 $/an)
-- [ ] **Toi** : réserver @skalzy sur TikTok, Instagram, YouTube
+- [x] Dépôt GitHub `JaggyINK/Skalzy` — 1er commit poussé le 03/12/2026 (public, choix assumé pour l'instant)
+- [x] Projet Supabase créé et relié (URL + clé publique dans `mobile/.env.local`, hors Git)
+- [ ] **Toi** : réserver skalzy.com, skalzy.fr et skalzy.app (vérifiés disponibles, pas encore achetés)
+- [ ] **Toi, plus tard** : vérifier la marque sur INPI / TMview, puis déposer « Skalzy » (classes 9 et 41)
+- [x] Compte Apple Developer : déjà actif
+- [ ] **Toi, après la publication sur l'App Store** : réserver @skalzy sur TikTok, Instagram, YouTube
 
 ### Phase 1 — Contenu
 - [x] Rédaction des 26 modules — 231 leçons, 2 341 exercices, tous valides (03/12/2026)
@@ -122,7 +126,8 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Moteur de leçon : cartes + 7 types d'exercices + retours (haptique, Puffy)
 - [x] Fin de leçon : XP, série, mascotte
 - [x] Profil : XP, niveau, série, badges, changement de thème
-- [x] Vies et rechargement (1 cœur / 30 min)
+- [~] Vies : 5 max, recharge 1 / 4 h, révision = +1 vie (3/jour), écran « Plus de vies » (en cours)
+- [~] Packs de vies (5 / 15) et d'énergie (24 h / 7 j) — achats simulés (en cours)
 - [x] Mode hors ligne (contenu embarqué)
 - [x] Accueil = menu des parcours et modules (cartes illustrées), plus une liste complète
 - [x] Recherche de modules (titre, thèmes, mots-clés) — onglet Explorer
@@ -160,9 +165,10 @@ Motivation façon Duolingo :
 - [ ] Sons et musiques légères (désactivables), widgets iOS (série du jour), mode sombre
 
 ### Phase 4 — Backend & monétisation
-- [ ] Supabase : comptes, Sign in with Apple, synchronisation de la progression
-- [ ] RevenueCat + produits In-App Purchase dans App Store Connect
-- [ ] Écran d'abonnement (paywall) + essai gratuit
+- [ ] Supabase : schéma de base (profils, progression, parrainages), sécurité RLS, synchronisation
+- [ ] Parrainage validé côté serveur (anti-triche)
+- [ ] RevenueCat + produits In-App Purchase dans App Store Connect (abonnements + 4 packs consommables) — nécessite le compte Apple Developer
+- [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics
 

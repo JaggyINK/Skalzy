@@ -69,7 +69,7 @@ export const LivesPill = memo(function LivesPill() {
             </View>
           )}
         </View>
-        <Txt style={styles.value} color={c.heart}>
+        <Txt style={[styles.value, lives.unlimited && styles.infinity, lives.mode === "energy" && styles.afterBadge]} color={c.heart}>
           {lives.unlimited ? "∞" : lives.count}
         </Txt>
       </Pressable>
@@ -139,6 +139,9 @@ const styles = StyleSheet.create({
   },
   energyBadgeText: { fontSize: 9, lineHeight: 12 },
   value: { fontFamily: fonts.black, fontSize: 17, lineHeight: 22 },
+  // Le glyphe ∞ de Nunito est petit : police système, plus grande.
+  infinity: { fontFamily: undefined, fontWeight: "900", fontSize: 24, lineHeight: 26 },
+  afterBadge: { marginLeft: 4 },
   bubble: {
     position: "absolute",
     top: HIT + 2,
