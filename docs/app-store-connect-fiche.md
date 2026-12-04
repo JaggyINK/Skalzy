@@ -146,9 +146,10 @@ Nom affiché : 30 caractères max · description : 45 caractères max. Plus long
 | Catégorie secondaire | **Économie et entreprise** (Business) |
 | Droits sur le contenu | « Ne contient pas de contenu tiers » ✅ (le contenu est original) |
 | Copyright | `2026 Sagar MIR` |
-| URL d'assistance | ⏳ `https://skalzy.app/aide` (en attendant le site : une page simple, ex. Notion publique, avec l'email de contact) |
-| URL marketing (facultatif) | ⏳ `https://skalzy.app` |
-| URL politique de confidentialité | ⏳ `https://skalzy.app/confidentialite` (**obligatoire** avant soumission) |
+| URL d'assistance | `https://skalzy.app/support` (sans « / » final : Apple refuse la barre finale) |
+| URL marketing (facultatif) | `https://skalzy.app` |
+| URL politique de confidentialité | `https://skalzy.app/confidentialite` ✅ saisie |
+| URL des choix de confidentialité (facultatif) | `https://skalzy.app/support#supprimer-compte` |
 | Email de contact (vérification) | `app.skalzy@gmail.com` |
 
 ### Texte promotionnel (170 max, modifiable sans nouvelle version)
@@ -182,10 +183,14 @@ APPRENDRE EN JOUANT
 • 78 mini-jeux : simulateurs, tri express, « trouve l'erreur », chrono, assemblage
 • Des explications claires après chaque réponse
 
+DEMANDE À PUFFY
+• Une question en route ? Puffy cherche la réponse dans tes cours et t'indique la leçon à relire
+• Tout se passe sur ton iPhone : ta question n'est envoyée nulle part
+
 RESTER MOTIVÉ
 • Série de jours, XP, quêtes du jour et coffres bonus
 • Gemmes à gagner en jouant, boutique et 16 tenues pour Puffy
-• Trophées, statistiques et rappels (que tu règles toi-même)
+• Ligues hebdomadaires, amis, trophées, statistiques et rappels (que tu règles toi-même)
 • 4 thèmes de couleurs et un mode sombre
 
 GRATUIT POUR COMMENCER
@@ -199,6 +204,7 @@ Le contenu de Skalzy est pédagogique et ne constitue pas un conseil juridique, 
 
 Conditions d'utilisation : https://skalzy.app/cgu
 Politique de confidentialité : https://skalzy.app/confidentialite
+Assistance : https://skalzy.app/support
 ```
 
 ---
@@ -222,11 +228,11 @@ Données collectées, toutes **liées à l'identité de l'utilisateur**, **non u
 
 | Catégorie Apple | Type | Usage déclaré |
 |---|---|---|
+| Coordonnées | Nom (s'il est partagé via Sign in with Apple) | Fonctionnalités de l'app |
 | Coordonnées | Adresse e-mail | Fonctionnalités de l'app |
-| Identifiants | Identifiant utilisateur | Fonctionnalités de l'app |
-| Achats | Historique des achats | Fonctionnalités de l'app |
-| Utilisation | Interaction avec le produit (progression, exercices, XP) | Fonctionnalités de l'app |
-| Contenu utilisateur | Autre contenu (pseudo) | Fonctionnalités de l'app |
+| Identifiants | Identifiant de l'utilisateur (identifiant de compte, pseudo) | Fonctionnalités de l'app |
+| Achats | Achats | Fonctionnalités de l'app |
+| Utilisation | Interaction avec le produit (progression, exercices, XP, ligues) | Fonctionnalités de l'app |
 
 Non collectées : localisation, contacts, santé, données financières (Apple gère le paiement), navigation, diagnostics
 (⏳ à cocher si on ajoute plus tard un outil de rapports de plantage ou PostHog).
@@ -235,7 +241,10 @@ Non collectées : localisation, contacts, santé, données financières (Apple g
 
 ## G. Plus tard, au moment de la soumission
 
-- ⏳ Captures d'écran iPhone 6,9" (1320 × 2868) : au moins 3, idéalement 6 à 10.
+- Captures d'écran iPhone 6,3" (1206 × 2622) : 6 captures brutes prêtes dans `assets/app-store/captures/` (simulateur, heure 9:41) ; version avec titres marketing à faire plus tard.
+- Chiffrement : rien à charger, `ITSAppUsesNonExemptEncryption = false` est déjà dans `app.json`.
+- Notifications du serveur de l'App Store : URL fournie par RevenueCat (Apps → Skalzy iOS → « Apple Server Notification »), la même en production et en Sandbox.
+- Publication : **manuelle** (pour choisir le jour du lancement et prévenir la liste d'attente).
 - ⏳ Compte de démonstration pour Apple (email + mot de passe) dans « Informations de connexion ».
 - ⏳ Notes pour la vérification de l'app : expliquer le parcours, le Pro, et où trouver la suppression de compte
-  (Profil → Compte → Supprimer mon compte).
+  (Profil → Réglages → Supprimer mon compte).
