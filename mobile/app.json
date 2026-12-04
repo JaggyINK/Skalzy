@@ -13,7 +13,7 @@
     "backgroundColor": "#FFFFFF",
     "ios": {
       "bundleIdentifier": "app.skalzy.ios",
-      "buildNumber": "6",
+      "buildNumber": "7",
       "appleTeamId": "6DKW9Y76F7",
       "supportsTablet": false,
       "infoPlist": {
