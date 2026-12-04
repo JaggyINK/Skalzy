@@ -1437,7 +1437,7 @@
       "id": "m16-g01",
       "type": "swipe",
       "title": "Tri express : SEO ou SEA",
-      "intro": "Naturel ou payant ? Glisse chaque carte du bon côté : SEO à gauche, SEA à droite. Google te regarde. 👀",
+      "intro": "Naturel ou payant ? Glisse chaque carte du bon côté : SEO à gauche, SEA à droite. Google te regarde.",
       "afterLesson": 3,
       "xp": 15,
       "leftLabel": "SEO (naturel)",
@@ -1566,7 +1566,7 @@
         {
           "id": "b5",
           "role": "text",
-          "text": "Code ZEN15 = -15 % sur ta première commande, lien en bio 🍵"
+          "text": "Code ZEN15 = -15 % sur ta première commande, lien en bio"
         },
         {
           "id": "b6",

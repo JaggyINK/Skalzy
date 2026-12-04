@@ -36,7 +36,7 @@
         },
         {
           "type": "tip",
-          "body": "Pas besoin de tout comprendre aujourd'hui. Retiens juste : **un client, une offre, un paiement en ligne**. Le reste, on le construit leçon après leçon. 🧱"
+          "body": "Pas besoin de tout comprendre aujourd'hui. Retiens juste : **un client, une offre, un paiement en ligne**. Le reste, on le construit leçon après leçon."
         }
       ],
       "exercises": [
@@ -314,7 +314,7 @@
         {
           "type": "concept",
           "title": "Parcours, modules et leçons",
-          "body": "Skalzy est rangé en **5 parcours** : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation.\n\nChaque parcours contient des **modules**, chaque module des **leçons** de 3 à 5 minutes, et chaque leçon des **exercices**. À la fin d'un module : un quiz et un badge. 🏅"
+          "body": "Skalzy est rangé en **5 parcours** : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation.\n\nChaque parcours contient des **modules**, chaque module des **leçons** de 3 à 5 minutes, et chaque leçon des **exercices**. À la fin d'un module : un quiz et un badge."
         },
         {
           "type": "concept",
@@ -323,7 +323,7 @@
         },
         {
           "type": "tip",
-          "body": "Le secret, c'est la **régularité**. 5 minutes chaque jour valent mieux qu'1 heure une fois par mois. Ta série est là pour te le rappeler. 🔥"
+          "body": "Le secret, c'est la **régularité**. 5 minutes chaque jour valent mieux qu'1 heure une fois par mois. Ta série est là pour te le rappeler."
         }
       ],
       "exercises": [
@@ -337,7 +337,7 @@
             "Leçon",
             "Exercice"
           ],
-          "explanation": "Un **parcours** contient des **modules**, qui contiennent des **leçons**, qui contiennent des **exercices**. Comme des poupées russes. 🪆"
+          "explanation": "Un **parcours** contient des **modules**, qui contiennent des **leçons**, qui contiennent des **exercices**. Comme des poupées russes."
         },
         {
           "id": "m01-l03-e02",
@@ -378,7 +378,7 @@
           "answer": 60,
           "tolerance": 0,
           "unit": "XP",
-          "explanation": "6 leçons × 10 XP = **60 XP**. Ajoute le quiz final et le badge, et tu as fini ton premier module. 🎉"
+          "explanation": "6 leçons × 10 XP = **60 XP**. Ajoute le quiz final et le badge, et tu as fini ton premier module."
         },
         {
           "id": "m01-l03-e05",
@@ -391,7 +391,7 @@
             "Devenir millionnaire en 7 jours"
           ],
           "answer": 3,
-          "explanation": "Les 5 parcours sont : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation. Le millionnaire en 7 jours, on n'y croit pas (et toi non plus, on espère 😄)."
+          "explanation": "Les 5 parcours sont : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation. Le millionnaire en 7 jours, on n'y croit pas (et toi non plus, on espère)."
         },
         {
           "id": "m01-l03-e06",
@@ -428,7 +428,7 @@
           "answer": 33,
           "tolerance": 0,
           "unit": "jours",
-          "explanation": "3 semaines = 21 jours. 12 + 21 = **33 jours** d'affilée. Une belle flamme ! 🔥"
+          "explanation": "3 semaines = 21 jours. 12 + 21 = **33 jours** d'affilée. Une belle flamme !"
         },
         {
           "id": "m01-l03-e09",
@@ -453,7 +453,7 @@
         {
           "type": "example",
           "title": "Cas pratique : les bougies de Léa",
-          "body": "Léa remarque que ses amies adorent ses bougies maison (**idée**). Elle demande à 30 personnes si elles en achèteraient à 24 € : 11 disent oui (**validation**). Elle commande cire et parfums (**produit**), crée une boutique simple (**construire**), poste sur TikTok (**attirer**). Trois semaines plus tard, elle décroche sa **première vente**. 🎉"
+          "body": "Léa remarque que ses amies adorent ses bougies maison (**idée**). Elle demande à 30 personnes si elles en achèteraient à 24 € : 11 disent oui (**validation**). Elle commande cire et parfums (**produit**), crée une boutique simple (**construire**), poste sur TikTok (**attirer**). Trois semaines plus tard, elle décroche sa **première vente**."
         },
         {
           "type": "warning",
@@ -541,7 +541,7 @@
             "Un influenceur a liké ton post"
           ],
           "answer": 2,
-          "explanation": "Le meilleur signal, c'est **quelqu'un qui sort sa carte bancaire**, surtout un inconnu. La famille est gentille, mais rarement objective. ❤️"
+          "explanation": "Le meilleur signal, c'est **quelqu'un qui sort sa carte bancaire**, surtout un inconnu. La famille est gentille, mais rarement objective."
         },
         {
           "id": "m01-l04-e07",
@@ -602,7 +602,7 @@
         },
         {
           "type": "tip",
-          "body": "Un échec n'est pas une fin : c'est une **donnée**. Chaque test raté t'apprend ce qui ne marche pas, et te rapproche de ce qui marche. 💪"
+          "body": "Un échec n'est pas une fin : c'est une **donnée**. Chaque test raté t'apprend ce qui ne marche pas, et te rapproche de ce qui marche."
         }
       ],
       "exercises": [
@@ -728,7 +728,7 @@
         {
           "type": "concept",
           "title": "Définir un objectif SMART",
-          "body": "Un bon objectif est **SMART** :\n- **S**pécifique : quoi exactement ?\n- **M**esurable : avec un chiffre\n- **A**tteignable : à ta portée, mais motivant\n- **R**éaliste et pertinent : utile à ton projet\n- **T**emporel : avec une date\n\n« Réussir en ligne » est trop flou ❌\n« Faire ma première vente d'ici le 31 mars » est un vrai objectif ✅"
+          "body": "Un bon objectif est **SMART** :\n- **S**pécifique : quoi exactement ?\n- **M**esurable : avec un chiffre\n- **A**tteignable : à ta portée, mais motivant\n- **R**éaliste et pertinent : utile à ton projet\n- **T**emporel : avec une date\n\n« Réussir en ligne » est trop flou.\n« Faire ma première vente d'ici le 31 mars » est un vrai objectif."
         },
         {
           "type": "example",
@@ -868,8 +868,8 @@
       "intro": "Pour chaque business, un colis part-il chez le client ? Glisse à gauche s'il y a un colis, à droite s'il n'y a rien à expédier.",
       "afterLesson": 2,
       "xp": 15,
-      "leftLabel": "📦 Un colis part",
-      "rightLabel": "✨ Zéro colis",
+      "leftLabel": "Un colis part",
+      "rightLabel": "Zéro colis",
       "cards": [
         {
           "text": "Léa vend ses bougies parfumées à 24 € sur son site",
@@ -1103,7 +1103,7 @@
           "série"
         ],
         "answer": 3,
-        "explanation": "La **série** récompense la régularité. Un jour sauté et elle repart de zéro : de quoi te motiver à revenir chaque jour. 🔥"
+        "explanation": "La **série** récompense la régularité. Un jour sauté et elle repart de zéro : de quoi te motiver à revenir chaque jour."
       },
       {
         "id": "m01-q08",

@@ -713,7 +713,7 @@
         {
           "type": "example",
           "title": "Rédiger un prompt efficace",
-          "body": "❌ « Écris une description de produit. »\n✅ « Tu es rédacteur e-commerce. Écris une description de 80 mots pour une gourde isotherme 500 ml, cible : randonneurs. Ton chaleureux, 3 bénéfices en liste. »\n\nEn donnant un **rôle**, un **contexte**, une **tâche** et un **format**, tu obtiens un résultat qui n'a plus rien à voir."
+          "body": "À éviter : « Écris une description de produit. »\nMieux : « Tu es rédacteur e-commerce. Écris une description de 80 mots pour une gourde isotherme 500 ml, cible : randonneurs. Ton chaleureux, 3 bénéfices en liste. »\n\nEn donnant un **rôle**, un **contexte**, une **tâche** et un **format**, tu obtiens un résultat qui n'a plus rien à voir."
         },
         {
           "type": "warning",
@@ -1132,7 +1132,7 @@
         {
           "id": "subject",
           "role": "title",
-          "text": "Ta gourde reste fraîche toute la journée, même au sommet 🏔️"
+          "text": "Ta gourde reste fraîche toute la journée, même au sommet"
         },
         {
           "id": "image",

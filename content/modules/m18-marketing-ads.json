@@ -1657,8 +1657,8 @@
       "intro": "CPA max : 25 €. Ta règle : coupe si une pub dépense 2× le CPA max sans vente, ou si son CPA reste au-dessus du max après plusieurs ventes.",
       "afterLesson": 9,
       "xp": 20,
-      "leftLabel": "Je coupe ✂️",
-      "rightLabel": "Je garde ✅",
+      "leftLabel": "Je coupe",
+      "rightLabel": "Je garde",
       "cards": [
         {
           "text": "Pub A : 60 € dépensés, 0 vente",

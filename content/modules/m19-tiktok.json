@@ -34,7 +34,7 @@
         {
           "type": "example",
           "title": "Une vidéo virale avec 40 abonnés",
-          "body": "Léa vend des bougies artisanales. Ses 3 premières vidéos : ~300 vues chacune, presque personne ne va au bout.\n\nVidéo n°4 : « Je verse 2 kg de cire dans un bocal de confiture 🫙 ». **70 %** des gens regardent jusqu'à la fin, plein d'enregistrements. Résultat : **48 000 vues**, alors que son compte n'affiche toujours que 40 abonnés. Ce qui a changé : une image intrigante dès la 1re seconde, pas la taille du compte."
+          "body": "Léa vend des bougies artisanales. Ses 3 premières vidéos : ~300 vues chacune, presque personne ne va au bout.\n\nVidéo n°4 : « Je verse 2 kg de cire dans un bocal de confiture ». **70 %** des gens regardent jusqu'à la fin, plein d'enregistrements. Résultat : **48 000 vues**, alors que son compte n'affiche toujours que 40 abonnés. Ce qui a changé : une image intrigante dès la 1re seconde, pas la taille du compte."
         },
         {
           "type": "tip",
@@ -186,7 +186,7 @@
         {
           "type": "example",
           "title": "Réécrire une bio : avant et après",
-          "body": "Avant : « Passionnée 🌸 Vis tes rêves ✨ »\n\nAprès : « Bougies 100 % cire de soja, coulées à Lyon 🕯️ Odeurs qui tiennent 50 h. 👇 Ta bougie ici »\n\nLa 2e bio dit ce que Léa vend, ce qui la distingue et où cliquer. La 1re pourrait appartenir à n'importe quel compte : elle ne donne aucune raison de s'abonner ni d'acheter."
+          "body": "Avant : « Passionnée. Vis tes rêves. »\n\nAprès : « Bougies 100 % cire de soja, coulées à Lyon. Odeurs qui tiennent 50 h. Ta bougie ci-dessous »\n\nLa 2e bio dit ce que Léa vend, ce qui la distingue et où cliquer. La 1re pourrait appartenir à n'importe quel compte : elle ne donne aucune raison de s'abonner ni d'acheter."
         },
         {
           "type": "warning",
@@ -225,7 +225,7 @@
             "numéro de SIRET"
           ],
           "answer": 0,
-          "explanation": "L'**appel à l'action** (« 👇 Ta bougie ici ») dit au visiteur quoi faire ensuite. Sans ça, il repart scroller."
+          "explanation": "L'**appel à l'action** (« Ta bougie ci-dessous ») dit au visiteur quoi faire ensuite. Sans ça, il repart scroller."
         },
         {
           "id": "m19-l02-e04",
@@ -235,7 +235,7 @@
           "choices": [
             "tom_officiel_2026",
             "Le Meilleur Compte Vélo du Monde",
-            "Tom 🚲✨",
+            "Tom",
             "Tom | Accessoires vélo urbain"
           ],
           "answer": 3,
@@ -335,7 +335,7 @@
         {
           "type": "example",
           "title": "Le hook d'une gourde isotherme",
-          "body": "❌ « Bonjour à tous ! Aujourd'hui je vais vous présenter notre nouvelle gourde isotherme. »\n\n✅ Plan serré sur des glaçons qui tintent + texte : « Laissée 24 h dans une voiture en plein soleil 🥵 »\n\nLe 2e hook crée une question dans la tête : « Alors, il reste des glaçons ? ». On reste pour la réponse."
+          "body": "À éviter : « Bonjour à tous ! Aujourd'hui je vais vous présenter notre nouvelle gourde isotherme. »\n\nMieux : plan serré sur des glaçons qui tintent + texte : « Laissée 24 h dans une voiture en plein soleil »\n\nLe 2e hook crée une question dans la tête : « Alors, il reste des glaçons ? ». On reste pour la réponse."
         },
         {
           "type": "tip",
@@ -1653,7 +1653,7 @@
           "label": "Hook (0-3 s)",
           "options": [
             "« Salut tout le monde, aujourd'hui je vais vous présenter un produit. »",
-            "Mon canapé avant / après 10 secondes avec ce truc 😳",
+            "Mon canapé avant / après 10 secondes avec ce truc",
             "Ton logo en plein écran pendant 3 secondes, en musique"
           ],
           "answer": 1,
@@ -1692,7 +1692,7 @@
         {
           "label": "La fin (appel à l'action)",
           "options": [
-            "Lien en bio, et dis-moi en commentaire la race de ton animal 👇",
+            "Lien en bio, et dis-moi en commentaire la race de ton animal",
             "ACHETEZ MAINTENANT !!! PROMO !!! DERNIÈRE CHANCE !!!",
             "Rien : la vidéo s'arrête net, sans rien proposer"
           ],

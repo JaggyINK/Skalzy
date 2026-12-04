@@ -315,7 +315,7 @@
         },
         {
           "type": "warning",
-          "body": "La règle d'or : ton CAC doit rester **inférieur à ce que te rapporte un client** (ta marge). Si un client te coûte 25 € à attirer et te laisse 18 € de marge, tu perds 7 € à chaque vente. Dans ce cas, vendre plus, c'est perdre plus. 😬"
+          "body": "La règle d'or : ton CAC doit rester **inférieur à ce que te rapporte un client** (ta marge). Si un client te coûte 25 € à attirer et te laisse 18 € de marge, tu perds 7 € à chaque vente. Dans ce cas, vendre plus, c'est perdre plus."
         }
       ],
       "exercises": [
@@ -442,7 +442,7 @@
         {
           "type": "concept",
           "title": "La marge nette",
-          "body": "La **marge nette** = ce qu'il reste après **toutes** les dépenses : pub, livraison client, frais de paiement, abonnements et retours.\n\nC'est le vrai bénéfice. Une belle marge brute peut fondre comme neige au soleil une fois la pub payée. ☀️"
+          "body": "La **marge nette** = ce qu'il reste après **toutes** les dépenses : pub, livraison client, frais de paiement, abonnements et retours.\n\nC'est le vrai bénéfice. Une belle marge brute peut fondre comme neige au soleil une fois la pub payée."
         },
         {
           "type": "example",
@@ -573,7 +573,7 @@
         {
           "type": "concept",
           "title": "Calculer le seuil de rentabilité",
-          "body": "**Seuil de rentabilité (en ventes) = charges fixes ÷ marge par vente**\n\nExemple : avec 450 € de charges fixes par mois et 15 € de marge par vente, il te faut 450 ÷ 15 = **30 ventes**.\n\nEn dessous de 30 ventes, tu perds de l'argent. Au-delà, chaque vente supplémentaire te rapporte sa marge en bénéfice. 🎯"
+          "body": "**Seuil de rentabilité (en ventes) = charges fixes ÷ marge par vente**\n\nExemple : avec 450 € de charges fixes par mois et 15 € de marge par vente, il te faut 450 ÷ 15 = **30 ventes**.\n\nEn dessous de 30 ventes, tu perds de l'argent. Au-delà, chaque vente supplémentaire te rapporte sa marge en bénéfice."
         },
         {
           "type": "tip",
@@ -971,7 +971,7 @@
         {
           "type": "example",
           "title": "Cas pratique : le test de Noé",
-          "body": "Noé teste **3 visuels** pour son tapis de souris, à 15 €/jour chacun pendant 7 jours, soit un budget total de 3 × 15 × 7 = **315 €**.\n\nÀ la fin, le visuel B a généré 9 ventes pour 105 € dépensés (CAC ≈ 11,67 €), sous son CAC max de 20 €. Noé coupe A et C, et garde B. ✅"
+          "body": "Noé teste **3 visuels** pour son tapis de souris, à 15 €/jour chacun pendant 7 jours, soit un budget total de 3 × 15 × 7 = **315 €**.\n\nÀ la fin, le visuel B a généré 9 ventes pour 105 € dépensés (CAC ≈ 11,67 €), sous son CAC max de 20 €. Noé coupe A et C, et garde B."
         },
         {
           "type": "warning",
@@ -1095,7 +1095,7 @@
         {
           "type": "example",
           "title": "Rentable mais à court de trésorerie",
-          "body": "Tom a **1 200 €**. Il commande **800 €** de stock et lance **250 €** de pub. Il lui reste **150 €**.\n\nLes ventes arrivent : 1 500 € ! Mais la plateforme lui verse l'argent quelques jours plus tard. Entre-temps, il doit payer une nouvelle commande à son fournisseur, alors qu'il n'a que 150 € sur son compte. 😰"
+          "body": "Tom a **1 200 €**. Il commande **800 €** de stock et lance **250 €** de pub. Il lui reste **150 €**.\n\nLes ventes arrivent : 1 500 € ! Mais la plateforme lui verse l'argent quelques jours plus tard. Entre-temps, il doit payer une nouvelle commande à son fournisseur, alors qu'il n'a que 150 € sur son compte."
         },
         {
           "type": "tip",
@@ -1354,8 +1354,8 @@
       "intro": "Cette dépense tombe chaque mois quoi qu'il arrive, ou grimpe avec chaque vente ? Trie-les vite !",
       "afterLesson": 5,
       "xp": 15,
-      "leftLabel": "🔒 Charge fixe",
-      "rightLabel": "📈 Charge variable",
+      "leftLabel": "Charge fixe",
+      "rightLabel": "Charge variable",
       "cards": [
         {
           "text": "L'abonnement mensuel à ta plateforme de boutique",

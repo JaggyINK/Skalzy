@@ -679,7 +679,7 @@
         {
           "id": "m26-l06-e04",
           "type": "scenario",
-          "context": "Un événement tragique fait la une de l'actualité ce matin. Ton post « Soldes de folie, on fait la fête ! 🎉 » est programmé à midi.",
+          "context": "Un événement tragique fait la une de l'actualité ce matin. Ton post « Soldes de folie, on fait la fête ! » est programmé à midi.",
           "prompt": "Que fais-tu ?",
           "choices": [
             "Tu le laisses partir, c'est automatique",
@@ -1258,7 +1258,7 @@
         {
           "id": "objet",
           "role": "meta",
-          "text": "De : Bougies Lumen · Objet : Tu as oublié quelque chose ✨"
+          "text": "De : Bougies Lumen · Objet : Tu as oublié quelque chose"
         },
         {
           "id": "salut",

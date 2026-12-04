@@ -162,11 +162,11 @@
         {
           "type": "example",
           "title": "Cas pratique : la semaine de Yasmine",
-          "body": "Yasmine est en alternance. Son planning projet :\n- **Lundi, mercredi et vendredi** : 45 min le soir (contenu, messages clients)\n- **Samedi matin** : 3 h (photos, fiches produits, analyse)\n- **Dimanche** : repos 😴\n\nAu total, elle y consacre un peu plus de **5 h par semaine**, sans sacrifier sa vie perso."
+          "body": "Yasmine est en alternance. Son planning projet :\n- **Lundi, mercredi et vendredi** : 45 min le soir (contenu, messages clients)\n- **Samedi matin** : 3 h (photos, fiches produits, analyse)\n- **Dimanche** : repos\n\nAu total, elle y consacre un peu plus de **5 h par semaine**, sans sacrifier sa vie perso."
         },
         {
           "type": "tip",
-          "body": "Bloque tes créneaux dans ton agenda comme des rendez-vous. Et commence chaque session par **la tâche qui fait avancer les ventes**, pas par changer la couleur du logo. 🎨"
+          "body": "Bloque tes créneaux dans ton agenda comme des rendez-vous. Et commence chaque session par **la tâche qui fait avancer les ventes**, pas par changer la couleur du logo."
         }
       ],
       "exercises": [
@@ -298,11 +298,11 @@
         {
           "type": "example",
           "title": "Une fiche produit avant et après",
-          "body": "❌ « Bougie parfumée, cire de soja, 200 g. »\n\n✅ « Ta pause cocooning du soir 🕯️ 40 h de douceur à la vanille, cire de soja naturelle, coulée à la main à Lyon. »\n\nMême produit. La deuxième version donne une **raison d'acheter**. C'est ça, savoir écrire pour vendre."
+          "body": "À éviter : « Bougie parfumée, cire de soja, 200 g. »\n\nMieux : « Ta pause cocooning du soir. 40 h de douceur à la vanille, cire de soja naturelle, coulée à la main à Lyon. »\n\nMême produit. La deuxième version donne une **raison d'acheter**. C'est ça, savoir écrire pour vendre."
         },
         {
           "type": "tip",
-          "body": "Tu n'as pas besoin d'être expert partout. Apprends les bases, et **délègue ou automatise** le reste plus tard (freelances, IA). Skalzy t'apprend justement ces bases. 😉"
+          "body": "Tu n'as pas besoin d'être expert partout. Apprends les bases, et **délègue ou automatise** le reste plus tard (freelances, IA). Skalzy t'apprend justement ces bases."
         }
       ],
       "exercises": [
@@ -331,7 +331,7 @@
           "type": "mcq",
           "prompt": "Quelle description donne le plus envie d'acheter ?",
           "choices": [
-            "Le mug qui garde ton café chaud pendant tout ton appel du lundi ☕",
+            "Le mug qui garde ton café chaud pendant tout ton appel du lundi",
             "Mug blanc, céramique, 350 ml.",
             "MUG. PAS CHER. ACHETEZ.",
             "Produit de qualité, livraison rapide, bon prix."
@@ -978,7 +978,7 @@
         },
         {
           "type": "tip",
-          "body": "Note **chaque dépense** dès qu'elle arrive, même les petites (5 € d'appli, 3 € de frais de paiement). Ce sont elles qui grignotent le bénéfice en douce. 🐭"
+          "body": "Note **chaque dépense** dès qu'elle arrive, même les petites (5 € d'appli, 3 € de frais de paiement). Ce sont elles qui grignotent le bénéfice en douce."
         }
       ],
       "exercises": [
@@ -1106,7 +1106,7 @@
         {
           "type": "example",
           "title": "Un studio photo pour 20 €",
-          "body": "Maya photographie ses bijoux avec :\n- son smartphone\n- une **fenêtre** (la lumière naturelle, c'est gratuit ☀️)\n- une feuille de papier blanc en guise de fond\n- un petit trépied d'environ 15-20 €\n\nLe résultat : des photos nettes et propres, sans studio et pour une vingtaine d'euros."
+          "body": "Maya photographie ses bijoux avec :\n- son smartphone\n- une **fenêtre** (la lumière naturelle, c'est gratuit)\n- une feuille de papier blanc en guise de fond\n- un petit trépied d'environ 15-20 €\n\nLe résultat : des photos nettes et propres, sans studio et pour une vingtaine d'euros."
         },
         {
           "type": "warning",
@@ -1272,7 +1272,7 @@
         {
           "id": "footer",
           "role": "meta",
-          "text": "Mentions légales : bientôt disponibles 🙏"
+          "text": "Mentions légales : bientôt disponibles"
         }
       ],
       "errors": [

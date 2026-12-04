@@ -736,7 +736,7 @@
           "prompt": "Quel post montre le mieux ton expertise de fleuriste ?",
           "choices": [
             "« 3 erreurs qui font faner ton bouquet en 2 jours (et comment l'éviter) »",
-            "« Bonne journée à tous 🌸 »",
+            "« Bonne journée à tous »",
             "« Promo -20 % ce week-end »",
             "« Je suis fleuriste depuis 10 ans »"
           ],
@@ -879,7 +879,7 @@
           "choices": [
             "« Top ! »",
             "« Très bien, je recommande. »",
-            "« Super expérience, merci pour tout ❤️ »",
+            "« Super expérience, merci pour tout »",
             "« En 2 mois, mon panier moyen est passé de 32 € à 41 €. » — Paul, boutique de thé"
           ],
           "answer": 3,
@@ -1141,7 +1141,7 @@
         {
           "label": "Qui tu aides + le résultat",
           "options": [
-            "Passionnée de tout, curieuse de la vie ✨",
+            "Passionnée de tout, curieuse de la vie",
             "J'aide les artisans à vendre leurs créations en ligne, sans y passer leurs nuits",
             "Experte e-commerce, marketing, SEO, pubs, IA, coaching, design"
           ],
@@ -1162,7 +1162,7 @@
           "label": "Ta preuve",
           "options": [
             "Abonne-toi stp, je veux atteindre 1 000 !",
-            "Je suis la meilleure, demande à ma mère 😅",
+            "Je suis la meilleure, demande à ma mère",
             "120 artisans accompagnés · ma propre boutique depuis 6 ans"
           ],
           "answer": 2,
@@ -1172,7 +1172,7 @@
           "label": "L'appel à l'action",
           "options": [
             "DM pour plus d'infos, peut-être",
-            "👇 Mon guide gratuit : 5 fiches produits qui vendent",
+            "Mon guide gratuit ci-dessous : 5 fiches produits qui vendent",
             "Liens : site, boutique, blog, podcast, Pinterest, newsletter…"
           ],
           "answer": 1,
@@ -1198,7 +1198,7 @@
         {
           "id": "hook",
           "role": "title",
-          "text": "J'ai failli fermer ma boutique en 2022. Voici ce qui a tout changé 👇"
+          "text": "J'ai failli fermer ma boutique en 2022. Voici ce qui a tout changé :"
         },
         {
           "id": "method",

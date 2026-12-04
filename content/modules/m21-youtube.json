@@ -305,7 +305,7 @@
         {
           "type": "example",
           "title": "Shorts et vidéo longue : le cas de Marie",
-          "body": "Marie vend des moules à gâteaux. Short : « Le démoulage parfait en 3 secondes 🤯 » → **60 000 vues**, des curieux découvrent la chaîne. Vidéo longue : « Réussir son premier fraisier : le guide complet » → **4 000 vues**, mais un vrai public qui achète ses moules via le lien."
+          "body": "Marie vend des moules à gâteaux. Short : « Le démoulage parfait en 3 secondes » → **60 000 vues**, des curieux découvrent la chaîne. Vidéo longue : « Réussir son premier fraisier : le guide complet » → **4 000 vues**, mais un vrai public qui achète ses moules via le lien."
         },
         {
           "type": "warning",
@@ -576,7 +576,7 @@
         {
           "type": "example",
           "title": "Associer titre et miniature",
-          "body": "Titre : « J'ai testé 5 aspirateurs à moins de 150 € ».\nMiniature : 5 aspirateurs alignés, un gros ✅ sur l'un d'eux, ton visage surpris et 3 mots au maximum : « LE MEILLEUR ? ».\nLe titre **informe** et contient le mot-clé, la miniature **intrigue**. Ils se complètent sans se répéter mot pour mot."
+          "body": "Titre : « J'ai testé 5 aspirateurs à moins de 150 € ».\nMiniature : 5 aspirateurs alignés, une grosse coche verte sur l'un d'eux, ton visage surpris et 3 mots au maximum : « LE MEILLEUR ? ».\nLe titre **informe** et contient le mot-clé, la miniature **intrigue**. Ils se complètent sans se répéter mot pour mot."
         },
         {
           "type": "warning",
@@ -854,7 +854,7 @@
         {
           "type": "example",
           "title": "Rédiger une description efficace",
-          "body": "« Ton espresso est amer ? Dans cette vidéo, je t'explique comment **régler la mouture** de ta machine à café.\n🛒 Mon moulin recommandé : [lien]\n00:00 Le problème\n01:15 Mouture trop fine\n03:40 Le bon réglage »\nMot-clé au début, lien utile, chapitres : YouTube et le spectateur comprennent tout."
+          "body": "« Ton espresso est amer ? Dans cette vidéo, je t'explique comment **régler la mouture** de ta machine à café.\nMon moulin recommandé : [lien]\n00:00 Le problème\n01:15 Mouture trop fine\n03:40 Le bon réglage »\nMot-clé au début, lien utile, chapitres : YouTube et le spectateur comprennent tout."
         },
         {
           "type": "warning",
@@ -1287,7 +1287,7 @@
           "why": "Il reprend une vraie recherche de débutant et promet un résultat clair, avec une contrainte qui parle à beaucoup de monde."
         },
         {
-          "text": "CETTE ASTUCE VA CHANGER TA VIE (INCROYABLE) 😱😱😱",
+          "text": "CETTE ASTUCE VA CHANGER TA VIE (INCROYABLE)",
           "side": "left",
           "why": "Tout en majuscules et sans sujet : ça sent l'arnaque, et YouTube ne sait pas à qui montrer la vidéo."
         },

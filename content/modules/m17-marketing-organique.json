@@ -457,7 +457,7 @@
         {
           "type": "example",
           "title": "Comparatif : un hook faible, un hook fort",
-          "body": "❌ « Bonjour à tous, aujourd'hui je vais vous présenter notre nouvelle sauce… »\n✅ « Cette sauce a fait pleurer mon père. (De bonheur.) »\nLe deuxième crée une question dans la tête : on veut savoir la suite. Le premier parle de la marque, le second crée une émotion et une surprise dès les premiers mots."
+          "body": "À éviter : « Bonjour à tous, aujourd'hui je vais vous présenter notre nouvelle sauce… »\nMieux : « Cette sauce a fait pleurer mon père. (De bonheur.) »\nLe deuxième crée une question dans la tête : on veut savoir la suite. Le premier parle de la marque, le second crée une émotion et une surprise dès les premiers mots."
         },
         {
           "type": "tip",
@@ -1405,8 +1405,8 @@
       "intro": "Ce hook arrête le pouce… ou le fait filer ? Glisse à gauche les hooks mous, à droite ceux qui accrochent.",
       "afterLesson": 4,
       "xp": 15,
-      "leftLabel": "Hook mou 😴",
-      "rightLabel": "Hook qui accroche 🪝",
+      "leftLabel": "Hook mou",
+      "rightLabel": "Hook qui accroche",
       "cards": [
         {
           "text": "Salut tout le monde, bienvenue sur mon compte !",
