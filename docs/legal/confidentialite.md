@@ -2,7 +2,7 @@
 
 _Date d'entrée en vigueur : [À COMPLÉTER : date d'entrée en vigueur]_
 
-Bienvenue sur Skalzy 🐡 Ici, on t'explique simplement quelles données on utilise, pourquoi, combien de temps on les garde, et comment tu gardes la main dessus. Cette politique s'applique à l'application iOS Skalzy. Elle respecte le Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et la loi n° 78-17 du 6 janvier 1978 « Informatique et Libertés ».
+Bienvenue sur Skalzy ! Ici, on t'explique simplement quelles données on utilise, pourquoi, combien de temps on les garde, et comment tu gardes la main dessus. Cette politique s'applique à l'application iOS Skalzy. Elle respecte le Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et la loi n° 78-17 du 6 janvier 1978 « Informatique et Libertés ».
 
 En bref :
 
@@ -85,7 +85,8 @@ Elles sont traitées, pour notre compte, par des prestataires techniques (sous-t
 
 | Prestataire | Rôle | Localisation |
 |---|---|---|
-| **Supabase Pte. Ltd.** (Singapour) | Hébergement de la base de données, authentification, envoi des emails de connexion, fonctions serveur | Données hébergées dans l'Union européenne |
+| **Supabase Pte. Ltd.** (Singapour) | Hébergement de la base de données, authentification, fonctions serveur | Données hébergées dans l'Union européenne |
+| **Brevo (Sendinblue SAS)** (France) | Envoi des emails de connexion (confirmation, lien magique, mot de passe oublié) | Union européenne |
 | **RevenueCat, Inc.** | Gestion des abonnements et des achats intégrés (vérification des reçus Apple, statut Pro) | États-Unis |
 
 **Apple** (Apple Distribution International Ltd.) intervient en tant que **responsable de traitement indépendant** : c'est Apple qui distribue l'app, encaisse les paiements, gère les essais gratuits, les renouvellements, les remboursements et Sign in with Apple. Apple traite ces données selon sa propre politique de confidentialité (https://www.apple.com/fr/legal/privacy/). **Nous ne recevons jamais tes données bancaires.**
@@ -118,7 +119,7 @@ Tu disposes des droits suivants sur tes données :
 
 - **Accès** : savoir quelles données on a sur toi et en obtenir une copie.
 - **Rectification** : corriger une donnée inexacte. Ton pseudo et tes préférences se modifient directement dans l'app.
-- **Effacement** : supprimer ton compte et tes données. Le plus simple : **Profil → Réglages → « Supprimer mon compte »** dans l'app. La suppression est immédiate et définitive : profil, progression, parrainages et préférences sont effacés, et l'autorisation Sign in with Apple est révoquée. ⚠️ Supprimer ton compte **ne résilie pas** ton abonnement Apple : pense à le résilier dans les réglages de ton iPhone (voir les CGU).
+- **Effacement** : supprimer ton compte et tes données. Le plus simple : **Profil → Réglages → « Supprimer mon compte »** dans l'app. La suppression est immédiate et définitive : profil, progression, parrainages et préférences sont effacés, et l'autorisation Sign in with Apple est révoquée. **Attention** : supprimer ton compte **ne résilie pas** ton abonnement Apple : pense à le résilier dans les réglages de ton iPhone (voir les CGU).
 - **Portabilité** : recevoir les données que tu nous as fournies dans un format structuré et lisible par machine (par exemple JSON), sur simple demande par email.
 - **Opposition** : t'opposer à un traitement fondé sur notre intérêt légitime, pour des raisons tenant à ta situation particulière.
 - **Limitation** : demander le gel temporaire d'un traitement (par exemple pendant la vérification d'une contestation).

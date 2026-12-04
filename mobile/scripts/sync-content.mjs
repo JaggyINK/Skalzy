@@ -13,6 +13,8 @@
 // - assets/icons/<nom>.png                            ->  mobile/assets/icons/ (128², 256² pour les tenues et les ligues)
 //   + génère mobile/src/icons/icons.generated.ts (map nom -> require + type IconName)
 //
+// - docs/legal/{cgu-cgv,confidentialite,mentions-legales}.md -> mobile/src/content/legal.ts (lus dans l'app, hors ligne)
+//
 // Usage : npm run sync-content (lancé automatiquement en postinstall, prestart et preios).
 // Les dossiers sources (content/, assets/) sont en lecture seule.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -220,7 +222,30 @@ function syncIcons() {
   console.log(`[sync-content] icônes : ${names.length}.`);
 }
 
+/** Documents légaux affichés dans l'app (Réglages, achat, compte). Absents = build en échec : jamais de page vide. */
+const LEGAL_FILES = { terms: "cgu-cgv.md", privacy: "confidentialite.md", legalNotice: "mentions-legales.md" };
+
+function syncLegal() {
+  const srcDir = join(repoRoot, "docs/legal");
+  const docs = {};
+  for (const [page, file] of Object.entries(LEGAL_FILES)) {
+    const path = join(srcDir, file);
+    if (!existsSync(path)) throw new Error(`[sync-content] document légal manquant : docs/legal/${file}`);
+    docs[page] = readFileSync(path, "utf8");
+  }
+  const lines = [
+    HEADER,
+    "/** Documents légaux (source : docs/legal/), en markdown. */",
+    `export const LEGAL_DOCS = ${JSON.stringify(docs, null, 2)} as const;`,
+    "",
+  ];
+  mkdirSync(join(mobileRoot, "src/content"), { recursive: true });
+  writeFileSync(join(mobileRoot, "src/content/legal.ts"), lines.join("\n"));
+  console.log(`[sync-content] documents légaux : ${Object.keys(docs).length}.`);
+}
+
 syncContent();
 syncMascot();
 syncModuleImages();
 syncIcons();
+syncLegal();

@@ -218,14 +218,14 @@ describe("Nouveau départ", () => {
   });
 });
 
-describe("Réinitialiser la progression (Profil)", () => {
+describe("Réinitialiser la progression (Réglages)", () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
     await seedEverything();
   });
 
-  it("le Profil appelle le même code que « Nouveau départ »", () => {
-    const profile = readFileSync(join(SRC, "app", "(tabs)", "profile.tsx"), "utf8");
+  it("les Réglages appellent le même code que « Nouveau départ »", () => {
+    const profile = readFileSync(join(SRC, "app", "settings.tsx"), "utf8");
     expect(profile).toMatch(/run: \(\) => freshStart\(\{ resetRemote: signedIn \}\)/);
     expect(profile).toMatch(/onSuccess: restartAtWelcome/);
     // L'ancienne remise à zéro partielle (progression seulement) n'est plus utilisée.

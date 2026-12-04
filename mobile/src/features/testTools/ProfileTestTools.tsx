@@ -1,54 +1,19 @@
-// Accès aux Outils de test depuis le Profil : section en bas (si disponibles) et appui long de 2 s sur la version.
+// Accès aux Outils de test : version de l'app (appui long de 2 s) et pastille « Pro (test) ». La ligne dédiée est dans les Réglages.
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { Txt } from "../../components/Txt";
 import { TEST_TOOLS_ENABLED } from "../../lib/testTools";
-import { useIsTestPro, useTestModulesUnlocked } from "../../store/entitlementsStore";
+import { useIsTestPro } from "../../store/entitlementsStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { appVersionLabel } from "./actions";
-import { Icon } from "../../components/Icon";
 
 const LONG_PRESS_MS = 2_000;
 const VERSION = appVersionLabel();
 
 const openTestTools = () => router.push("/test-tools");
-
-/** Section « Outils de test » du Profil (rien quand ils ne sont pas disponibles). */
-export function TestToolsProfileSection() {
-  const c = useColors();
-  const testPro = useIsTestPro();
-  const modulesUnlocked = useTestModulesUnlocked();
-  if (!TEST_TOOLS_ENABLED) return null;
-  const active = [testPro && "Pro (test)", modulesUnlocked && "modules ouverts"].filter(Boolean).join(" · ");
-
-  return (
-    <>
-      <Txt variant="heading" accessibilityRole="header">
-        Outils de test
-      </Txt>
-      <Pressable
-        onPress={openTestTools}
-        accessibilityRole="button"
-        accessibilityHint="Ouvre le menu de test"
-        style={({ pressed }) => [styles.row, { borderColor: c.line, borderStyle: "dashed" }, pressed && { backgroundColor: c.surface }]}
-      >
-        <Icon name="tools" size={32} />
-        <View style={styles.flex}>
-          <Txt variant="bodyBold">Outils de test</Txt>
-          <Txt variant="caption" muted>
-            {active ? `Actif : ${active}` : "Pro simulé, vies, série, mini-jeux, nouveau départ…"}
-          </Txt>
-        </View>
-        <Txt variant="bodyBold" muted>
-          ›
-        </Txt>
-      </Pressable>
-    </>
-  );
-}
 
 /** Version de l'app en bas du Profil. Appui long de 2 s : Outils de test (s'ils sont disponibles). */
 export function AppVersion() {

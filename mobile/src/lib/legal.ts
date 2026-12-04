@@ -1,7 +1,7 @@
 // Textes et liens légaux affichés dans l'app (source : docs/legal/cgu-cgv.md).
 import type { Plan } from "../services/purchases/catalog";
 
-// TODO(légal) : URLs provisoires, à remplacer par les pages publiées avant la soumission.
+/** Adresses publiques des documents (fiche App Store, site). Dans l'app, ils sont lus hors ligne (écran legal/[page]). */
 export const LEGAL_URLS = {
   terms: "https://skalzy.app/cgu",
   privacy: "https://skalzy.app/confidentialite",
@@ -9,6 +9,16 @@ export const LEGAL_URLS = {
 } as const;
 
 export type LegalPage = keyof typeof LEGAL_URLS;
+
+export const LEGAL_TITLES: Record<LegalPage, string> = {
+  terms: "Conditions générales (CGU / CGV)",
+  privacy: "Politique de confidentialité",
+  legalNotice: "Mentions légales",
+};
+
+export const isLegalPage = (value: unknown): value is LegalPage => typeof value === "string" && value in LEGAL_TITLES;
+
+export const SUPPORT_EMAIL = "app.skalzy@gmail.com";
 
 /** Réglages Apple où l'on gère / résilie l'abonnement. */
 export const MANAGE_SUBSCRIPTIONS_URL = "itms-apps://apps.apple.com/account/subscriptions";

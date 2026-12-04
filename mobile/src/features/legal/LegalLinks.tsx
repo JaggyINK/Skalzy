@@ -1,16 +1,14 @@
-import * as WebBrowser from "expo-web-browser";
+import { router } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { Txt } from "../../components/Txt";
-import { LEGAL_URLS, type LegalPage } from "../../lib/legal";
+import type { LegalPage } from "../../lib/legal";
 import { HIT, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
-/** Ouvre une page légale dans le navigateur intégré (SFSafariViewController). */
+/** Ouvre un document légal dans l'app (lu hors ligne, sans dépendre du site). */
 export function openLegalPage(page: LegalPage) {
-  void WebBrowser.openBrowserAsync(LEGAL_URLS[page], {
-    presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
-  }).catch(() => undefined);
+  router.push({ pathname: "/legal/[page]", params: { page } });
 }
 
 interface LegalLinksProps {
@@ -46,3 +44,18 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.5 },
   underline: { textDecorationLine: "underline", fontSize: 12 },
 });
+
+/** « En continuant, tu acceptes les CGU et la Politique de confidentialité » (création de compte). */
+export function LegalConsentNote({ lead = "En continuant" }: { lead?: string }) {
+  const c = useColors();
+  const link = (label: string, page: LegalPage) => (
+    <Txt variant="caption" color={c.accent} style={styles.underline} onPress={() => openLegalPage(page)} accessibilityRole="link">
+      {label}
+    </Txt>
+  );
+  return (
+    <Txt variant="caption" muted center>
+      {lead}, tu acceptes les {link("Conditions générales", "terms")} et la {link("Politique de confidentialité", "privacy")} de Skalzy.
+    </Txt>
+  );
+}

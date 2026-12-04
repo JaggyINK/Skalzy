@@ -123,6 +123,8 @@ export default function RootLayout() {
         <Stack.Screen name="stats" />
         <Stack.Screen name="alerts" options={{ presentation: "modal" }} />
         <Stack.Screen name="ask" options={{ presentation: "modal" }} />
+        <Stack.Screen name="legal/[page]" options={{ presentation: "modal" }} />
+        <Stack.Screen name="settings" />
         <Stack.Screen name="friends" />
         <Stack.Screen name="account" options={{ presentation: "modal" }} />
         <Stack.Screen name="auth/callback" options={{ animation: "fade", gestureEnabled: false }} />

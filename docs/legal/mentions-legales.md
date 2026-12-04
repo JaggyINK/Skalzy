@@ -14,7 +14,7 @@ L'application Skalzy est éditée par :
 - Immatriculation : Registre national des entreprises (RNE) [À COMPLÉTER : préciser la mention d'immatriculation si nécessaire]
 - TVA : [À COMPLÉTER : « TVA non applicable, art. 293 B du CGI » en franchise en base, ou numéro de TVA intracommunautaire]
 - Email : **app.skalzy@gmail.com**
-- Téléphone : [À COMPLÉTER : numéro de téléphone (exigé par l'article 19 de la LCEN)]
+- Téléphone : +33 6 21 87 78 87 (WhatsApp uniquement)
 
 ## 2. Directeur de la publication
 

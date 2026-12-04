@@ -11,6 +11,7 @@ import { signInWithApple } from "../../services/auth/authService";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { AppleSignInButton, useAppleSignInAvailable } from "../account/AppleSignInButton";
+import { LegalConsentNote } from "../legal/LegalLinks";
 import { useAuthAction } from "../account/useAuthAction";
 
 const PERKS: readonly { icon: IconName; text: string }[] = [
@@ -76,6 +77,7 @@ export function AccountStep() {
           onPress={() => router.push({ pathname: "/account/email", params: { mode: "signin" } })}
           disabled={busy}
         />
+        <LegalConsentNote />
       </View>
     </View>
   );

@@ -5,6 +5,7 @@ import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
 import { AppleSignInButton, useAppleSignInAvailable } from "../../features/account/AppleSignInButton";
 import { AuthScaffold } from "../../features/account/AuthScaffold";
+import { LegalConsentNote } from "../../features/legal/LegalLinks";
 import { useAuthAction } from "../../features/account/useAuthAction";
 import { useCloseAccount } from "../../features/account/useCloseAccount";
 import { NOT_CONFIGURED_MESSAGE, signInWithApple } from "../../services/auth/authService";
@@ -72,6 +73,7 @@ export default function AccountHub() {
           style={styles.signinButton}
         />
       </View>
+      <LegalConsentNote />
     </AuthScaffold>
   );
 }

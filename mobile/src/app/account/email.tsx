@@ -5,6 +5,7 @@ import { Linking, Pressable, StyleSheet, View } from "react-native";
 
 import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
+import { LegalConsentNote } from "../../features/legal/LegalLinks";
 import { AuthScaffold } from "../../features/account/AuthScaffold";
 import { TextField, type TextFieldHandle } from "../../features/account/TextField";
 import { useAuthAction } from "../../features/account/useAuthAction";
@@ -147,6 +148,7 @@ export default function EmailAuth() {
         onSubmitEditing={submit}
       />
       <Button label={busy ? "Un instant…" : signup ? "Créer mon compte" : "Me connecter"} onPress={submit} disabled={busy} />
+      {signup && <LegalConsentNote lead="En créant ton compte" />}
       {!signup && (
         <Button
           label="Mot de passe oublié ?"

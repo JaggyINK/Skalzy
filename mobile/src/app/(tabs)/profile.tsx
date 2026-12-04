@@ -1,32 +1,23 @@
 import { router } from "expo-router";
-import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button } from "../../components/Button";
-import { AccountActions } from "../../features/account/AccountActions";
+import { IconButton } from "../../components/IconButton";
 import { AccountCard } from "../../features/account/AccountCard";
 import { SaveProgressBanner } from "../../features/account/SaveProgressBanner";
 import { ProgressBar } from "../../components/ProgressBar";
 import { ReferralCodeInput } from "../../components/ReferralCodeInput";
 import { Puffy } from "../../components/Puffy";
-import { ThemePicker } from "../../components/ThemePicker";
 import { Txt } from "../../components/Txt";
-import { openLegalPage } from "../../features/legal/LegalLinks";
-import { PreferencesRows } from "../../features/settings/PreferencesRows";
-import { NotificationsProfileRows } from "../../features/notifications/NotificationsProfileRows";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
 import { FriendsProfileRow } from "../../features/social/FriendsProfileRow";
-import { freshStart } from "../../features/testTools/actions";
-import { confirmAndRun, restartAtWelcome } from "../../features/testTools/confirm";
-import { AppVersion, TestProBadge, TestToolsProfileSection } from "../../features/testTools/ProfileTestTools";
+import { AppVersion, TestProBadge } from "../../features/testTools/ProfileTestTools";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
 import { formatDuration, MAX_HEARTS } from "../../lib/gamification";
-import { type LegalPage, MANAGE_SUBSCRIPTIONS_URL } from "../../lib/legal";
 import { streakPose } from "../../mascot/getPuffy";
-import { isSupabaseConfigured } from "../../services/supabase/config";
 import { useAccount } from "../../store/accountStore";
 import { useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
@@ -53,25 +44,14 @@ export default function Profile() {
   const lives = useLives();
   const badges = MODULES.filter((m) => m.id in passedQuizzes);
 
-  // Même code que « Nouveau départ » (Outils de test) : tout est effacé, retour à l'écran de bienvenue.
-  // Sur un compte, la progression serveur est effacée d'abord (sinon une reconnexion la ramènerait).
-  const confirmReset = () =>
-    confirmAndRun({
-      title: "Réinitialiser la progression ?",
-      message: signedIn
-        ? "Tout sera effacé : progression, réglages, thème, gemmes, quêtes, trophées, alertes et notifications, ici et sur ton compte. Tu seras déconnectée et tu repartiras de l'écran de bienvenue."
-        : "Tout sera effacé : progression, réglages, thème, gemmes, quêtes, trophées, alertes et notifications. Tu repartiras de l'écran de bienvenue.",
-      confirmLabel: "Réinitialiser",
-      destructive: true,
-      run: () => freshStart({ resetRemote: signedIn }),
-      onSuccess: restartAtWelcome,
-    });
-
   return (
     <ScrollView
       style={{ backgroundColor: c.bg }}
       contentContainerStyle={[styles.scroll, { paddingTop: insets.top + space.md }]}
     >
+      <View style={styles.topBar}>
+        <IconButton symbol="gearshape.fill" size={24} color={c.ink} onPress={() => router.push("/settings")} accessibilityLabel="Réglages" />
+      </View>
       <View style={styles.hero}>
         <Puffy size={140} pose={streakPose(streak, streakLost)} />
         <Txt variant="title" accessibilityRole="header" center numberOfLines={2}>
@@ -204,75 +184,26 @@ export default function Profile() {
         </View>
       )}
 
-      <Txt variant="heading" accessibilityRole="header">
-        Notifications
-      </Txt>
-      <NotificationsProfileRows />
-
-      <Txt variant="heading" accessibilityRole="header">
-        Thème
-      </Txt>
-      <ThemePicker puffySize={72} />
-
-      <Txt variant="heading" accessibilityRole="header">
-        Préférences
-      </Txt>
-      <PreferencesRows />
-
-      {signedIn && (
-        <>
-          <Txt variant="heading" accessibilityRole="header">
-            Compte
+      <Pressable
+        onPress={() => router.push("/settings")}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.row, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
+      >
+        <Icon name="gear" size={32} />
+        <View style={styles.flex}>
+          <Txt variant="bodyBold">Réglages</Txt>
+          <Txt variant="caption" muted>
+            {signedIn ? "Compte, abonnement, apparence, notifications, aide" : "Abonnement, apparence, notifications, aide, compte"}
           </Txt>
-          <AccountActions />
-        </>
-      )}
-      {!signedIn && isSupabaseConfigured && (
-        <Button label="J'ai déjà un compte" variant="secondary" onPress={() => router.push({ pathname: "/account/email", params: { mode: "signin" } })} />
-      )}
+        </View>
+        <Txt variant="bodyBold" muted>
+          ›
+        </Txt>
+      </Pressable>
 
-      <Txt variant="heading" accessibilityRole="header">
-        Légal
-      </Txt>
-      <View style={[styles.legalList, { borderColor: c.line }]}>
-        {proPurchased && (
-          <LegalRow label="Gérer mon abonnement" onPress={() => void Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => undefined)} />
-        )}
-        {LEGAL_ROWS.map((row, i) => (
-          <LegalRow key={row.page} label={row.label} onPress={() => openLegalPage(row.page)} divider={i > 0 || proPurchased} />
-        ))}
-      </View>
-
-      <TestToolsProfileSection />
-
-      <Button label="Réinitialiser la progression" variant="ghost" onPress={confirmReset} style={styles.reset} />
       <AppVersion />
       <View style={{ height: insets.bottom + space.xl }} />
     </ScrollView>
-  );
-}
-
-const LEGAL_ROWS: { page: LegalPage; label: string }[] = [
-  { page: "terms", label: "Conditions générales (CGU / CGV)" },
-  { page: "privacy", label: "Politique de confidentialité" },
-  { page: "legalNotice", label: "Mentions légales" },
-];
-
-function LegalRow({ label, onPress, divider = false }: { label: string; onPress: () => void; divider?: boolean }) {
-  const c = useColors();
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="link"
-      style={({ pressed }) => [styles.legalRow, divider && { borderTopColor: c.line, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: c.surface }]}
-    >
-      <Txt variant="body" style={styles.flex}>
-        {label}
-      </Txt>
-      <Txt variant="bodyBold" muted>
-        ›
-      </Txt>
-    </Pressable>
   );
 }
 
@@ -304,10 +235,8 @@ const styles = StyleSheet.create({
   badges: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   badge: { width: "31%", borderWidth: 2, borderRadius: radius.md, padding: space.sm, alignItems: "center", gap: 4 },
   badgeName: { fontFamily: fonts.bold },
-  reset: { marginTop: space.md },
+  topBar: { flexDirection: "row", justifyContent: "flex-end", marginBottom: -space.xl, marginRight: -space.sm, zIndex: 1 },
   proCard: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, padding: space.lg },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
-  legalList: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
-  legalRow: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, minHeight: 52 },
 });

@@ -2,7 +2,7 @@
 
 _Date d'entrée en vigueur : [À COMPLÉTER : date d'entrée en vigueur]_
 
-Salut 👋 Ces conditions (les « **Conditions** ») encadrent l'utilisation de l'application iOS **Skalzy** et les achats que tu peux y faire. Elles forment un contrat entre toi et l'éditeur. On a essayé de les rendre lisibles ; prends quelques minutes pour les parcourir.
+Salut ! Ces conditions (les « **Conditions** ») encadrent l'utilisation de l'application iOS **Skalzy** et les achats que tu peux y faire. Elles forment un contrat entre toi et l'éditeur. On a essayé de les rendre lisibles ; prends quelques minutes pour les parcourir.
 
 ## 1. Qui sommes-nous ?
 
@@ -87,7 +87,7 @@ Tu peux résilier à tout moment, en quelques clics, depuis ton iPhone :
 
 La résiliation prend effet à la fin de la période déjà payée : tu gardes Skalzy Pro jusque-là, puis ton compte repasse en accès gratuit. Ta progression est conservée.
 
-⚠️ **Supprimer l'app ou ton compte Skalzy ne résilie pas ton abonnement.** Seule la résiliation dans les réglages Apple arrête les prélèvements.
+**Attention : supprimer l'app ou ton compte Skalzy ne résilie pas ton abonnement.** Seule la résiliation dans les réglages Apple arrête les prélèvements.
 
 ### 6.6 Restauration des achats
 

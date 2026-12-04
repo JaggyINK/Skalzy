@@ -22,7 +22,8 @@ node_modules/
 
 # Règles ancrées à la racine (« / ») : sans elles, « supabase/ » exclurait aussi mobile/src/services/supabase/.
 # Inutiles pour fabriquer l'app (content/, assets/mascot et assets/modules restent : le build en a besoin)
-/docs/
+/docs/*
+!/docs/legal/
 /supabase/
 /assets/mascot/drafts/
 /assets/app-store/
