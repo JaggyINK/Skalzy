@@ -84,7 +84,8 @@ export default function Onboarding() {
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom + space.md }]}
+      // Pas de paddingBottom ici : KeyboardAvoidingView le remplace (0 sans clavier). La marge du bas est sur le pied de page.
+      style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top }]}
     >
       <View style={styles.topBar}>
         {previous ? (
@@ -196,7 +197,7 @@ export default function Onboarding() {
         </Animated.View>
       </ScrollView>
 
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + space.md }]}>
         <Footer step={step} isLast={following === null} isPro={isPro} canContinue={canContinue} onNext={next} />
       </View>
     </KeyboardAvoidingView>
