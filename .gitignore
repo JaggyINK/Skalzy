@@ -12,3 +12,4 @@ assets/mascot/drafts/
 
 # macOS
 .DS_Store
+supabase/.temp/
