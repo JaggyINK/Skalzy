@@ -33,3 +33,4 @@ node_modules/
 
 # macOS
 .DS_Store
+/assets/icons/sheets/
