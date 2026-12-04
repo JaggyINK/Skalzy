@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, LinearTransition } from "react-native-reanimated";
 
 import { Button } from "../../components/Button";
@@ -8,7 +8,13 @@ import { IconButton } from "../../components/IconButton";
 import { Txt } from "../../components/Txt";
 import { useNow } from "../../hooks/useNow";
 import { formatDuration } from "../../lib/gamification";
-import { claimPseudo, PSEUDO_TAKEN_TEXT } from "../../services/auth/pseudo";
+import {
+  claimPseudo,
+  formatPseudoDate,
+  nextPseudoChangeAt,
+  PSEUDO_COOLDOWN_DAYS,
+  PSEUDO_TAKEN_TEXT,
+} from "../../services/auth/pseudo";
 import { OFFLINE_MESSAGE, GENERIC_MESSAGE } from "../../services/supabase/errors";
 import { normalizePseudo, validatePseudo } from "../../services/auth/validation";
 import { useSettings } from "../../store/settingsStore";
@@ -43,6 +49,8 @@ export function AccountCard() {
   const notice = useAccount((s) => s.notice);
   const setNotice = useAccount((s) => s.setNotice);
   const syncLabel = useSyncLabel();
+  const now = useNow(60_000);
+  const nextChange = useAccount((s) => nextPseudoChangeAt(s.profile?.pseudoChangedAt, now));
   // Pas encore de pseudo (unique, obligatoire pour les ligues) : l'éditeur est ouvert d'office.
   const [editing, setEditing] = useState(pseudo === null);
 
@@ -59,8 +67,15 @@ export function AccountCard() {
             <Txt variant="heading" numberOfLines={1}>
               {pseudo ?? "Choisis ton pseudo"}
             </Txt>
+            {pseudo && nextChange ? (
+              <Txt variant="caption" muted>
+                Modifiable à nouveau le {formatPseudoDate(nextChange)}
+              </Txt>
+            ) : null}
           </View>
-          <IconButton symbol="pencil" onPress={() => setEditing(true)} accessibilityLabel="Modifier le pseudo" color={c.accent} />
+          {nextChange === null ? (
+            <IconButton symbol="pencil" onPress={() => setEditing(true)} accessibilityLabel="Modifier le pseudo" color={c.accent} />
+          ) : null}
         </View>
       )}
       <View style={[styles.separator, { backgroundColor: c.line }]} />
@@ -109,21 +124,32 @@ function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void
   };
 
   // Pseudo unique : enregistré tout de suite sur le serveur (pas de file hors ligne, sinon un doublon passerait).
-  const save = async () => {
-    const invalid = validatePseudo(value, true);
-    if (invalid) return fail(invalid);
-    const pseudo = normalizePseudo(value);
-    if (pseudo === initial) return onDone();
+  const send = async (pseudo: string) => {
     setSaving(true);
     const result = await claimPseudo(pseudo);
     setSaving(false);
     if (result === "taken") return fail(PSEUDO_TAKEN_TEXT);
+    if (result === "too_soon") return fail(`Tu as déjà changé de pseudo il y a moins de ${PSEUDO_COOLDOWN_DAYS} jours.`);
     if (result === "offline") return fail(OFFLINE_MESSAGE);
     if (result !== "ok") return fail(GENERIC_MESSAGE);
-    setPseudoLocally(pseudo);
+    // Remplacer un pseudo lance les 90 jours ; le premier choix, non.
+    setPseudoLocally(pseudo, initial ? Date.now() : undefined);
     useSettings.getState().setPseudo(pseudo);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     onDone();
+  };
+
+  const save = () => {
+    const invalid = validatePseudo(value, true);
+    if (invalid) return fail(invalid);
+    const pseudo = normalizePseudo(value);
+    if (pseudo === initial) return onDone();
+    if (!initial) return void send(pseudo);
+    const until = formatPseudoDate(Date.now() + PSEUDO_COOLDOWN_DAYS * 24 * 60 * 60 * 1000);
+    Alert.alert(`Devenir « ${pseudo} » ?`, `Tu ne pourras plus changer de pseudo avant le ${until}.`, [
+      { text: "Annuler", style: "cancel" },
+      { text: "Confirmer", onPress: () => void send(pseudo) },
+    ]);
   };
 
   return (
@@ -136,7 +162,7 @@ function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void
         }}
         status={normalizePseudo(value) === initial ? "available" : status}
         error={error}
-        onSubmitEditing={() => void save()}
+        onSubmitEditing={save}
         autoFocus={initial !== ""}
       />
       <View style={styles.editorActions}>
@@ -147,7 +173,7 @@ function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void
             </Txt>
           </Pressable>
         ) : null}
-        <Button label={saving ? "Enregistrement…" : "Enregistrer"} onPress={() => void save()} disabled={saving || status === "taken"} style={styles.save} />
+        <Button label={saving ? "Enregistrement…" : "Enregistrer"} onPress={save} disabled={saving || status === "taken"} style={styles.save} />
       </View>
     </Animated.View>
   );

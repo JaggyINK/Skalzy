@@ -22,7 +22,7 @@ export const TIER_MEDALS: readonly IconName[] = ["medal-bronze", "medal-silver",
 /** Couleurs des paliers (bronze, argent, or, diamant). */
 export { TIER_COLORS } from "../../theme/themes";
 /** Gemmes gagnées par palier débloqué. */
-export const TIER_GEMS = [10, 25, 50, 100] as const;
+export const TIER_GEMS = [5, 10, 20, 40] as const;
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("fr-FR")} ${n > 1 ? many : one}`;
 

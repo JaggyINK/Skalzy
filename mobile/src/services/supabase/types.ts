@@ -13,6 +13,8 @@ export interface ProfileRow {
   pro_until: string | null;
   /** Lecture seule pour l'app (modifié par le serveur). */
   energy_until: string | null;
+  /** Dernier changement de pseudo (migration 0007 ; absent avant). Lecture seule pour l'app. */
+  pseudo_changed_at?: string | null;
   created_at: string;
   updated_at: string;
 }

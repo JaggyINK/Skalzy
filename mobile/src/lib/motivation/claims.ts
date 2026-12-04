@@ -10,12 +10,12 @@ export type ClaimSource = "lesson" | "perfect_lesson" | "game" | "quiz_first" | 
 
 /** Barème du serveur (table game_config). Sert seulement à l'affichage optimiste. */
 export const SERVER_GEMS = {
-  lesson: 5,
-  perfect_lesson: 5,
-  game: 5,
-  quiz_first: 20,
+  lesson: 2,
+  perfect_lesson: 2,
+  game: 2,
+  quiz_first: 10,
   /** Coffre : montant fixe côté serveur (le montant affiché est celui renvoyé par la RPC). */
-  chest: 20,
+  chest: 10,
 } as const;
 
 export interface GemClaim {

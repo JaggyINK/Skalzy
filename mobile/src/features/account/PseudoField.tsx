@@ -1,6 +1,6 @@
 import { type Ref, useEffect, useState } from "react";
 
-import { checkPseudo, PSEUDO_TAKEN_TEXT, type PseudoCheck } from "../../services/auth/pseudo";
+import { checkPseudo, PSEUDO_RULE_TEXT, PSEUDO_TAKEN_TEXT, type PseudoCheck } from "../../services/auth/pseudo";
 import { normalizePseudo, PSEUDO_MAX_LENGTH, validatePseudo } from "../../services/auth/validation";
 import { TextField, type TextFieldHandle } from "./TextField";
 
@@ -35,9 +35,10 @@ export function usePseudoCheck(value: string): PseudoStatus {
 export const pseudoAccepted = (status: PseudoStatus) => status === "available" || status === "offline";
 
 const HINT: Partial<Record<PseudoStatus, string>> = {
-  idle: "3 à 20 caractères. Il sera visible dans les ligues et par tes amis.",
+  // La règle des 90 jours est rappelée au moment de choisir (accueil, inscription, Profil).
+  idle: `3 à 20 caractères, visible dans les ligues et par tes amis. ${PSEUDO_RULE_TEXT}`,
   checking: "Vérification…",
-  available: "Disponible !",
+  available: `Disponible ! ${PSEUDO_RULE_TEXT}`,
   offline: "Pas de connexion : on vérifiera qu'il est libre à la création de ton compte.",
 };
 

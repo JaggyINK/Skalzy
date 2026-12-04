@@ -1,13 +1,17 @@
 // Gemmes : monnaie virtuelle sans valeur en argent réel, gagnée en jouant ou achetée en packs (achats intégrés).
 // Règles pures : le solde ne passe jamais sous 0, une dépense impossible ne change rien.
 
+/**
+ * Gains (≈ 35 par jour pour un joueur régulier, soit ~2 semaines pour l'équivalent d'un pack de 500).
+ * Mêmes valeurs que game_config côté serveur (migration 0007).
+ */
 export const GEMS = {
-  lesson: 5,
-  perfectLessonBonus: 5,
-  game: 5,
+  lesson: 2,
+  perfectLessonBonus: 2,
+  game: 2,
   /** Quiz final réussi la première fois (badge). Les réussites suivantes valent une leçon. */
-  quizFirstPass: 20,
-  quizReplay: 5,
+  quizFirstPass: 10,
+  quizReplay: 2,
 } as const;
 
 export type SpendResult = { ok: true; balance: number } | { ok: false; balance: number; reason: "insufficient" };

@@ -20,6 +20,8 @@ export interface AccountProfile {
   energyUntil: number | null;
   referredBy: string | null;
   createdAt: number | null;
+  /** Dernier changement de pseudo (le premier choix ne compte pas) : prochain changement 90 jours après. */
+  pseudoChangedAt?: number | null;
 }
 
 export type { SyncStatus };
@@ -56,7 +58,8 @@ interface AccountActions {
   /** Efface tout ce qui concerne le compte (déconnexion, suppression). */
   clearAccount: () => void;
   setProfile: (profile: AccountProfile) => void;
-  setPseudoLocally: (pseudo: string | null) => void;
+  /** `changedAt` : renseigné quand un pseudo existant est remplacé (début des 90 jours). */
+  setPseudoLocally: (pseudo: string | null, changedAt?: number) => void;
   setReferralCount: (count: number) => void;
   setBase: (base: SyncBase | null) => void;
   setMotivationBase: (base: MotivationBase | null) => void;
@@ -101,7 +104,12 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
         ),
       clearAccount: () => set({ ...initialAccount, syncStatus: "idle", notice: null }),
       setProfile: (profile) => set({ profile }),
-      setPseudoLocally: (pseudo) => set((state) => (state.profile ? { profile: { ...state.profile, pseudo } } : {})),
+      setPseudoLocally: (pseudo, changedAt) =>
+        set((state) =>
+          state.profile
+            ? { profile: { ...state.profile, pseudo, ...(changedAt !== undefined ? { pseudoChangedAt: changedAt } : {}) } }
+            : {},
+        ),
       setReferralCount: (referralCount) => set({ referralCount }),
       setBase: (base) => set({ base }),
       setMotivationBase: (motivationBase) => set({ motivationBase }),

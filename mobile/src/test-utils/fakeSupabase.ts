@@ -83,6 +83,7 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}, o
         referred_by: null,
         pro_until: null,
         energy_until: null,
+        pseudo_changed_at: null,
         created_at: now,
         updated_at: now,
         ...profile,

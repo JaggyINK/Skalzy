@@ -40,7 +40,12 @@ function unwrap<T>(label: string, result: Result<T>): T {
 const PROFILE_COLUMNS = "id, pseudo, theme, goal, daily_minutes, referral_code, referred_by, pro_until, energy_until, created_at, updated_at";
 
 export async function fetchProfile(client: SupabaseClient, userId: string): Promise<ProfileRow> {
-  return unwrap<ProfileRow>("profil", await client.from("profiles").select(PROFILE_COLUMNS).eq("id", userId).single());
+  const withPseudoDate = await client.from("profiles").select(`${PROFILE_COLUMNS}, pseudo_changed_at`).eq("id", userId).single();
+  // Base sans la migration 0007 (colonne inconnue, 42703) : profil lu sans la date, la synchro continue.
+  if ((withPseudoDate.error as { code?: string } | null)?.code === "42703") {
+    return unwrap<ProfileRow>("profil", await client.from("profiles").select(PROFILE_COLUMNS).eq("id", userId).single());
+  }
+  return unwrap<ProfileRow>("profil", withPseudoDate);
 }
 
 /** Toute la progression du compte (les RLS limitent déjà aux lignes de l'utilisateur). */

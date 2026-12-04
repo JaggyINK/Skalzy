@@ -7,7 +7,23 @@ import { isNetworkError } from "../supabase/errors";
 import { normalizePseudo, validatePseudo } from "./validation";
 
 export type PseudoCheck = "available" | "taken" | "invalid" | "offline";
-export type PseudoClaim = "ok" | "taken" | "invalid" | "offline" | "error";
+export type PseudoClaim = "ok" | "taken" | "invalid" | "too_soon" | "offline" | "error";
+
+/** Le premier choix est libre ; ensuite, un changement tous les 90 jours (migration 0007). */
+export const PSEUDO_COOLDOWN_DAYS = 90;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Date à partir de laquelle le pseudo peut de nouveau changer, ou null si c'est possible tout de suite. */
+export function nextPseudoChangeAt(changedAt: number | null | undefined, now: number): number | null {
+  if (!changedAt) return null;
+  const next = changedAt + PSEUDO_COOLDOWN_DAYS * DAY_MS;
+  return next > now ? next : null;
+}
+
+/** « 5 mars 2027 » */
+export const formatPseudoDate = (ms: number) => new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+export const PSEUDO_RULE_TEXT = `Tu pourras le changer une fois tous les ${PSEUDO_COOLDOWN_DAYS} jours.`;
 
 /** Disponibilité d'un pseudo (aussi sans compte, pendant l'accueil). */
 export async function checkPseudo(candidate: string, client: SupabaseClient | null = supabase): Promise<PseudoCheck> {
@@ -29,7 +45,7 @@ export async function claimPseudo(candidate: string, client: SupabaseClient | nu
   try {
     const { data, error } = await client.rpc("set_my_pseudo", { new_pseudo: normalizePseudo(candidate) });
     if (error) return isNetworkError(error) ? "offline" : "error";
-    return data === "ok" || data === "taken" || data === "invalid" ? data : "error";
+    return data === "ok" || data === "taken" || data === "invalid" || data === "too_soon" ? data : "error";
   } catch (error) {
     return isNetworkError(error) ? "offline" : "error";
   }

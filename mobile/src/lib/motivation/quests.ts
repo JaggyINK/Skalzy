@@ -15,20 +15,20 @@ export interface QuestDef {
 
 /** Réserve de quêtes : on n'en tire jamais deux du même type le même jour. */
 export const QUEST_POOL: readonly QuestDef[] = [
-  { id: "lessons-2", kind: "lessons", title: "Termine 2 leçons", icon: "books", target: 2, reward: 10 },
-  { id: "lessons-3", kind: "lessons", title: "Termine 3 leçons", icon: "books", target: 3, reward: 15 },
-  { id: "xp-30", kind: "xp", title: "Gagne 30 XP", icon: "bolt", target: 30, reward: 10 },
-  { id: "xp-50", kind: "xp", title: "Gagne 50 XP", icon: "bolt", target: 50, reward: 15 },
-  { id: "perfect-game", kind: "perfectGame", title: "Fais un mini-jeu sans erreur", icon: "controller", target: 1, reward: 15 },
-  { id: "perfect-lesson", kind: "perfectLesson", title: "Termine une leçon sans faute", icon: "sparkles", target: 1, reward: 15 },
-  { id: "combo-10", kind: "combo", title: "Réussis 10 exercices d'affilée", icon: "target", target: 10, reward: 20 },
-  { id: "review-1", kind: "review", title: "Fais une révision ou un entraînement", icon: "refresh", target: 1, reward: 10 },
-  { id: "correct-15", kind: "correct", title: "Donne 15 bonnes réponses", icon: "check", target: 15, reward: 10 },
+  { id: "lessons-2", kind: "lessons", title: "Termine 2 leçons", icon: "books", target: 2, reward: 4 },
+  { id: "lessons-3", kind: "lessons", title: "Termine 3 leçons", icon: "books", target: 3, reward: 6 },
+  { id: "xp-30", kind: "xp", title: "Gagne 30 XP", icon: "bolt", target: 30, reward: 4 },
+  { id: "xp-50", kind: "xp", title: "Gagne 50 XP", icon: "bolt", target: 50, reward: 6 },
+  { id: "perfect-game", kind: "perfectGame", title: "Fais un mini-jeu sans erreur", icon: "controller", target: 1, reward: 6 },
+  { id: "perfect-lesson", kind: "perfectLesson", title: "Termine une leçon sans faute", icon: "sparkles", target: 1, reward: 6 },
+  { id: "combo-10", kind: "combo", title: "Réussis 10 exercices d'affilée", icon: "target", target: 10, reward: 8 },
+  { id: "review-1", kind: "review", title: "Fais une révision ou un entraînement", icon: "refresh", target: 1, reward: 4 },
+  { id: "correct-15", kind: "correct", title: "Donne 15 bonnes réponses", icon: "check", target: 15, reward: 4 },
 ];
 
 export const QUESTS_PER_DAY = 3;
-export const CHEST_MIN = 15;
-export const CHEST_MAX = 30;
+export const CHEST_MIN = 8;
+export const CHEST_MAX = 12;
 
 export type QuestEvent =
   | { type: "lesson"; perfect: boolean }

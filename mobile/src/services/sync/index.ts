@@ -83,6 +83,7 @@ export const syncEngine = createSyncEngine({
       energyUntil: toMs(profile.energy_until),
       referredBy: profile.referred_by,
       createdAt: toMs(profile.created_at),
+      pseudoChangedAt: toMs(profile.pseudo_changed_at ?? null),
     });
     useEntitlements.getState().applyServerProUntil(toMs(profile.pro_until));
   },

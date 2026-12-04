@@ -46,13 +46,13 @@ function installGemServer(fake: FakeSupabase) {
     if (source === "lesson" || source === "perfect_lesson") {
       const row = fake.tables.lesson_completions.find((r) => r.lesson_id === base);
       if (!row || (source === "perfect_lesson" && row.best_mistakes !== 0)) return ok({ status: "non_merite", amount: 0, gems: s.gems });
-      amount = 5;
+      amount = 2;
     } else if (source === "quiz_first") {
       if (!fake.tables.quiz_results.some((r) => r.module_id === base)) return ok({ status: "non_merite", amount: 0, gems: s.gems });
-      amount = 20;
-    } else if (source === "quest") amount = 10;
-    else if (source === "chest") amount = 20;
-    else if (source === "trophy") amount = [10, 25, 50, 100][Number(String(ref).split(":")[1]) - 1];
+      amount = 10;
+    } else if (source === "quest") amount = 4;
+    else if (source === "chest") amount = 10;
+    else if (source === "trophy") amount = [5, 10, 20, 40][Number(String(ref).split(":")[1]) - 1];
     claimed.add(key);
     s.gems += amount;
     return ok({ status: "ok", amount, gems: s.gems });
@@ -179,17 +179,17 @@ const settings = { themeId: "menthe" as const, goal: null, dailyMinutes: 10 as c
 describe("gemmes serveur : réclamations claim_gems", () => {
   it("références : leçon (1re fois / rejouée), sans faute, quiz 1re réussite, quête, coffre, trophée", () => {
     expect(lessonClaims(LESSON, 0, null).map((c) => [c.source, c.ref, c.amount])).toEqual([
-      ["lesson", LESSON, 5],
-      ["perfect_lesson", LESSON, 5],
+      ["lesson", LESSON, 2],
+      ["perfect_lesson", LESSON, 2],
     ]);
     const attempt = newAttemptId(() => 0.5);
     expect(attempt).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-    expect(lessonClaims(LESSON, 2, attempt)).toEqual([{ id: `lesson|${LESSON}@${attempt}`, source: "lesson", ref: `${LESSON}@${attempt}`, amount: 5 }]);
-    expect(quizClaims("01-bienvenue", true)[0]).toMatchObject({ source: "quiz_first", ref: "01-bienvenue", amount: 20 });
+    expect(lessonClaims(LESSON, 2, attempt)).toEqual([{ id: `lesson|${LESSON}@${attempt}`, source: "lesson", ref: `${LESSON}@${attempt}`, amount: 2 }]);
+    expect(quizClaims("01-bienvenue", true)[0]).toMatchObject({ source: "quiz_first", ref: "01-bienvenue", amount: 10 });
     expect(quizClaims("01-bienvenue", false)).toEqual([]);
     expect(questClaims(TODAY, [{ id: "xp-30", reward: 10 }])[0].ref).toBe("2026-12-03:xp-30");
-    expect(chestClaim(TODAY)).toMatchObject({ source: "chest", ref: TODAY, amount: 20 });
-    expect(trophyClaims([{ id: "streak", tierIndex: 1, gems: 25 }])[0]).toMatchObject({ ref: "streak:2", amount: 25 });
+    expect(chestClaim(TODAY)).toMatchObject({ source: "chest", ref: TODAY, amount: 10 });
+    expect(trophyClaims([{ id: "streak", tierIndex: 1, gems: 10 }])[0]).toMatchObject({ ref: "streak:2", amount: 10 });
   });
 
   it("file : une réclamation passe toujours après une synchro qui n'a pas encore commencé", () => {
@@ -210,7 +210,7 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     const lessons = { [LESSON]: { completedAt: "2026-12-03T11:00:00.000Z", bestMistakes: 0 } };
     const { state, engine, earn } = harness(fake, { progress: progress(lessons), settings });
     earn(lessonClaims(LESSON, 0, null));
-    expect(state.wallet.gems).toBe(10); // optimiste
+    expect(state.wallet.gems).toBe(4); // optimiste
     expect(await engine.flush()).toBe("done");
     const firstUpsert = server.order.indexOf("upsert:lesson_completions");
     const firstClaim = server.order.findIndex((e) => e.startsWith("claim:"));
@@ -218,8 +218,8 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     expect(firstUpsert).toBeLessThan(firstClaim);
     // Aucune réponse non_merite : chaque réclamation n'est partie qu'une fois.
     expect(fake.rpcCalls.filter((c) => c.fn === "claim_gems")).toHaveLength(2);
-    expect(server.stats().gems).toBe(10);
-    expect(state.wallet.gems).toBe(10);
+    expect(server.stats().gems).toBe(4);
+    expect(state.wallet.gems).toBe(4);
     expect(state.queue).toEqual([]);
   });
 
@@ -233,7 +233,7 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     expect(await engine.flush()).toBe("done");
     expect(server.order.filter((e) => e.startsWith("claim:"))).toEqual([`claim:lesson:${LESSON}`, `claim:lesson:${LESSON}`]);
     expect(server.order.indexOf("upsert:lesson_completions")).toBeLessThan(server.order.lastIndexOf(`claim:lesson:${LESSON}`));
-    expect(server.stats().gems).toBe(5);
+    expect(server.stats().gems).toBe(2);
   });
 
   it("solde optimiste corrigé par la réponse du serveur (autre appareil, plafond, réclamations en attente)", async () => {
@@ -242,21 +242,21 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     server40(fake);
     const lessons = { [LESSON]: { completedAt: "2026-12-03T11:00:00.000Z", bestMistakes: 2 } };
     const { state, engine, earn } = harness(fake, { progress: progress(lessons), settings }, localMotivation({ gems: 12 }));
-    earn(lessonClaims(LESSON, 2, null)); // 12 + 5 affichés
-    expect(state.wallet.gems).toBe(17);
+    earn(lessonClaims(LESSON, 2, null)); // 12 + 2 affichés
+    expect(state.wallet.gems).toBe(14);
     await engine.flush();
-    // Le serveur avait 40 (gagnées sur un autre appareil) : 40 + 5 = 45, pas 17.
-    expect(state.wallet.gems).toBe(45);
+    // Le serveur avait 40 (gagnées sur un autre appareil) : 40 + 2 = 42, pas 14.
+    expect(state.wallet.gems).toBe(42);
 
     // Réponse « plafond » : rien n'est crédité, l'optimiste disparaît.
-    fake.rpcHandlers.claim_gems = () => ok({ status: "plafond", amount: 0, gems: 45 });
-    earn(questClaims(TODAY, [{ id: "xp-30", reward: 10 }]));
-    expect(state.wallet.gems).toBe(55);
+    fake.rpcHandlers.claim_gems = () => ok({ status: "plafond", amount: 0, gems: 42 });
+    earn(questClaims(TODAY, [{ id: "xp-30", reward: 4 }]));
+    expect(state.wallet.gems).toBe(46);
     await engine.flush();
-    expect(state.wallet.gems).toBe(45);
+    expect(state.wallet.gems).toBe(42);
 
     // Solde = serveur + ce qui attend encore dans la file (hors ligne).
-    expect(reconcileGems(45, pendingClaimGems([{ type: "claim", claim: chestClaim(TODAY) }, { type: "sync" }]))).toBe(65);
+    expect(reconcileGems(42, pendingClaimGems([{ type: "claim", claim: chestClaim(TODAY) }, { type: "sync" }]))).toBe(52);
   });
 
   it("hors ligne : la réclamation reste dans la file avec la même référence, sans double crédit au retour", async () => {
@@ -274,11 +274,11 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     // Rejeu de la même réclamation (renvoi après coupure) : deja_reclame, rien de plus.
     engine.claim(lessonClaims(LESSON, 1, attempt));
     await engine.flush();
-    expect(server.stats().gems).toBe(5);
-    expect(state.wallet.gems).toBe(5);
+    expect(server.stats().gems).toBe(2);
+    expect(state.wallet.gems).toBe(2);
   });
 
-  it("coffre : montant renvoyé par la RPC (20 côté serveur), pas celui calculé sur l'appareil", async () => {
+  it("coffre : montant renvoyé par la RPC (10 côté serveur), pas celui calculé sur l'appareil", async () => {
     const fake = createFakeSupabase(USER, {}, { gamification: true });
     installGemServer(fake);
     const { engine, earn } = harness(fake, { progress: progress(), settings });
@@ -287,9 +287,9 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     const answer = engine.awaitClaim(chest.id);
     await engine.flush();
     const response = await answer;
-    expect(chestOutcome(response, 27)).toEqual({ amount: 20, note: null });
-    expect(chestOutcome(null, 20).amount).toBe(20);
-    expect(chestOutcome(parseClaimResponse({ status: "deja_reclame", amount: 0, gems: 3 }), 20).amount).toBe(0);
+    expect(chestOutcome(response, 11)).toEqual({ amount: 10, note: null });
+    expect(chestOutcome(null, 10).amount).toBe(10);
+    expect(chestOutcome(parseClaimResponse({ status: "deja_reclame", amount: 0, gems: 3 }), 10).amount).toBe(0);
   });
 });
 

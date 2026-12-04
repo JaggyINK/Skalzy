@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { checkPseudo, claimPseudo } from "../services/auth/pseudo";
+import { checkPseudo, claimPseudo, nextPseudoChangeAt, PSEUDO_COOLDOWN_DAYS } from "../services/auth/pseudo";
 import { pseudoToClaim } from "../services/auth/pseudoSession";
 
 jest.mock("@react-native-async-storage/async-storage", () => jest.requireActual("@react-native-async-storage/async-storage/jest/async-storage-mock"));
@@ -31,6 +31,7 @@ describe("pseudo unique", () => {
     expect(await claimPseudo("  Léa   la boss ", ok)).toBe("ok");
     expect(ok.rpc).toHaveBeenCalledWith("set_my_pseudo", { new_pseudo: "Léa la boss" });
     expect(await claimPseudo("lea.shop", client({ data: "taken" }))).toBe("taken");
+    expect(await claimPseudo("lea.shop", client({ data: "too_soon" }))).toBe("too_soon");
     expect(await claimPseudo("lea.shop", client("network"))).toBe("offline");
     expect(await claimPseudo("lea.shop", client({ error: { message: "permission denied" } }))).toBe("error");
   });
@@ -42,5 +43,15 @@ describe("pseudo unique", () => {
     expect(pseudoToClaim({ userId: "u1", profile: null }, "lea.shop")).toBeNull();
     expect(pseudoToClaim({ userId: null, profile: null }, "lea.shop")).toBeNull();
     expect(pseudoToClaim({ userId: "u1", profile: profile(null) }, null)).toBeNull();
+  });
+
+  it("90 jours entre deux changements : le premier choix ne compte pas", () => {
+    const day = 24 * 60 * 60 * 1000;
+    const changedAt = Date.UTC(2026, 11, 5);
+    expect(PSEUDO_COOLDOWN_DAYS).toBe(90);
+    expect(nextPseudoChangeAt(null, changedAt)).toBeNull();
+    expect(nextPseudoChangeAt(undefined, changedAt)).toBeNull();
+    expect(nextPseudoChangeAt(changedAt, changedAt + 30 * day)).toBe(changedAt + 90 * day);
+    expect(nextPseudoChangeAt(changedAt, changedAt + 90 * day)).toBeNull();
   });
 });

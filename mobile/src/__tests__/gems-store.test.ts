@@ -23,16 +23,16 @@ describe("progressStore : gemmes locales ou serveur", () => {
 
   it("invité : barème local, aucune réclamation", () => {
     const summary = useProgress.getState().completeLesson({ lessonId: LESSON, xp: 15, mistakes: 0 });
-    expect(summary.gems).toBe(10);
-    expect(useProgress.getState().gems).toBe(10);
+    expect(summary.gems).toBe(4);
+    expect(useProgress.getState().gems).toBe(4);
     expect(emitted).toEqual([]);
   });
 
   it("compte : affichage optimiste + réclamations émises après l'écriture de la leçon", () => {
     useProgress.getState().applyWallet({ gemsMode: "server", gems: 40 });
     const summary = useProgress.getState().completeLesson({ lessonId: LESSON, xp: 15, mistakes: 0 });
-    expect(summary.gems).toBe(10);
-    expect(useProgress.getState().gems).toBe(50);
+    expect(summary.gems).toBe(4);
+    expect(useProgress.getState().gems).toBe(44);
     expect(emitted).toHaveLength(1);
     expect(emitted[0].lessonSaved).toBe(true);
     expect(emitted[0].claims.map((c) => c.id)).toEqual([`lesson|${LESSON}`, `perfect_lesson|${LESSON}`]);
@@ -55,7 +55,7 @@ describe("progressStore : gemmes locales ou serveur", () => {
     const training = useProgress.getState().completeTraining({ correct: 5 });
     expect(training.gems).toBe(questGems() - beforeTraining);
     expect(emitted.flatMap((e) => e.claims).filter((c) => c.source !== "quest").map((c) => c.source)).toEqual(["quiz_first"]);
-    expect(useProgress.getState().gems).toBe(20 + questGems());
+    expect(useProgress.getState().gems).toBe(10 + questGems());
   });
 
   it("réinitialiser la progression sur un compte ne touche pas au solde serveur", () => {

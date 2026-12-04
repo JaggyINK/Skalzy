@@ -61,12 +61,12 @@ const at = (day: string, hour = 10) => {
 };
 
 describe("gemmes", () => {
-  it("gagne : leçon +5, parfaite +5, mini-jeu +5, quiz +20 la 1re fois", () => {
-    expect(lessonGems(2)).toBe(5);
-    expect(lessonGems(0)).toBe(10);
-    expect(GEMS.game).toBe(5);
-    expect(quizGems(true, false)).toBe(20);
-    expect(quizGems(true, true)).toBe(5);
+  it("gagne : leçon +2, parfaite +2, mini-jeu +2, quiz +10 la 1re fois", () => {
+    expect(lessonGems(2)).toBe(2);
+    expect(lessonGems(0)).toBe(4);
+    expect(GEMS.game).toBe(2);
+    expect(quizGems(true, false)).toBe(10);
+    expect(quizGems(true, true)).toBe(2);
     expect(quizGems(false, false)).toBe(0);
   });
 
@@ -110,10 +110,10 @@ describe("quêtes du jour", () => {
     expect(new Set(ids).size).toBeGreaterThan(1);
   });
 
-  it("récompenses entre 10 et 20 gemmes", () => {
+  it("récompenses entre 4 et 8 gemmes", () => {
     for (const q of QUEST_POOL) {
-      expect(q.reward).toBeGreaterThanOrEqual(10);
-      expect(q.reward).toBeLessThanOrEqual(20);
+      expect(q.reward).toBeGreaterThanOrEqual(4);
+      expect(q.reward).toBeLessThanOrEqual(8);
     }
   });
 

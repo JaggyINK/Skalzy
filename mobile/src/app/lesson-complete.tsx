@@ -9,6 +9,7 @@ import { shouldOfferNotificationsNow } from "../features/notifications/useNotifi
 import { decodeQuests } from "../features/lesson/useLessonSession";
 import { useReviewAvailability, useLives } from "../features/lives/useLives";
 import { QuestRewards } from "../features/motivation/QuestRewards";
+import { GEMS } from "../lib/motivation/gems";
 import { useStats } from "../hooks/useStats";
 import { getModule } from "../lib/content";
 import { REVIEW_PASS_CORRECT } from "../lib/gamification";
@@ -161,7 +162,7 @@ function LessonResult({ params }: { params: Params }) {
       ? `Tu décroches le badge « ${module?.badge.name ?? ""} ».`
       : `${score} % du premier coup. Il en faut 70 % pour le badge : retente quand tu veux !`
     : mistakes === 0
-      ? "Bonus de 5 XP et 5 gemmes pour la perfection."
+      ? `Bonus de 5 XP et ${GEMS.perfectLessonBonus} gemmes pour la perfection.`
       : "Chaque erreur t'a appris un truc. Continue comme ça !";
 
   const stats: CelebrationStat[] = [
