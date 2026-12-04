@@ -183,7 +183,7 @@ th { background: var(--surface); font-weight: 900; }
 
 /* Pied de page */
 .foot { border-top: 1px solid var(--line); padding: 48px 0 32px; background: var(--bg); }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 28px; margin-bottom: 20px; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 28px; margin-bottom: 20px; }
 .foot-grid > div { display: flex; flex-direction: column; gap: 8px; }
 .foot-grid a:not(.brand) { color: var(--muted); text-decoration: none; }
 .foot-grid a:not(.brand):hover { color: var(--ink); }

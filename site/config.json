@@ -5,5 +5,13 @@
   "appStoreUrl": "https://apps.apple.com/fr/app/skalzy/id6842653521",
   "appStoreLive": false,
   "waitlistAction": "",
-  "prices": { "monthly": "9,99 €", "yearly": "59,99 €" }
+  "prices": {
+    "monthly": "9,99 €",
+    "yearly": "59,99 €"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61597057987306",
+    "instagram": "https://www.instagram.com/app.skalzy/",
+    "youtube": ""
+  }
 }

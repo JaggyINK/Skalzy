@@ -178,6 +178,13 @@ ${body}
       <p class="muted">Apprends l'e-commerce en 5 minutes par jour, avec Puffy.</p>
     </div>
     <div>
+      <h2 class="foot-title">Suis Skalzy</h2>
+      ${[["Instagram", config.social?.instagram], ["Facebook", config.social?.facebook], ["YouTube", config.social?.youtube]]
+        .filter(([, href]) => href)
+        .map(([label, href]) => `<a href="${esc(href)}" rel="noopener">${label}</a>`)
+        .join("\n      ")}
+    </div>
+    <div>
       <h2 class="foot-title">Aide</h2>
       <a href="/support/">Support</a>
       <a href="mailto:${esc(config.supportEmail)}">${esc(config.supportEmail)}</a>
