@@ -4,6 +4,7 @@ import { subscriptionDisclosure, WITHDRAWAL_WAIVER_TEXT, WITHDRAWAL_WAIVER_VERSI
 import {
   createMockPurchases,
   PLANS,
+  PRO_ENTITLEMENT,
   PURCHASE_MESSAGES,
   type PurchasesService,
   purchasesModeOf,
@@ -26,7 +27,7 @@ type RcInfo = Parameters<typeof toCustomerInfo>[0];
 
 function rcInfo(pro?: { productIdentifier: string; expirationDateMillis?: number | null }): RcInfo {
   const active = pro
-    ? { pro: { identifier: "pro", isActive: true, productIdentifier: pro.productIdentifier, expirationDateMillis: pro.expirationDateMillis ?? null } }
+    ? { skalzy_pro: { identifier: "skalzy_pro", isActive: true, productIdentifier: pro.productIdentifier, expirationDateMillis: pro.expirationDateMillis ?? null } }
     : {};
   return { entitlements: { all: active, active, verification: "NOT_REQUESTED" } } as unknown as RcInfo;
 }
@@ -81,7 +82,7 @@ const rcService = (sdk: RevenueCatSdk, opts: { userId?: string | null; native?: 
 
 // --- État Pro ---------------------------------------------------------------------------------
 
-describe("état Pro : entitlement `pro` OU pro_until", () => {
+describe("état Pro : entitlement `skalzy_pro` OU pro_until", () => {
   it("lit l'entitlement pro de RevenueCat", () => {
     expect(toCustomerInfo(rcInfo())).toEqual({ proActive: false, activePlan: null, proExpiresAt: null });
     expect(toCustomerInfo(rcInfo({ productIdentifier: "app.skalzy.ios.pro.yearly", expirationDateMillis: NOW + DAY }))).toEqual({
@@ -298,5 +299,11 @@ describe("renonciation obligatoire avant achat", () => {
     expect(annual).toContain("renouvelé automatiquement");
     expect(annual).toContain("Abonnements");
     expect(subscriptionDisclosure(PLANS[1])).toContain("Abonnement de 1 mois");
+  });
+});
+
+describe("entitlement RevenueCat", () => {
+  it("lit l'identifiant réel du tableau de bord (skalzy_pro), pas son nom affiché", () => {
+    expect(PRO_ENTITLEMENT).toBe("skalzy_pro");
   });
 });

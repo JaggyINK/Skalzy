@@ -96,7 +96,7 @@ Tu as déjà commencé l'assistant. Réglages à appliquer :
    configuration** : envoie le `.p8`, le Key ID et l'Issuer ID de l'étape 5.
 4. **Products** → **Import** depuis App Store Connect : tu dois voir les 8 produits (2 abonnements, 6 packs).
    Si `app.skalzy.ios.hearts15` a été importé avant, supprime-le.
-5. Attache `app.skalzy.ios.pro.monthly` et `app.skalzy.ios.pro.yearly` à l'entitlement `pro`, et place-les
+5. Attache `app.skalzy.ios.pro.monthly` et `app.skalzy.ios.pro.yearly` à l'entitlement `skalzy_pro`, et place-les
    dans l'offering par défaut (packages **Monthly** et **Annual**).
    Les 6 packs (vies, vies illimitées, gemmes) **ne sont pas** attachés à l'entitlement : ce sont des consommables.
    Le webhook Supabase (`revenuecat-webhook`) crédite les vies, les vies illimitées et les gemmes à chaque achat,

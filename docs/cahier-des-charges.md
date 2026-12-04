@@ -210,7 +210,7 @@ Motivation façon Duolingo :
 - [ ] **Toi** : renommer « skalzy » en « Skalzy » (Informations sur l'app)
 - [x] 2 abonnements + 4 consommables créés dans App Store Connect (03/12/2026)
 - [ ] **Toi** : clé In-App Purchase (.p8) pour RevenueCat
-- [ ] **Toi** : RevenueCat (entitlement `pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
+- [ ] **Toi** : RevenueCat (entitlement `skalzy_pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
 - [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)
 - [x] RevenueCat branché (Test Store) : abonnements, packs, restauration, Pro = abonnement OU jours offerts — 116 tests
 - [x] Case de renonciation à la rétractation avant achat, texte d'abonnement, liens CGU / confidentialité / mentions légales

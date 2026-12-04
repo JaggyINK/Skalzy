@@ -50,7 +50,7 @@ export interface RestoreOutcome {
 interface EntitlementsActions {
   purchase: (planId: PlanId) => Promise<PurchaseOutcome>;
   restore: () => Promise<RestoreOutcome>;
-  /** Droits renvoyés par RevenueCat (entitlement `pro`) : remplacent l'état d'abonnement local. */
+  /** Droits renvoyés par RevenueCat (entitlement `skalzy_pro`) : remplacent l'état d'abonnement local. */
   applyCustomerInfo: (customer: CustomerInfo) => void;
   syncReferrals: () => Promise<void>;
   redeemReferral: (code: string) => Promise<RedeemResult>;

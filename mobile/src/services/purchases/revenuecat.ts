@@ -2,7 +2,7 @@
 //
 // - Le SDK est injecté (`sdk`) : l'app passe le module `Purchases`, les tests un faux.
 // - Abonnement : offering par défaut (packages Monthly / Annual), prix localisés du store.
-// - Pro = entitlement `pro` actif (les jours offerts par le parrainage sont combinés ailleurs, voir isProAt).
+// - Pro = entitlement `skalzy_pro` actif (les jours offerts par le parrainage sont combinés ailleurs, voir isProAt).
 // - Consommables : `getProducts` sur les 4 identifiants App Store.
 // - Expo Go : le SDK passe en « Preview API Mode » (purchases-js + Test Store) : l'offering et l'achat
 //   simulé d'un package marchent, mais pas `getProducts` ni l'achat d'un produit isolé (consommables).
@@ -77,7 +77,7 @@ export function isKeyUsableWithoutNativeStore(apiKey: string): boolean {
   return PREVIEW_KEY_PREFIXES.some((prefix) => apiKey.startsWith(prefix));
 }
 
-/** Droits RevenueCat -> droits de l'app (entitlement `pro`). */
+/** Droits RevenueCat -> droits de l'app (entitlement `skalzy_pro`). */
 export function toCustomerInfo(info: Pick<RcCustomerInfo, "entitlements">): CustomerInfo {
   const pro = info.entitlements.active[PRO_ENTITLEMENT];
   const proActive = pro?.isActive === true;

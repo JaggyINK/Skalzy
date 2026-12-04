@@ -138,7 +138,7 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
   horodatée en local (`src/store/consentStore.ts`). Liens CGU / Confidentialité / mentions légales : `src/lib/legal.ts`.
 - **Expo Go** : le SDK passe en « Preview API Mode » avec la clé `test_` (Test Store) : offering et achat simulé de
   l'abonnement marchent ; `getProducts` et l'achat des packs non (message dédié). Le reste demande un build de dev.
-- **Expo Go, abonnement** : l'achat simulé se termine **sans** entitlement `pro` (le Pro ne s'active jamais) : l'app
+- **Expo Go, abonnement** : l'achat simulé se termine **sans** entitlement `skalzy_pro` (le Pro ne s'active jamais) : l'app
   affiche « Dans Expo Go, les achats sont simulés : utilise “Outils de test → Activer Pro” ».
 - **Production** : remplacer la clé `test_` par la clé iOS `appl_…` (le Test Store est refusé en release).
 
@@ -206,7 +206,7 @@ Notifications **locales** uniquement (`expo-notifications`, plugin avec `enableR
 - **Types** : rappel quotidien (heure réglable 8:00–21:30, 19:00 par défaut, annulé si l'objectif du jour est atteint),
   série en danger (21:00 si série ≥ 1 et pas de leçon ce jour-là), vies rechargées (retour à 5 par la recharge de 4 h,
   version gratuite seulement, rien en Pro ni pendant l'énergie), fin d'énergie (1 h avant), récap hebdo (dimanche 18:00,
-  XP lundi–dimanche), fin d'essai (2 jours avant ; lu sur RevenueCat : entitlement `pro` en `periodType` TRIAL).
+  XP lundi–dimanche), fin d'essai (2 jours avant ; lu sur RevenueCat : entitlement `skalzy_pro` en `periodType` TRIAL).
 - **Garde-fous** : 2 notifications par jour au plus (celles déjà parties comptent ; priorité essai > série > récap >
   rappel > vies > énergie), rien entre 22:00 et 8:00 (les vies passent à 8:00, l'énergie et l'essai la veille à 21:30).
   Messages de Puffy : plusieurs formulations par type (`messages.ts`), jamais deux fois la même de suite.

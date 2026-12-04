@@ -4,8 +4,8 @@ import { ENERGY_24H_MS, ENERGY_7D_MS } from "../../lib/gamification";
 
 export type PlanId = "annual" | "monthly";
 
-/** Identifiant de l'entitlement RevenueCat qui donne Skalzy Pro. */
-export const PRO_ENTITLEMENT = "pro";
+/** Identifiant de l'entitlement RevenueCat qui donne Skalzy Pro (créé « skalzy_pro », non renommable). */
+export const PRO_ENTITLEMENT = "skalzy_pro";
 
 export interface Plan {
   id: PlanId;
@@ -25,7 +25,7 @@ export interface Plan {
 }
 
 export interface CustomerInfo {
-  /** Entitlement « pro » actif via un abonnement. */
+  /** Entitlement « skalzy_pro » actif via un abonnement. */
   proActive: boolean;
   activePlan: PlanId | null;
   /** Fin de la période en cours (ms), si connue. */

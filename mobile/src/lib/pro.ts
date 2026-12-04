@@ -16,7 +16,7 @@ export function isTestProActive(state: Pick<ProState, "testPro">, testToolsEnabl
 }
 
 /**
- * Pro = entitlement `pro` actif (abonnement) OU jours offerts (`pro_until` du serveur) pas encore finis,
+ * Pro = entitlement `skalzy_pro` actif (abonnement) OU jours offerts (`pro_until` du serveur) pas encore finis,
  * OU « Pro (test) » quand les Outils de test sont disponibles.
  */
 export function isProAt(state: ProState, now: number, testToolsEnabled: boolean = TEST_TOOLS_ENABLED): boolean {

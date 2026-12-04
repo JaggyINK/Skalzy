@@ -434,7 +434,7 @@ describe("fin d'essai (RevenueCat)", () => {
     ({
       entitlements: {
         active: {
-          pro: { isActive: true, productIdentifier: "app.skalzy.ios.pro.yearly", expirationDateMillis: NOW + 7 * DAY, periodType },
+          skalzy_pro: { isActive: true, productIdentifier: "app.skalzy.ios.pro.yearly", expirationDateMillis: NOW + 7 * DAY, periodType },
         },
       },
     }) as unknown as Parameters<typeof toCustomerInfo>[0];
