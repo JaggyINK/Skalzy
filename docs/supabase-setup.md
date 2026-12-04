@@ -16,7 +16,9 @@ Fichiers concernés :
 | `supabase/tests/0003_gem_packs_skins.test.sql` | Vérifie la migration 0003. |
 | `supabase/migrations/0004_anonymous_purchases.sql` | Achats faits en invité livrés au compte créé ensuite. Voir [Migration 0004](#migration-0004--achats-faits-en-invité). |
 | `supabase/tests/0004_anonymous_purchases.test.sql` | Vérifie la migration 0004. |
-| `supabase/functions/revenuecat-webhook/`, `supabase/functions/delete-account/` | Petites fonctions serveur (Edge Functions) : achats RevenueCat, suppression de compte avec révocation Apple. |
+| `supabase/migrations/0005_claim_purchases.sql` | L'app réclame les achats faits en invité juste après la création du compte. Voir [Migration 0005](#migration-0005--réclamer-les-achats-faits-en-invité). |
+| `supabase/tests/0005_claim_purchases.test.sql` | Vérifie la migration 0005. |
+| `supabase/functions/revenuecat-webhook/`, `supabase/functions/delete-account/`, `supabase/functions/claim-purchases/` | Petites fonctions serveur (Edge Functions) : achats RevenueCat, suppression de compte avec révocation Apple, achats d'invité réclamés après la connexion. |
 
 > Les noms de menus ci-dessous sont ceux du dashboard Supabase fin 2026. Si un libellé a un peu changé,
 > cherche le mot-clé indiqué en **gras** dans la barre latérale.
@@ -421,20 +423,21 @@ le refresh token chiffré côté serveur. Plus de code à maintenir, et un jeton
 ```bash
 docker run -d --rm --name skalzy-pg -e POSTGRES_PASSWORD=test postgres:17
 cd supabase
-# 0001 → 0004, puis 0002 → 0004 rejouées (vérifie qu'elles sont rejouables), puis les tests.
+# 0001 → 0005, puis 0002 → 0005 rejouées (vérifie qu'elles sont rejouables), puis les tests.
 for f in tests/_auth_stub.sql migrations/0001_initial.sql migrations/0002_gamification_social.sql \
-         migrations/0003_gem_packs_skins.sql migrations/0004_anonymous_purchases.sql \
+         migrations/0003_gem_packs_skins.sql migrations/0004_anonymous_purchases.sql migrations/0005_claim_purchases.sql \
          migrations/0002_gamification_social.sql migrations/0003_gem_packs_skins.sql migrations/0004_anonymous_purchases.sql \
+         migrations/0005_claim_purchases.sql \
          tests/0001_initial.test.sql tests/0002_gamification_social.test.sql tests/0003_gem_packs_skins.test.sql \
-         tests/0004_anonymous_purchases.test.sql; do
+         tests/0004_anonymous_purchases.test.sql tests/0005_claim_purchases.test.sql; do
   docker exec -i skalzy-pg psql -U postgres -v ON_ERROR_STOP=1 -q < "$f" || break
 done
 docker stop skalzy-pg
-cd .. && node --test supabase/functions/_tests/edge-logic.test.ts   # règles des Edge Functions (Node ≥ 22.18)
+cd .. && node --test supabase/functions/_tests/edge-logic.test.ts supabase/functions/_tests/claim-purchases.test.ts   # règles des Edge Functions (Node ≥ 22.18)
 ```
 
 Dernières lignes attendues : `NOTICE:  TOUS LES TESTS 0002 SONT PASSÉS`, `NOTICE:  TOUS LES TESTS 0003 SONT PASSÉS`,
-`NOTICE:  TOUS LES TESTS 0004 SONT PASSÉS`, puis `ℹ fail 0`.
+`NOTICE:  TOUS LES TESTS 0004 SONT PASSÉS`, `NOTICE:  TOUS LES TESTS 0005 SONT PASSÉS`, puis `ℹ fail 0`.
 
 ---
 
@@ -496,6 +499,78 @@ L'app relit le solde du serveur 5 s et 20 s après la connexion pour afficher le
    apparaissent dans l'app en moins de 20 secondes.
 
 Rejouable sans danger. ⚠️ Si tu relances la 0002 ou la 0003, relance la 0004 juste après.
+
+---
+
+## Migration 0005 : réclamer les achats faits en invité
+
+Compte environ 10 minutes. **Ordre d'installation : 0001 → 0002 → 0003 → 0004 → 0005.**
+
+Le problème réglé : un invité achète des gemmes ou des vies, puis crée un **compte neuf**. L'app appelle
+`Purchases.logIn(<id Supabase>)` et RevenueCat relie les deux identifiants **sans envoyer de webhook** : l'achat restait
+« en attente » (migration 0004) et n'était jamais livré.
+
+Ce qu'elle change :
+- juste après la connexion, l'app appelle la nouvelle Edge Function **`claim-purchases`** avec son jeton de connexion ;
+- la fonction lit ton id dans ce jeton (jamais dans le message de l'app), demande à RevenueCat, avec une **clé secrète**
+  gardée côté serveur, la liste des achats de ce compte, et livre **une seule fois** ceux qui sont encore en attente
+  (nouvelle RPC `claim_revenuecat_purchases`, réservée au serveur) ;
+- l'app ne peut jamais réclamer l'achat de quelqu'un d'autre : seules les transactions que RevenueCat rattache à ce
+  compte sont livrables, et une transaction déjà livrée ne l'est jamais une deuxième fois.
+
+### Étape A : installer la migration (SQL Editor)
+
+1. **SQL Editor** → **+ New query** → colle tout `supabase/migrations/0005_claim_purchases.sql` → **Run**.
+   Résultat attendu : **« Success. No rows returned »**. Renomme le snippet « 0005 réclamer achats ».
+2. **Vérifier :** colle `supabase/tests/0005_claim_purchases.test.sql` → **Run** → « Success. No rows returned ».
+
+### Étape B : créer la clé secrète RevenueCat
+
+> ⚠️ **Cette clé est secrète.** Elle donne accès aux achats de tous tes clients. Ne l'envoie **jamais** à personne
+> (ni par message, ni dans un chat, ni à un assistant), ne la mets **jamais** dans l'app (`.env.local`,
+> `EXPO_PUBLIC_…`) ni sur GitHub. Elle ne va qu'à un seul endroit : les secrets Supabase (étape C).
+> Si elle fuit : RevenueCat → **API keys** → supprime-la, crée-en une autre et refais l'étape C.
+
+1. https://app.revenuecat.com → ton projet **Skalzy** → **Project settings** → **API keys**.
+2. Section **Secret API keys** → **+ New secret API key**.
+3. **Name** : `Supabase claim-purchases`. **API version** : **V1** (la fonction appelle
+   `GET https://api.revenuecat.com/v1/subscribers/{id}`).
+4. Si des **permissions** sont proposées, mets **Customer information** (« customers ») en **Read only** et laisse le
+   reste sur **No access**. → **Generate**.
+5. Copie la clé (elle commence par `sk_`) **uniquement** pour l'étape suivante. Ne la colle nulle part ailleurs.
+
+### Étape C : déclarer la clé dans Supabase
+
+Dans le Terminal (la CLI est installée et reliée depuis la [migration 0002, étape D](#étape-d--installer-la-cli-supabase-et-relier-le-projet)) :
+
+```
+supabase secrets set REVENUECAT_SECRET_API_KEY=sk_colle_ta_clé_ici
+```
+
+Ou, sans Terminal : dashboard Supabase → **Edge Functions** → **Secrets** → **Add new secret** :
+nom `REVENUECAT_SECRET_API_KEY`, valeur = la clé. Vérifie avec `supabase secrets list` : le nom apparaît, la valeur
+est masquée (normal).
+
+### Étape D : déployer la fonction
+
+```
+! cd ~/Documents/Projets/elearning && supabase functions deploy claim-purchases
+```
+
+**Sans** `--no-verify-jwt` : cette fonction exige le jeton de connexion de l'utilisateur. Si la CLI réclame Docker,
+ajoute `--use-api` à la fin de la commande.
+
+Réponses de la fonction : **200** `{"delivered": n}` · **401** pas connecté · **503** clé RevenueCat absente (refais
+l'étape C) · **502** RevenueCat injoignable (l'app réessaiera à la prochaine connexion ; le webhook reste le filet).
+En cas de souci : **Edge Functions** → `claim-purchases` → **Logs** (la clé n'y apparaît jamais).
+
+### Étape E : test sandbox (TestFlight)
+
+Achète un pack de gemmes **sans compte**, puis crée un **compte neuf**. Dans **Table Editor** → `purchases_ledger`, la
+ligne de l'achat passe de `user_id` vide à ton id avec `applied_at` rempli, et les gemmes apparaissent dans l'app
+quelques secondes après la création du compte.
+
+Rejouable sans danger, y compris après une 0002, 0003 ou 0004 relancée.
 
 ---
 
@@ -569,4 +644,5 @@ Jamais l'email ni le code de parrainage. Bloquer retire l'amitié et rend les de
 | Fonction | Appel | Rôle |
 |---|---|---|
 | `delete-account` | `supabase.functions.invoke("delete-account", { body: { authorization_code } })` | Supprime le compte ; révoque Apple si code fourni (voir plus haut). Repli : RPC `delete_my_account()`. |
+| `claim-purchases` | `supabase.functions.invoke("claim-purchases")`, juste après le `logIn` RevenueCat d'un invité qui passe à un compte | Demande à RevenueCat (clé secrète) les achats de ce compte et livre une seule fois ceux faits en invité encore en attente (migration 0005). Réponse `{"delivered": n}` ; l'app relit alors le solde. Erreurs silencieuses côté app. |
 | `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies, vies illimitées et gemmes (gemmes : migration 0003 ; achats faits en invité livrés au compte via `TRANSFER` ou alias : migration 0004). L'app relit ensuite `user_stats.extra_lives`, `user_stats.gems` et `profiles.energy_until`. |

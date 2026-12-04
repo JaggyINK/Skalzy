@@ -3,6 +3,9 @@ import { AppState } from "react-native";
 
 import { useAccount } from "../../store/accountStore";
 import { useEntitlements } from "../../store/entitlementsStore";
+import { supabase } from "../supabase/client";
+import { syncEngine } from "../sync";
+import { claimGuestPurchases, isGuestToAccount } from "./claim";
 import { purchases, warnInDev } from "./index";
 
 /** À appeler une fois les stores réhydratés. Renvoie la fonction de nettoyage. */
@@ -25,11 +28,22 @@ export function startPurchasesSession(): () => void {
     .catch(warnInDev);
 
   // Connexion / déconnexion Supabase -> logIn / logOut RevenueCat.
+  // Invité -> compte : RevenueCat relie l'id anonyme sans webhook ; le serveur livre alors les achats
+  // faits en invité (claim-purchases), puis la synchro relit le solde. Sans bloquer, erreurs silencieuses.
   const unsubscribeAccount = useAccount.subscribe((state, previous) => {
     if (state.userId === previous.userId) return;
     void purchases
       .identify(state.userId)
-      .then((customer) => customer && apply(customer))
+      .then((customer) => {
+        if (customer) apply(customer);
+        if (supabase && isGuestToAccount(previous.userId, state.userId, customer !== null)) {
+          const client = supabase;
+          void claimGuestPurchases({
+            invoke: () => client.functions.invoke("claim-purchases", { body: {} }),
+            onDelivered: () => syncEngine.request(),
+          });
+        }
+      })
       .catch(warnInDev);
   });
   const unsubscribeSdk = purchases.subscribe(apply);

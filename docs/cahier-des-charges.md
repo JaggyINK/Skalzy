@@ -99,7 +99,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
 | Développeur iOS | App Expo | ✅ fonctionnalités complètes (ligues et amis compris) |
-| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002, 0003, 0004 + fonctions serveur à installer |
+| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002, 0003, 0004, 0005 + fonctions serveur à installer |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -234,6 +234,11 @@ Achats faits en invité (04/12/2026) : un pack acheté sans compte doit être li
 - [x] App : relecture du solde serveur 5 s et 20 s après le passage invité → compte — tsc, 378 tests
 - [ ] **Toi** : Supabase → installer la migration 0004 (après la 0003), lancer `supabase/tests/0004_anonymous_purchases.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0004)
 - [ ] **Toi** : RevenueCat → webhook avec **tous** les événements (dont `TRANSFER`) ; vérifier en sandbox : achat en invité, création de compte, gemmes reçues
+
+Achats d'invité réclamés après un compte neuf (04/12/2026) : `Purchases.logIn` relie l'id anonyme au compte **sans webhook**, l'achat restait en attente :
+- [x] Serveur : migration `0005_claim_purchases.sql` (RPC `claim_revenuecat_purchases`, service_role seulement, livraison unique via `rc_deliver`, aucun achat rattaché à un autre compte) ; Edge Function `claim-purchases` (UUID lu dans le JWT, API REST RevenueCat v1 `GET /subscribers/{uuid}` avec la clé secrète, croisement `store_transaction_id` = clé du registre ; 401 / 503 / 502) — tests SQL 0001 → 0005 (0005 rejouée) passés sur Postgres 17 (Docker), 8 tests Node de la logique pure
+- [x] App : après un `logIn` réussi invité → compte, appel silencieux et non bloquant de `claim-purchases`, puis relecture du solde si des achats sont livrés — tsc, lint 0, 386 tests
+- [ ] **Toi** : RevenueCat → clé secrète **V1** (lecture « customers »), `supabase secrets set REVENUECAT_SECRET_API_KEY=…`, installer la migration 0005, déployer `claim-purchases`, test sandbox achat invité → compte neuf (`docs/supabase-setup.md` › Migration 0005)
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics
