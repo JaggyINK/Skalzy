@@ -105,11 +105,17 @@ describe("levelPath : regroupement et progression", () => {
     expect(avance[0].entries.slice(0, 2).map((e) => e.moduleId)).toEqual(["m20-meta-ads", "m19-tiktok"]);
   });
 
-  it("recommendedNext : module commencé d'abord, sinon le premier recommandé pas fini, sinon un facultatif", () => {
+  it("recommendedNext : le premier recommandé pas fini dans l'ordre du niveau, sinon un facultatif", () => {
     const path = levelPath("boutique", MODULES);
     const none = () => ({ done: false, started: false });
     expect(recommendedNext(path, none)).toBe("m15-bases-marketing");
-    expect(recommendedNext(path, (id) => ({ done: false, started: id === "m19-tiktok" }))).toBe("m19-tiktok");
+    // Un module commencé ailleurs (TikTok depuis Explorer) ne remplace pas la recommandation du niveau.
+    const tiktokStarted = (id: string) => ({ done: false, started: id === "m19-tiktok" });
+    expect(recommendedNext(path, tiktokStarted)).toBe("m15-bases-marketing");
+    expect(recommendedNext(levelPath("debutant", MODULES), tiktokStarted)).toBe("m01-bienvenue");
+    // Chaque niveau propose un module différent au départ.
+    const firsts = (["debutant", "bases", "boutique", "avance"] as const).map((l) => recommendedNext(levelPath(l, MODULES), none));
+    expect(new Set(firsts).size).toBe(4);
     // Un facultatif commencé ne prend pas la place d'un recommandé.
     expect(recommendedNext(path, (id) => ({ done: false, started: id === "m01-bienvenue" }))).toBe("m15-bases-marketing");
     const recIds = new Set(recommended("boutique"));

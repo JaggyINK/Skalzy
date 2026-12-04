@@ -159,13 +159,13 @@ export interface ModuleProgressInfo {
 }
 
 /**
- * Module mis en avant « Recommandé pour toi » : le premier module recommandé déjà commencé, sinon le
- * premier recommandé pas fini, sinon le premier facultatif pas fini. Null si tout est terminé.
+ * Module mis en avant « Recommandé pour toi » : le premier module recommandé pas fini, dans l'ordre du
+ * parcours du niveau (qu'il soit commencé ou non), sinon le premier facultatif pas fini. Null si tout
+ * est terminé. Un module commencé hors de cet ordre (ex. TikTok ouvert depuis Explorer) ne prend pas la
+ * place de la recommandation : il reste visible « en cours » dans la liste et sur l'accueil.
  */
 export function recommendedNext(path: readonly PathEntry[], info: (moduleId: string) => ModuleProgressInfo): string | null {
-  const required = path.filter((e) => !e.optional && !info(e.moduleId).done);
-  const inProgress = required.find((e) => info(e.moduleId).started);
-  const next = inProgress ?? required[0] ?? path.find((e) => !info(e.moduleId).done);
+  const next = path.find((e) => !e.optional && !info(e.moduleId).done) ?? path.find((e) => !info(e.moduleId).done);
   return next?.moduleId ?? null;
 }
 
