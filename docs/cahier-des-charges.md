@@ -184,6 +184,7 @@ Motivation façon Duolingo :
 - [x] Parcours de module vivant : tracé en pointillés (Bézier), fond aquatique (bulles, parallaxe), Puffy sur le nœud en cours, étapes, en-tête éditorial (captures `docs/screenshots/v10/`)
 - [x] Onboarding complet : objectif, niveau, rythme, thème, compte (Apple / e-mail, « Plus tard »), offre Pro douce (« Continuer gratuitement ») — tests des étapes et du saut du compte
 - [x] Onglet Modules : niveau (4 choix, modifiable dans le Profil), module recommandé, parcours recommandé par niveau (`lib/levelPath.ts`, testé), étapes reliées en pointillés (captures `docs/screenshots/v13/`)
+- [x] **Thèmes et objectifs** (onglet Explorer) : 9 objectifs concrets, chacun 7 à 8 leçons choisies dans plusieurs modules (`lib/goals.ts`), grille en cascade, écran d'objectif avec progression et accès freemium / paywall / vies identiques aux autres écrans — 21 tests, 365 au total (captures `docs/screenshots/v14/`)
 - [ ] Synchroniser le niveau avec Supabase (colonne `profiles.level` à ajouter ; gardé en local pour l'instant)
 - [ ] Widgets iOS (série du jour)
 

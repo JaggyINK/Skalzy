@@ -97,6 +97,7 @@ export default function RootLayout() {
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "fade" }} />
         <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
         <Stack.Screen name="module/[id]" />
+        <Stack.Screen name="goal/[id]" />
         <Stack.Screen
           name="lesson/[moduleId]/[lessonId]"
           options={{ presentation: "fullScreenModal", gestureEnabled: false }}
