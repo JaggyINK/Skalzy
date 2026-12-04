@@ -111,10 +111,10 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Format des leçons et exercices (`content/SCHEMA.md`) + validateur (`scripts/validate-content.mjs`)
 - [x] Dépôt GitHub `JaggyINK/Skalzy` — 1er commit poussé le 03/12/2026 (public, choix assumé pour l'instant)
 - [x] Projet Supabase créé et relié (URL + clé publique dans `mobile/.env.local`, hors Git)
-- [ ] **Toi** : réserver skalzy.com, skalzy.fr et skalzy.app (vérifiés disponibles, pas encore achetés)
+- [x] **Toi** : réserver skalzy.com, skalzy.fr et skalzy.app (vérifiés disponibles, pas encore achetés) — fait le 04/12/2026 : .app et .com chez Cloudflare, .fr chez OVH
 - [ ] **Toi, plus tard** : vérifier la marque sur INPI / TMview, puis déposer « Skalzy » (classes 9 et 41)
 - [x] Compte Apple Developer : déjà actif
-- [ ] **Toi, après la publication sur l'App Store** : réserver @skalzy sur TikTok, Instagram, YouTube
+- [~] **Toi, après la publication sur l'App Store** : réserver @skalzy sur TikTok, Instagram, YouTube — Instagram app.skalzy, page Facebook et chaîne YouTube créés ; TikTok à faire
 
 ### Phase 1 — Contenu
 - [x] Rédaction des 26 modules — 231 leçons, 2 341 exercices, tous valides (03/12/2026)
@@ -143,7 +143,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Qualité du code : linter à 0 erreur / 0 warning (sans désactivation de règles)
 - [x] Base Supabase : schéma, sécurité (RLS), parrainage et suppression de compte côté serveur — 10 tests passés sur Postgres jetable (`supabase/`)
 - [x] Parrainage : fenêtre de 7 jours + anti-parrainage croisé — 12 tests SQL passés
-- [ ] **Toi** : installer le schéma dans Supabase en suivant `docs/supabase-setup.md`
+- [x] **Toi** : installer le schéma dans Supabase en suivant `docs/supabase-setup.md` — migrations 0001 à 0006 installées
 - [x] Comptes dans l'app : Apple, email + mot de passe, lien magique, mot de passe oublié, mode invité, fusion invité → compte, synchro avec file hors ligne, suppression du compte — 97 tests (client Supabase simulé)
 - [ ] Tester les comptes pour de vrai : après installation du schéma Supabase (lien magique, synchro) et dans un build natif (Sign in with Apple)
 - [x] Croix de l'écran de connexion corrigée (safe areas)
@@ -181,7 +181,7 @@ Motivation façon Duolingo :
 - [x] Objectif quotidien d'XP + **quêtes du jour** (3 par jour, coffre bonus)
 - [x] **Gel de série** (200 💎, 2 max) et réparation de série (48 h, 400 💎 ou gratuit en Pro)
 - [x] Serveur (migration 0002) : gemmes et boutique côté serveur (anti-triche), ligues hebdomadaires (Bronze → Diamant), amis, webhook RevenueCat, révocation Apple — tests SQL + 11 tests des fonctions serveur
-- [ ] **Toi** : installer la migration 0002 et déployer les 2 fonctions serveur (`docs/supabase-setup.md` › Migration 0002)
+- [x] **Toi** : installer la migration 0002 et déployer les 2 fonctions serveur (`docs/supabase-setup.md` › Migration 0002)
 - [x] Dans l'app : onglet Ligue, écran Amis, gemmes côté serveur (anti-triche), suppression de compte avec révocation Apple — 272 tests
 - [x] **Ligues hebdomadaires** (Bronze → Diamant, top 7 promus, 5 derniers relégués)
 - [x] **Trophées** à paliers bronze / argent / or / diamant (série, XP, modules, jeux et leçons parfaits, révisions, parrainages)
@@ -200,7 +200,7 @@ Motivation façon Duolingo :
 - [x] **Documents légaux lus dans l'app**, hors ligne (`legal/[page]`, source `docs/legal/` copiée au build) : CGU/CGV, confidentialité, mentions légales ; liens depuis les Réglages, l'écran Pro, les packs et la création de compte (« En continuant, tu acceptes… ») — 7 tests
 - [~] **Pseudo unique** (ligues, amis ; 3 à 20 caractères, majuscules ignorées) : choisi à la fin de l'accueil avec vérification de disponibilité en direct, repris à l'inscription par email, donné au compte à sa création (Apple ou email), modifiable dans le Profil, rappel dans l'onglet Ligue ; migration `0006_unique_pseudo.sql` (index unique, `pseudo_available`, `set_my_pseudo`) ; plus de prénom Apple — tsc, lint, 418 tests ; **reste : exécuter la migration 0006 sur Supabase, tester sur TestFlight**
 - [x] Passer du mensuel à l'annuel : bouton « Changer de formule » (abonnements Apple) sur l'écran Pro des abonnés
-- [ ] **Toi** : adhérer au médiateur CM2C ; compléter adresse, SIRET, TVA et dates dans `docs/legal/` ; brancher Brevo (SMTP) dans Supabase
+- [~] **Toi** : adhérer au médiateur CM2C ; compléter adresse, SIRET, TVA et dates dans `docs/legal/` ; brancher Brevo (SMTP) dans Supabase — documents complétés et Brevo branché ; restent l'adhésion CM2C et le SIRET
 - [ ] Suppression automatique des comptes inactifs depuis 3 ans (annoncée dans la politique de confidentialité)
 - [ ] Synchroniser le niveau avec Supabase (colonne `profiles.level` à ajouter ; gardé en local pour l'instant)
 - [ ] Widgets iOS (série du jour)
@@ -215,8 +215,8 @@ Motivation façon Duolingo :
 - [~] Conformité DSA (statut de « commerçant » dans l'UE) : en cours de vérification par Apple
 - [ ] **Toi** : renommer « skalzy » en « Skalzy » (Informations sur l'app)
 - [x] 2 abonnements + 4 consommables créés dans App Store Connect (03/12/2026)
-- [ ] **Toi** : clé In-App Purchase (.p8) pour RevenueCat
-- [ ] **Toi** : RevenueCat (entitlement `skalzy_pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…`
+- [x] **Toi** : clé In-App Purchase (.p8) pour RevenueCat
+- [x] **Toi** : RevenueCat (entitlement `skalzy_pro`, offering Monthly + Yearly sans Lifetime), puis m'envoyer la clé publique `appl_…` — entitlement `skalzy_pro`, offering default Monthly + Yearly
 - [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)
 - [x] RevenueCat branché (Test Store) : abonnements, packs, restauration, Pro = abonnement OU jours offerts — 116 tests
 - [x] Case de renonciation à la rétractation avant achat, texte d'abonnement, liens CGU / confidentialité / mentions légales
@@ -229,23 +229,23 @@ Nouvelle économie (04/12/2026) : gemmes achetables, vies illimitées 24 h / 7 j
 - [x] Documents : fiche App Store Connect (section C, textes FR/EN comptés par script), guide Apple + RevenueCat, CGU/CGV (monnaie virtuelle, rétractation), confidentialité
 - [x] App : feuille « Tes XP » sans achat (total, objectif, ligue, barèmes) ; packs de vies seulement dans la feuille des vies et « Plus de vies » (5 vies 0,99 €, illimitées 24 h 3,99 €, 7 jours 6,99 €, sans `hearts15`) ; « Garde-robe de Puffy » (16 skins en 4 catégories, aperçu dans le thème, Acheter / Équiper / Retirer, bonus, packs de gemmes 500 / 1 500 / 4 000 avec renonciation) ; crédit local unique par transaction en invité, relecture du serveur sur un compte ; skin visible sur toutes les poses (pose exprimée par une animation, figée avec « Réduire les animations ») ; zéro « énergie » dans `src/` — 378 tests, lint 0, tsc, export iOS OK, captures `docs/screenshots/v15/`
 - [x] Vérifier que les prix des 12 tenues de `mobile/src/lib/motivation/shop.ts` sont identiques à ceux de `game_config` (barème ci-dessus, section 5)
-- [ ] **Toi** : App Store Connect → créer 3 consommables `app.skalzy.ios.gems500` (0,99 €), `gems1500` (2,99 €), `gems4000` (6,99 €) avec noms et descriptions FR/EN et remarques de vérification (`docs/app-store-connect-fiche.md`, section C2)
-- [ ] **Toi** : App Store Connect → créer `app.skalzy.ios.unlimited24h` (3,99 €) et `app.skalzy.ios.unlimited7d` (6,99 €), « Vies illimitées 24 h » et « Vies illimitées 7 jours » (les anciens `energy24h` / `energy7d`, supprimés, ne sont plus réutilisables chez Apple) (nom de référence + localisations FR/EN)
+- [x] **Toi** : App Store Connect → créer 3 consommables `app.skalzy.ios.gems500` (0,99 €), `gems1500` (2,99 €), `gems4000` (6,99 €) avec noms et descriptions FR/EN et remarques de vérification (`docs/app-store-connect-fiche.md`, section C2)
+- [x] **Toi** : App Store Connect → créer `app.skalzy.ios.unlimited24h` (3,99 €) et `app.skalzy.ios.unlimited7d` (6,99 €), « Vies illimitées 24 h » et « Vies illimitées 7 jours » (les anciens `energy24h` / `energy7d`, supprimés, ne sont plus réutilisables chez Apple) (nom de référence + localisations FR/EN)
 - [ ] **Toi** : App Store Connect → supprimer « 15 vies » (`app.skalzy.ios.hearts15`)
 - [ ] **Toi** : RevenueCat → importer les 3 produits gemmes (consommables, hors entitlement), supprimer `hearts15` s'il a été importé ; mêmes produits et prix dans le Test Store
-- [ ] **Toi** : Supabase → installer la migration 0003, lancer `supabase/tests/0003_gem_packs_skins.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0003)
+- [x] **Toi** : Supabase → installer la migration 0003, lancer `supabase/tests/0003_gem_packs_skins.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0003)
 - [x] Images 1024 × 1024 des offres (vies illimitées 24 h et 7 jours refaites avec des cœurs, 3 packs de gemmes) dans `assets/app-store/offres/` ; reste la capture de la boutique pour la vérification Apple
 
 Achats faits en invité (04/12/2026) : un pack acheté sans compte doit être livré au compte créé ensuite (règle Apple des consommables) :
 - [x] Serveur : migration `0004_anonymous_purchases.sql` (achat d'un id `$RCAnonymousID:…` gardé en attente au registre, livré une seule fois au compte via l'événement `TRANSFER` ou les alias d'un événement ultérieur ; lien appris gardé pour un webhook en retard ; remboursement avant livraison = rien, après = retrait) ; webhook : `TRANSFER` → `apply_revenuecat_transfer` — tests SQL 0001 → 0004 passés sur Postgres 17 (Docker), 20 tests Node des fonctions serveur
 - [x] App : relecture du solde serveur 5 s et 20 s après le passage invité → compte — tsc, 378 tests
-- [ ] **Toi** : Supabase → installer la migration 0004 (après la 0003), lancer `supabase/tests/0004_anonymous_purchases.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0004)
-- [ ] **Toi** : RevenueCat → webhook avec **tous** les événements (dont `TRANSFER`) ; vérifier en sandbox : achat en invité, création de compte, gemmes reçues
+- [x] **Toi** : Supabase → installer la migration 0004 (après la 0003), lancer `supabase/tests/0004_anonymous_purchases.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0004)
+- [~] **Toi** : RevenueCat → webhook avec **tous** les événements (dont `TRANSFER`) ; vérifier en sandbox : achat en invité, création de compte, gemmes reçues — webhook créé, test 200 ; reste la vérification en sandbox sur TestFlight
 
 Achats d'invité réclamés après un compte neuf (04/12/2026) : `Purchases.logIn` relie l'id anonyme au compte **sans webhook**, l'achat restait en attente :
 - [x] Serveur : migration `0005_claim_purchases.sql` (RPC `claim_revenuecat_purchases`, service_role seulement, livraison unique via `rc_deliver`, aucun achat rattaché à un autre compte) ; Edge Function `claim-purchases` (UUID lu dans le JWT, API REST RevenueCat v1 `GET /subscribers/{uuid}` avec la clé secrète, croisement `store_transaction_id` = clé du registre ; 401 / 503 / 502) — tests SQL 0001 → 0005 (0005 rejouée) passés sur Postgres 17 (Docker), 8 tests Node de la logique pure
 - [x] App : après un `logIn` réussi invité → compte, appel silencieux et non bloquant de `claim-purchases`, puis relecture du solde si des achats sont livrés — tsc, lint 0, 386 tests
-- [ ] **Toi** : RevenueCat → clé secrète **V1** (lecture « customers »), `supabase secrets set REVENUECAT_SECRET_API_KEY=…`, installer la migration 0005, déployer `claim-purchases`, test sandbox achat invité → compte neuf (`docs/supabase-setup.md` › Migration 0005)
+- [x] **Toi** : RevenueCat → clé secrète **V1** (lecture « customers »), `supabase secrets set REVENUECAT_SECRET_API_KEY=…`, installer la migration 0005, déployer `claim-purchases`, test sandbox achat invité → compte neuf (`docs/supabase-setup.md` › Migration 0005)
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics
@@ -261,19 +261,19 @@ Achats d'invité réclamés après un compte neuf (04/12/2026) : `Purchases.logI
 ### Phase 6 — Lancement
 - [x] Brouillons : mentions légales, politique de confidentialité, CGU/CGV (`docs/legal/`) — repères [À COMPLÉTER] à remplir
 - [x] Région Supabase : Union européenne (reportée dans les documents légaux)
-- [ ] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, médiateur de la consommation ; faire relire par un professionnel
+- [~] **Toi** : compléter adresse, téléphone, SIRET, régime de TVA, médiateur de la consommation ; faire relire par un professionnel — tout est rempli sauf le SIRET (micro-entreprise en cours)
 - [x] Révocation du jeton Apple à la suppression du compte
 - [ ] Consentement avant analytics (seulement si PostHog est ajouté)
-- [ ] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité
+- [x] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité — skalzy.app/cgu, /confidentialite, /mentions-legales
 - [ ] **Toi** : créer la micro-entreprise (SIRET) avant de vendre, puis compléter adresse + SIRET dans les documents légaux
-- [ ] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo
+- [~] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo — sous-titre, captures, en-tête, résultats de recherche, confidentialité faits ; vidéo facultative
 - [ ] Build App Store avec le profil `production` (`EXPO_PUBLIC_TEST_TOOLS=0`) : vérifier sur l'iPhone que « Outils de test » n'apparaît **pas** dans le Profil (les builds `testflight` le gardent volontairement)
 - [ ] Soumission à la review Apple
 - [x] Site **skalzy.app** en ligne (Cloudflare Pages, `site/`) : accueil, programme, captures, tarifs, FAQ, pages légales générées depuis `docs/legal/`, support, parrainage `/r/CODE` ; skalzy.com redirigé (301) — vérifié en ligne le 04/12/2026
 - [ ] skalzy.fr : redirection vers skalzy.app quand le domaine est actif dans Cloudflare ; confirmer l'email AFNIC
 - [ ] Liste d'attente : formulaire Brevo (double opt-in) à brancher dans `site/config.json`
 - [x] Emails de connexion : Brevo (SMTP) + Cloudflare Email Routing (`contact@`, `noreply@skalzy.app`), modèles en français (`supabase/templates/`) — testé
-- [ ] App Store Connect : URL de confidentialité `https://skalzy.app/confidentialite/`, support `https://skalzy.app/support/`, marketing `https://skalzy.app`
+- [x] App Store Connect : URL de confidentialité `https://skalzy.app/confidentialite/`, support `https://skalzy.app/support/`, marketing `https://skalzy.app`
 - [ ] Plan de lancement TikTok / Instagram / YouTube / Facebook (comptes créés : instagram.com/app.skalzy, page Facebook Skalzy, chaîne YouTube)
 
 ### Phase 7 — Après le lancement
