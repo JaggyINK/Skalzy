@@ -2,7 +2,7 @@
   "id": "m23-outils-ia",
   "order": 23,
   "parcours": "ia",
-  "title": "Maîtriser les outils IA",
+  "title": "Maîtriser les outils d'IA",
   "emoji": "🧠",
   "description": "Comprends comment marchent les IA, écris des prompts qui font mouche et utilise-les pour écrire, créer et analyser, sans tomber dans leurs pièges.",
   "objectives": [
@@ -18,18 +18,18 @@
   "lessons": [
     {
       "id": "m23-l01",
-      "title": "Comment fonctionne une IA générative",
+      "title": "Comprendre l'IA générative",
       "summary": "Une IA générative prédit la suite la plus probable : impressionnant, mais pas magique.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un super prédicteur de texte",
+          "title": "Un prédicteur de texte à grande échelle",
           "body": "Une IA générative de texte a été **entraînée** sur d'énormes quantités de textes. Quand tu lui écris, elle prédit, morceau par morceau, **la suite la plus probable**. Elle ne « sait » pas les choses comme toi : elle reproduit des schémas. C'est pour ça qu'elle peut écrire très bien… et se tromper avec aplomb."
         },
         {
           "type": "example",
-          "title": "Le jeu de la phrase à compléter",
+          "title": "La phrase à compléter",
           "body": "Si tu lis « Le client a commandé une tasse, mais elle est arrivée… », tu devines « cassée ». L'IA fait pareil, à une échelle gigantesque. Elle découpe le texte en petits morceaux appelés **tokens** et choisit le suivant selon des probabilités. Une part de hasard explique pourquoi la même question donne des réponses un peu différentes."
         },
         {
@@ -157,19 +157,19 @@
     },
     {
       "id": "m23-l02",
-      "title": "Les grands assistants IA et leurs points forts",
+      "title": "Comparer les assistants d'IA",
       "summary": "Plusieurs assistants existent, chacun avec ses atouts. Teste-les sur tes vraies tâches.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un paysage qui bouge vite",
-          "body": "Les assistants les plus connus : **ChatGPT** (OpenAI), **Claude** (Anthropic), **Gemini** (Google), **Copilot** (Microsoft), **Le Chat** (Mistral, français), et **Perplexity**, orienté recherche avec sources. Ils sont tous capables d'écrire, résumer, analyser. Leurs modèles, fonctions et prix changent **tous les quelques mois**."
+          "title": "Un marché en évolution rapide",
+          "body": "Les assistants les plus connus : **ChatGPT** (OpenAI), **Claude** (Anthropic), **Gemini** (Google), **Copilot** (Microsoft), **Le Chat** (Mistral AI, français) et **Perplexity**, orienté recherche avec sources. Tous savent écrire, résumer et analyser. Leurs modèles, fonctions et prix changent **plusieurs fois par an** : ce qui est vrai aujourd'hui peut ne plus l'être dans six mois."
         },
         {
           "type": "example",
           "title": "Choisir selon la tâche",
-          "body": "Lina, qui vend des bijoux, teste la même tâche sur 3 assistants : « Écris 3 descriptions de bague en argent ». Elle compare le ton, la précision, la facilité. Pour ses recherches de fournisseurs, elle préfère un outil qui **cite ses sources**. Pour ses mails, elle utilise celui intégré à sa messagerie. Pas de « meilleur » absolu."
+          "body": "Lina, qui vend des bijoux, teste la même tâche sur 3 assistants : « Écris 3 descriptions de bague en argent ». Elle compare le ton, la précision, la facilité. Pour ses recherches de fournisseurs, elle préfère un outil qui **cite ses sources**. Pour ses mails, elle utilise celui intégré à sa messagerie. Il n'existe pas de « meilleur » assistant absolu : tout dépend de la tâche."
         },
         {
           "type": "tip",
@@ -296,7 +296,7 @@
     },
     {
       "id": "m23-l03",
-      "title": "L'art du prompt : rôle, contexte, tâche, format",
+      "title": "Rédiger un prompt : la méthode RCTF",
       "summary": "Un bon prompt, c'est un brief clair : qui tu es, la situation, ce que tu veux, sous quelle forme.",
       "xp": 10,
       "cards": [
@@ -307,7 +307,7 @@
         },
         {
           "type": "example",
-          "title": "Avant / après",
+          "title": "Prompt vague ou prompt précis",
           "body": "Faible : « Écris une description de bougie. »\nFort : « Tu es copywriter e-commerce. Je vends des bougies végétales à 24 € à des femmes de 25-40 ans qui aiment les ambiances cosy. Écris la description de la bougie « Feu de bois ». **Format** : 1 accroche, 3 bénéfices en liste, 1 phrase finale. Ton chaleureux, 80 mots max. »"
         },
         {
@@ -418,7 +418,7 @@
             "« Réponds à cet avis. »",
             "« Écris une réponse qui prouve que le client a tort. »",
             "« Réponds à un avis négatif. »",
-            "« Tu gères le SAV. Avis : [avis]. Excuse-toi, propose un échange. 4 phrases max »"
+            "« Tu gères le SAV. Avis : [avis]. Excuse-toi, propose un échange. 4 phrases max. »"
           ],
           "answer": 3,
           "explanation": "Rôle, contexte (l'avis réel), tâche précise et format : l'IA peut écrire une réponse **utile et adaptée**. Donner tort au client publiquement fait fuir les autres."
@@ -440,19 +440,19 @@
     },
     {
       "id": "m23-l04",
-      "title": "Techniques avancées : exemples, étapes, itérations",
+      "title": "Techniques de prompt avancées",
       "summary": "Montre des exemples, découpe en étapes et améliore par petites touches.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Trois techniques qui changent tout",
-          "body": "- **Donner des exemples** : colle 2-3 textes que tu aimes, l'IA imite le style.\n- **Découper en étapes** : « D'abord liste les bénéfices, ensuite écris l'accroche, puis la fiche. »\n- **Itérer** : au lieu de tout recommencer, demande des corrections précises (« plus court », « enlève le jargon », « ajoute un chiffre »)."
+          "title": "Exemples, étapes et itérations",
+          "body": "- **Donner des exemples** : colle 2-3 textes que tu aimes, l'IA imite le style.\n- **Découper en étapes** : « D'abord liste les bénéfices, ensuite écris l'accroche, puis la fiche. »\n- **Itérer** : au lieu de tout recommencer, demande des corrections précises (« plus court », « enlève le jargon », « ajoute un chiffre »).\nCombinées, ces trois techniques font souvent passer un résultat de correct à vraiment utilisable."
         },
         {
           "type": "example",
-          "title": "Les exemples en action",
-          "body": "« Voici 2 de mes descriptions qui ont bien vendu : [exemple 1] [exemple 2]. Écris celle du **mug Montagne** dans le même style : même longueur, même ton, même structure. » L'IA capte ta patte bien mieux qu'avec « ton chaleureux et original »."
+          "title": "Imiter un style à partir d'exemples",
+          "body": "« Voici 2 de mes descriptions qui ont bien vendu : [exemple 1] [exemple 2]. Écris celle du **mug Montagne** dans le même style : même longueur, même ton, même structure. » L'IA capte ta patte bien mieux qu'avec « ton chaleureux et original ». Choisis des exemples qui ont vraiment marché : l'IA reproduira aussi leurs défauts."
         },
         {
           "type": "tip",
@@ -561,7 +561,7 @@
           "choices": [
             "Tu l'enregistres comme modèle réutilisable, avec des zones à remplir",
             "Tu l'oublies, tu en réécriras un autre",
-            "Tu le gardes en tête de mémoire",
+            "Tu essaies de le retenir de mémoire",
             "Tu le partages sur les réseaux sans le tester à nouveau"
           ],
           "answer": 0,
@@ -578,19 +578,19 @@
     },
     {
       "id": "m23-l05",
-      "title": "IA pour écrire : fiches produits, emails, scripts",
+      "title": "Rédiger fiches, emails et scripts",
       "summary": "L'IA écrit vite un premier jet ; toi, tu apportes les faits, la voix et la vérification.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Ton assistant de rédaction",
+          "title": "L'IA comme assistant de rédaction",
           "body": "L'IA est excellente pour :\n- **Fiches produits** : bénéfices, variantes, traductions\n- **Emails** : bienvenue, relance panier, SAV\n- **Scripts** : vidéos courtes, pubs, tutos\n- **Idées** : titres, accroches, angles\nElle produit un **premier jet**. Toi, tu vérifies les faits, tu ajoutes ta voix et tes vrais détails produit."
         },
         {
           "type": "example",
-          "title": "Script TikTok en 2 minutes",
-          "body": "Prompt : « Tu es créateur UGC. Écris un script de 25 secondes pour une gourde isotherme à 29 €. Structure : accroche choc (3 s), problème, démo, bénéfice, appel à l'action. Ton fun. » Résultat : « Ton café est froid à 10 h ? 😩 … » Tu ajustes 2 mots, tu tournes."
+          "title": "Un script TikTok rédigé en 2 minutes",
+          "body": "Prompt : « Tu es créateur UGC. Écris un script de 25 secondes pour une gourde isotherme à 29 €. Structure : accroche choc (3 s), problème, démo, bénéfice, appel à l'action. Ton fun. » Résultat : une accroche du type « Ton café est déjà froid à 10 h ? », suivie des quatre autres parties. Tu ajustes deux mots, tu vérifies les promesses, et tu tournes."
         },
         {
           "type": "warning",
@@ -723,13 +723,13 @@
     },
     {
       "id": "m23-l06",
-      "title": "IA pour l'image",
+      "title": "Créer des visuels avec l'IA",
       "summary": "Visuels, mises en scène, retouches : l'IA image accélère, à condition de rester honnête sur le produit.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Ce que l'IA image sait faire",
+          "title": "Les usages de l'IA pour l'image",
           "body": "- **Générer** une image à partir d'un texte (bannière, illustration)\n- **Mettre en scène** une photo produit dans un décor\n- **Retoucher** : détourer, enlever un objet, agrandir\n- **Décliner** un visuel en plusieurs formats\nDe nombreux outils existent (générateurs dédiés, fonctions intégrées aux outils de design). Ils évoluent très vite."
         },
         {
@@ -862,18 +862,18 @@
     },
     {
       "id": "m23-l07",
-      "title": "IA pour la vidéo et la voix",
+      "title": "L'IA pour la vidéo et la voix",
       "summary": "Voix off, sous-titres, montage, avatars : l'IA rend la vidéo accessible, avec des règles à respecter.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Ce qui est possible",
+          "title": "Les usages de l'IA en vidéo et en voix",
           "body": "- **Sous-titres automatiques** et transcriptions\n- **Montage assisté** : couper les blancs, recadrer en vertical\n- **Voix off** de synthèse à partir d'un texte\n- **Traduction / doublage** de vidéos\n- **Génération de clips** à partir d'un texte ou d'une image\n- **Avatars** qui lisent un script\nLa qualité progresse vite, mais varie beaucoup selon les outils."
         },
         {
           "type": "example",
-          "title": "Le combo rapide",
+          "title": "Trois vidéos courtes en une heure",
           "body": "Malik vend des accessoires vélo. Il filme 3 minutes de démo au smartphone. Un outil coupe les blancs et ajoute les sous-titres. L'IA texte lui écrit 3 accroches. Il en tire **3 vidéos courtes** en une heure, avec sa propre voix pour rester authentique."
         },
         {
@@ -979,7 +979,7 @@
           "context": "Tu veux lancer ta boutique en Allemagne. Tes 10 meilleures vidéos sont en français.",
           "prompt": "Quelle utilisation de l'IA est la plus pertinente ?",
           "choices": [
-            "Tout retourner toi-même en apprenant l'allemand en 2 semaines",
+            "Tout refilmer toi-même en apprenant l'allemand en 2 semaines",
             "Publier les vidéos en français sans rien changer",
             "Traduire et sous-titrer ou doubler les vidéos, puis faire relire par un germanophone",
             "Abandonner l'idée de vendre en Allemagne"
@@ -1004,18 +1004,18 @@
     },
     {
       "id": "m23-l08",
-      "title": "IA pour l'analyse de données et la recherche",
+      "title": "Analyser des données avec l'IA",
       "summary": "L'IA aide à lire tes chiffres et à chercher des infos, mais tu vérifies chaque calcul et chaque source.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Ton analyste junior",
+          "title": "L'IA comme analyste junior",
           "body": "Avec l'IA, tu peux :\n- **Résumer** un export de ventes et repérer des tendances\n- **Calculer** panier moyen, taux de conversion, marges\n- **Classer** des avis clients par thème (livraison, qualité…)\n- **Rechercher** des infos marché avec des sources\nTraite-la comme un **analyste junior** : rapide, utile, mais à vérifier."
         },
         {
           "type": "example",
-          "title": "Analyser des avis",
+          "title": "Classer 200 avis clients par thème",
           "body": "Tu colles 200 avis (sans noms ni emails). Prompt : « Classe ces avis par thème, donne le pourcentage de chaque thème et 2 citations représentatives. » Résultat : 38 % parlent de la taille, 22 % de la livraison. Action : tu ajoutes un **guide des tailles** clair sur tes fiches produits."
         },
         {
@@ -1142,18 +1142,18 @@
     },
     {
       "id": "m23-l09",
-      "title": "Limites : hallucinations, droits d'auteur, données personnelles",
+      "title": "Les limites et les risques de l'IA",
       "summary": "L'IA peut inventer, poser des questions de droits et exposer des données : voici comment te protéger.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les 3 grands pièges",
+          "title": "Les trois grands risques",
           "body": "- **Hallucinations** : l'IA invente des faits, chiffres, sources ou citations, avec un ton très sûr.\n- **Droits d'auteur** : le statut des contenus générés et l'usage d'œuvres existantes restent des sujets juridiques en évolution.\n- **Données personnelles** : ce que tu colles dans une IA peut être stocké ou utilisé selon les paramètres de l'outil."
         },
         {
           "type": "example",
-          "title": "Une hallucination repérée",
+          "title": "Repérer une hallucination : la TVA",
           "body": "Tu demandes : « Quel est le taux de TVA normal en France ? » L'IA répond « 25 % ». Toi, tu sais que c'est **20 %**. Si tu avais calculé tes prix TTC avec 25 %, tous tes prix auraient été faux. Les infos légales, fiscales et chiffrées se vérifient **toujours** sur une source officielle."
         },
         {
@@ -1292,18 +1292,18 @@
     },
     {
       "id": "m23-l10",
-      "title": "Construire sa boîte à outils IA",
+      "title": "Construire sa boîte à outils d'IA",
       "summary": "Peu d'outils, bien choisis, bien utilisés : ta stack IA doit te faire gagner plus qu'elle ne coûte.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Une boîte à outils, pas un musée",
+          "title": "Une boîte à outils réduite et utile",
           "body": "Une bonne boîte à outils IA de départ :\n- **1 assistant principal** (texte, analyse)\n- **1 outil image/design**\n- **1 outil vidéo/sous-titres** si tu fais de la vidéo\n- Ta **bibliothèque de prompts** (tes modèles qui marchent)\nAjoute un outil seulement s'il résout un **vrai problème** que tu as."
         },
         {
           "type": "example",
-          "title": "Le calcul de rentabilité",
+          "title": "Calculer la rentabilité de ses outils",
           "body": "Zoé paie environ **50 €/mois** d'outils IA. Ils lui font gagner **6 heures** par mois. Si elle estime son heure à 25 €, ça vaut **150 €**. Gain net : environ **100 €/mois**. Un outil qui coûte 30 € et ne fait gagner que 30 minutes ? Elle le résilie."
         },
         {
@@ -1437,7 +1437,7 @@
     {
       "id": "m23-g01",
       "type": "builder",
-      "title": "Le prompt parfait",
+      "title": "Assembler un prompt complet",
       "intro": "Rôle, contexte, tâche, format : choisis la meilleure pièce pour chaque case et monte un prompt qui fait mouche.",
       "afterLesson": 3,
       "xp": 20,
@@ -1488,7 +1488,7 @@
     {
       "id": "m23-g02",
       "type": "spot_error",
-      "title": "Chasse aux hallucinations",
+      "title": "Repérer les hallucinations",
       "intro": "L'IA a rédigé ta fiche produit… un peu trop librement. Touche les éléments qu'elle a inventés.",
       "afterLesson": 9,
       "xp": 25,
@@ -1554,7 +1554,7 @@
     {
       "id": "m23-g03",
       "type": "simulator",
-      "title": "Ta stack IA est-elle rentable ?",
+      "title": "Rentabiliser ses outils d'IA",
       "intro": "Fiches rédigées, temps de relecture, abonnements : trouve le réglage où l'IA te fait vraiment gagner de l'argent.",
       "afterLesson": 10,
       "xp": 25,

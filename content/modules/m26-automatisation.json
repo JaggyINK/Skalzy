@@ -2,7 +2,7 @@
   "id": "m26-automatisation",
   "order": 26,
   "parcours": "ia",
-  "title": "L'automatisation",
+  "title": "Automatiser son activité",
   "emoji": "⚙️",
   "description": "Déclencheurs, actions, scénarios : fais tourner ta boutique pendant que tu dors, et récupère des heures chaque semaine.",
   "objectives": [
@@ -16,19 +16,19 @@
   "lessons": [
     {
       "id": "m26-l01",
-      "title": "Pourquoi automatiser ?",
+      "title": "Les bénéfices de l'automatisation",
       "summary": "Comprendre ce qu'on gagne à automatiser, et ce qu'il vaut mieux garder à la main.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Automatiser, c'est quoi ?",
-          "body": "**Automatiser**, c'est faire faire une tâche répétitive par un logiciel, sans intervention humaine, chaque fois qu'un événement se produit.\n\nExemple : à chaque nouvelle commande, ajouter le client à un tableur et t'envoyer une notif. Tu le configures **une fois**, ça tourne **pour toujours**."
+          "title": "Définir l'automatisation",
+          "body": "**Automatiser**, c'est confier une tâche répétitive à un logiciel, qui l'exécute sans intervention humaine chaque fois qu'un événement précis se produit.\n\nExemple : à chaque nouvelle commande, le client est ajouté à un tableur et tu reçois une notification. Tu configures ce scénario **une fois**, puis il tourne tout seul, jour et nuit, tant que tu ne le désactives pas."
         },
         {
           "type": "concept",
-          "title": "Les 3 bénéfices",
-          "body": "- **Du temps** : les petites tâches de 2 minutes, répétées 30 fois par jour, ça fait une heure.\n- **Moins d'erreurs** : un logiciel n'oublie pas de copier une adresse.\n- **De la réactivité** : l'e-mail de bienvenue part à 3 h du matin, même si tu dors."
+          "title": "Trois bénéfices concrets",
+          "body": "- **Du temps** : une tâche de 2 minutes répétée 30 fois par jour, c'est une heure perdue chaque jour.\n- **Moins d'erreurs** : un logiciel n'oublie pas de copier une adresse et ne fait pas de faute de frappe.\n- **De la réactivité** : l'e-mail de bienvenue part à 3 h du matin, même si tu dors.\n\nLe temps libéré, tu le consacres à ce qui fait vraiment grandir ta boutique : tes produits, ton contenu, tes clients."
         },
         {
           "type": "example",
@@ -77,7 +77,7 @@
           "prompt": "Associe chaque bénéfice à son exemple.",
           "pairs": [
             ["Gain de temps", "Plus besoin de recopier chaque commande"],
-            ["Moins d'erreurs", "Plus de faute de frappe dans les adresses"],
+            ["Moins d'erreurs", "Fini les fautes de frappe dans les adresses"],
             ["Réactivité", "E-mail de bienvenue envoyé en quelques secondes"],
             ["Régularité", "Rapport envoyé chaque lundi sans oubli"]
           ],
@@ -142,18 +142,18 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Quand… alors…",
-          "body": "Toute automatisation suit la même logique :\n- **Déclencheur** (trigger) : l'événement qui lance tout. « Quand une commande est payée… »\n- **Actions** : ce qui se passe ensuite. « …ajoute une ligne au tableur, puis envoie un SMS à l'atelier. »\n\nL'ensemble s'appelle un **scénario** (ou workflow, ou « zap » selon l'outil)."
+          "title": "La logique déclencheur-actions",
+          "body": "Toute automatisation suit la même logique : « quand ceci arrive, fais cela ».\n- **Déclencheur** (trigger) : l'événement qui lance tout. Exemple : « Quand une commande est payée ».\n- **Actions** : ce qui se passe ensuite. Exemple : « Ajoute une ligne au tableur, puis envoie un SMS à l'atelier ».\n\nL'ensemble s'appelle un **scénario** (ou workflow, ou « zap » selon l'outil)."
         },
         {
           "type": "concept",
           "title": "Filtres et conditions",
-          "body": "Tu peux ajouter des **conditions** :\n- **Filtre** : continue seulement si… « …le montant dépasse 100 € ».\n- **Branchement** : si A, fais ceci ; sinon, fais cela. « Si livraison en France → transporteur 1, sinon → transporteur 2. »\n\nC'est ce qui rend tes automatisations intelligentes."
+          "body": "Tu peux ajouter des **conditions** à ton scénario :\n- **Filtre** : le scénario continue seulement si une condition est remplie, par exemple « le montant dépasse 100 € ».\n- **Branchement** : si A, fais ceci ; sinon, fais cela. Exemple : « Si livraison en France → transporteur 1, sinon → transporteur 2 ».\n\nCe sont ces conditions qui rendent tes automatisations intelligentes et économes."
         },
         {
           "type": "example",
           "title": "Le scénario de Paul",
-          "body": "**Déclencheur** : nouvelle commande sur sa boutique de café.\n**Filtre** : seulement si le panier dépasse 80 €.\n**Action 1** : ajouter le client au segment « VIP » de son outil d'e-mailing.\n**Action 2** : envoyer à Paul une notif « Grosse commande ! ».\n\nUn déclencheur, un filtre, deux actions."
+          "body": "**Déclencheur** : nouvelle commande sur sa boutique de café.\n**Filtre** : seulement si le panier dépasse 80 €.\n**Action 1** : ajouter le client au segment « VIP » de son outil d'e-mailing.\n**Action 2** : envoyer à Paul une notification « Grosse commande ! ».\n\nAu total : un déclencheur, un filtre et deux actions, configurés une seule fois."
         }
       ],
       "exercises": [
@@ -246,7 +246,7 @@
         {
           "id": "m26-l02-e09",
           "type": "mcq",
-          "prompt": "« Si le client est en France, utilise Colissimo, sinon utilise un autre transporteur. » C'est…",
+          "prompt": "« Si le client est en France, utilise Colissimo, sinon utilise un autre transporteur. » De quel élément s'agit-il ?",
           "choices": [
             "Un déclencheur",
             "Une action unique",
@@ -266,12 +266,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Trois styles",
+          "title": "Trois outils, trois approches",
           "body": "- **Zapier** : réputé pour sa simplicité et son très grand nombre d'apps connectées. Idéal pour démarrer.\n- **Make** : un éditeur visuel en « bulles » reliées, pratique pour des scénarios avec plusieurs branches, souvent apprécié pour son rapport puissance/prix.\n- **n8n** : code source ouvert (modèle « fair-code »), utilisable en version hébergée ou installé sur ton propre serveur. Très flexible, un peu plus technique."
         },
         {
           "type": "concept",
-          "title": "Comment ils facturent",
+          "title": "Les modèles de facturation",
           "body": "Chaque outil compte l'usage à sa manière (tâches, crédits, exécutions…) et propose en général une **offre gratuite limitée**, puis des abonnements selon le volume. Les prix et les quotas changent régulièrement : **compare sur leurs sites** au moment de choisir, avec ton volume réel."
         },
         {
@@ -389,8 +389,8 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Ce qu'on automatise autour d'une commande",
-          "body": "- **Tableur ou outil de gestion** : chaque commande enregistrée automatiquement.\n- **Fournisseur / atelier** : commande transmise pour préparation.\n- **Toi** : notif pour les grosses commandes ou les problèmes.\n- **Client** : confirmation, expédition, suivi de livraison.\n- **Stock** : alerte quand un produit passe sous un seuil."
+          "title": "Les automatisations autour d'une commande",
+          "body": "Chaque étape de la vie d'une commande peut déclencher une action automatique :\n- **Tableur ou outil de gestion** : chaque commande est enregistrée.\n- **Fournisseur ou atelier** : la commande lui est transmise pour préparation.\n- **Toi** : une notification pour les grosses commandes ou les problèmes.\n- **Client** : confirmation, expédition, suivi de livraison.\n- **Stock** : une alerte quand un produit passe sous un seuil."
         },
         {
           "type": "example",
@@ -399,7 +399,7 @@
         },
         {
           "type": "warning",
-          "body": "Trop de notifs tue la notif. Si ton téléphone vibre à chaque commande, tu finiras par **tout ignorer**, y compris l'alerte importante. Ne notifie que ce qui demande une **action** de ta part."
+          "body": "Trop de notifications tue la notification. Si ton téléphone vibre à chaque commande, tu finiras par **tout ignorer**, y compris l'alerte importante. Ne notifie que ce qui demande une **action** de ta part."
         }
       ],
       "exercises": [
@@ -510,7 +510,7 @@
         {
           "type": "concept",
           "title": "Les 3 flows essentiels",
-          "body": "Un **flow**, c'est une série d'e-mails envoyés automatiquement après un événement :\n- **Bienvenue** : après inscription. Présente la marque, offre souvent un code.\n- **Panier abandonné** : le client a laissé des produits dans son panier. On lui rappelle.\n- **Post-achat** : après la commande. Merci, conseils d'utilisation, demande d'avis, produits complémentaires."
+          "body": "Un **flow**, c'est une série d'e-mails envoyés automatiquement après un événement :\n- **Bienvenue** : après l'inscription. Il présente la marque et offre souvent un code.\n- **Panier abandonné** : le client a laissé des produits dans son panier, on le lui rappelle.\n- **Post-achat** : après la commande. Merci, conseils d'utilisation, demande d'avis, produits complémentaires."
         },
         {
           "type": "example",
@@ -632,7 +632,7 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La programmation",
+          "title": "Programmer ses publications",
           "body": "**Programmer** un post, c'est le préparer à l'avance et choisir la date et l'heure de publication. Les réseaux proposent souvent leur propre outil de programmation, et il existe des outils tiers pour gérer plusieurs réseaux au même endroit.\n\nL'avantage : tu crées **en lot** (batching) une fois par semaine, et tu restes **régulier**."
         },
         {
@@ -756,7 +756,7 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le rapport qui arrive tout seul",
+          "title": "Le rapport hebdomadaire automatique",
           "body": "Au lieu d'aller chercher tes chiffres dans ta boutique, ton outil pub et ton e-mailing, une automatisation peut :\n1. **Collecter** les données à heure fixe (ex. lundi 8 h)\n2. Les **regrouper** dans un tableur ou un tableau de bord\n3. T'**envoyer** un résumé par e-mail ou messagerie\n\nLe déclencheur ici n'est pas un événement, mais une **heure** : on parle de déclencheur **planifié**."
         },
         {
@@ -766,7 +766,7 @@
         },
         {
           "type": "tip",
-          "body": "Un bon rapport contient **peu** de chiffres, mais les bons : chiffre d'affaires, nombre de commandes, panier moyen, dépense pub et ROAS, et l'évolution par rapport à la semaine précédente. Trop de chiffres = rapport jamais lu."
+          "body": "Un bon rapport contient **peu** de chiffres, mais les bons : chiffre d'affaires, nombre de commandes, panier moyen, dépense pub et ROAS, et l'évolution par rapport à la semaine précédente. Avec trop de chiffres, le rapport finit par ne plus être lu."
         }
       ],
       "exercises": [
@@ -870,7 +870,7 @@
     },
     {
       "id": "m26-l08",
-      "title": "Automatisation + IA",
+      "title": "Combiner automatisation et IA",
       "summary": "Ajouter une étape d'IA dans un scénario pour trier, résumer ou rédiger.",
       "xp": 15,
       "cards": [
@@ -882,11 +882,11 @@
         {
           "type": "example",
           "title": "Le tri des e-mails de Bilal",
-          "body": "**Déclencheur** : nouvel e-mail au service client.\n**Étape IA** : classer en « livraison », « retour », « réclamation » ou « autre », et extraire le n° de commande.\n**Branchement** :\n- Livraison → réponse brouillon avec le suivi\n- Réclamation → alerte à Bilal\n- Autre → boîte « à traiter »"
+          "body": "**Déclencheur** : nouvel e-mail au service client.\n**Étape IA** : classer en « livraison », « retour », « réclamation » ou « autre », et extraire le n° de commande.\n**Branchement** :\n- Livraison → brouillon de réponse avec le lien de suivi\n- Réclamation → alerte à Bilal\n- Autre → boîte « à traiter »\n\nBilal ne relit plus que les brouillons et les réclamations."
         },
         {
           "type": "concept",
-          "title": "Automatisation ou agent ?",
+          "title": "Automatisation ou agent IA",
           "body": "**Automatisation** : un chemin **fixe** que tu as dessiné. Prévisible, fiable.\n\n**Agent IA** : il **décide lui-même** des étapes. Flexible, mais moins prévisible.\n\nPour une tâche qui suit toujours le même chemin, préfère l'automatisation (avec une étape IA si besoin)."
         },
         {
@@ -1140,7 +1140,7 @@
     {
       "id": "m26-g01",
       "type": "builder",
-      "title": "Construis ton scénario",
+      "title": "Assembler un scénario de commande",
       "intro": "Quand ceci arrive, fais cela : assemble un scénario de commande qui tourne tout seul, sans faire de bêtises.",
       "afterLesson": 2,
       "xp": 20,
@@ -1201,11 +1201,11 @@
     {
       "id": "m26-g02",
       "type": "simulator",
-      "title": "Combien d'heures tu récupères ?",
+      "title": "Calculer le temps récupéré",
       "intro": "Choisis la tâche à automatiser et le temps de mise en place. Objectif : récupérer au moins 20 h en 3 mois.",
       "afterLesson": 4,
       "xp": 20,
-      "context": "Une automatisation se paie d'avance : des **heures de mise en place**, puis ~**15 min/semaine** de vérification. Sur 3 mois (13 semaines), elle doit te rendre plus de temps qu'elle n'en prend. Vise **20 h** gagnées.",
+      "context": "Une automatisation se paie d'avance : des **heures de mise en place**, puis environ **15 min par semaine** de vérification. Sur 3 mois (13 semaines), elle doit te rendre plus de temps qu'elle n'en prend. Vise **20 h** gagnées.",
       "variables": [
         {
           "id": "frequence",
@@ -1248,7 +1248,7 @@
     {
       "id": "m26-g03",
       "type": "spot_error",
-      "title": "Panier abandonné… et raté",
+      "title": "Corriger une relance de panier",
       "intro": "Ton e-mail de relance part tout seul depuis des mois. Un client t'écrit, agacé. Trouve les 3 problèmes !",
       "afterLesson": 5,
       "xp": 25,

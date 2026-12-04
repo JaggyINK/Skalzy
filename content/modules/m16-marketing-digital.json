@@ -2,9 +2,9 @@
   "id": "m16-marketing-digital",
   "order": 16,
   "parcours": "vendre",
-  "title": "Le marketing digital",
+  "title": "Stratégie de marketing digital",
   "emoji": "💻",
-  "description": "SEO, Google Ads, réseaux sociaux, emails, influence… Fais le tour des canaux pour attirer des clients, et apprends à mesurer ce qui marche.",
+  "description": "SEO, Google Ads, réseaux sociaux, emails, influence : fais le tour des canaux pour attirer des clients, et apprends à mesurer ce qui marche.",
   "objectives": [
     "Distinguer les grands canaux digitaux et savoir lequel choisir selon ton projet",
     "Comprendre les bases du SEO, du SEA, de l'emailing, de l'influence et de l'affiliation",
@@ -15,23 +15,23 @@
   "lessons": [
     {
       "id": "m16-l01",
-      "title": "Les canaux digitaux : le panorama",
+      "title": "Panorama des canaux digitaux",
       "summary": "Tour d'horizon des façons d'attirer des clients en ligne.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un canal = une route vers ta boutique",
+          "title": "Le canal d'acquisition : définition",
           "body": "Un **canal d'acquisition**, c'est le chemin par lequel un client arrive chez toi. Les principaux :\n- **SEO** : Google, sans payer le clic\n- **SEA** : annonces payantes sur Google\n- **Réseaux sociaux** : organique ou pub\n- **Email** : ta liste de contacts\n- **Influence** et **affiliation** : d'autres parlent de toi\n- **Retargeting** : on relance ceux qui sont déjà venus"
         },
         {
           "type": "concept",
-          "title": "Payant, gratuit, possédé",
+          "title": "Canaux payés, gagnés et possédés",
           "body": "On range souvent les canaux en 3 familles :\n- **Payé** (paid) : tu achètes de la visibilité (pub Meta, Google Ads)\n- **Gagné** (earned) : on parle de toi sans que tu paies (bouche-à-oreille, presse, partages)\n- **Possédé** (owned) : tu contrôles le canal (ton site, ta liste email)\nLe payant va vite mais s'arrête quand tu coupes le budget. Le possédé est plus lent mais t'appartient."
         },
         {
           "type": "example",
-          "title": "Léa et ses bougies",
+          "title": "Cas pratique : le mix de canaux de Léa",
           "body": "Léa vend des bougies parfumées à 24 €. Elle démarre avec TikTok en organique (gratuit, mais du temps), récolte des emails avec un code -10 %, puis teste 10 € par jour en pub Meta. Trois canaux, trois rôles : se faire connaître, garder le contact, accélérer."
         },
         {
@@ -175,17 +175,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "SEO = Search Engine Optimization",
-          "body": "Le **SEO**, c'est l'art de faire remonter tes pages dans les résultats **naturels** de Google (pas les annonces). Le clic ne te coûte rien. Mais c'est lent : il faut souvent **plusieurs mois** avant de voir du trafic sérieux."
+          "title": "Le SEO : définition et délais",
+          "body": "Le **SEO**, c'est l'art de faire remonter tes pages dans les résultats **naturels** de Google (pas les annonces). Le clic ne te coûte rien. Mais c'est lent : il faut souvent **plusieurs mois** avant de voir du trafic sérieux. En échange, une page bien placée peut attirer des visiteurs pendant des années."
         },
         {
           "type": "concept",
-          "title": "Les 3 piliers",
+          "title": "Les trois piliers du SEO",
           "body": "- **Technique** : un site rapide, lisible sur mobile, que Google peut explorer\n- **Contenu** : des pages qui répondent vraiment à ce que les gens cherchent (le bon **mot-clé**)\n- **Popularité** : des liens d'autres sites vers le tien (les **backlinks**), qui agissent comme des votes de confiance"
         },
         {
           "type": "example",
-          "title": "La fiche produit qui ranke",
+          "title": "Cas pratique : une fiche produit optimisée",
           "body": "Inès vend des tapis de yoga en liège. Au lieu du titre « Tapis Zen 01 », elle écrit « Tapis de yoga en liège naturel antidérapant ». Elle ajoute une description utile, des photos nommées clairement et une FAQ. Résultat : sa page répond à ce que les gens tapent vraiment dans Google."
         },
         {
@@ -313,17 +313,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "SEA = la pub sur les moteurs de recherche",
+          "title": "Le SEA : définition et intention d'achat",
           "body": "Le **SEA** (Search Engine Advertising), c'est payer pour apparaître dans Google quand quelqu'un tape un mot-clé. Avec **Google Ads**, tu paies en général **au clic** (CPC). Gros avantage : la personne cherche déjà ce que tu vends. L'**intention** est forte."
         },
         {
           "type": "concept",
-          "title": "Une enchère, pas un prix fixe",
+          "title": "L'enchère Google Ads et la qualité d'annonce",
           "body": "Chaque recherche déclenche une **enchère**. Google ne prend pas juste le plus offrant : il tient compte de ton enchère **et** de la qualité de ton annonce (pertinence, page d'arrivée). Une annonce très pertinente peut payer moins cher qu'un concurrent qui enchérit plus haut."
         },
         {
           "type": "example",
-          "title": "Les chiffres de Hugo",
+          "title": "Cas pratique : la campagne Search de Hugo",
           "body": "Hugo vend des sacs à dos vélo à 79 €. Sur « sac à dos vélo étanche », son annonce est vue 10 000 fois, cliquée 400 fois (CTR 4 %), pour 240 € (CPC 0,60 €). 8 ventes : coût par vente = 240 ÷ 8 = **30 €**."
         },
         {
@@ -450,23 +450,23 @@
     },
     {
       "id": "m16-l04",
-      "title": "Les réseaux sociaux",
+      "title": "Choisir ses réseaux sociaux",
       "summary": "Chaque réseau a son public et ses codes.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Pas un réseau, des réseaux",
+          "title": "Le positionnement de chaque réseau social",
           "body": "Chaque plateforme a son ambiance :\n- **TikTok** : vidéos courtes, découverte, tendances\n- **Instagram** : visuel, Reels, Stories, communauté\n- **Pinterest** : inspiration, on prépare un achat ou un projet\n- **Facebook** : groupes, public souvent plus âgé\n- **LinkedIn** : pro, B2B\n- **YouTube** : vidéos longues et Shorts, très lié à la recherche"
         },
         {
           "type": "concept",
-          "title": "Organique ou payant",
+          "title": "Réseaux sociaux : organique ou payant",
           "body": "Sur chaque réseau, tu peux publier **gratuitement** (organique) ou **payer** pour diffuser (pub). L'organique construit ta marque et ta communauté. La pub accélère et cible précisément. Les deux se complètent."
         },
         {
           "type": "example",
-          "title": "Bon réseau, bon produit",
+          "title": "Associer chaque produit au bon réseau",
           "body": "Des bijoux faits main ? Instagram et Pinterest, très visuels. Un gadget de cuisine surprenant ? TikTok, où l'effet « waouh » se partage. Un logiciel pour comptables ? LinkedIn. Le bon réseau, c'est celui où **ton client** passe du temps."
         },
         {
@@ -516,7 +516,7 @@
         {
           "id": "m16-l04-e03",
           "type": "true_false",
-          "statement": "Un même message peut être décliné sur plusieurs réseaux, à condition d’adapter le format et le ton.",
+          "statement": "Un même message peut être décliné sur plusieurs réseaux, à condition d'adapter le format et le ton.",
           "answer": true,
           "explanation": "Bonne pratique ! Une idée peut servir partout, mais une vidéo TikTok, une épingle Pinterest et un post LinkedIn ne se présentent pas pareil."
         },
@@ -600,18 +600,18 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le canal que personne ne peut te prendre",
+          "title": "La liste email, un canal possédé",
           "body": "Un algorithme peut réduire ta portée du jour au lendemain. Ta **liste email**, elle, t'appartient. Tu y envoies :\n- des **campagnes** : newsletter, promo, nouveauté\n- des **automatisations** (ou flows) : des emails envoyés tout seuls après une action du client"
         },
         {
           "type": "concept",
-          "title": "Les automatisations essentielles",
+          "title": "Les quatre automatisations email essentielles",
           "body": "- **Bienvenue** : après l'inscription, présente ta marque (et le code promis)\n- **Panier abandonné** : relance ceux qui n'ont pas fini leur commande\n- **Post-achat** : merci, conseils d'utilisation, demande d'avis\n- **Relance** : réveille les clients qui n'ont pas acheté depuis longtemps\nTu les crées une fois, elles tournent ensuite toutes seules."
         },
         {
           "type": "example",
-          "title": "Le flow de Léa",
-          "body": "200 paniers abandonnés par mois. Léa active 2 emails de relance : un après quelques heures, un le lendemain. 8 % des paniers sont récupérés, soit 16 commandes. À 45 € de panier moyen : **720 €** de plus par mois, sans rien faire de plus."
+          "title": "Cas pratique : la relance panier de Léa",
+          "body": "Léa compte 200 paniers abandonnés par mois. Elle active 2 emails de relance : un après quelques heures, un le lendemain. 8 % des paniers sont récupérés, soit 16 commandes. À 45 € de panier moyen : **720 €** de plus par mois, sans rien faire de plus."
         },
         {
           "type": "warning",
@@ -743,17 +743,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Emprunter la confiance d'un autre",
+          "title": "L'influence : principe et tailles de comptes",
           "body": "Un **influenceur** (ou créateur de contenu) a une audience qui lui fait confiance. Quand il présente ton produit, une partie de cette confiance rejaillit sur toi. On distingue souvent les **nano** et **micro-influenceurs** (petites communautés très engagées) et les **macro** (grosse audience, plus cher)."
         },
         {
           "type": "concept",
-          "title": "Les façons de collaborer",
+          "title": "Les formats de collaboration avec un créateur",
           "body": "- **Envoi de produit** offert, sans obligation de publier\n- **Collaboration payée** : un tarif fixe pour un contenu\n- **Commission** : un code promo ou un lien, et un % sur chaque vente\n- **Contenu UGC** : tu paies un créateur pour une vidéo que **tu** publies dans tes pubs"
         },
         {
           "type": "example",
-          "title": "Petit compte, gros effet",
+          "title": "Cas pratique : la micro-influence de Nora",
           "body": "Nora vend du thé matcha. Elle paie 400 € une créatrice yoga de 15 000 abonnés très engagés. Son code « ZEN15 » génère 25 ventes à 55 €, soit 1 375 € de CA. Coût par vente : 400 ÷ 25 = **16 €**."
         },
         {
@@ -883,23 +883,23 @@
     },
     {
       "id": "m16-l07",
-      "title": "L'affiliation",
+      "title": "L'affiliation : payer au résultat",
       "summary": "Des partenaires vendent pour toi, tu les paies à la vente.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Payer seulement au résultat",
+          "title": "L'affiliation : rémunération à la performance",
           "body": "En **affiliation**, des partenaires (blogueurs, sites comparateurs, créateurs) mettent un **lien traqué** vers ton produit. Quand quelqu'un achète via ce lien, l'affilié touche une **commission** (souvent un % de la vente). Pas de vente = pas de paiement."
         },
         {
           "type": "concept",
-          "title": "Comment ça marche techniquement",
+          "title": "Lien traqué et fenêtre d'attribution",
           "body": "Chaque affilié a un lien unique. Un outil (une appli de ta boutique ou une plateforme d'affiliation) enregistre qui a envoyé le client et pendant combien de temps : c'est la **durée de cookie** ou fenêtre d'attribution. Si le client achète dans ce délai, la vente est créditée à l'affilié."
         },
         {
           "type": "example",
-          "title": "Le blog vélo",
+          "title": "Cas pratique : un blog vélo affilié",
           "body": "Hugo propose 15 % de commission sur ses sacs à 79 €. Un blog vélo écrit « Les 5 meilleurs sacs pour vélotaf » avec son lien. 20 ventes ce mois-ci : 20 × 79 × 15 % = **237 €** de commissions, pour 1 580 € de ventes."
         },
         {
@@ -1024,24 +1024,24 @@
     },
     {
       "id": "m16-l08",
-      "title": "Le retargeting",
+      "title": "Le retargeting et ses limites",
       "summary": "Relancer ceux qui sont venus sans acheter.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "La plupart des visiteurs repartent",
+          "title": "Les visiteurs qui repartent sans acheter",
           "body": "Sur une boutique en ligne, la grande majorité des visiteurs part **sans acheter**. Le **retargeting** (reciblage) consiste à leur remontrer ta marque, par une pub ou un email, pour les faire revenir. Ils te connaissent déjà : ils sont plus « chauds » qu'un inconnu."
         },
         {
           "type": "concept",
-          "title": "Comment ça marche",
+          "title": "Pixel et audiences de retargeting",
           "body": "Un outil de suivi (le **pixel** d'une régie pub, par exemple) note les visites, si le visiteur l'accepte. Tu peux ensuite créer des **audiences** : « a vu une fiche produit », « a ajouté au panier sans acheter »… et leur montrer une pub adaptée."
         },
         {
           "type": "example",
-          "title": "Le rappel bien dosé",
-          "body": "Inès cible les personnes qui ont ajouté un tapis au panier ces 7 derniers jours. Sa pub montre le tapis + des avis clients + « livraison offerte ». Pas besoin de crier : juste rappeler et rassurer."
+          "title": "Cas pratique : une relance bien dosée",
+          "body": "Inès cible les personnes qui ont ajouté un tapis au panier ces 7 derniers jours. Sa pub montre le tapis + des avis clients + « livraison offerte ». Pas besoin de crier : juste rappeler et rassurer. Elle limite aussi la diffusion à quelques affichages par personne, pour ne pas lasser."
         },
         {
           "type": "warning",
@@ -1159,23 +1159,23 @@
     },
     {
       "id": "m16-l09",
-      "title": "Attribution et tracking",
+      "title": "Mesure : tracking et attribution",
       "summary": "Savoir quel canal t'a vraiment amené tes ventes.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi tracker ?",
+          "title": "Les trois outils de mesure de base",
           "body": "Sans mesure, tu ne sais pas quel canal te rapporte. Trois outils de base :\n- **Liens UTM** : des étiquettes ajoutées à l'URL pour savoir d'où vient le clic\n- **Pixel / balise** : un code qui suit les actions sur ton site\n- **Conversions** : les actions importantes que tu comptes (achat, inscription…)"
         },
         {
           "type": "example",
-          "title": "Un lien UTM",
-          "body": "monsite.fr/bougies?**utm_source**=instagram&**utm_medium**=bio&**utm_campaign**=noel\n- source : d'où ça vient (instagram)\n- medium : le type de canal (bio, email, cpc)\n- campaign : le nom de l'opération (noel)\nTon outil d'analyse range ensuite les visites par source."
+          "title": "Anatomie d'un lien UTM",
+          "body": "Exemple de lien : monsite.fr/bougies?**utm_source**=instagram&**utm_medium**=bio&**utm_campaign**=noel\n- source : d'où ça vient (instagram)\n- medium : le type de canal (bio, email, cpc)\n- campaign : le nom de l'opération (noel)\nTon outil d'analyse range ensuite les visites par source."
         },
         {
           "type": "concept",
-          "title": "L'attribution",
+          "title": "L'attribution : à qui revient la vente",
           "body": "Un client voit une pub TikTok, lit un email, puis tape ton nom dans Google et achète. Qui mérite la vente ? C'est la question de l'**attribution**. Le modèle « **dernier clic** » donne tout au dernier canal. D'autres modèles répartissent le mérite. Aucun n'est parfait."
         },
         {
@@ -1436,7 +1436,7 @@
     {
       "id": "m16-g01",
       "type": "swipe",
-      "title": "SEO ou SEA ?",
+      "title": "Tri express : SEO ou SEA",
       "intro": "Naturel ou payant ? Glisse chaque carte du bon côté : SEO à gauche, SEA à droite. Google te regarde. 👀",
       "afterLesson": 3,
       "xp": 15,
@@ -1498,7 +1498,7 @@
     {
       "id": "m16-g02",
       "type": "simulator",
-      "title": "Le flow qui rapporte",
+      "title": "Régler une relance de panier abandonné",
       "intro": "Règle ton flow de relance de panier abandonné : combien d'emails, et quelle remise ? Objectif : au moins 350 € de marge récupérée par mois.",
       "afterLesson": 5,
       "xp": 25,
@@ -1530,13 +1530,13 @@
         "min": 350,
         "max": 100000
       },
-      "successText": "Bravo ! Un flow complet rapporte plus. Et une remise trop généreuse récupère des paniers… en mangeant ta marge. Récupérer plus ≠ gagner plus.",
+      "successText": "Bravo ! Un flow complet rapporte plus. Et une remise trop généreuse récupère des paniers… en mangeant ta marge. Récupérer plus de paniers ne veut pas dire gagner plus.",
       "hint": "Avec 30 % de remise, il te reste 4 € par commande. Ajoute des emails, puis cherche une remise modérée."
     },
     {
       "id": "m16-g03",
       "type": "spot_error",
-      "title": "Le post qui fâche",
+      "title": "Contrôler un post d'influence",
       "intro": "Nora a payé une créatrice yoga pour parler de son matcha. Le post est prêt… mais il cache 2 erreurs. Repère-les avant publication !",
       "afterLesson": 6,
       "xp": 20,

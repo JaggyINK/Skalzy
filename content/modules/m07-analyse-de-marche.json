@@ -2,7 +2,7 @@
   "id": "m07-analyse-de-marche",
   "order": 7,
   "parcours": "trouver",
-  "title": "Analyse de marché",
+  "title": "Étude de marché",
   "emoji": "📊",
   "description": "Avant de lancer ton produit, regarde le terrain : taille du marché, concurrents, prix, tendances. Fini les paris à l'aveugle !",
   "objectives": [
@@ -16,18 +16,18 @@
   "lessons": [
     {
       "id": "m07-l01",
-      "title": "Pourquoi analyser son marché ?",
+      "title": "L'intérêt d'une étude de marché",
       "summary": "Quelques heures d'analyse peuvent t'éviter des mois (et des euros) perdus.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Regarder avant de sauter",
-          "body": "Une **analyse de marché**, c'est vérifier qu'il existe assez de clients prêts à payer pour ton produit, et comprendre ce qui se vend déjà.\n\nElle répond à 4 questions :\n- Qui achète ?\n- Combien de gens ?\n- Qui vend déjà ?\n- À quel prix ?"
+          "title": "Observer avant de se lancer",
+          "body": "Une **analyse de marché**, c'est vérifier qu'il existe assez de clients prêts à payer pour ton produit, et comprendre ce qui se vend déjà.\n\nElle répond à 4 questions simples :\n- Qui achète ?\n- Combien de gens ?\n- Qui vend déjà ?\n- À quel prix ?\n\nSi tu ne sais pas répondre à l'une d'elles, tu lances ton produit à l'aveugle."
         },
         {
           "type": "example",
-          "title": "Léa et ses tapis de yoga",
+          "title": "Cas pratique : les tapis de yoga de Léa",
           "body": "Léa voulait lancer des tapis de yoga « classiques ». En 2 heures de recherche, elle voit 50 boutiques qui vendent exactement les mêmes, souvent moins cher qu'elle ne pourrait.\n\nElle pivote vers des **tapis de yoga pour enfants** : moins de concurrence, des parents prêts à payer. Bien joué, Léa 🧘"
         },
         {
@@ -104,7 +104,7 @@
             "au lieu"
           ],
           "answer": 0,
-          "explanation": "On analyse **avant** d'engager de l'argent. Après, c'est un constat, plus une décision."
+          "explanation": "On analyse **avant** d'engager de l'argent. Après, il est trop tard pour décider : tu ne peux plus que constater le résultat."
         },
         {
           "id": "m07-l01-e06",
@@ -156,19 +156,19 @@
     },
     {
       "id": "m07-l02",
-      "title": "TAM, SAM, SOM : la taille du gâteau",
+      "title": "TAM, SAM, SOM : la taille du marché",
       "summary": "Trois chiffres pour savoir si ton marché vaut le coup.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
           "title": "Trois cercles emboîtés",
-          "body": "- **TAM** (marché total) : tout l'argent dépensé pour ce type de produit.\n- **SAM** (marché accessible) : la part que tu peux réellement servir (ton pays, ton canal, ta cible).\n- **SOM** (marché atteignable) : la part que tu peux raisonnablement gagner à court terme.\n\nTAM > SAM > SOM, toujours."
+          "body": "- **TAM** (marché total) : tout l'argent dépensé pour ce type de produit.\n- **SAM** (marché accessible) : la part que tu peux réellement servir (ton pays, ton canal, ta cible).\n- **SOM** (marché atteignable) : la part que tu peux raisonnablement gagner à court terme.\n\nChaque cercle est inclus dans le précédent : TAM > SAM > SOM, toujours. Pour ton plan, c'est le SOM qui compte."
         },
         {
           "type": "example",
-          "title": "Des croquettes bio pour chiens",
-          "body": "- TAM : toutes les croquettes pour chiens vendues en France.\n- SAM : les croquettes **bio** vendues **en ligne** en France.\n- SOM : ce que ta petite boutique peut capter la première année, par exemple **1 %** du SAM."
+          "title": "Cas pratique : des croquettes bio pour chiens",
+          "body": "Imagine que tu lances une boutique en ligne de croquettes bio pour chiens :\n- TAM : toutes les croquettes pour chiens vendues en France.\n- SAM : les croquettes **bio** vendues **en ligne** en France.\n- SOM : ce que ta petite boutique peut capter la première année, par exemple **1 %** du SAM.\n\nC'est ce dernier chiffre qui te dit si ton projet peut te faire vivre."
         },
         {
           "type": "tip",
@@ -290,13 +290,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Ta boîte à outils gratuite",
-          "body": "- **Google Trends** : l'évolution de l'intérêt pour un mot-clé.\n- **Statistiques publiques** (en France, l'Insee par exemple) : population, ménages, dépenses.\n- **Fédérations professionnelles** et presse spécialisée : chiffres clés d'un secteur.\n- **Marketplaces** (Amazon, Etsy…) : avis, classements, nombre de vendeurs.\n- **Forums et réseaux** : ce que les gens disent vraiment."
+          "title": "Les outils gratuits à connaître",
+          "body": "Pour démarrer, ces sources gratuites suffisent :\n- **Google Trends** : l'évolution de l'intérêt pour un mot-clé.\n- **Statistiques publiques** (en France, l'Insee par exemple) : population, ménages, dépenses.\n- **Fédérations professionnelles** et presse spécialisée : chiffres clés d'un secteur.\n- **Marketplaces** (Amazon, Etsy, etc.) : avis, classements, nombre de vendeurs.\n- **Forums et réseaux** : ce que les gens disent vraiment."
         },
         {
           "type": "example",
-          "title": "Sarah et les plantes d'intérieur",
-          "body": "Sarah tape « plante d'intérieur » sur Google Trends : l'intérêt est stable depuis des années. Sur Etsy, elle voit des milliers d'avis sur les cache-pots. Sur Reddit, des gens se plaignent que leurs plantes meurent en vacances.\n\nIdée : un kit d'arrosage automatique. Trois sources gratuites, une vraie piste 🌱"
+          "title": "Cas pratique : les plantes d'intérieur de Sarah",
+          "body": "Sarah tape « plante d'intérieur » sur Google Trends : l'intérêt est stable depuis des années. Sur Etsy, elle voit des milliers d'avis sur les cache-pots. Sur Reddit, des gens se plaignent que leurs plantes meurent en vacances.\n\nElle en tire une idée : un kit d'arrosage automatique. Trois sources gratuites lui ont suffi pour trouver une vraie piste 🌱"
         },
         {
           "type": "warning",
@@ -331,7 +331,7 @@
         {
           "id": "m07-l03-e02",
           "type": "mcq",
-          "prompt": "Google Trends t'indique surtout…",
+          "prompt": "Que t'indique surtout Google Trends ?",
           "choices": [
             "Le nombre exact de ventes d'un produit",
             "Le chiffre d'affaires de tes concurrents",
@@ -418,7 +418,7 @@
             "Chercher une deuxième source indépendante",
             "Utiliser le chiffre en citant la source"
           ],
-          "explanation": "Qui, quand, comment, puis confirmation. Et on note la source pour pouvoir la retrouver plus tard."
+          "explanation": "On vérifie qui publie, quand et avec quelle méthode, puis on cherche une confirmation. Et on note la source pour pouvoir la retrouver plus tard."
         }
       ]
     },
@@ -431,16 +431,16 @@
         {
           "type": "concept",
           "title": "Deux familles de concurrents",
-          "body": "- **Concurrent direct** : vend le même type de produit, à la même cible. Ex. une autre marque de gourdes isothermes.\n- **Concurrent indirect** : répond au même besoin autrement. Ex. les bouteilles d'eau jetables, ou le café du coin.\n\nLe client compare toujours avec **toutes** ses options."
+          "body": "- **Concurrent direct** : vend le même type de produit, à la même cible. Par exemple, une autre marque de gourdes isothermes.\n- **Concurrent indirect** : répond au même besoin autrement. Par exemple, les bouteilles d'eau jetables, ou le café du coin.\n\nLe client compare toujours avec **toutes** ses options."
         },
         {
           "type": "example",
-          "title": "Un kit de cocktails à domicile",
-          "body": "Concurrents directs : les autres kits de cocktails en ligne.\nConcurrents indirects : le bar du quartier, une bouteille de vin, un cours de mixologie.\n\nLe vrai besoin ? « Passer une soirée sympa entre amis ». Tout ce qui y répond te fait concurrence 🍹"
+          "title": "Cas pratique : un kit de cocktails à domicile",
+          "body": "Tu vends des kits pour préparer des cocktails chez soi. Tes concurrents directs sont les autres kits de cocktails vendus en ligne. Tes concurrents indirects sont le bar du quartier, une bonne bouteille de vin ou un cours de mixologie.\n\nLe vrai besoin ? « Passer une soirée sympa entre amis ». Tout ce qui y répond te fait concurrence 🍹"
         },
         {
           "type": "tip",
-          "body": "Fais un tableau avec 5 concurrents : prix, points forts, points faibles, ton de marque, avis clients. 30 minutes, et tu vois déjà où te placer."
+          "body": "Fais un tableau avec 5 concurrents : prix, points forts, points faibles, ton de marque, avis clients. En 30 minutes, tu vois déjà où te placer."
         }
       ],
       "exercises": [
@@ -494,7 +494,7 @@
             "fournisseur"
           ],
           "answer": 0,
-          "explanation": "Indirect = même besoin, solution différente. Direct = même type de produit, même cible."
+          "explanation": "Indirect : même besoin, solution différente. Direct : même type de produit, même cible."
         },
         {
           "id": "m07-l04-e05",
@@ -560,19 +560,19 @@
     },
     {
       "id": "m07-l05",
-      "title": "Espionner les pubs concurrentes",
-      "summary": "Les bibliothèques publicitaires te montrent les pubs de tes concurrents. Légalement !",
+      "title": "Analyser les publicités concurrentes",
+      "summary": "Les bibliothèques publicitaires te montrent les pubs de tes concurrents, et c'est parfaitement légal !",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Des vitrines publiques",
-          "body": "Meta (Facebook, Instagram) et TikTok proposent des **bibliothèques publicitaires** publiques : tu peux y chercher une marque et voir ses pubs en cours.\n\nTu y repères les **accroches**, les **formats** (vidéo, carrousel…), les **offres** et parfois depuis quand une pub tourne."
+          "title": "Des bibliothèques publicitaires publiques",
+          "body": "Meta (Facebook, Instagram) et TikTok proposent des **bibliothèques publicitaires** publiques : tu peux y chercher une marque et voir ses pubs en cours.\n\nTu y repères les **accroches**, les **formats** (vidéo, image, carrousel), les **offres** et parfois depuis quand une pub tourne."
         },
         {
           "type": "example",
-          "title": "Le signe d'une pub qui marche",
-          "body": "Une marque de brosses lissantes fait tourner la même vidéo depuis 3 mois, avec plusieurs variantes.\n\nUne marque ne paie pas longtemps une pub qui perd de l'argent. Une pub qui **dure** est souvent une pub **rentable**. Indice précieux !"
+          "title": "Les signes d'une publicité performante",
+          "body": "Une marque de brosses lissantes fait tourner la même vidéo depuis 3 mois, avec plusieurs variantes.\n\nUne marque ne paie pas longtemps une pub qui perd de l'argent. Une pub qui **dure** est souvent une pub **rentable**. C'est un indice précieux pour ta propre veille."
         },
         {
           "type": "warning",
@@ -706,13 +706,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "4 cases, 2 regards",
-          "body": "**Interne** (ce qui dépend de toi) :\n- **S**trengths = Forces\n- **W**eaknesses = Faiblesses\n\n**Externe** (le marché autour de toi) :\n- **O**pportunities = Opportunités\n- **T**hreats = Menaces\n\nEn français, on dit aussi **FFOM**."
+          "title": "Quatre cases, deux regards",
+          "body": "Le SWOT range ta situation en quatre cases, vues sous deux angles.\n\n**Interne** (ce qui dépend de toi) :\n- **S**trengths = Forces\n- **W**eaknesses = Faiblesses\n\n**Externe** (le marché autour de toi) :\n- **O**pportunities = Opportunités\n- **T**hreats = Menaces\n\nEn français, on dit aussi **FFOM**."
         },
         {
           "type": "example",
-          "title": "Le SWOT de Julie, céramiste en ligne",
-          "body": "- Force : elle fabrique elle-même, pièces uniques.\n- Faiblesse : petite production, délais longs.\n- Opportunité : goût croissant pour le fait main.\n- Menace : copies industrielles bon marché.\n\nStratégie : miser sur l'unique et le fait main, assumer des délais clairs ✨"
+          "title": "Cas pratique : le SWOT d'une céramiste",
+          "body": "Une céramiste vend ses bols en ligne. Son SWOT tient en quatre lignes :\n- **Force** : elle fabrique elle-même des pièces uniques.\n- **Faiblesse** : sa production est petite et ses délais sont longs.\n- **Opportunité** : le goût pour le fait main progresse.\n- **Menace** : des copies industrielles bon marché arrivent.\n\nSa stratégie : miser sur l'unique et le fait main, en annonçant des délais clairs ✨"
         },
         {
           "type": "tip",
@@ -742,7 +742,7 @@
               "Menaces"
             ]
           ],
-          "explanation": "Strengths, Weaknesses, Opportunities, Threats. En français : FFOM."
+          "explanation": "Les lettres viennent de l'anglais : Strengths, Weaknesses, Opportunities, Threats. En français, on parle de FFOM."
         },
         {
           "id": "m07-l06-e02",
@@ -774,7 +774,7 @@
         {
           "id": "m07-l06-e04",
           "type": "scenario",
-          "context": "Même boutique vélo. Tu n'as aucune expérience en photo produit, et tes visuels sont moins beaux que ceux des concurrents.",
+          "context": "Tu tiens toujours ta boutique d'accessoires pour vélos. Tu n'as aucune expérience en photo produit, et tes visuels sont moins beaux que ceux des concurrents.",
           "prompt": "Dans quelle case du SWOT le mets-tu ?",
           "choices": [
             "Opportunité",
@@ -802,12 +802,12 @@
             "ROI"
           ],
           "answer": 0,
-          "explanation": "FFOM = Forces, Faiblesses, Opportunités, Menaces. Même outil, version française."
+          "explanation": "FFOM = Forces, Faiblesses, Opportunités, Menaces. C'est le même outil, en version française."
         },
         {
           "id": "m07-l06-e07",
           "type": "match",
-          "prompt": "Boutique de thés bio : classe chaque élément.",
+          "prompt": "Tu tiens une boutique de thés bio. Classe chaque élément dans la bonne case du SWOT.",
           "pairs": [
             [
               "Tu as un fournisseur de thé exclusif",
@@ -858,12 +858,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le prix raconte une histoire",
-          "body": "Ton prix dit au client **qui tu es** :\n- **Entrée de gamme** : petit prix, gros volumes, marge serrée.\n- **Milieu de gamme** : bon rapport qualité-prix.\n- **Premium** : prix élevé, justifié par la qualité, la marque, l'expérience.\n\nRelève les prix d'au moins 5 concurrents pour voir la fourchette."
+          "title": "Le prix, signal de positionnement",
+          "body": "Ton prix dit au client **qui tu es** :\n- **Entrée de gamme** : petit prix, gros volumes, marge serrée.\n- **Milieu de gamme** : bon rapport qualité-prix.\n- **Premium** : prix élevé, justifié par la qualité, la marque, l'expérience.\n\nRelève les prix d'au moins 5 concurrents pour voir la fourchette du marché, puis choisis ta place en connaissance de cause."
         },
         {
           "type": "example",
-          "title": "Les bougies de Mehdi",
+          "title": "Cas pratique : les bougies de Mehdi",
           "body": "Mehdi relève les prix des bougies parfumées : de 12 € à 45 €, la plupart autour de 25 €.\n\nSes bougies sont en cire végétale, coulées à la main, avec un joli coffret. Il se place à **35 €** : au-dessus de la moyenne, mais justifié. Et il le **montre** sur sa fiche produit 🕯️"
         },
         {
@@ -993,16 +993,16 @@
         {
           "type": "concept",
           "title": "Trois courbes à reconnaître",
-          "body": "- **Mode passagère** : pic énorme puis chute (le hand spinner, par exemple).\n- **Tendance de fond** : hausse lente et régulière sur des années.\n- **Saisonnalité** : des pics qui reviennent à la même période chaque année (maillots en été, décorations à Noël)."
+          "body": "Sur Google Trends, la courbe d'intérêt d'un produit prend souvent l'une de ces trois formes :\n- **Mode passagère** : pic énorme puis chute (le hand spinner, par exemple).\n- **Tendance de fond** : hausse lente et régulière sur des années.\n- **Saisonnalité** : des pics qui reviennent à la même période chaque année (maillots en été, décorations à Noël).\n\nLa bonne réaction n'est pas la même dans les trois cas."
         },
         {
           "type": "example",
-          "title": "Les plaids de Zoé",
-          "body": "Zoé regarde « plaid » sur Google Trends sur 5 ans : chaque année, l'intérêt grimpe en octobre et culmine en novembre-décembre, puis retombe au printemps.\n\nElle prévoit son stock en septembre et ses pubs dès octobre. En juin ? Elle prépare la saison suivante ☕"
+          "title": "Cas pratique : les plaids de Zoé",
+          "body": "Zoé regarde « plaid » sur Google Trends sur 5 ans : chaque année, l'intérêt grimpe en octobre et culmine en novembre-décembre, puis retombe au printemps.\n\nElle prévoit son stock en septembre et ses pubs dès octobre. Et en juin ? Elle prépare déjà la saison suivante ☕"
         },
         {
           "type": "tip",
-          "body": "Regarde toujours une tendance sur **au moins 5 ans**. Sur 3 mois, une saison peut ressembler à un boom… ou à une chute."
+          "body": "Regarde toujours une tendance sur **au moins 5 ans**. Sur 3 mois seulement, une saison peut ressembler à un boom, ou au contraire à une chute."
         }
       ],
       "exercises": [
@@ -1122,19 +1122,19 @@
     },
     {
       "id": "m07-l09",
-      "title": "La fiche marché d'une page",
+      "title": "La fiche marché en une page",
       "summary": "Tout ce que tu as appris, résumé sur une seule page.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
-          "title": "Une page, pas plus",
-          "body": "Ta **fiche marché** rassemble :\n- Ta cible en une phrase\n- TAM / SAM / SOM (avec sources)\n- 3 à 5 concurrents clés\n- Fourchette de prix et ton positionnement\n- Ton SWOT en résumé\n- Tendance et saisonnalité\n- Ta décision : go, no-go ou à tester"
+          "title": "Une synthèse sur une seule page",
+          "body": "Ta **fiche marché** rassemble sur une seule page tout ce qu'il faut pour décider :\n- Ta cible en une phrase\n- TAM / SAM / SOM (avec sources)\n- 3 à 5 concurrents clés\n- Fourchette de prix et ton positionnement\n- Ton SWOT en résumé\n- Tendance et saisonnalité\n- Ta décision : go, no-go ou à tester"
         },
         {
           "type": "example",
-          "title": "La fiche d'Amel (thés glacés maison)",
-          "body": "Cible : actifs 25-40 ans qui veulent moins de sucre. SOM visé : environ 25 000 € la 1re année. Concurrents : 4 marques en ligne, prix 3 à 5 € la bouteille. Positionnement : 4,50 €, bio et peu sucré. Saison : pic en été. Décision : **test** avec 300 bouteilles en mai 🧊"
+          "title": "Cas pratique : la fiche marché d'Amel",
+          "body": "Amel veut vendre en ligne une boisson bio peu sucrée, en bouteille. Sa fiche tient en quelques lignes :\n- **Cible** : actifs de 25-40 ans qui veulent moins de sucre.\n- **SOM visé** : environ 25 000 € la 1re année.\n- **Concurrents** : 4 marques en ligne, de 3 à 5 € la bouteille.\n- **Positionnement** : 4,50 €, bio et peu sucré.\n- **Saison** : pic en été.\n\nSa décision : **tester** avec 300 bouteilles en mai 🧊"
         },
         {
           "type": "tip",
@@ -1404,7 +1404,7 @@
     {
       "id": "m07-g01",
       "type": "simulator",
-      "title": "Calcule ton SOM",
+      "title": "Estimer son marché atteignable (SOM)",
       "intro": "Tu vends des croquettes bio en ligne. Règle panier, fréquence d'achat et part captée pour viser un SOM d'au moins 30 000 € la 1re année.",
       "afterLesson": 2,
       "xp": 20,
@@ -1451,7 +1451,7 @@
     {
       "id": "m07-g02",
       "type": "swipe",
-      "title": "Direct ou indirect ?",
+      "title": "Concurrent direct ou indirect",
       "intro": "Tu vends des tapis de yoga pour enfants. Range chaque concurrent : il vend la même chose, ou il répond au même besoin autrement ?",
       "afterLesson": 4,
       "xp": 15,
@@ -1461,27 +1461,27 @@
         {
           "text": "Une autre boutique en ligne de tapis de yoga pour enfants",
           "side": "left",
-          "why": "Même produit, même cible : concurrent direct, le plus évident."
+          "why": "C'est le même produit pour la même cible : le concurrent direct le plus évident."
         },
         {
           "text": "Un tapis de yoga enfant vendu par une grande enseigne de sport",
           "side": "left",
-          "why": "Même produit pour la même cible, même s'il est vendu en magasin : direct."
+          "why": "Même produit pour la même cible, même s'il est vendu en magasin : c'est un concurrent direct."
         },
         {
           "text": "Un pack tapis + cartes de postures pour enfants, sur une marketplace",
           "side": "left",
-          "why": "Le parent compare directement ce pack avec ton tapis : concurrent direct."
+          "why": "Le parent compare directement ce pack avec ton tapis : c'est un concurrent direct."
         },
         {
           "text": "Un cours de yoga parents-enfants au centre du quartier",
           "side": "right",
-          "why": "Même besoin (faire du yoga avec son enfant), autre solution : indirect."
+          "why": "Il répond au même besoin (faire du yoga avec son enfant) avec une autre solution : c'est un concurrent indirect."
         },
         {
           "text": "Une appli de relaxation pour enfants",
           "side": "right",
-          "why": "Elle répond au besoin « aider mon enfant à se calmer » sans tapis : indirect."
+          "why": "Elle répond au besoin « aider mon enfant à se calmer » sans tapis : c'est un concurrent indirect."
         },
         {
           "text": "Une serviette de plage pliée en deux, déjà à la maison",
@@ -1491,26 +1491,26 @@
         {
           "text": "Le tapis de jeu en mousse déjà posé dans la chambre",
           "side": "right",
-          "why": "Il peut faire l'affaire pour quelques postures : même besoin, autre solution."
+          "why": "Il peut faire l'affaire pour quelques postures : même besoin, autre solution, donc concurrent indirect."
         },
         {
           "text": "Une créatrice Etsy qui coud des tapis de yoga pour enfants",
           "side": "left",
-          "why": "Fait main ou pas, c'est le même type de produit pour la même cible : direct."
+          "why": "Fait main ou pas, c'est le même type de produit pour la même cible : concurrent direct."
         }
       ]
     },
     {
       "id": "m07-g03",
       "type": "speed_round",
-      "title": "Chrono du marché",
+      "title": "Chrono : l'étude de marché",
       "intro": "60 secondes pour réviser toute l'analyse de marché. Vrai ou faux ? Va vite, mais ne te fais pas piéger !",
       "afterLesson": 9,
       "xp": 25,
       "durationSec": 60,
       "statements": [
         {
-          "text": "TAM > SAM > SOM, toujours.",
+          "text": "Le TAM est toujours plus grand que le SAM, lui-même plus grand que le SOM.",
           "answer": true
         },
         {

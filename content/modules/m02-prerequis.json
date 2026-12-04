@@ -2,7 +2,7 @@
   "id": "m02-prerequis",
   "order": 2,
   "parcours": "demarrer",
-  "title": "Les pré-requis",
+  "title": "Les prérequis pour se lancer",
   "emoji": "✅",
   "description": "État d'esprit, temps, compétences, statut, obligations, banque, compta, matériel : tout ce qu'il te faut avant de te lancer.",
   "objectives": [
@@ -22,12 +22,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La boucle test → apprendre → améliorer",
-          "body": "Un entrepreneur ne devine pas : il **teste**.\n\n1. Tu fais une hypothèse (« ce produit va plaire aux étudiants »)\n2. Tu la testes, petit et pas cher\n3. Tu regardes les résultats\n4. Tu améliores et tu recommences\n\nCette boucle s'appelle **itérer**. Plus tu la fais tourner vite, plus tu progresses."
+          "title": "La boucle tester, apprendre, améliorer",
+          "body": "Un entrepreneur ne devine pas : il **teste**, en quatre temps :\n- tu fais une hypothèse (« ce produit va plaire aux étudiants »)\n- tu la testes, en petit et pour pas cher\n- tu regardes les résultats\n- tu améliores et tu recommences\n\nCette boucle s'appelle **itérer**. Plus tu la fais tourner vite, plus tu progresses."
         },
         {
           "type": "example",
-          "title": "Les trois versions de Nora",
+          "title": "Cas pratique : les trois versions de Nora",
           "body": "Nora vend des carnets de voyage.\n- **V1** : carnet à 25 €, photo sur fond blanc. 0 vente en 2 semaines.\n- **V2** : même carnet, vidéo d'une voyageuse qui l'utilise. 4 ventes.\n- **V3** : pack carnet + stickers à 29 €. 11 ventes.\n\nElle n'a pas « échoué » en V1 : elle a appris ce qui manquait."
         },
         {
@@ -80,7 +80,7 @@
             "abandonner"
           ],
           "answer": 1,
-          "explanation": "**Itérer**, c'est avancer par versions : V1, V2, V3… Chaque version profite de ce que la précédente t'a appris."
+          "explanation": "**Itérer**, c'est avancer par versions : V1, V2, V3, et ainsi de suite. Chaque version profite de ce que la précédente t'a appris."
         },
         {
           "id": "m02-l01-e05",
@@ -150,19 +150,19 @@
     },
     {
       "id": "m02-l02",
-      "title": "Ton temps et ton organisation",
+      "title": "Organiser son temps",
       "summary": "Combien de temps y consacrer, et comment le caser dans ta vie.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Combien de temps ?",
-          "body": "Il n'y a pas de chiffre magique, mais pour lancer un projet sérieux à côté d'un job ou des études, compte en général **5 à 10 heures par semaine**.\n\nMoins, ça avance très lentement. Plus, c'est super… si tu tiens sur la durée. Le plus important : un temps **régulier** et **protégé**."
+          "title": "Le temps à prévoir chaque semaine",
+          "body": "Il n'y a pas de chiffre magique, mais pour lancer un projet sérieux à côté d'un job ou des études, compte en général **5 à 10 heures par semaine**.\n\nMoins, ça avance très lentement. Plus, c'est encore mieux, à condition de tenir sur la durée. Le plus important : un temps **régulier** et **protégé**."
         },
         {
           "type": "example",
-          "title": "La semaine de Yasmine",
-          "body": "Yasmine est en alternance. Son planning projet :\n- **Lun, mer, ven** : 45 min le soir (contenu, messages clients)\n- **Samedi matin** : 3 h (photos, fiches produits, analyse)\n- **Dimanche** : off 😴\n\nTotal : un peu plus de **5 h par semaine**, sans sacrifier toute sa vie."
+          "title": "Cas pratique : la semaine de Yasmine",
+          "body": "Yasmine est en alternance. Son planning projet :\n- **Lundi, mercredi et vendredi** : 45 min le soir (contenu, messages clients)\n- **Samedi matin** : 3 h (photos, fiches produits, analyse)\n- **Dimanche** : repos 😴\n\nAu total, elle y consacre un peu plus de **5 h par semaine**, sans sacrifier sa vie perso."
         },
         {
           "type": "tip",
@@ -286,18 +286,18 @@
     },
     {
       "id": "m02-l03",
-      "title": "Les compétences utiles",
+      "title": "Les compétences indispensables",
       "summary": "Écrire, compter, utiliser des outils : les bases qui servent tous les jours.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le trio de base",
+          "title": "Les trois compétences de base",
           "body": "Pas besoin d'un diplôme de commerce. Trois compétences font déjà une énorme différence :\n- **Écrire** clairement : fiches produits, posts, emails\n- **Compter** : prix, marges, résultats de pub (des additions et des pourcentages, promis)\n- **Utiliser des outils** : tableur, outil de création visuelle, plateforme de boutique, IA"
         },
         {
           "type": "example",
-          "title": "Avant / après une fiche produit",
+          "title": "Une fiche produit avant et après",
           "body": "❌ « Bougie parfumée, cire de soja, 200 g. »\n\n✅ « Ta pause cocooning du soir 🕯️ 40 h de douceur à la vanille, cire de soja naturelle, coulée à la main à Lyon. »\n\nMême produit. La deuxième version donne une **raison d'acheter**. C'est ça, savoir écrire pour vendre."
         },
         {
@@ -417,7 +417,7 @@
     },
     {
       "id": "m02-l04",
-      "title": "Choisir son statut",
+      "title": "Choisir son statut juridique",
       "summary": "Micro-entreprise, EURL, SASU : les grands principes pour s'y retrouver.",
       "xp": 15,
       "cards": [
@@ -428,13 +428,13 @@
         },
         {
           "type": "concept",
-          "title": "EURL et SASU",
+          "title": "Les sociétés : EURL et SASU",
           "body": "Ce sont des **sociétés** à un seul associé :\n- **EURL** : le gérant est travailleur non salarié\n- **SASU** : le président est assimilé salarié (protection sociale proche d'un salarié, mais cotisations plus élevées)\n\nPlus de formalités et de frais (statuts, comptable), mais adaptées à un projet qui grossit ou qui a beaucoup de dépenses."
         },
         {
           "type": "example",
-          "title": "Qui choisit quoi ?",
-          "body": "- **Lucie** teste une boutique de stickers à côté de ses études → **micro-entreprise**.\n- **Rayan** a une marque qui fait déjà un gros CA avec beaucoup de stock et de pub → il étudie l'**EURL ou la SASU** avec un expert-comptable.\n\nOn peut commencer en micro et changer plus tard."
+          "title": "Quel statut pour quel profil",
+          "body": "- **Lucie** teste une boutique de stickers à côté de ses études : la **micro-entreprise** lui suffit.\n- **Rayan** a une marque qui fait déjà un gros CA, avec beaucoup de stock et de pub : il étudie l'**EURL ou la SASU** avec un expert-comptable.\n\nRien n'est figé : on peut commencer en micro et changer de statut plus tard."
         },
         {
           "type": "warning",
@@ -553,13 +553,13 @@
     },
     {
       "id": "m02-l05",
-      "title": "SIRET et TVA",
+      "title": "SIRET et TVA : les bases",
       "summary": "Ton numéro d'entreprise et la TVA expliqués simplement.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
-          "title": "Le SIRET",
+          "title": "Le numéro SIRET",
           "body": "Quand tu déclares ton activité (en ligne, via le guichet unique officiel), tu reçois un **numéro SIRET** de **14 chiffres**.\n\nC'est la carte d'identité de ton entreprise. Il apparaît sur tes factures, ton site, et il est demandé par les plateformes et ta banque. L'inscription est gratuite : méfie-toi des sites qui la font payer."
         },
         {
@@ -569,8 +569,8 @@
         },
         {
           "type": "example",
-          "title": "HT, TTC : le calcul",
-          "body": "Prix **HT** (hors taxes) : 50 €\nTVA à 20 % : 50 × 0,20 = 10 €\nPrix **TTC** (toutes taxes comprises) : **60 €**\n\nEn franchise en base, tu vends simplement 50 € et le client paie 50 €. Pas de TVA ajoutée."
+          "title": "Calculer un prix HT et TTC",
+          "body": "Prenons un produit à **50 € HT** (hors taxes). Avec une TVA à 20 %, tu ajoutes 50 × 0,20 = 10 €. Le client paie donc **60 € TTC** (toutes taxes comprises), et tu reverses ces 10 € à l'État.\n\nEn franchise en base, tu vends simplement 50 € et le client paie 50 € : aucune TVA n'est ajoutée."
         }
       ],
       "exercises": [
@@ -696,18 +696,18 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les pages obligatoires",
+          "title": "Les pages légales obligatoires",
           "body": "Un site qui vend doit afficher :\n- les **mentions légales** : qui édite le site (nom, SIRET, adresse, contact, hébergeur)\n- les **CGV** (conditions générales de vente) : prix, livraison, paiement, retours, garanties\n- une **politique de confidentialité** : quelles données tu collectes et pourquoi\n\nLes plateformes de boutique proposent des modèles, à adapter à ton activité."
         },
         {
           "type": "concept",
-          "title": "Le droit de rétractation",
-          "body": "En vente à distance à un particulier, le client dispose en principe de **14 jours** pour changer d'avis, sans se justifier. Il existe des **exceptions** (produits personnalisés, contenu numérique fourni immédiatement avec son accord…).\n\nTes CGV doivent l'expliquer clairement, et depuis juin 2026 ton site doit proposer une **fonction de rétractation en ligne**. Détails sur **service-public.fr** et economie.gouv.fr."
+          "title": "Le droit de rétractation du client",
+          "body": "En vente à distance à un particulier, le client dispose en principe de **14 jours** pour changer d'avis, sans se justifier. Il existe des **exceptions** (par exemple les produits personnalisés, ou un contenu numérique fourni immédiatement avec son accord).\n\nTes CGV doivent l'expliquer clairement, et depuis juin 2026 ton site doit proposer une **fonction de rétractation en ligne**. Détails sur **service-public.fr** et economie.gouv.fr."
         },
         {
           "type": "concept",
-          "title": "Le RGPD en bref",
-          "body": "Le **RGPD** protège les données personnelles (email, adresse, téléphone…). Principes clés :\n- ne collecter que ce qui est **utile**\n- obtenir le **consentement** pour les emails marketing et la plupart des cookies\n- **protéger** les données et permettre leur suppression\n\nRessource officielle : **cnil.fr**."
+          "title": "Le RGPD : l'essentiel",
+          "body": "Le **RGPD** protège les données personnelles comme l'email, l'adresse ou le téléphone. Ses principes clés :\n- ne collecter que ce qui est **utile**\n- obtenir le **consentement** pour les emails marketing et la plupart des cookies\n- **protéger** les données et permettre leur suppression\n\nPour aller plus loin, la ressource officielle est **cnil.fr**."
         },
         {
           "type": "warning",
@@ -832,23 +832,23 @@
     },
     {
       "id": "m02-l07",
-      "title": "Le compte bancaire pro",
+      "title": "Le compte bancaire professionnel",
       "summary": "Séparer l'argent du business de ton argent perso : pourquoi et comment.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi un compte séparé ?",
+          "title": "L'intérêt d'un compte séparé",
           "body": "Mélanger tes courses et tes achats de stock sur le même compte, c'est le chaos assuré.\n\nUn compte dédié à ton activité te permet de :\n- voir **en un coup d'œil** combien ton business gagne\n- préparer facilement tes **déclarations**\n- éviter de dépenser par erreur l'argent des cotisations"
         },
         {
           "type": "concept",
-          "title": "Ce que dit la règle (en principe)",
+          "title": "Ce que prévoit la réglementation",
           "body": "- En **société** (EURL, SASU), un compte au nom de la société est indispensable.\n- En **micro-entreprise**, un compte **dédié** à l'activité est obligatoire **dès le départ** si tu fais de l'achat-revente (activité commerciale) ; pour les autres activités, au-delà d'un certain CA. Ça peut être un compte séparé à ton nom.\n\nLes conditions exactes sont sur **service-public.fr**. Conseil : ouvre-le dès le départ."
         },
         {
           "type": "tip",
-          "body": "Compare banques traditionnelles et néobanques sur : **frais mensuels**, frais par paiement ou virement, dépôt d'espèces, qualité du service client. Les offres changent souvent, regarde leurs grilles tarifaires à jour."
+          "body": "Compare banques traditionnelles et néobanques sur : **frais mensuels**, frais par paiement ou virement, dépôt d'espèces, qualité du service client. Les offres changent souvent : consulte toujours leurs grilles tarifaires à jour."
         }
       ],
       "exercises": [
@@ -962,19 +962,19 @@
     },
     {
       "id": "m02-l08",
-      "title": "Chiffre d'affaires vs bénéfice",
+      "title": "Chiffre d'affaires et bénéfice",
       "summary": "La différence la plus importante de toute ta vie d'entrepreneur.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
           "title": "Deux chiffres très différents",
-          "body": "- **Chiffre d'affaires (CA)** : le total de tes ventes. Tout ce que les clients t'ont payé.\n- **Bénéfice** : ce qui reste une fois **toutes** les dépenses payées (produits, livraison, pub, abonnements, frais, cotisations).\n\nCA = ce qui rentre. Bénéfice = ce que tu gagnes vraiment."
+          "body": "- **Chiffre d'affaires (CA)** : le total de tes ventes. Tout ce que les clients t'ont payé.\n- **Bénéfice** : ce qui reste une fois **toutes** les dépenses payées (produits, livraison, pub, abonnements, frais, cotisations).\n\nEn résumé : le CA, c'est ce qui rentre ; le bénéfice, c'est ce que tu gagnes vraiment."
         },
         {
           "type": "example",
-          "title": "Le mois de Théa",
-          "body": "Théa vend **100 tote bags à 25 €** → CA = **2 500 €**.\nDépenses :\n- produits et impression : 800 €\n- livraison : 450 €\n- pub : 600 €\n- abonnement boutique et frais : 150 €\n\nBénéfice avant cotisations : 2 500 − 2 000 = **500 €**. Pas 2 500 € !"
+          "title": "Cas pratique : le mois de Théa",
+          "body": "Théa vend **100 tote bags à 25 €** : son CA est de **2 500 €**. Mais elle a aussi des dépenses :\n- produits et impression : 800 €\n- livraison : 450 €\n- pub : 600 €\n- abonnement boutique et frais : 150 €\n\nCela fait 2 000 € de dépenses. Son bénéfice avant cotisations est donc de 2 500 − 2 000 = **500 €**, et non 2 500 € !"
         },
         {
           "type": "tip",
@@ -1055,7 +1055,7 @@
             ],
             [
               "Abonnement mensuel à la boutique en ligne",
-              "Frais fixe"
+              "Frais fixes"
             ]
           ],
           "explanation": "Seules les ventes font le CA. Produits, pub, abonnements : ce sont des dépenses qui se **retirent** du CA pour trouver le bénéfice."
@@ -1094,19 +1094,19 @@
     },
     {
       "id": "m02-l09",
-      "title": "Le matériel minimum",
+      "title": "Le matériel de départ",
       "summary": "Ordinateur, smartphone, connexion : pas besoin d'un studio pour démarrer.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le kit de départ",
+          "title": "Le kit de base",
           "body": "Pour lancer un business en ligne, il te faut surtout :\n- un **ordinateur** correct (même pas neuf) pour gérer ta boutique et tes tableaux\n- un **smartphone** récent avec une bonne caméra pour les photos et vidéos\n- une **connexion Internet** stable\n\nC'est tout. Le reste peut attendre tes premières ventes."
         },
         {
           "type": "example",
-          "title": "Le studio photo à 20 €",
-          "body": "Maya photographie ses bijoux avec :\n- son smartphone\n- une **fenêtre** (la lumière naturelle, c'est gratuit ☀️)\n- une feuille de papier blanc en guise de fond\n- un petit trépied d'environ 15-20 €\n\nRésultat : des photos nettes et propres, sans studio."
+          "title": "Un studio photo pour 20 €",
+          "body": "Maya photographie ses bijoux avec :\n- son smartphone\n- une **fenêtre** (la lumière naturelle, c'est gratuit ☀️)\n- une feuille de papier blanc en guise de fond\n- un petit trépied d'environ 15-20 €\n\nLe résultat : des photos nettes et propres, sans studio et pour une vingtaine d'euros."
         },
         {
           "type": "warning",
@@ -1227,8 +1227,8 @@
     {
       "id": "m02-g01",
       "type": "spot_error",
-      "title": "Fiche produit hors la loi",
-      "intro": "Cette fiche produit est jolie… mais elle enfreint plusieurs règles de base. Touche les blocs qui posent problème.",
+      "title": "Une fiche produit non conforme",
+      "intro": "Cette fiche produit est jolie, mais elle enfreint plusieurs règles de base. Touche les blocs qui posent problème.",
       "afterLesson": 6,
       "xp": 20,
       "context": "Jade vient d'ouvrir sa boutique de bougies en micro-entreprise. Avant de partager le lien, elle te demande une relecture express.",
@@ -1293,7 +1293,7 @@
     {
       "id": "m02-g02",
       "type": "simulator",
-      "title": "Le bénéfice caché de Théa",
+      "title": "Calculer le bénéfice réel de Théa",
       "intro": "Plus de pub = plus de CA. Mais plus de bénéfice ? Aide Théa à dégager au moins 800 € de vrai bénéfice ce mois-ci.",
       "afterLesson": 8,
       "xp": 25,
@@ -1331,8 +1331,8 @@
     {
       "id": "m02-g03",
       "type": "speed_round",
-      "title": "Chrono : paperasse express",
-      "intro": "Statut, TVA, CGV, bénéfice… Vrai ou faux ? Réponds le plus vite possible, sans te tromper !",
+      "title": "Chrono : les obligations administratives",
+      "intro": "Statut, TVA, CGV, bénéfice : vrai ou faux ? Réponds le plus vite possible, sans te tromper !",
       "afterLesson": 9,
       "xp": 20,
       "durationSec": 75,

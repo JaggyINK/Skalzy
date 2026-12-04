@@ -2,7 +2,7 @@
   "id": "m24-contenu-anime-ugc-ia",
   "order": 24,
   "parcours": "ia",
-  "title": "Contenu animé & UGC IA",
+  "title": "Vidéo animée et UGC par l'IA",
   "emoji": "🎬",
   "description": "Scripts UGC qui accrochent, avatars et voix IA, vidéos produit animées : crée des pubs qui vendent, sans studio et en restant honnête.",
   "objectives": [
@@ -16,24 +16,24 @@
   "lessons": [
     {
       "id": "m24-l01",
-      "title": "L'UGC, c'est quoi ?",
+      "title": "Comprendre l'UGC",
       "summary": "Comprendre pourquoi une vidéo filmée au téléphone peut battre une pub de studio.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "User Generated Content",
+          "title": "Définition de l'UGC",
           "body": "L'**UGC** (User Generated Content), c'est du contenu qui ressemble à ce qu'un vrai client publierait : filmé au téléphone, face caméra, ton naturel.\n\nAujourd'hui, beaucoup de marques **paient des créateurs** pour produire ce style exprès. On parle encore d'UGC, car c'est le **format** qui compte : authentique, proche, sans chichis."
         },
         {
           "type": "concept",
-          "title": "Pourquoi ça convertit",
-          "body": "- **Ça ne ressemble pas à une pub** : on scrolle moins vite.\n- **Preuve sociale** : « quelqu'un comme moi l'utilise ».\n- **Démo réelle** : on voit le produit en action.\n- **Pas cher à produire** : un téléphone et une bonne lumière suffisent.\n\nRésultat : sur les réseaux, ce format performe souvent mieux qu'un spot très produit. Souvent, pas toujours : on teste !"
+          "title": "Pourquoi l'UGC convertit",
+          "body": "- **Ça ne ressemble pas à une pub** : on scrolle moins vite.\n- **Preuve sociale** : « quelqu'un comme moi l'utilise ».\n- **Démo réelle** : on voit le produit en action.\n- **Pas cher à produire** : un téléphone et une bonne lumière suffisent.\n\nRésultat : sur les réseaux, ce format fonctionne souvent mieux qu'un spot très produit. Souvent, pas toujours : seul un test te le confirmera."
         },
         {
           "type": "example",
           "title": "La gourde isotherme de Léa",
-          "body": "Léa vend une gourde à 29 €. Sa pub « studio » (fond blanc, musique épique) fait un taux de clic de **0,8 %**.\n\nElle teste une vidéo d'une cliente : « J'ai mis des glaçons à 8 h, regarde à 18 h… » et secoue la gourde. Taux de clic : **2,1 %**. Même produit, autre format."
+          "body": "Léa vend une gourde à 29 €. Sa pub « studio » (fond blanc, musique épique) fait un taux de clic de **0,8 %**.\n\nElle teste la vidéo d'une cliente, filmée au téléphone : « J'ai mis des glaçons à 8 h. Regarde, à 18 h, ils sont encore là. » Puis elle secoue la gourde. Taux de clic : **2,1 %**.\n\nMême produit, même budget : seul le format a changé, et le taux de clic a plus que doublé."
         }
       ],
       "exercises": [
@@ -48,7 +48,7 @@
             "Universal Gallery Creator"
           ],
           "answer": 1,
-          "explanation": "UGC = **User Generated Content**, du contenu « fait par les utilisateurs ». Par extension, tout contenu qui en reprend le style authentique."
+          "explanation": "UGC = **User Generated Content**, du contenu « fait par les utilisateurs ». Par extension, le terme désigne tout contenu qui en reprend le style authentique."
         },
         {
           "id": "m24-l01-e02",
@@ -139,7 +139,7 @@
               "Coût de production faible"
             ]
           ],
-          "explanation": "Chaque ingrédient de l'UGC joue un rôle : attirer l'attention, rassurer, montrer, et tout ça pour pas cher."
+          "explanation": "Chaque ingrédient de l'UGC joue un rôle : attirer l'attention, rassurer, montrer, et tout cela pour un coût réduit."
         },
         {
           "id": "m24-l01-e09",
@@ -152,7 +152,7 @@
     },
     {
       "id": "m24-l02",
-      "title": "UGC humain vs UGC IA",
+      "title": "Choisir entre UGC humain et IA",
       "summary": "Peser le pour et le contre entre un créateur réel et une vidéo générée par IA.",
       "xp": 10,
       "cards": [
@@ -298,12 +298,12 @@
         },
         {
           "type": "example",
-          "title": "Script : la brosse anti-poils (19 €)",
-          "body": "**Hook** : « Mon canapé était plus poilu que mon chat. »\n**Problème** : « J'ai tout essayé : rouleau, aspi… rien. »\n**Démo** : un passage de brosse, les poils s'enroulent.\n**Preuve** : « 4,8/5 sur plus de 2 000 avis. »\n**CTA** : « Lien en bio, elle est à 19 €. »\n\nDurée : environ 25 secondes."
+          "title": "Exemple de script : brosse anti-poils",
+          "body": "**Hook** : « Mon canapé était plus poilu que mon chat. »\n**Problème** : « J'ai tout essayé : rouleau, aspirateur, rien n'y fait. »\n**Démo** : un passage de brosse, les poils s'enroulent.\n**Preuve** : « 4,8/5 sur plus de 2 000 avis. »\n**CTA** : « Lien en bio, elle est à 19 €. »\n\nDurée : environ 25 secondes. Chaque phrase remplit une étape du script : aucune n'est là pour meubler."
         },
         {
           "type": "tip",
-          "body": "Un bon hook parle à **une** personne, avec une situation précise. « Les parents de chats, cette vidéo est pour vous » bat « Découvrez notre nouveau produit » à tous les coups. Écris 5 hooks par script et teste-les."
+          "body": "Un bon hook parle à **une** personne, avec une situation précise. « Les parents de chats, cette vidéo est pour vous » accroche en général bien mieux que « Découvrez notre nouveau produit ». Écris 5 hooks par script et teste-les."
         },
         {
           "type": "warning",
@@ -439,13 +439,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Avatar IA et voix IA",
+          "title": "Rôle de l'avatar et de la voix off IA",
           "body": "**Avatar IA** : une personne virtuelle (ou le clone d'une vraie, avec son accord) qui récite ton script face caméra.\n\n**Voix off IA** : un texte transformé en voix réaliste (« text-to-speech »). Pratique pour narrer une démo, ou décliner une pub en plusieurs langues.\n\nLes outils évoluent très vite : compare les offres du moment et lis toujours leurs conditions d'usage commercial."
         },
         {
           "type": "example",
-          "title": "La voix de Sofia",
-          "body": "Sofia vend des bougies parfumées. Elle filme ses mains qui allument une bougie, puis ajoute une **voix off IA** chaleureuse qui lit son script.\n\nEn 10 minutes, elle crée aussi la version espagnole et italienne. Sans studio, sans comédien."
+          "title": "Une voix off IA en plusieurs langues",
+          "body": "Sofia vend des bougies parfumées. Elle filme ses mains qui allument une bougie, puis ajoute une **voix off IA** chaleureuse qui lit son script.\n\nEn 10 minutes, elle crée aussi les versions espagnole et italienne, sans studio ni comédien. Avant de les publier, elle les fait écouter à une personne qui parle chaque langue : l'IA peut se tromper de mot ou de ton."
         },
         {
           "type": "tip",
@@ -578,12 +578,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Deux méthodes",
+          "title": "Texte vers vidéo ou image vers vidéo",
           "body": "- **Texte vers vidéo** : tu décris une scène, l'IA la génère.\n- **Image vers vidéo** : tu donnes une **photo de ton produit**, l'IA l'anime (rotation, zoom, décor qui bouge).\n\nPour l'e-commerce, l'image vers vidéo est souvent plus sûre : ton produit reste **reconnaissable**. Les clips générés sont en général courts (quelques secondes) : on les assemble ensuite au montage."
         },
         {
           "type": "example",
-          "title": "Un bon prompt vidéo",
+          "title": "Anatomie d'un prompt vidéo",
           "body": "Produit : un mug en céramique bleu.\n\n« **Plan rapproché**, le mug bleu posé sur une table en bois, **vapeur** qui monte doucement, **lumière du matin** par la fenêtre, **caméra qui tourne lentement** autour, ambiance cosy. »\n\nSujet + décor + mouvement + lumière + caméra + ambiance. Plus tu es précis, moins tu gaspilles de crédits."
         },
         {
@@ -638,7 +638,7 @@
           "prompt": "Que fais-tu ?",
           "choices": [
             "Tu publies, c'est presque pareil",
-            "Tu régénères ou tu recouvres l'étiquette par ta vraie photo/logo au montage",
+            "Tu régénères, ou tu recouvres l'étiquette avec ta vraie photo ou ton logo au montage",
             "Tu changes le nom de ta marque en LUMRAE",
             "Tu ajoutes un filtre flou sur toute la vidéo"
           ],
@@ -683,7 +683,7 @@
           "type": "true_false",
           "statement": "Si l'IA ajoute à ton produit une fonction qu'il n'a pas (ex. un écran sur une montre classique), tu peux garder le plan s'il est joli.",
           "answer": false,
-          "explanation": "La vidéo doit montrer **ce que le client recevra**. Un détail inventé = publicité trompeuse et clients déçus. Retours et mauvais avis garantis."
+          "explanation": "La vidéo doit montrer **ce que le client recevra**. Un détail inventé, c'est de la publicité trompeuse et des clients déçus : retours et mauvais avis garantis."
         },
         {
           "id": "m24-l05-e09",
@@ -719,13 +719,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le motion design, version débutant",
+          "title": "Les bases du motion design",
           "body": "Le **motion design**, c'est animer du texte, des formes et des icônes. Pas besoin d'être graphiste : beaucoup d'éditeurs vidéo et d'outils de design proposent des **modèles animés** prêts à l'emploi.\n\nUsages courants :\n- Titre qui apparaît sur le hook\n- Prix ou promo qui « pop »\n- Liste de bénéfices qui défile\n- Flèche qui pointe un détail"
         },
         {
           "type": "example",
-          "title": "La pub de 10 secondes de Hugo",
-          "body": "Hugo vend un chargeur solaire à 34 €. Sans tournage, il fait :\n\n0–2 s : « Plus de batterie en rando ? » (texte qui tape)\n2–6 s : photo produit + 3 icônes animées (soleil, batterie, sac)\n6–8 s : « 34 € » qui rebondit\n8–10 s : « Lien en bio » + flèche\n\nSimple, lisible, efficace."
+          "title": "Une pub animée de 10 secondes",
+          "body": "Hugo vend un chargeur solaire à 34 €. Sans aucun tournage, il monte une pub de 10 secondes :\n\n- 0–2 s : « Plus de batterie en rando ? » (texte qui s'écrit)\n- 2–6 s : photo produit + 3 icônes animées (soleil, batterie, sac)\n- 6–8 s : « 34 € » qui rebondit\n- 8–10 s : « Lien en bio » + flèche\n\nOn y retrouve la structure d'un script : question, solution, offre, appel à l'action. Simple, lisible, efficace."
         },
         {
           "type": "tip",
@@ -744,7 +744,7 @@
             "La retouche de photos fixes"
           ],
           "answer": 1,
-          "explanation": "Motion design = **graphisme en mouvement**. Texte qui apparaît, icône qui bouge, prix qui rebondit."
+          "explanation": "Motion design = **graphisme en mouvement**. Par exemple : un texte qui apparaît, une icône qui bouge, un prix qui rebondit."
         },
         {
           "id": "m24-l06-e02",
@@ -761,7 +761,7 @@
           "type": "true_false",
           "statement": "Mettre 3 phrases différentes à l'écran en même temps rend la vidéo plus riche et plus efficace.",
           "answer": false,
-          "explanation": "Trop d'infos d'un coup = on ne lit rien. **Une idée par écran**, c'est la règle de base du texte animé."
+          "explanation": "Avec trop d'infos d'un coup, on ne lit rien. **Une idée par écran**, c'est la règle de base du texte animé."
         },
         {
           "id": "m24-l06-e04",
@@ -771,7 +771,7 @@
           "choices": [
             "Tu le remontes dans la zone centrale de l'écran",
             "Tu le réduis encore pour qu'il passe",
-            "Tu le laisses, les gens lèveront le doigt",
+            "Tu le laisses : les gens finiront bien par le voir",
             "Tu le mets en blanc sur fond blanc pour être discret"
           ],
           "answer": 0,
@@ -788,7 +788,7 @@
             "transparent"
           ],
           "answer": 1,
-          "explanation": "Texte blanc sur fond clair = invisible. Un bon **contraste** (ou un bandeau derrière le texte) garantit la lisibilité."
+          "explanation": "Un texte blanc sur fond clair devient invisible. Un bon **contraste** (ou un bandeau derrière le texte) garantit la lisibilité."
         },
         {
           "id": "m24-l06-e06",
@@ -859,17 +859,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le rythme fait tout",
+          "title": "Le rythme du montage",
           "body": "Sur les réseaux, un montage efficace :\n- **Coupe les blancs** et les « euh ».\n- Change de plan toutes les **2 à 3 secondes** (zoom, angle, gros plan).\n- Commence **direct** par le hook, sans intro.\n- Finit sur le CTA, sans traîner.\n\nBeaucoup d'applis de montage proposent la coupe automatique des silences."
         },
         {
           "type": "concept",
-          "title": "Les sous-titres, indispensables",
-          "body": "Une grande partie des gens regarde les vidéos **sans le son** (transports, bureau, lit…). Sans sous-titres, ton message est perdu.\n\nLes outils de **sous-titrage automatique** (reconnaissance vocale) font 90 % du travail. Toi, tu **relis** : noms de marque, chiffres, fautes."
+          "title": "Pourquoi sous-titrer ses vidéos",
+          "body": "Une grande partie des gens regarde les vidéos **sans le son** (transports, bureau, lit…). Sans sous-titres, ton message est perdu.\n\nLes outils de **sous-titrage automatique** (reconnaissance vocale) font l'essentiel du travail. Toi, tu **relis** : noms de marque, chiffres, fautes."
         },
         {
           "type": "example",
-          "title": "Avant / après",
+          "title": "Avant et après un bon montage",
           "body": "**Avant** : 52 s, intro « Salut tout le monde », pas de sous-titres. 15 % des gens restent après 3 s.\n\n**Après** : 28 s, hook direct, coupes rapides, sous-titres gros et centrés. 32 % restent après 3 s.\n\nMême tournage, juste un meilleur montage."
         }
       ],
@@ -995,18 +995,18 @@
     },
     {
       "id": "m24-l08",
-      "title": "Transparence, règles et droit à l'image",
+      "title": "Transparence et droit à l'image",
       "summary": "Utiliser l'IA et l'UGC sans tromper personne ni risquer ton compte.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
-          "title": "Être transparent",
+          "title": "Signaler l'IA et les partenariats",
           "body": "Deux règles de bon sens, désormais inscrites dans la loi et les règles des plateformes :\n- **Contenu réaliste généré par IA** : en Europe, l'AI Act impose depuis août 2026 de signaler les deepfakes, et les plateformes demandent une **étiquette**. Vérifie les règles de chaque réseau au moment de publier.\n- **Partenariat payé** : un créateur rémunéré doit le **signaler** (« publicité », « collaboration commerciale » ou mention équivalente)."
         },
         {
           "type": "concept",
-          "title": "Le droit à l'image",
+          "title": "Droit à l'image et à la voix",
           "body": "Chaque personne a un droit sur son **image** et sa **voix**. Pour utiliser une vidéo d'un client ou d'un créateur dans une pub, il te faut son **accord écrit** : quels supports, quelle durée, payé ou non.\n\nRepartager la vidéo TikTok d'une cliente dans ta pub sans lui demander ? Non. Même si elle dit du bien de toi."
         },
         {
@@ -1142,17 +1142,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le test créatif",
+          "title": "Le principe du test créatif",
           "body": "Tu ne sais jamais à l'avance quelle vidéo va marcher. Alors tu en lances **plusieurs** avec le même budget et la même audience, et tu laisses les chiffres décider.\n\nLa règle d'or : changer **une seule chose** à la fois (le hook, le format, l'avatar…). Sinon, impossible de savoir ce qui a fait la différence."
         },
         {
           "type": "concept",
-          "title": "Les chiffres à suivre",
-          "body": "- **Hook rate** : % qui regarde après 3 s. Juge ton début.\n- **CTR** : % qui clique. Juge l'envie créée.\n- **CPA** (coût par achat) : dépense ÷ ventes. Juge la rentabilité.\n\nC'est le **CPA** (ou le ROAS) qui tranche au final. Une vidéo très vue qui ne vend pas, c'est un joli divertissement, pas une bonne pub."
+          "title": "Les indicateurs à suivre",
+          "body": "- **Hook rate** : part des vues qui dépassent 3 s. Il juge ton début.\n- **CTR** : part des personnes qui cliquent. Il mesure l'envie créée.\n- **CPA** (coût par achat) : dépense ÷ ventes. Il mesure la rentabilité.\n\nC'est le **CPA** (ou le ROAS) qui tranche au final. Une vidéo très vue qui ne vend pas, c'est un joli divertissement, pas une bonne pub."
         },
         {
           "type": "example",
-          "title": "Le test de Nina",
+          "title": "Comparer trois hooks par le CPA",
           "body": "Nina teste 3 hooks pour son tapis de bain absorbant, **100 € chacun** :\n- A « Ton sol est trempé ? » : 5 ventes\n- B « Ce tapis boit l'eau » : 10 ventes\n- C « Avis de ma belle-mère » : 4 ventes\n\nCPA : A = 20 €, B = **10 €**, C = 25 €. Elle coupe A et C, et met le budget sur B."
         }
       ],
@@ -1292,7 +1292,7 @@
     {
       "id": "m24-g01",
       "type": "simulator",
-      "title": "UGC humain ou IA : fais tes comptes",
+      "title": "Comparer le coût par vidéo gagnante",
       "intro": "Choisis ta part de vidéos IA face aux vidéos de créateurs, règle la qualité du script, et fais baisser le coût de chaque vidéo gagnante.",
       "afterLesson": 2,
       "xp": 25,
@@ -1330,7 +1330,7 @@
     {
       "id": "m24-g02",
       "type": "spot_error",
-      "title": "Script UGC : où ça coince ?",
+      "title": "Repérer les failles d'un script UGC",
       "intro": "Ce script de pub de 25 secondes a l'air propre… mais 3 passages vont faire fuir (ou tromper) ton audience. Trouve-les !",
       "afterLesson": 3,
       "xp": 20,
@@ -1391,7 +1391,7 @@
     {
       "id": "m24-g03",
       "type": "speed_round",
-      "title": "Chrono UGC & IA",
+      "title": "Révision express : UGC et IA",
       "intro": "Hooks, avatars, sous-titres, tests de créas : vrai ou faux ? Réponds avant la fin du chrono !",
       "afterLesson": 9,
       "xp": 20,

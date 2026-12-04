@@ -2,7 +2,7 @@
   "id": "m11-hebergement",
   "order": 11,
   "parcours": "construire",
-  "title": "Héberger son site",
+  "title": "Nom de domaine et hébergement",
   "emoji": "🌐",
   "description": "Domaine, DNS, hébergement, HTTPS, emails pro : comprends enfin ce qui se passe quand quelqu'un tape l'adresse de ta boutique.",
   "objectives": [
@@ -16,23 +16,23 @@
   "lessons": [
     {
       "id": "m11-l01",
-      "title": "Domaine, hébergement, DNS",
+      "title": "Domaine, hébergement et DNS",
       "summary": "Les trois briques qui font qu'un site s'affiche quand on tape son adresse.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "La métaphore de la maison",
+          "title": "Le rôle du domaine, de l'hébergement et du DNS",
           "body": "- **Nom de domaine** = l'adresse postale (lumea.fr)\n- **Hébergement** = le terrain et la maison où vivent les fichiers du site\n- **DNS** = l'annuaire qui dit « l'adresse lumea.fr correspond à telle maison »\n\nSans adresse, personne ne te trouve. Sans maison, il n'y a rien à voir. Sans annuaire, l'adresse ne mène nulle part."
         },
         {
           "type": "example",
-          "title": "Ce qui se passe en une seconde",
-          "body": "Tu tapes **lumea.fr** :\n1. Ton navigateur demande au DNS : « où est lumea.fr ? »\n2. Le DNS répond avec l'**adresse IP** du serveur (ex. 203.0.113.10)\n3. Le navigateur contacte ce serveur\n4. Le serveur envoie la page\n5. La page s'affiche. Tout ça en un clin d'œil."
+          "title": "Le chargement d'une page, étape par étape",
+          "body": "Tu tapes **lumea.fr** :\n1. Ton navigateur demande au DNS : « où est lumea.fr ? »\n2. Le DNS répond avec l'**adresse IP** du serveur (ex. 203.0.113.10)\n3. Le navigateur contacte ce serveur\n4. Le serveur envoie la page\n5. La page s'affiche.\n\nCe trajet complet prend en général une fraction de seconde."
         },
         {
           "type": "tip",
-          "body": "Le domaine et l'hébergement peuvent être achetés **chez deux prestataires différents**. Le DNS sert justement à les relier."
+          "body": "Le domaine et l'hébergement peuvent être achetés **chez deux prestataires différents**. Le DNS sert justement à les relier.\n\nPar exemple, tu achètes lumea.fr chez un registraire et ta boutique est hébergée par ta plateforme e-commerce : il suffit d'indiquer dans le DNS du domaine où se trouve la boutique."
         }
       ],
       "exercises": [
@@ -169,22 +169,22 @@
     {
       "id": "m11-l02",
       "title": "Choisir son nom de domaine",
-      "summary": "Court, mémorisable, disponible : les règles d'un bon nom… et comment l'acheter.",
+      "summary": "Court, mémorisable, disponible : les règles d'un bon nom, et la façon de l'acheter.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un bon nom de domaine",
+          "title": "Les critères d'un bon nom de domaine",
           "body": "- **Court** et facile à épeler à l'oral\n- **Sans tirets ni chiffres** si possible\n- Cohérent avec ta **marque**\n- Une **extension** adaptée : .fr pour un public français, .com pour l'international\n- Libre aussi sur les **réseaux sociaux**, idéalement\n\nTest ultime : tu le dis au téléphone, la personne l'écrit du premier coup ?"
         },
         {
           "type": "example",
-          "title": "Acheter son domaine",
+          "title": "Acheter et renouveler son domaine",
           "body": "On achète un domaine chez un **registraire** (bureau d'enregistrement) ou directement via sa plateforme e-commerce. On ne l'achète pas à vie : on le **loue**, en général à l'année.\n\nAttention : le prix de la **1re année** est souvent promo, le **renouvellement** peut coûter plus cher. Regarde les deux."
         },
         {
           "type": "warning",
-          "body": "Active le **renouvellement automatique** et garde une carte bancaire valide. Si ton domaine expire, ta boutique et tes emails s'arrêtent… et quelqu'un d'autre peut le racheter."
+          "body": "Active le **renouvellement automatique** et garde une carte bancaire valide. Si ton domaine expire, ta boutique et tes emails s'arrêtent, et quelqu'un d'autre peut le racheter."
         }
       ],
       "exercises": [
@@ -306,19 +306,19 @@
     },
     {
       "id": "m11-l03",
-      "title": "Plateforme hébergée ou auto-hébergement ?",
-      "summary": "Laisser la plateforme tout gérer, ou garder les clés de la maison ?",
+      "title": "Plateforme SaaS ou auto-hébergement",
+      "summary": "Laisser la plateforme tout gérer, ou garder soi-même les clés de la maison ?",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Deux philosophies",
-          "body": "**Plateforme hébergée (SaaS)** : Shopify, Wix… L'hébergement, la sécurité et les mises à jour sont inclus dans l'abonnement. Tu loues un appartement meublé.\n\n**Auto-hébergement** : WordPress + WooCommerce chez un hébergeur. Tu installes, tu mets à jour, tu sécurises. Tu es propriétaire… et tu fais le ménage."
+          "title": "SaaS et auto-hébergement : deux modèles",
+          "body": "**Plateforme hébergée (SaaS)**, comme Shopify ou Wix : l'hébergement, la sécurité et les mises à jour sont inclus dans l'abonnement. Tu loues un appartement meublé.\n\n**Auto-hébergement**, comme WordPress + WooCommerce chez un hébergeur : tu installes, tu mets à jour, tu sécurises. Tu es propriétaire, mais c'est aussi toi qui fais le ménage."
         },
         {
           "type": "example",
-          "title": "Comparer en vrai",
-          "body": "- **SaaS** : simple, support inclus, peu de maintenance. Mais abonnement mensuel, frais éventuels et moins de liberté.\n- **Auto-hébergé** : liberté totale, logiciel souvent gratuit. Mais hébergement, extensions, sécurité et sauvegardes à gérer toi-même."
+          "title": "Avantages et contraintes de chaque modèle",
+          "body": "- **SaaS** : simple, support inclus, peu de maintenance. En contrepartie, tu paies un abonnement mensuel, parfois des frais de transaction, et tu as moins de liberté.\n- **Auto-hébergé** : liberté totale, logiciel souvent gratuit. En contrepartie, tu gères toi-même l'hébergement, les extensions, la sécurité et les sauvegardes."
         },
         {
           "type": "tip",
@@ -445,18 +445,18 @@
     },
     {
       "id": "m11-l04",
-      "title": "Mutualisé, VPS ou cloud ?",
+      "title": "Hébergement mutualisé, VPS ou cloud",
       "summary": "Si tu t'héberges toi-même, il faut choisir la bonne taille de maison.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Trois types d'hébergement",
-          "body": "- **Mutualisé** : ton site partage un serveur avec beaucoup d'autres. Pas cher, simple, mais ressources limitées. Une colocation.\n- **VPS** : une part réservée d'un serveur, avec tes propres ressources. Plus puissant, plus technique. Un appartement.\n- **Cloud** : des ressources qui s'adaptent à la demande. Flexible, facturation variable. Un hôtel qui ajoute des chambres."
+          "title": "Les trois grands types d'hébergement",
+          "body": "- **Mutualisé** : ton site partage un serveur avec beaucoup d'autres. Pas cher et simple, mais aux ressources limitées : c'est la colocation.\n- **VPS** : une part réservée d'un serveur, avec tes propres ressources. Plus puissant mais plus technique : c'est l'appartement.\n- **Cloud** : des ressources qui s'adaptent à la demande, avec une facturation variable : c'est l'hôtel qui ajoute des chambres."
         },
         {
           "type": "example",
-          "title": "Qui prend quoi ?",
+          "title": "Cas pratiques : quel hébergement choisir",
           "body": "- Le blog-boutique de Marie (300 visites/jour) : **mutualisé**, largement suffisant.\n- La boutique WooCommerce de Ben (5 000 visites/jour, gros catalogue) : **VPS** ou offre WordPress managée.\n- Une marque qui fait des pics énormes lors des soldes : **cloud**, pour absorber les pics."
         },
         {
@@ -583,18 +583,18 @@
     },
     {
       "id": "m11-l05",
-      "title": "Relier ton domaine à ta boutique",
+      "title": "Relier son domaine à sa boutique",
       "summary": "Les enregistrements DNS A et CNAME, sans paniquer.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les enregistrements DNS",
+          "title": "Les principaux enregistrements DNS",
           "body": "Dans l'espace DNS de ton domaine, tu ajoutes des **enregistrements** :\n- **A** : relie le domaine à une adresse IP\n- **CNAME** : relie un sous-domaine (ex. www) à un autre nom de domaine\n- **MX** : indique où arrivent tes emails\n- **TXT** : sert aux vérifications (propriété, sécurité des emails)"
         },
         {
           "type": "example",
-          "title": "Brancher une boutique",
+          "title": "Connecter un domaine à une plateforme",
           "body": "Ta plateforme te donne des valeurs à copier, par exemple :\n- un enregistrement **A** pour « @ » (le domaine nu) vers une IP\n- un **CNAME** pour « www » vers une adresse fournie par la plateforme\n\nTu les colles chez ton registraire, tu valides, et tu attends la **propagation**."
         },
         {
@@ -722,18 +722,18 @@
     },
     {
       "id": "m11-l06",
-      "title": "SSL et HTTPS",
+      "title": "Sécuriser son site avec le HTTPS",
       "summary": "Le petit cadenas qui protège tes clients et rassure tout le monde.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le cadenas",
-          "body": "Le **HTTPS** chiffre les échanges entre le navigateur et le site. Personne ne peut lire en route les mots de passe ou les adresses saisies.\n\nIl repose sur un **certificat SSL/TLS**. Sans lui, les navigateurs affichent un avertissement « Non sécurisé »… et tes clients fuient."
+          "title": "Le HTTPS et le certificat SSL/TLS",
+          "body": "Le **HTTPS** chiffre les échanges entre le navigateur et le site. Personne ne peut lire en route les mots de passe ou les adresses saisies.\n\nIl repose sur un **certificat SSL/TLS**. Sans lui, les navigateurs affichent un avertissement « Non sécurisé », et tes clients fuient."
         },
         {
           "type": "example",
-          "title": "Souvent gratuit et automatique",
+          "title": "Un certificat souvent gratuit et automatique",
           "body": "Sur les plateformes hébergées, le certificat est généralement **inclus et activé automatiquement** une fois le domaine relié.\n\nChez la plupart des hébergeurs, un certificat gratuit (par exemple via **Let's Encrypt**) s'active en un clic. Pas besoin de payer pour une petite boutique."
         },
         {
@@ -859,18 +859,18 @@
     },
     {
       "id": "m11-l07",
-      "title": "Des emails pro avec ton domaine",
+      "title": "Créer des emails professionnels",
       "summary": "contact@tamarque.fr, ça inspire plus confiance que tamarque2026@gmail.com.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi un email pro ?",
-          "body": "Une adresse **contact@lumea.fr** :\n- fait sérieux et rassure les clients\n- renforce ta marque à chaque message\n- reste à toi même si tu changes de fournisseur email\n\nTu passes par un service de messagerie (une suite bureautique en ligne, ton registraire, ton hébergeur…) et tu ajoutes des enregistrements **MX** dans ton DNS."
+          "title": "Les atouts d'une adresse email professionnelle",
+          "body": "Une adresse **contact@lumea.fr** :\n- fait sérieux et rassure les clients\n- renforce ta marque à chaque message\n- reste à toi même si tu changes de fournisseur email\n\nTu passes par un service de messagerie (suite bureautique en ligne, registraire ou hébergeur) et tu ajoutes des enregistrements **MX** dans ton DNS."
         },
         {
           "type": "concept",
-          "title": "SPF, DKIM, DMARC",
+          "title": "Authentifier ses emails : SPF, DKIM et DMARC",
           "body": "Trois enregistrements DNS qui prouvent que tes emails viennent vraiment de toi :\n- **SPF** : liste des serveurs autorisés à envoyer pour ton domaine\n- **DKIM** : signature numérique de tes emails\n- **DMARC** : consigne en cas d'échec des contrôles\n\nSans eux, tes emails risquent de finir en **spam**. Les grandes messageries sont de plus en plus strictes."
         },
         {
@@ -1003,12 +1003,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La vitesse, ça se vend",
+          "title": "Les leviers de vitesse d'un site",
           "body": "Chaque seconde de chargement en plus fait partir des visiteurs, surtout sur mobile. Les leviers principaux :\n- **images** compressées et bien dimensionnées\n- peu d'apps et de scripts inutiles\n- un thème léger\n- un **CDN** (réseau qui sert ton site depuis des serveurs proches du visiteur)\n- du **cache** sur un site auto-hébergé"
         },
         {
           "type": "concept",
-          "title": "Sauvegardes et sécurité",
+          "title": "Sauvegardes et sécurité : les bons réflexes",
           "body": "- **Sauvegardes** automatiques et régulières, stockées **hors** du serveur, et testées\n- **Mises à jour** du CMS, du thème et des extensions\n- **Mots de passe** uniques + gestionnaire de mots de passe\n- **Double authentification (2FA)** sur la boutique, le registraire et l'email\n- Accès admin limités au strict nécessaire"
         },
         {
@@ -1083,7 +1083,7 @@
           "answer": 2.4,
           "tolerance": 0.01,
           "unit": "Mo",
-          "explanation": "Images : 6 × 80 % = 4,8 Mo → 4,8 ÷ 4 = 1,2 Mo. Reste : 1,2 Mo. Total : 1,2 + 1,2 = **2,4 Mo**. Une page bien plus légère !"
+          "explanation": "Images : 6 × 80 % = 4,8 Mo, divisés par 4 = 1,2 Mo. Le reste de la page pèse 1,2 Mo. Total : 1,2 + 1,2 = **2,4 Mo**, soit une page 2,5 fois plus légère."
         },
         {
           "id": "m11-l08-e06",
@@ -1134,7 +1134,7 @@
     {
       "id": "m11-g01",
       "type": "swipe",
-      "title": "Annuaire ou maison ?",
+      "title": "DNS ou hébergement : trier les rôles",
       "intro": "Le DNS, c'est l'annuaire. L'hébergement, c'est la maison. Glisse chaque tâche du bon côté !",
       "afterLesson": 5,
       "xp": 15,
@@ -1191,7 +1191,7 @@
     {
       "id": "m11-g02",
       "type": "builder",
-      "title": "Branche Lumea sur le web",
+      "title": "Mettre en ligne le domaine de Lumea",
       "intro": "Choisis la bonne pièce à chaque étape pour mettre la boutique de Léa en ligne sur son propre domaine.",
       "afterLesson": 7,
       "xp": 25,
@@ -1252,7 +1252,7 @@
     {
       "id": "m11-g03",
       "type": "speed_round",
-      "title": "Chrono de l'hébergeur",
+      "title": "Domaine, DNS et HTTPS : test rapide",
       "intro": "Vrai ou faux ? Réponds le plus vite possible pour prouver que domaine, DNS et HTTPS n'ont plus de secret pour toi.",
       "afterLesson": 8,
       "xp": 20,

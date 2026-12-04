@@ -2,11 +2,11 @@
   "id": "m12-app-no-code",
   "order": 12,
   "parcours": "construire",
-  "title": "Créer une app no-code",
+  "title": "Créer son application sans coder",
   "emoji": "📱",
   "description": "De l'idée à l'App Store sans coder : savoir quand une app vaut le coup, la concevoir, la connecter, la monétiser et la publier.",
   "objectives": [
-    "Savoir quand une app est utile… et quand un site suffit",
+    "Savoir quand une app est utile et quand un site suffit",
     "Choisir un outil no-code ou IA adapté à ton projet",
     "Dessiner les écrans et le parcours utilisateur de ton app",
     "Comprendre bases de données et comptes utilisateurs",
@@ -16,19 +16,19 @@
   "lessons": [
     {
       "id": "m12-l01",
-      "title": "Une app : bonne idée ou fausse bonne idée ?",
+      "title": "Évaluer la pertinence d'une app",
       "summary": "Avant de construire, vérifie qu'une app apporte vraiment quelque chose.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Quand une app a du sens",
+          "title": "Les situations où une app est pertinente",
           "body": "Une app est utile quand les gens l'utilisent **souvent** et qu'elle apporte ce qu'un site fait mal :\n- usage régulier (suivi, coaching, fidélité, réservation)\n- **notifications push**\n- fonctions du téléphone (caméra, GPS, hors connexion)\n- un service en lui-même (l'app **est** le produit)"
         },
         {
           "type": "example",
-          "title": "Deux cas opposés",
-          "body": "❌ Léa vend 6 bougies. Ses clientes achètent 2 fois par an. Une app ? Personne ne la téléchargera : son site mobile suffit.\n\n✅ Rayan vend des programmes de musculation. Ses clients s'entraînent 4 fois par semaine et suivent leurs progrès. Une app a tout son sens."
+          "title": "Cas pratiques : deux besoins opposés",
+          "body": "❌ Léa vend 6 bougies. Ses clientes achètent 2 fois par an. Une app serait rarement ouverte, voire jamais téléchargée : son site mobile suffit.\n\n✅ Rayan vend des programmes de musculation. Ses clients s'entraînent 4 fois par semaine et suivent leurs progrès. Une app a tout son sens."
         },
         {
           "type": "tip",
@@ -155,18 +155,18 @@
     },
     {
       "id": "m12-l02",
-      "title": "Les outils no-code et IA",
+      "title": "Panorama des outils no-code et IA",
       "summary": "FlutterFlow, Bubble, Glide, Adalo, builders IA : qui fait quoi ?",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le panorama",
+          "title": "Les principaux outils de création d'app",
           "body": "- **Glide** : une app à partir d'un tableur, idéale pour des outils internes ou simples\n- **Adalo** : apps mobiles visuelles, pensées pour les débutants\n- **Bubble** : apps complexes avec beaucoup de logique (web, et désormais mobile natif)\n- **FlutterFlow** : apps natives iOS/Android, code exportable, plus technique\n- **Builders IA** : tu décris l'app en langage naturel, l'IA génère écrans et code"
         },
         {
           "type": "example",
-          "title": "Les builders IA en pratique",
+          "title": "Les générateurs d'apps par IA en pratique",
           "body": "Tu écris : « Une app de suivi de séances de sport, avec connexion, liste des exercices et graphique de progression. »\n\nEn quelques minutes, l'outil propose une première version. Super pour un **prototype**. Mais il faut ensuite vérifier, corriger et comprendre ce qui a été généré, surtout la sécurité des données."
         },
         {
@@ -299,13 +299,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le parcours utilisateur",
+          "title": "Le parcours utilisateur : définition",
           "body": "Le **parcours utilisateur** (user flow), c'est le chemin que suit une personne pour atteindre son objectif dans l'app.\n\nOn commence par **l'action principale** : « noter ma séance », « réserver un cours ». Puis on liste les écrans nécessaires pour y arriver, et seulement ceux-là."
         },
         {
           "type": "example",
-          "title": "L'app de Rayan",
-          "body": "Action principale : noter une séance.\n- Écran 1 : connexion\n- Écran 2 : accueil avec la séance du jour\n- Écran 3 : liste des exercices, cases à cocher et poids\n- Écran 4 : bravo + progression\n\nIl dessine ça sur papier (le **wireframe**) en 20 minutes avant d'ouvrir un outil."
+          "title": "Cas pratique : les écrans de l'app de Rayan",
+          "body": "L'action principale de l'app de Rayan : noter une séance. Il lui faut quatre écrans :\n- **Écran 1** : connexion\n- **Écran 2** : accueil avec la séance du jour\n- **Écran 3** : liste des exercices, avec cases à cocher et poids\n- **Écran 4** : félicitations et progression\n\nIl dessine ce plan sur papier (le **wireframe**) en 20 minutes, avant d'ouvrir le moindre outil."
         },
         {
           "type": "tip",
@@ -437,12 +437,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La base de données",
+          "title": "La base de données : tables et relations",
           "body": "Une **base de données**, c'est un grand tableur bien rangé. Chaque **table** stocke un type d'objet :\n- table **Utilisateurs** : nom, email\n- table **Séances** : date, durée, utilisateur\n- table **Exercices** : nom, catégorie\n\nLes tables sont **reliées** : une séance appartient à un utilisateur."
         },
         {
           "type": "concept",
-          "title": "Comptes et permissions",
+          "title": "Authentification et permissions",
           "body": "L'**authentification**, c'est vérifier qui se connecte (email + mot de passe, lien magique, connexion avec Google ou Apple…).\n\nLes **permissions** (ou règles de confidentialité) décident qui peut voir et modifier quoi. Règle d'or : chaque utilisateur ne voit que **ses** données."
         },
         {
@@ -569,19 +569,19 @@
     },
     {
       "id": "m12-l05",
-      "title": "Connecter ton app à ta boutique",
+      "title": "Connecter son app à sa boutique",
       "summary": "API, webhooks et outils d'automatisation : faire parler ton app et ta boutique.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "API et webhooks",
+          "title": "API et webhooks : deux modes d'échange",
           "body": "- **API** : une porte qui permet à ton app de **demander** des infos à ta boutique (« donne-moi les produits », « crée une commande »)\n- **Webhook** : la boutique **prévient** automatiquement ton app quand il se passe quelque chose (« nouvelle commande ! »)\n\nL'API, c'est toi qui appelles. Le webhook, c'est eux qui t'appellent."
         },
         {
           "type": "example",
-          "title": "Sans coder, avec un automatiseur",
-          "body": "Les outils d'automatisation (type Zapier ou Make) relient des services entre eux :\n\n« Quand une commande est payée sur la boutique → ajoute le client dans la base de l'app → envoie-lui une notification de bienvenue. »\n\nTout se configure avec des blocs, sans code."
+          "title": "Automatiser les échanges sans coder",
+          "body": "Les outils d'automatisation (type Zapier ou Make) relient des services entre eux. Exemple de scénario :\n\n« Quand une commande est payée sur la boutique, ajoute le client dans la base de l'app, puis envoie-lui une notification de bienvenue. »\n\nTout se configure avec des blocs, sans code. Teste chaque scénario avec une fausse commande avant de l'activer."
         },
         {
           "type": "warning",
@@ -707,18 +707,18 @@
     },
     {
       "id": "m12-l06",
-      "title": "Monétiser ton app",
+      "title": "Monétiser son application",
       "summary": "Abonnement, achat unique, achats intégrés, freemium : comment ton app rapporte.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les modèles",
-          "body": "- **Payante** : on paie pour télécharger. Rare aujourd'hui.\n- **Freemium** : gratuite, avec des fonctions premium payantes\n- **Abonnement** : mensuel ou annuel, pour un service continu\n- **Achat intégré** : débloquer un contenu ou une fonction\n- **Publicité** : rentable surtout avec beaucoup d'utilisateurs\n- **App compagnon** : gratuite, elle fait vendre ta boutique"
+          "title": "Les modèles de revenus d'une app",
+          "body": "- **Payante** : on paie pour télécharger ; c'est devenu rare.\n- **Freemium** : gratuite, avec des fonctions premium payantes\n- **Abonnement** : mensuel ou annuel, pour un service continu\n- **Achat intégré** : débloquer un contenu ou une fonction\n- **Publicité** : rentable surtout avec beaucoup d'utilisateurs\n- **App compagnon** : gratuite, elle fait vendre ta boutique"
         },
         {
           "type": "concept",
-          "title": "La commission des stores",
+          "title": "La commission prélevée par les stores",
           "body": "Quand on vend du **contenu numérique** dans une app (abonnement, fonction premium), l'App Store et Google Play prélèvent en général une **commission**, souvent de l'ordre de **15 à 30 %** selon les cas.\n\nPour des **produits physiques** (tes t-shirts), on utilise en principe ton propre paiement. Les règles évoluent selon les pays : vérifie-les."
         },
         {
@@ -842,18 +842,18 @@
     },
     {
       "id": "m12-l07",
-      "title": "Publier sur l'App Store et Google Play",
+      "title": "Publier son app sur les stores",
       "summary": "Comptes développeur, fiche store, validation : le parcours jusqu'à la publication.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les étapes",
-          "body": "1. Créer un **compte développeur** Apple et Google (des frais d'inscription s'appliquent, annuels côté Apple, ponctuels côté Google à ce jour)\n2. Générer le fichier de l'app depuis ton outil\n3. Préparer la **fiche store** : nom, icône, captures, description, politique de confidentialité\n4. Envoyer en **validation**\n5. Publier"
+          "title": "Les étapes de publication d'une app",
+          "body": "1. Créer un **compte développeur** Apple et Google (des frais d'inscription s'appliquent, annuels côté Apple, ponctuels côté Google à ce jour)\n2. Générer le fichier de l'app depuis ton outil\n3. Préparer la **fiche store** : nom, icône, captures, description, politique de confidentialité\n4. Envoyer en **validation**\n5. Publier, une fois l'app acceptée"
         },
         {
           "type": "example",
-          "title": "La fiche store qui donne envie",
+          "title": "Rédiger une fiche store attractive",
           "body": "- **Nom** clair : « Rayan Fit – Suivi muscu »\n- **Icône** simple, lisible en petit\n- **Captures** qui montrent les vrais écrans et le bénéfice : « Note ta séance en 30 secondes »\n- **Description** : à quoi sert l'app, pour qui, ce qui est gratuit ou payant\n\nC'est le SEO des stores, l'**ASO**."
         },
         {
@@ -980,19 +980,19 @@
     },
     {
       "id": "m12-l08",
-      "title": "Maintenance et mises à jour",
+      "title": "Maintenir et faire évoluer son app",
       "summary": "Une app publiée n'est pas une app terminée. Elle vit, et il faut l'entretenir.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Une app, ça s'entretient",
+          "title": "Maintenir une app après sa publication",
           "body": "Après la publication, il faut :\n- **corriger les bugs** remontés\n- suivre les **nouvelles versions** d'iOS et d'Android\n- respecter les **nouvelles exigences** des stores (sinon l'app peut devenir invisible)\n- **améliorer** selon les retours et les avis\n- surveiller les **coûts** de l'outil quand le nombre d'utilisateurs grimpe"
         },
         {
           "type": "example",
-          "title": "La routine de Rayan",
-          "body": "- Chaque semaine : lire les avis, répondre, noter les bugs\n- Chaque mois : une petite mise à jour (correctifs + 1 amélioration demandée)\n- À chaque nouvelle version d'iOS ou Android : tester l'app sur un téléphone à jour\n- Chaque trimestre : vérifier les mails des stores et de son outil no-code"
+          "title": "Cas pratique : la routine d'entretien de Rayan",
+          "body": "Rayan s'impose un rythme simple et régulier :\n- Chaque semaine : lire les avis, y répondre, noter les bugs\n- Chaque mois : une petite mise à jour (correctifs + 1 amélioration demandée)\n- À chaque nouvelle version d'iOS ou d'Android : tester l'app sur un téléphone à jour\n- Chaque trimestre : relire les emails des stores et de son outil no-code"
         },
         {
           "type": "tip",
@@ -1124,7 +1124,7 @@
     {
       "id": "m12-g01",
       "type": "builder",
-      "title": "Le MVP de Nora",
+      "title": "Concevoir le MVP d'une app de yoga",
       "intro": "Assemble le parcours de l'app de Nora, écran par écran. Objectif : réserver un cours en un minimum de taps.",
       "afterLesson": 4,
       "xp": 25,
@@ -1185,7 +1185,7 @@
     {
       "id": "m12-g02",
       "type": "simulator",
-      "title": "Le freemium qui rapporte",
+      "title": "Rentabiliser une app freemium",
       "intro": "Règle utilisateurs, passage au premium et prix pour que l'app de Rayan rapporte au moins 500 € net par mois.",
       "afterLesson": 6,
       "xp": 25,
@@ -1232,7 +1232,7 @@
     {
       "id": "m12-g03",
       "type": "speed_round",
-      "title": "Chrono : app ou pas app ?",
+      "title": "Créer une app : test chronométré",
       "intro": "Vrai ou faux ? Enchaîne les réponses pour réviser tout le module, de l'idée à la mise à jour.",
       "afterLesson": 8,
       "xp": 20,

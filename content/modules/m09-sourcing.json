@@ -2,7 +2,7 @@
   "id": "m09-sourcing",
   "order": 9,
   "parcours": "trouver",
-  "title": "Le sourcing",
+  "title": "Sourcing et fournisseurs",
   "emoji": "📦",
   "description": "Trouver le bon fournisseur, tester, négocier, importer sans mauvaise surprise : tout ce qu'il faut pour avoir un produit à vendre.",
   "objectives": [
@@ -22,17 +22,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "5 façons d'avoir un produit",
-          "body": "- **Dropshipping** : le fournisseur expédie au client. Pas de stock.\n- **Grossiste** : tu achètes des produits existants en lot.\n- **Fabrication** : une usine produit selon tes specs.\n- **Print on demand** : un prestataire imprime ton design à chaque commande.\n- **Local / artisanal** : tu fabriques ou achètes près de chez toi."
+          "title": "Cinq façons de se procurer un produit",
+          "body": "Il existe cinq grandes façons de te procurer un produit :\n- **Dropshipping** : le fournisseur expédie directement au client, et tu n'as pas de stock.\n- **Grossiste** : tu achètes des produits existants en lot.\n- **Fabrication** : une usine produit selon ton cahier des charges.\n- **Print on demand** : un prestataire imprime ton design à chaque commande.\n- **Local / artisanal** : tu fabriques ou achètes près de chez toi."
         },
         {
           "type": "example",
-          "title": "Trois débuts différents",
+          "title": "Cas pratique : trois débuts différents",
           "body": "- Kenza teste des accessoires pour chats en **dropshipping** : zéro stock, mais livraison longue.\n- Romain imprime ses illustrations sur des t-shirts en **print on demand** : pas d'invendus.\n- Élodie achète 200 savons à une savonnerie **locale** : plus cher, mais livraison rapide et histoire forte 🧼"
         },
         {
           "type": "tip",
-          "body": "Moins tu investis au départ (dropshipping, print on demand), plus ta marge par produit est souvent faible. Plus tu stockes, meilleure est la marge… mais plus le risque est grand."
+          "body": "Moins tu investis au départ (dropshipping, print on demand), plus ta marge par produit est souvent faible. Plus tu stockes, meilleure est la marge, mais plus le risque est grand."
         }
       ],
       "exercises": [
@@ -71,7 +71,7 @@
             "Ouvrir son propre atelier"
           ],
           "answer": 2,
-          "explanation": "En dropshipping, tu ne paies le produit qu'une fois la vente faite. Pas de stock à financer."
+          "explanation": "En dropshipping, tu ne paies le produit qu'une fois la vente faite. Tu n'as donc pas de stock à financer."
         },
         {
           "id": "m09-l01-e03",
@@ -157,13 +157,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les grandes pistes",
-          "body": "- **Alibaba** : plateforme B2B internationale, surtout des fabricants asiatiques, pensée pour les acheteurs étrangers.\n- **1688** : plateforme chinoise destinée au marché intérieur. Prix souvent plus bas, mais en chinois, souvent via un intermédiaire.\n- **Salons professionnels** : rencontrer les fournisseurs en vrai.\n- **Fournisseurs européens** : plus chers en général, mais plus proches et plus rapides."
+          "title": "Les principales pistes de recherche",
+          "body": "- **Alibaba** : plateforme B2B internationale, surtout des fabricants asiatiques, pensée pour les acheteurs étrangers.\n- **1688** : plateforme chinoise pour le marché intérieur. Prix souvent plus bas, mais tout est en chinois : on passe en général par un intermédiaire.\n- **Salons professionnels** : pour rencontrer les fournisseurs en vrai.\n- **Fournisseurs européens** : plus chers en général, mais plus proches et plus rapides."
         },
         {
           "type": "example",
-          "title": "Le sourcing d'Aya",
-          "body": "Aya cherche des gourdes en inox. Elle contacte 5 fabricants sur Alibaba et 2 fabricants européens trouvés via un annuaire professionnel.\n\nPrix asiatiques plus bas, mais délai d'environ 2 mois par bateau. En Europe, plus cher, mais livré en 1 à 2 semaines. Elle compare le **coût total**, pas juste le prix 🔍"
+          "title": "Cas pratique : le sourcing d'Aya",
+          "body": "Aya cherche des gourdes en inox. Elle contacte 5 fabricants sur Alibaba et 2 fabricants européens trouvés via un annuaire professionnel.\n\nLes prix asiatiques sont plus bas, mais il faut compter environ 2 mois par bateau. En Europe, c'est plus cher, mais livré en 1 à 2 semaines. Elle compare le **coût total**, pas juste le prix 🔍"
         },
         {
           "type": "tip",
@@ -253,14 +253,14 @@
             "Attendre qu'un fournisseur la contacte"
           ],
           "answer": 2,
-          "explanation": "Les salons permettent de voir, toucher, comparer et créer une relation directe. Idéal pour les produits où la qualité se juge à l'œil."
+          "explanation": "Les salons permettent de voir, toucher, comparer et créer une relation directe. C'est idéal pour les produits dont la qualité se juge à l'œil."
         },
         {
           "id": "m09-l02-e07",
           "type": "true_false",
           "statement": "Un fournisseur européen peut être plus intéressant qu'un fournisseur asiatique même si son prix unitaire est plus élevé.",
           "answer": true,
-          "explanation": "Délais courts, moins de stock immobilisé, communication plus simple, souvent moins de frais d'import : le coût total peut être compétitif."
+          "explanation": "Avec des délais courts, moins de stock immobilisé, une communication plus simple et souvent moins de frais d'import, le coût total peut être compétitif."
         },
         {
           "id": "m09-l02-e08",
@@ -298,12 +298,12 @@
         {
           "type": "concept",
           "title": "Les points à vérifier",
-          "body": "- **Ancienneté** et existence légale de l'entreprise\n- **Fabricant ou intermédiaire** ?\n- **Avis** et historique de transactions\n- **Certifications** et rapports de tests\n- **Réactivité** et clarté des réponses\n- **Moyens de paiement** protégés\n\nSur les plateformes B2B, des badges de vérification existent : utiles, mais pas une garantie absolue."
+          "body": "Avant de payer un fournisseur, vérifie ces points :\n- **Ancienneté** et existence légale de l'entreprise\n- **Fabricant ou intermédiaire** ?\n- **Avis** et historique de transactions\n- **Certifications** et rapports de tests\n- **Réactivité** et clarté des réponses\n- **Moyens de paiement** protégés\n\nSur les plateformes B2B, des badges de vérification existent : utiles, mais pas une garantie absolue."
         },
         {
           "type": "example",
-          "title": "Le signal d'alarme",
-          "body": "Un fournisseur propose à Samir des écouteurs « haut de gamme » à 2 € la paire, sans échantillon, avec paiement uniquement par virement sur un compte personnel.\n\nTrois drapeaux rouges d'un coup 🚩🚩🚩 Samir passe son chemin."
+          "title": "Cas pratique : un signal d'alarme",
+          "body": "Un fournisseur propose à Samir des écouteurs « haut de gamme » à 2 € la paire, sans échantillon, avec paiement uniquement par virement sur un compte personnel.\n\nPrix irréaliste, refus d'échantillon, paiement non protégé : ça fait trois drapeaux rouges d'un coup 🚩 Samir passe son chemin."
         },
         {
           "type": "warning",
@@ -322,7 +322,7 @@
             "Il fournit des photos de son usine"
           ],
           "answer": 0,
-          "explanation": "Refus d'échantillon + paiement non protégé sur compte personnel = risque d'arnaque élevé."
+          "explanation": "Un refus d'échantillon combiné à un paiement non protégé sur un compte personnel : le risque d'arnaque est élevé."
         },
         {
           "id": "m09-l03-e02",
@@ -358,7 +358,7 @@
         {
           "id": "m09-l03-e04",
           "type": "scenario",
-          "context": "Deux fournisseurs de sacs : A est fabricant depuis 9 ans, répond en 24 h, envoie des photos de son atelier. B existe depuis 4 mois, prix 15 % plus bas, réponses vagues.",
+          "context": "Deux fournisseurs de sacs. A est fabricant depuis 9 ans, répond en 24 h et envoie des photos de son atelier. B existe depuis 4 mois, affiche des prix 15 % plus bas et répond de façon vague.",
           "prompt": "Lequel choisir pour tester en priorité ?",
           "choices": [
             "B, car il est moins cher",
@@ -437,13 +437,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi l'échantillon est sacré",
-          "body": "Un **échantillon** te permet de vérifier :\n- La qualité réelle (matière, finitions, odeur…)\n- La conformité à la description\n- Le packaging\n- Le délai et la qualité de l'envoi\n\nIl est souvent payant (produit + port). C'est l'argent le mieux dépensé de ton projet."
+          "title": "Le rôle décisif de l'échantillon",
+          "body": "Un **échantillon** te permet de vérifier :\n- La qualité réelle (matière, finitions, odeur)\n- La conformité à la description\n- Le packaging\n- Le délai et la qualité de l'envoi\n\nIl est souvent payant (produit + port). C'est l'argent le mieux dépensé de ton projet."
         },
         {
           "type": "example",
-          "title": "Le test de Jade",
-          "body": "Jade commande des échantillons de serviettes microfibre chez 3 fournisseurs. Elle les lave 10 fois chacune.\n\nRésultat : la n°1 bouloche, la n°2 perd sa couleur, la n°3 tient parfaitement. Elle choisit la n°3, même si elle est 0,50 € plus chère. Ses futurs clients la remercieront 🏖️"
+          "title": "Cas pratique : le test de Jade",
+          "body": "Jade commande des échantillons de serviettes microfibre chez 3 fournisseurs. Elle les lave 10 fois chacune. Au bout de ces lavages, la n°1 bouloche, la n°2 perd sa couleur et la n°3 tient parfaitement.\n\nElle choisit la n°3, même si elle est 0,50 € plus chère. Ses futurs clients la remercieront 🏖️"
         },
         {
           "type": "tip",
@@ -479,7 +479,7 @@
           "answer": 120,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "3 × (15 + 25) = 3 × 40 = **120 €**. Peu cher comparé au coût d'un mauvais stock de 500 pièces."
+          "explanation": "3 × (15 + 25) = 3 × 40 = **120 €**. C'est peu cher comparé au coût d'un mauvais stock de 500 pièces."
         },
         {
           "id": "m09-l04-e04",
@@ -517,7 +517,7 @@
             "Les faire essayer à quelques personnes de ta cible",
             "Choisir et garder l'échantillon validé comme référence"
           ],
-          "explanation": "Comparer, tester, faire tester, puis figer la référence. Simple, mais ça évite des catastrophes."
+          "explanation": "On compare, on teste, on fait tester, puis on fige la référence. C'est simple, mais ça évite des catastrophes."
         },
         {
           "id": "m09-l04-e07",
@@ -531,7 +531,7 @@
             "Elle doit prévoir des délais longs et exiger un emballage protecteur pour éviter la casse"
           ],
           "answer": 3,
-          "explanation": "L'échantillon teste aussi l'expédition. Une tasse mal emballée = casse = retours et clients mécontents."
+          "explanation": "L'échantillon teste aussi l'expédition. Une tasse mal emballée risque de casser, ce qui entraîne des retours et des clients mécontents."
         },
         {
           "id": "m09-l04-e08",
@@ -560,13 +560,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les 3 leviers",
-          "body": "- **Prix unitaire** : il baisse souvent avec la quantité (paliers).\n- **MOQ** (quantité minimum de commande) : souvent négociable pour une première commande, parfois avec un prix un peu plus haut.\n- **Délais** et **conditions** : délai de production, acompte, emballage, échantillon offert…"
+          "title": "Les trois leviers de négociation",
+          "body": "Une négociation ne porte pas que sur le prix. Trois leviers comptent :\n- **Prix unitaire** : il baisse souvent avec la quantité (paliers).\n- **MOQ** (quantité minimum de commande) : souvent négociable pour une première commande, parfois avec un prix un peu plus haut.\n- **Délais** et **conditions** : délai de production, acompte, emballage ou échantillon offert."
         },
         {
           "type": "example",
-          "title": "La négo de Malik",
-          "body": "Fournisseur de bouteilles isothermes : MOQ 1 000, prix 5 €. Malik n'a que 3 000 € de budget.\n\nIl propose : « 500 pièces à 5,40 € pour tester, et une commande plus grosse si ça marche. » Accepté ! Il paie 2 700 € : un peu plus cher à l'unité, mais sans risquer 1 000 pièces 🤝"
+          "title": "Cas pratique : la négociation de Malik",
+          "body": "Le fournisseur de bouteilles isothermes de Malik impose un MOQ de 1 000 pièces à 5 €. Or Malik n'a que 3 000 € de budget.\n\nIl propose : « 500 pièces à 5,40 € pour tester, et une commande plus grosse si ça marche. » Le fournisseur accepte ! Il paie 2 700 € : un peu plus cher à l'unité, mais sans risquer 1 000 pièces 🤝"
         },
         {
           "type": "tip",
@@ -667,12 +667,12 @@
         {
           "id": "m09-l05-e08",
           "type": "calc",
-          "context": "Palier 1 : **500** pièces à **6 €**. Palier 2 : **1 000** pièces à **5 €**.",
+          "context": "Ton fournisseur propose deux paliers : **500** pièces à **6 €**, ou **1 000** pièces à **5 €**.",
           "prompt": "De combien augmente le montant total de la commande si tu passes du palier 1 au palier 2 ?",
           "answer": 2000,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "Palier 1 : 500 × 6 = 3 000 €. Palier 2 : 1 000 × 5 = 5 000 €. Soit **2 000 €** de plus à sortir pour un prix unitaire plus bas. Ça ne vaut le coup que si tu vends tout."
+          "explanation": "Au palier 1, tu paies 500 × 6 = 3 000 €. Au palier 2, 1 000 × 5 = 5 000 €. Il faut donc sortir **2 000 €** de plus pour un prix unitaire plus bas. Ça ne vaut le coup que si tu vends tout."
         },
         {
           "id": "m09-l05-e09",
@@ -703,8 +703,8 @@
         },
         {
           "type": "example",
-          "title": "Les bougies de Sarah",
-          "body": "- **Marque blanche** : Sarah prend une bougie de catalogue et colle son étiquette. Rapide, mais d'autres vendent la même.\n- **Private label** : elle choisit un parfum exclusif, un pot ambré et une boîte à son image. Plus long et plus cher, mais unique 🕯️"
+          "title": "Cas pratique : les bougies de Sarah",
+          "body": "Sarah veut lancer ses bougies parfumées. Elle a deux options :\n- **Marque blanche** : elle prend une bougie de catalogue et colle son étiquette. C'est rapide, mais d'autres vendent exactement la même.\n- **Private label** : elle choisit un parfum exclusif, un pot ambré et une boîte à son image. C'est plus long et plus cher, mais sa bougie devient unique 🕯️"
         },
         {
           "type": "warning",
@@ -734,7 +734,7 @@
               "Private label"
             ]
           ],
-          "explanation": "Marque blanche = produit standard rebrandé. Private label = produit adapté spécialement pour ta marque."
+          "explanation": "La marque blanche, c'est un produit standard vendu sous ton nom. Le private label, c'est un produit adapté spécialement pour ta marque."
         },
         {
           "id": "m09-l06-e02",
@@ -754,7 +754,7 @@
           "type": "true_false",
           "statement": "En private label, tu peux faire modifier le produit (matière, couleur, formule) pour qu'il corresponde à ta marque.",
           "answer": true,
-          "explanation": "C'est tout l'intérêt : un produit différencié, à ton image. En échange, souvent un MOQ et un délai plus importants."
+          "explanation": "C'est tout l'intérêt : un produit différencié, à ton image. En échange, il faut souvent accepter un MOQ et un délai plus importants."
         },
         {
           "id": "m09-l06-e04",
@@ -790,7 +790,7 @@
           "answer": 8,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "Marque blanche : 25 − 6 = 19 €. Private label : 35 − 8 = 27 €. Différence : **8 €** par unité, si le marché accepte ce prix."
+          "explanation": "En marque blanche, tu gagnes 25 − 6 = 19 €. En private label, 35 − 8 = 27 €. La différence est de **8 €** par unité, si le marché accepte ce prix."
         },
         {
           "id": "m09-l06-e07",
@@ -828,19 +828,19 @@
     },
     {
       "id": "m09-l07",
-      "title": "Logistique : stocker, préparer, expédier",
+      "title": "Stocker, préparer et expédier",
       "summary": "Ton salon, un entrepôt ou un 3PL : qui fait les colis ?",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les 3 options",
-          "body": "- **Toi-même** : stock chez toi, tu prépares les colis. Pas cher, mais chronophage.\n- **Stockage loué** : un local ou un box, tu gères toujours les colis.\n- **3PL** (logisticien) : il stocke, prépare et expédie à ta place. Tu paies au colis et au stockage.\n\nPréparer un colis = **picking** (prendre) + **packing** (emballer)."
+          "title": "Les trois options logistiques",
+          "body": "Pour tes colis, tu as trois options :\n- **Toi-même** : tu stockes chez toi et tu prépares les colis. C'est peu cher, mais chronophage.\n- **Stockage loué** : tu loues un local ou un box, mais tu prépares toujours les colis.\n- **3PL** (logisticien) : il stocke, prépare et expédie à ta place. Tu paies au colis et au stockage.\n\nPréparer un colis, c'est faire le **picking** (prélever les articles) puis le **packing** (les emballer)."
         },
         {
           "type": "example",
-          "title": "Quand Max a craqué",
-          "body": "Max préparait 10 colis par jour dans son salon. Pratique. À 80 colis par jour, il y passait ses soirées et ses week-ends.\n\nIl passe à un 3PL : chaque colis lui coûte quelques euros, mais il récupère 30 heures par semaine pour développer sa marque 📦"
+          "title": "Cas pratique : la logistique de Max",
+          "body": "Quand Max préparait 10 colis par jour dans son salon, c'était pratique. À 80 colis par jour, il y passait ses soirées et ses week-ends.\n\nIl passe à un 3PL : chaque colis lui coûte quelques euros, mais il récupère 30 heures par semaine pour développer sa marque 📦"
         },
         {
           "type": "tip",
@@ -859,7 +859,7 @@
             "Il stocke, prépare et expédie tes commandes à ta place"
           ],
           "answer": 3,
-          "explanation": "3PL = third-party logistics, un prestataire logistique. Il gère la partie physique des commandes."
+          "explanation": "3PL signifie third-party logistics : c'est un prestataire logistique. Il gère la partie physique des commandes."
         },
         {
           "id": "m09-l07-e02",
@@ -936,7 +936,7 @@
             "sourcing"
           ],
           "answer": 1,
-          "explanation": "Picking = prélever les bons articles. Packing = les emballer correctement."
+          "explanation": "Le picking consiste à prélever les bons articles, le packing à les emballer correctement."
         },
         {
           "id": "m09-l07-e08",
@@ -975,12 +975,12 @@
         {
           "type": "concept",
           "title": "Le coût de revient complet",
-          "body": "**Coût de revient** = prix d'achat + transport + droits de douane + autres frais (dédouanement, assurance…).\n\nLa **TVA à l'import** s'ajoute aussi. Si tu factures la TVA, tu peux en général la récupérer. En **franchise en base**, non : elle fait partie de ton coût.\n\nLes droits de douane dépendent du **code douanier** du produit et de son origine."
+          "body": "Le **coût de revient**, c'est le prix d'achat plus le transport, les droits de douane et les autres frais (comme le dédouanement ou l'assurance).\n\nLa **TVA à l'import** s'ajoute aussi. Si tu factures la TVA, tu peux en général la récupérer. En **franchise en base**, non : elle fait partie de ton coût.\n\nLes droits de douane dépendent du **code douanier** du produit et de son origine."
         },
         {
           "type": "example",
-          "title": "Bateau ou avion ?",
-          "body": "Pour 500 lampes venant d'Asie :\n- **Bateau** : moins cher, mais compte souvent 4 à 8 semaines de transport.\n- **Avion** : bien plus rapide (quelques jours), mais nettement plus cher.\n- **Train** : parfois une option intermédiaire depuis la Chine.\n\nLes prix du fret varient beaucoup : demande toujours un devis à jour ✈️🚢"
+          "title": "Fret maritime ou aérien",
+          "body": "Tu fais venir 500 lampes d'Asie. Trois modes de transport s'offrent à toi :\n- **Bateau** : moins cher, mais compte souvent 4 à 8 semaines de transport.\n- **Avion** : bien plus rapide (quelques jours), mais nettement plus cher.\n- **Train** : parfois une option intermédiaire depuis la Chine.\n\nLes prix du fret varient beaucoup : demande toujours un devis à jour ✈️🚢"
         },
         {
           "type": "warning",
@@ -1001,7 +1001,7 @@
         {
           "id": "m09-l08-e02",
           "type": "calc",
-          "context": "Production : **20 jours**. Transport en bateau : **35 jours**. Dédouanement et livraison à ton entrepôt : **5 jours**.",
+          "context": "Ton fournisseur annonce **20 jours** de production. Le transport en bateau prend **35 jours**, puis le dédouanement et la livraison à ton entrepôt **5 jours**.",
           "prompt": "Combien de jours entre ta commande et la réception ?",
           "answer": 60,
           "tolerance": 0,
@@ -1031,12 +1031,12 @@
         {
           "id": "m09-l08-e05",
           "type": "calc",
-          "context": "En simplifiant : valeur des marchandises **1 000 €**, transport jusqu'à l'UE **200 €**, droits de douane **120 €**. La TVA à l'import (taux de **20 %**) se calcule sur la somme des trois.",
+          "context": "Prenons un cas simplifié : tes marchandises valent **1 000 €**, le transport jusqu'à l'UE coûte **200 €** et les droits de douane **120 €**. La TVA à l'import (taux de **20 %**) se calcule sur la somme des trois.",
           "prompt": "Quel est le montant de la TVA à l'import ?",
           "answer": 264,
           "tolerance": 0.01,
           "unit": "€",
-          "explanation": "Base : 1 000 + 200 + 120 = 1 320 €. TVA : 1 320 × 20 % = **264 €**. Récupérable si ton entreprise facture la TVA ; en franchise en base, c'est un coût en plus."
+          "explanation": "La base est de 1 000 + 200 + 120 = 1 320 €, donc la TVA vaut 1 320 × 20 % = **264 €**. Elle est récupérable si ton entreprise facture la TVA ; en franchise en base, c'est un coût en plus."
         },
         {
           "id": "m09-l08-e06",
@@ -1107,29 +1107,29 @@
             "Aucun risque"
           ],
           "answer": 0,
-          "explanation": "Transport, douane, frais de dédouanement… peuvent faire grimper fortement le coût réel. Calcule toujours le coût de revient complet."
+          "explanation": "Le transport, la douane et les frais de dédouanement peuvent faire grimper fortement le coût réel. Calcule toujours le coût de revient complet."
         }
       ]
     },
     {
       "id": "m09-l09",
       "title": "Normes et conformité",
-      "summary": "Un produit dangereux ou non conforme, c'est retiré de la vente. Et parfois bien pire.",
+      "summary": "Un produit dangereux ou non conforme peut être retiré de la vente, et parfois pire encore.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
-          "title": "Les bases à connaître",
-          "body": "Dans l'UE, un produit doit être **sûr**. Certaines catégories exigent en plus le **marquage CE** : jouets, appareils électriques, équipements de protection…\n\nLe CE n'est pas un label de qualité : c'est une déclaration que le produit respecte les règles européennes qui le concernent.\n\nCosmétiques, alimentaire et produits pour enfants ont aussi leurs règles propres."
+          "title": "Les règles de base à connaître",
+          "body": "Dans l'UE, un produit doit être **sûr**. Certaines catégories exigent en plus le **marquage CE**, comme les jouets, les appareils électriques ou les équipements de protection.\n\nLe CE n'est pas un label de qualité : c'est une déclaration que le produit respecte les règles européennes qui le concernent.\n\nLes cosmétiques, l'alimentaire et les produits pour enfants ont aussi leurs propres règles."
         },
         {
           "type": "example",
-          "title": "Le jouet sans papiers",
-          "body": "Kevin importe des peluches à 1,50 €. Le fournisseur affiche « CE » sur la photo, mais ne fournit ni déclaration de conformité ni rapport de test.\n\nRisque : produit non conforme, retrait de la vente, sanctions. Kevin demande les documents **avant** de commander 🧸"
+          "title": "Cas pratique : un jouet non conforme",
+          "body": "Kevin importe des peluches à 1,50 €. Le fournisseur affiche « CE » sur la photo, mais ne fournit ni déclaration de conformité ni rapport de test.\n\nSans ces preuves, il risque de vendre un produit non conforme, de devoir le retirer de la vente, voire d'être sanctionné. Kevin demande donc les documents **avant** de commander 🧸"
         },
         {
           "type": "warning",
-          "body": "Un logo CE imprimé ne prouve rien. Demande la **déclaration de conformité** et les **rapports de tests** d'un laboratoire reconnu. Les obligations (étiquetage, responsable dans l'UE…) évoluent : fais-toi accompagner si besoin."
+          "body": "Un logo CE imprimé ne prouve rien. Demande la **déclaration de conformité** et les **rapports de tests** d'un laboratoire reconnu. Les obligations (étiquetage, opérateur responsable établi dans l'UE, etc.) évoluent : fais-toi accompagner si besoin."
         }
       ],
       "exercises": [
@@ -1189,7 +1189,7 @@
             "Vendre uniquement à l'étranger"
           ],
           "answer": 1,
-          "explanation": "Produit électrique + bébé = règles strictes. Ajouter soi-même un logo CE sans preuve serait illégal et dangereux."
+          "explanation": "Un produit électrique destiné à un bébé est soumis à des règles strictes. Ajouter soi-même un logo CE sans preuve serait illégal et dangereux."
         },
         {
           "id": "m09-l09-e05",
@@ -1208,7 +1208,7 @@
           "type": "true_false",
           "statement": "Le marquage CE indique que le produit a été fabriqué dans l'Union européenne.",
           "answer": false,
-          "explanation": "Un produit fabriqué en Asie peut porter le CE s'il respecte les règles européennes. CE ≠ « Made in Europe »."
+          "explanation": "Un produit fabriqué en Asie peut porter le CE s'il respecte les règles européennes. CE ne veut pas dire « Made in Europe »."
         },
         {
           "id": "m09-l09-e07",
@@ -1247,7 +1247,7 @@
             "Des jouets électroniques pour enfants"
           ],
           "answer": 3,
-          "explanation": "Enfants + électronique = deux sources de risques (sécurité électrique, petites pièces, batteries). Les règles sont strictes."
+          "explanation": "Les produits pour enfants et l'électronique cumulent les risques (sécurité électrique, petites pièces, batteries) : les règles sont strictes."
         }
       ]
     },
@@ -1259,13 +1259,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Avant et après",
-          "body": "**Avant** : contrôle qualité. Inspection de la production (par toi, un agent ou une société d'inspection) avant expédition.\n\n**Après** : gestion des retours. Une politique claire, le suivi du **taux de retour** et de ses causes.\n\nEn vente en ligne dans l'UE, le client a en général un **droit de rétractation** (souvent 14 jours)."
+          "title": "Prévenir et traiter les problèmes",
+          "body": "**Avant** l'envoi, il y a le contrôle qualité : la production est inspectée (par toi, un agent ou une société d'inspection) avant d'être expédiée.\n\n**Après** la vente, il y a la gestion des retours : une politique claire, et le suivi du **taux de retour** et de ses causes.\n\nEn vente en ligne dans l'UE, le client a en général un **droit de rétractation** (souvent 14 jours)."
         },
         {
           "type": "example",
-          "title": "La boutique de Nadia",
-          "body": "Nadia vend des robes. Taux de retour : 18 %. En lisant les motifs, elle voit que 70 % des retours disent « taille trop petite ».\n\nElle ajoute un guide des tailles précis et une mention « taille petit ». Le mois suivant, les retours baissent nettement 👗"
+          "title": "Cas pratique : la boutique de Nadia",
+          "body": "Nadia vend des robes, et son taux de retour atteint 18 %. En lisant les motifs, elle voit que 70 % des retours indiquent « taille trop petite ».\n\nElle ajoute un guide des tailles précis et une mention « taille petit ». Le mois suivant, les retours baissent nettement 👗"
         },
         {
           "type": "tip",
@@ -1311,7 +1311,7 @@
           "type": "true_false",
           "statement": "Noter le motif de chaque retour aide à améliorer ton produit ou ta fiche produit.",
           "answer": true,
-          "explanation": "Les motifs révèlent les vrais problèmes : taille, qualité, photo trompeuse… Ce sont des pistes d'amélioration gratuites."
+          "explanation": "Les motifs révèlent les vrais problèmes, comme la taille, la qualité ou une photo trompeuse. Ce sont des pistes d'amélioration gratuites."
         },
         {
           "id": "m09-l10-e05",
@@ -1383,7 +1383,7 @@
             "Rembourser ou échanger dans les délais",
             "Analyser les motifs chaque mois et corriger les causes"
           ],
-          "explanation": "Clarté pour le client, traçabilité pour toi, rapidité pour la confiance, et amélioration continue."
+          "explanation": "Une politique claire rassure le client, le motif noté te donne de la traçabilité, un remboursement rapide crée la confiance, et l'analyse mensuelle t'aide à progresser."
         },
         {
           "id": "m09-l10-e10",
@@ -1424,7 +1424,7 @@
       {
         "id": "m09-q02",
         "type": "calc",
-        "context": "Prix d'achat **7 €**, transport **2 €**, droits de douane **0,80 €** par pièce.",
+        "context": "Pour chaque pièce, tu paies **7 €** d'achat, **2 €** de transport et **0,80 €** de droits de douane.",
         "prompt": "Quel est le coût de revient par pièce (hors TVA) ?",
         "answer": 9.8,
         "tolerance": 0.01,
@@ -1443,7 +1443,7 @@
           "Tu demandes une remise supplémentaire"
         ],
         "answer": 0,
-        "explanation": "Prix irréaliste, refus d'échantillon, paiement non protégé : trois drapeaux rouges. On s'abstient."
+        "explanation": "Prix irréaliste, refus d'échantillon, paiement non protégé : ça fait trois drapeaux rouges. Mieux vaut s'abstenir."
       },
       {
         "id": "m09-q04",
@@ -1463,7 +1463,7 @@
           "Le private label interdit de mettre ton logo"
         ],
         "answer": 2,
-        "explanation": "Marque blanche = produit standard rebrandé. Private label = produit adapté (formule, design, packaging) pour ta marque."
+        "explanation": "La marque blanche, c'est un produit standard vendu sous ton nom. Le private label, c'est un produit adapté (formule, design, packaging) spécialement pour ta marque."
       },
       {
         "id": "m09-q06",
@@ -1485,7 +1485,7 @@
           "luxe"
         ],
         "answer": 0,
-        "explanation": "CE = le produit est déclaré conforme aux exigences européennes applicables. Ni origine, ni gage de qualité."
+        "explanation": "Avec le marquage CE, le fabricant déclare que le produit respecte les exigences européennes applicables. Ce n'est ni une indication d'origine, ni un gage de qualité."
       },
       {
         "id": "m09-q08",
@@ -1512,7 +1512,7 @@
           "En juillet"
         ],
         "answer": 0,
-        "explanation": "30 jours de production + plusieurs semaines de bateau + dédouanement ≈ 2 à 3 mois. Commander vers février laisse une marge en cas de retard."
+        "explanation": "Entre les 30 jours de production, plusieurs semaines de bateau et le dédouanement, compte environ 2 à 3 mois. Commander vers février laisse une marge en cas de retard."
       },
       {
         "id": "m09-q10",
@@ -1541,11 +1541,11 @@
     {
       "id": "m09-g01",
       "type": "spot_error",
-      "title": "Ce fournisseur est trop beau",
+      "title": "Repérer un fournisseur douteux",
       "intro": "Tu as demandé un devis pour des écouteurs sans fil. Voici la réponse. Touche les drapeaux rouges avant de perdre ton argent.",
       "afterLesson": 3,
       "xp": 20,
-      "context": "Sur le papier, l'offre est incroyable. Justement. Trois éléments de cet email devraient te faire passer ton chemin.",
+      "context": "Sur le papier, l'offre est incroyable, et c'est justement ce qui doit t'alerter. Trois éléments de cet email devraient te faire passer ton chemin.",
       "mock": "email",
       "blocks": [
         {
@@ -1587,7 +1587,7 @@
       "errors": [
         {
           "blockId": "b2",
-          "why": "Des écouteurs « haut de gamme » à moins de 2 € : prix irréaliste. Soit la qualité est catastrophique, soit le produit n'existe pas."
+          "why": "Des écouteurs « haut de gamme » à moins de 2 €, c'est un prix irréaliste. Soit la qualité est catastrophique, soit le produit n'existe pas."
         },
         {
           "blockId": "b4",
@@ -1602,11 +1602,11 @@
     {
       "id": "m09-g02",
       "type": "builder",
-      "title": "Écris au fabricant comme un pro",
+      "title": "Rédiger une demande au fabricant",
       "intro": "Tu veux faire fabriquer des gourdes isothermes avec ton logo. Compose ton premier message au fabricant, pièce par pièce.",
       "afterLesson": 5,
       "xp": 25,
-      "context": "Un fournisseur reçoit des dizaines de demandes par jour. Les messages clairs, précis et sérieux reçoivent les meilleures réponses… et les meilleurs prix.",
+      "context": "Un fournisseur reçoit des dizaines de demandes par jour. Les messages clairs, précis et sérieux reçoivent les meilleures réponses, et les meilleurs prix.",
       "slots": [
         {
           "label": "Présentation",
@@ -1626,7 +1626,7 @@
             "Gourde inox 500 ml, double paroi, logo gravé, 2 coloris."
           ],
           "answer": 2,
-          "why": "Des specs précises = un devis précis. Sinon, chaque fournisseur chiffre autre chose et tu ne peux rien comparer."
+          "why": "Des caractéristiques précises donnent un devis précis. Sinon, chaque fournisseur chiffre autre chose et tu ne peux rien comparer."
         },
         {
           "label": "La quantité",
@@ -1646,7 +1646,7 @@
             "Vous pouvez baisser de 80 % ?"
           ],
           "answer": 1,
-          "why": "Les paliers de prix, le MOQ, les délais et les documents de conformité : tout ce qu'il faut pour comparer 3 à 5 fournisseurs sérieusement."
+          "why": "Tu demandes les paliers de prix, le MOQ, les délais et les documents de conformité : tout ce qu'il faut pour comparer 3 à 5 fournisseurs sérieusement."
         },
         {
           "label": "La suite",
@@ -1663,11 +1663,11 @@
     {
       "id": "m09-g03",
       "type": "simulator",
-      "title": "Le vrai prix de ta lampe",
-      "intro": "Prix d'achat 8 €… mais combien te coûte vraiment ta lampe une fois arrivée ? Choisis transport et quantité pour descendre à 12,50 € max.",
+      "title": "Calculer le coût de revient d'une lampe",
+      "intro": "Ta lampe coûte 8 € à l'achat, mais combien te coûte-t-elle vraiment une fois arrivée ? Choisis le transport et la quantité pour descendre à 12,50 € maximum.",
       "afterLesson": 8,
       "xp": 30,
-      "context": "Lampes à **8 € HT** pièce (chiffres d'exemple). Transport : de **1 €** (bateau) à **4 €** (avion) par lampe. Douane : **5 %** de (produit + transport). Frais fixes de dédouanement : **500 €** par envoi. Tu revends **25 € HT** : vise un coût de revient de **12,50 € max**.",
+      "context": "Tu achètes des lampes à **8 € HT** pièce (chiffres d'exemple). Le transport coûte de **1 €** (bateau) à **4 €** (avion) par lampe. La douane prend **5 %** du prix produit + transport, et le dédouanement coûte **500 €** fixes par envoi. Tu revends **25 € HT** : vise un coût de revient de **12,50 € maximum**.",
       "variables": [
         {
           "id": "quantite",
@@ -1695,8 +1695,8 @@
         "min": 0,
         "max": 12.5
       },
-      "successText": "Transport, douane et frais fixes pèsent lourd ! Mais plus de stock = plus de risque, et le bateau prend souvent des semaines : anticipe tes commandes.",
-      "hint": "Les 500 € de frais fixes se partagent entre toutes tes lampes. Et l'avion, c'est rapide… mais cher."
+      "successText": "Transport, douane et frais fixes pèsent lourd ! Mais plus de stock, c'est aussi plus de risque, et le bateau prend souvent des semaines : anticipe tes commandes.",
+      "hint": "Les 500 € de frais fixes se partagent entre toutes tes lampes. Et l'avion est rapide, mais cher."
     }
   ]
 }

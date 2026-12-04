@@ -2,7 +2,7 @@
   "id": "m10-site-no-code",
   "order": 10,
   "parcours": "construire",
-  "title": "Créer un site no-code",
+  "title": "Créer son site sans coder",
   "emoji": "🖥️",
   "description": "Monte ta boutique en ligne sans écrire une ligne de code : plateforme, thème, fiches produit, pages légales, mobile, SEO et conversion.",
   "objectives": [
@@ -16,18 +16,18 @@
   "lessons": [
     {
       "id": "m10-l01",
-      "title": "Le no-code, c'est quoi ?",
-      "summary": "Construire un site avec des blocs visuels, sans coder… et connaître ses limites.",
+      "title": "Le no-code : principes et limites",
+      "summary": "Construire un site avec des blocs visuels, sans coder, et en connaître les limites.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Des Lego pour le web",
+          "title": "Le no-code : définition et fonctionnement",
           "body": "Le **no-code**, c'est créer un site ou une app avec une interface visuelle : tu glisses des blocs, tu tapes ton texte, tu cliques sur « publier ». Le code existe toujours, mais c'est la plateforme qui l'écrit pour toi.\n\nRésultat : une boutique en ligne en quelques jours au lieu de quelques mois, et sans payer un développeur."
         },
         {
           "type": "example",
-          "title": "Léa et ses bougies",
+          "title": "Cas pratique : la boutique de bougies de Léa",
           "body": "Léa fabrique des bougies parfumées. Un week-end, elle choisit une plateforme e-commerce, installe un thème gratuit, ajoute 6 produits et connecte le paiement.\n\nLe lundi, sa boutique est en ligne. Coût de départ : un abonnement mensuel et un nom de domaine. Aucun développeur."
         },
         {
@@ -154,19 +154,19 @@
     },
     {
       "id": "m10-l02",
-      "title": "Choisir sa plateforme",
+      "title": "Choisir sa plateforme e-commerce",
       "summary": "Shopify, Wix, Webflow, WooCommerce, Framer : à chacun son profil.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le grand panorama",
-          "body": "- **Shopify** : 100 % pensé pour l'e-commerce, très complet\n- **WooCommerce** : extension e-commerce de WordPress, flexible mais plus technique\n- **Wix** : facile, idéal pour un petit catalogue ou une vitrine\n- **Webflow** : design très libre, plus exigeant\n- **Framer** : superbe pour les sites vitrines et landing pages, e-commerce limité"
+          "title": "Panorama des plateformes no-code",
+          "body": "Cinq outils couvrent l'essentiel des projets de débutants :\n- **Shopify** : 100 % pensé pour l'e-commerce, très complet\n- **WooCommerce** : extension e-commerce de WordPress, flexible mais plus technique\n- **Wix** : facile, idéal pour un petit catalogue ou une vitrine\n- **Webflow** : design très libre, plus exigeant\n- **Framer** : superbe pour les sites vitrines et landing pages, e-commerce limité"
         },
         {
           "type": "example",
-          "title": "Trois profils, trois choix",
-          "body": "- Sofia veut vendre 200 cosmétiques et grandir vite : **Shopify**.\n- Tom a déjà un blog WordPress avec du trafic : **WooCommerce**.\n- Inès lance une page de présentation pour son app : **Framer** ou **Webflow**."
+          "title": "Trois profils, trois plateformes adaptées",
+          "body": "- Sofia veut vendre 200 cosmétiques et grandir vite : **Shopify**, pensé pour les catalogues qui s'agrandissent.\n- Tom a déjà un blog WordPress avec du trafic : **WooCommerce**, qui s'ajoute à son site existant.\n- Inès lance une page de présentation pour son app : **Framer** ou **Webflow**, car elle n'a aucun produit à vendre en ligne.\n\nLe bon outil dépend de ton projet, pas de sa popularité."
         },
         {
           "type": "tip",
@@ -293,19 +293,19 @@
     },
     {
       "id": "m10-l03",
-      "title": "L'anatomie d'une boutique",
+      "title": "Structure d'une boutique en ligne",
       "summary": "Accueil, collection, fiche produit, panier, checkout : le chemin de l'acheteur.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le tunnel d'achat",
+          "title": "Le tunnel d'achat, page par page",
           "body": "Une boutique, c'est un chemin :\n- **Accueil** : on comprend ce que tu vends\n- **Collection** : on parcourt une catégorie\n- **Fiche produit** : on découvre un article\n- **Panier** : on récapitule\n- **Checkout** : on paie\n\nÀ chaque étape, des visiteurs partent. Ton job : rendre le chemin simple."
         },
         {
           "type": "example",
-          "title": "La boutique de Léa",
-          "body": "Accueil : « Bougies naturelles coulées à la main en Bretagne » + 3 best-sellers.\nCollections : Bois, Fruité, Floral.\nFiche : photo, prix 24 €, notes olfactives, durée 40 h.\nPanier : récap + frais de port.\nCheckout : adresse, livraison, paiement."
+          "title": "Cas pratique : la structure du site de Léa",
+          "body": "Voici comment Léa organise sa boutique de bougies :\n- **Accueil** : « Bougies naturelles coulées à la main en Bretagne », avec ses 3 best-sellers\n- **Collections** : Boisé, Fruité, Floral\n- **Fiche produit** : photo, prix de 24 €, notes olfactives et 40 h de combustion\n- **Panier** : récapitulatif et frais de port\n- **Checkout** : adresse, mode de livraison et paiement"
         },
         {
           "type": "tip",
@@ -440,12 +440,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le thème, c'est la déco",
+          "title": "Le thème : rôle et critères de choix",
           "body": "Un **thème** (ou template) définit l'apparence de ta boutique : mise en page, typographies, couleurs, sections. Il en existe des gratuits et des payants.\n\nOn choisit un thème pour sa **structure** (adaptée à ton nombre de produits, à ton type de visuels), pas seulement pour ses jolies photos de démo."
         },
         {
           "type": "example",
-          "title": "Personnaliser sans tout casser",
+          "title": "Personnaliser son thème avec sobriété",
           "body": "Léa garde son thème gratuit et change seulement :\n- le logo et 2 couleurs de marque (beige + vert sauge)\n- 2 polices maximum\n- ses propres photos\n- l'ordre des sections de l'accueil\n\nRésultat : une boutique cohérente en un après-midi."
         },
         {
@@ -572,18 +572,18 @@
     },
     {
       "id": "m10-l05",
-      "title": "La fiche produit qui convertit",
+      "title": "Rédiger une fiche produit efficace",
       "summary": "Titre, prix, bénéfices, réassurance : tout ce qui fait cliquer « Ajouter au panier ».",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les ingrédients",
+          "title": "Les composantes d'une fiche produit",
           "body": "Une bonne fiche produit contient :\n- un **titre** clair\n- des **photos** de qualité\n- le **prix** bien visible\n- les **bénéfices** (ce que ça change pour le client)\n- les **caractéristiques** (taille, matière…)\n- des **avis** clients\n- la **réassurance** : livraison, retours, paiement sécurisé\n- un bouton d'achat bien visible"
         },
         {
           "type": "example",
-          "title": "Caractéristique vs bénéfice",
+          "title": "Caractéristiques et bénéfices : la différence",
           "body": "❌ « Gourde inox double paroi 500 ml. »\n✅ « Ton eau reste fraîche **24 h**, même en plein soleil. Inox double paroi, 500 ml, se glisse dans tous les sacs. »\n\nLa caractéristique dit ce que c'est. Le **bénéfice** dit ce que ça t'apporte."
         },
         {
@@ -716,12 +716,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les 3 types de photos",
+          "title": "Les trois types de photos produit",
           "body": "- **Packshot** : produit seul sur fond uni (blanc ou neutre), net et bien éclairé\n- **Photo d'ambiance (lifestyle)** : le produit en situation réelle\n- **Détails** : textures, coutures, dimensions avec un objet repère\n\nAjoute si possible une **courte vidéo** : elle montre le produit en mouvement."
         },
         {
           "type": "example",
-          "title": "Le kit à moins de 50 €",
+          "title": "Un équipement photo à petit budget",
           "body": "Pas besoin d'un studio :\n- ton smartphone récent\n- une fenêtre avec lumière naturelle (pas de soleil direct)\n- un grand carton blanc comme réflecteur\n- un trépied de téléphone\n\nLéa photographie ses 6 bougies en une matinée, pour le prix d'un trépied."
         },
         {
@@ -848,18 +848,18 @@
     },
     {
       "id": "m10-l07",
-      "title": "Les pages indispensables",
-      "summary": "À propos, contact, FAQ… et les pages légales que la loi impose.",
+      "title": "Pages essentielles et pages légales",
+      "summary": "À propos, contact, FAQ, ainsi que les pages légales que la loi impose.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les pages qui rassurent",
+          "title": "Les pages de réassurance",
           "body": "- **À propos** : qui tu es, pourquoi cette marque\n- **Contact** : email, formulaire, délai de réponse\n- **FAQ** : livraison, retours, tailles, entretien\n\nCes pages montrent qu'il y a un vrai humain derrière la boutique. Et un humain, on lui fait confiance."
         },
         {
           "type": "concept",
-          "title": "Les pages obligatoires",
+          "title": "Pages légales obligatoires d'une boutique",
           "body": "En France, une boutique en ligne doit notamment afficher :\n- les **mentions légales** (qui édite le site, qui l'héberge)\n- les **CGV** (prix, livraison, paiement, droit de rétractation, garanties)\n- une **politique de confidentialité** (données personnelles, RGPD)\n- une gestion des **cookies** conforme\n- une **fonction de rétractation** en ligne (depuis juin 2026)\n\nLes règles évoluent : fais vérifier par un pro ou une source officielle."
         },
         {
@@ -986,19 +986,19 @@
     },
     {
       "id": "m10-l08",
-      "title": "Pense mobile d'abord",
+      "title": "Concevoir pour le mobile d'abord",
       "summary": "La majorité de tes visiteurs arrive sur smartphone. Ton site doit être parfait sur un petit écran.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Mobile first",
+          "title": "Le principe du mobile first",
           "body": "En e-commerce, une grande partie du trafic (souvent la majorité) vient du **mobile**, surtout si tu fais de la pub sur TikTok ou Instagram.\n\n**Mobile first** = tu conçois et vérifies d'abord la version mobile, puis l'ordinateur. Pas l'inverse."
         },
         {
           "type": "example",
-          "title": "La check-list du pouce",
-          "body": "- Textes lisibles sans zoomer\n- Boutons assez gros pour le pouce\n- Bouton d'achat visible vite\n- Pas de pop-up qui couvre tout l'écran\n- Images légères, page rapide\n- Formulaire de paiement court, avec saisie auto"
+          "title": "Check-list de l'ergonomie mobile",
+          "body": "- Textes lisibles sans zoomer\n- Boutons assez gros pour le pouce\n- Bouton d'achat visible dès l'arrivée sur la fiche\n- Pas de pop-up qui couvre tout l'écran\n- Images légères, page rapide\n- Formulaire de paiement court, avec saisie auto"
         },
         {
           "type": "tip",
@@ -1121,19 +1121,19 @@
     },
     {
       "id": "m10-l09",
-      "title": "Les bases du SEO e-commerce",
+      "title": "Les fondamentaux du SEO e-commerce",
       "summary": "Apparaître sur Google sans payer : titres, descriptions, URL et contenu utile.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le SEO en une phrase",
+          "title": "Le SEO : définition et objectif",
           "body": "Le **SEO** (référencement naturel), c'est l'art d'apparaître dans les résultats de Google sans payer de pub.\n\nGoogle veut montrer la page la plus **utile** pour une recherche. Ton travail : lui expliquer clairement de quoi parle chaque page, et être réellement utile."
         },
         {
           "type": "example",
-          "title": "Les réglages de base",
-          "body": "Pour la fiche « Bougie Cèdre & Vanille » :\n- **Balise title** : Bougie parfumée Cèdre & Vanille – cire de soja | Lumea\n- **Méta-description** : 40 h de combustion, coulée à la main en Bretagne. Livraison offerte dès 49 €.\n- **URL** : /bougie-cedre-vanille\n- **Texte alternatif** de la photo : bougie cèdre vanille dans un pot en verre ambré"
+          "title": "Les réglages SEO d'une fiche produit",
+          "body": "Pour la fiche « Bougie Cèdre & Vanille » :\n- **Balise title** : Bougie parfumée Cèdre & Vanille – cire de soja | Lumea\n- **Méta-description** : 40 h de combustion, coulée à la main en Bretagne. Livraison offerte dès 49 €.\n- **URL** : /bougie-cedre-vanille\n- **Texte alternatif** de la photo : bougie cèdre vanille dans un pot en verre ambré\n\nChaque champ se remplit en quelques minutes dans l'éditeur de ta plateforme."
         },
         {
           "type": "tip",
@@ -1265,13 +1265,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le chiffre qui change tout",
+          "title": "Le taux de conversion : calcul et repères",
           "body": "**Taux de conversion** = commandes ÷ visiteurs × 100.\n\nEn e-commerce, il tourne souvent autour de **1 à 3 %**, selon le secteur et la source de trafic.\n\nLe **CRO** (Conversion Rate Optimization), c'est l'art d'améliorer ce taux : même trafic, plus de ventes."
         },
         {
           "type": "example",
-          "title": "Le pouvoir d'un petit pourcent",
-          "body": "Léa : 4 000 visiteurs/mois, 1,5 % de conversion, panier moyen 40 €.\n→ 60 commandes = 2 400 €.\n\nElle ajoute des avis, clarifie la livraison et simplifie le checkout : 2,5 %.\n→ 100 commandes = **4 000 €**. Même trafic, +67 % de chiffre d'affaires."
+          "title": "Cas pratique : l'effet d'un point de conversion",
+          "body": "Léa reçoit 4 000 visiteurs par mois, avec un taux de conversion de 1,5 % et un panier moyen de 40 €. Elle fait donc 60 commandes, soit 2 400 €.\n\nElle ajoute des avis, clarifie la livraison et simplifie le checkout : sa conversion passe à 2,5 %. Résultat : 100 commandes, soit **4 000 €**. Même trafic, +67 % de chiffre d'affaires."
         },
         {
           "type": "tip",
@@ -1400,7 +1400,7 @@
     {
       "id": "m10-g01",
       "type": "spot_error",
-      "title": "La fiche produit qui fait fuir",
+      "title": "Fiche produit : repérer les erreurs",
       "intro": "Cette fiche produit perd des ventes. Touche les 3 éléments qui posent problème.",
       "afterLesson": 5,
       "xp": 20,
@@ -1461,7 +1461,7 @@
     {
       "id": "m10-g02",
       "type": "swipe",
-      "title": "Obligatoire ou bonus ?",
+      "title": "Pages obligatoires ou recommandées",
       "intro": "Glisse chaque page à gauche si la loi l'exige pour une boutique en France, à droite si elle est recommandée mais optionnelle.",
       "afterLesson": 7,
       "xp": 15,
@@ -1513,7 +1513,7 @@
     {
       "id": "m10-g03",
       "type": "simulator",
-      "title": "Double ton CA sans un visiteur de plus",
+      "title": "Doubler son CA à trafic constant",
       "intro": "Joue sur la conversion et le panier moyen pour faire passer la boutique de Léa à au moins 5 000 € par mois.",
       "afterLesson": 10,
       "xp": 25,

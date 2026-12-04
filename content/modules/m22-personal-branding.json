@@ -2,7 +2,7 @@
   "id": "m22-personal-branding",
   "order": 22,
   "parcours": "vendre",
-  "title": "Le personal branding",
+  "title": "Développer sa marque personnelle",
   "emoji": "⭐",
   "description": "Deviens la personne qu'on suit, à qui on fait confiance et à qui on achète : positionnement, histoire, contenu et monétisation.",
   "objectives": [
@@ -18,18 +18,18 @@
   "lessons": [
     {
       "id": "m22-l01",
-      "title": "Le personal branding, c'est quoi ?",
+      "title": "Comprendre la marque personnelle",
       "summary": "Ta marque personnelle, c'est ce que les gens disent de toi quand tu n'es pas là.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
           "title": "Une réputation, pas un logo",
-          "body": "Le **personal branding**, c'est l'image que les gens ont de toi : ce que tu sais faire, ce que tu défends, comment tu parles. Ce n'est pas devenir une star. C'est être **la personne à laquelle on pense** quand un sujet précis arrive."
+          "body": "Le **personal branding**, c'est l'image que les gens ont de toi : ce que tu sais faire, ce que tu défends, ta façon de parler. Le but n'est pas de devenir une star. C'est d'être **la personne à laquelle on pense** dès qu'un sujet précis est abordé. Cette image se construit post après post, que tu t'en occupes ou non : autant la choisir."
         },
         {
           "type": "example",
-          "title": "Pourquoi ça vend",
+          "title": "Pourquoi une marque personnelle fait vendre",
           "body": "Deux boutiques vendent la même bougie à 25 €. L'une est anonyme. L'autre, c'est Camille, qui partage chaque semaine comment elle choisit ses cires et ses parfums. Ses abonnés **la connaissent** et lui font confiance. Résultat : ils achètent chez elle, même si c'est 3 € plus cher."
         },
         {
@@ -154,19 +154,19 @@
     },
     {
       "id": "m22-l02",
-      "title": "Définir son positionnement et son message",
-      "summary": "Je aide [qui] à [résultat] grâce à [méthode] : une phrase, et tout devient clair.",
+      "title": "Définir son positionnement",
+      "summary": "J'aide [qui] à [résultat] grâce à [méthode] : une phrase, et tout devient clair.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "La phrase magique",
-          "body": "Ton positionnement tient en une phrase :\n**J'aide [qui] à [obtenir quel résultat] grâce à [ta méthode / ton angle].**\nPlus c'est précis, plus c'est mémorable. Parler à tout le monde, c'est ne parler à personne."
+          "title": "La phrase de positionnement",
+          "body": "Ton positionnement tient en une phrase :\n**J'aide [qui] à [obtenir quel résultat] grâce à [ta méthode / ton angle].**\nPlus elle est précise, plus elle est mémorable : parler à tout le monde, c'est ne parler à personne. Cette phrase sert ensuite de filtre : chaque post et chaque offre doivent la servir. Teste-la sur un inconnu : s'il ne comprend pas en quelques secondes ce que tu fais, précise encore."
         },
         {
           "type": "example",
-          "title": "Flou vs précis",
-          "body": "Flou : « Je parle de cuisine. »\nPrécis : « J'aide les parents pressés à cuisiner sain en **20 minutes** grâce à des recettes avec **5 ingrédients max**. »\nLe deuxième sait exactement à qui il parle. Un parent pressé se dit : « C'est pour moi ! »"
+          "title": "Positionnement flou ou précis",
+          "body": "Flou : « Je parle de cuisine. »\nPrécis : « J'aide les parents pressés à cuisiner sain en **20 minutes** grâce à des recettes avec **5 ingrédients max**. »\nLa deuxième phrase dit exactement à qui elle s'adresse et ce qu'elle promet. Un parent pressé qui la lit se dit : « C'est pour moi ! » La première, elle, ne retient l'attention de personne."
         },
         {
           "type": "tip",
@@ -298,13 +298,13 @@
     },
     {
       "id": "m22-l03",
-      "title": "Raconter son histoire (storytelling)",
+      "title": "Raconter son histoire",
       "summary": "Une bonne histoire crée du lien : un avant, un déclic, un après.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "La structure simple",
+          "title": "Structure : avant, déclic, après",
           "body": "Une histoire qui marche suit souvent ce schéma :\n- **Avant** : ta situation, ton problème (le même que ton audience)\n- **Déclic** : l'échec, la rencontre ou la découverte qui change tout\n- **Après** : ce que tu as appris et ce que tu proposes aujourd'hui\nTon audience doit pouvoir se dire : « C'est exactement moi. »"
         },
         {
@@ -442,13 +442,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Une plateforme principale",
-          "body": "Chaque plateforme a ses codes, en général :\n- **LinkedIn** : pros, B2B, expertise métier\n- **Instagram** : visuel, lifestyle, communauté\n- **TikTok** : découverte rapide, vidéos courtes\n- **YouTube** : contenus longs, recherche\n- **Newsletter** : relation directe, qui t'appartient\nChoisis **1 plateforme principale** + éventuellement 1 secondaire."
+          "title": "Plateformes : codes et priorités",
+          "body": "Chaque plateforme a ses codes, en général :\n- **LinkedIn** : pros, B2B, expertise métier\n- **Instagram** : visuel, lifestyle, communauté\n- **TikTok** : découverte rapide, vidéos courtes\n- **YouTube** : contenus longs, recherche\n- **Newsletter** : relation directe, qui t'appartient\nChoisis **1 plateforme principale**, plus éventuellement 1 secondaire : mieux vaut être régulier sur un réseau que dispersé sur cinq."
         },
         {
           "type": "example",
-          "title": "Bien choisir",
-          "body": "Julien aide les PME à recruter. Ses clients sont des dirigeants : **LinkedIn** en principal. Manon vend des bijoux colorés à des 20-30 ans : **Instagram et TikTok**. Même effort, mais chacun parle là où ses clients passent du temps."
+          "title": "Choisir selon sa clientèle",
+          "body": "Julien aide les PME à recruter. Ses clients sont des dirigeants : il mise sur **LinkedIn**. Manon vend des bijoux colorés à des 20-30 ans : elle choisit **Instagram et TikTok**. Même effort, mais chacun parle là où ses clients passent du temps. Aucun des deux n'a choisi selon ses propres habitudes : ils sont partis de leur clientèle."
         },
         {
           "type": "tip",
@@ -578,7 +578,7 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les briques de ton identité",
+          "title": "Les composantes d'une identité visuelle",
           "body": "- **Photo de profil** : ton visage, bien éclairé, fond simple, la même partout\n- **2-3 couleurs** qui reviennent\n- **1-2 polices** lisibles\n- Un **style** de visuels (photos naturelles, illustrations, fonds unis…)\nLe but : qu'on reconnaisse ton post **avant même de lire ton nom**."
         },
         {
@@ -726,7 +726,7 @@
         },
         {
           "type": "tip",
-          "body": "En panne d'idées ? Note toutes les **questions** que tes clients te posent. Chaque question = un contenu. Et si quelqu'un la pose, d'autres se la posent aussi."
+          "body": "En panne d'idées ? Note toutes les **questions** que tes clients te posent : chacune peut devenir un contenu. Et si quelqu'un la pose, d'autres se la posent aussi."
         }
       ],
       "exercises": [
@@ -852,7 +852,7 @@
     },
     {
       "id": "m22-l07",
-      "title": "Construire la confiance et l'autorité",
+      "title": "Bâtir confiance et autorité",
       "summary": "La confiance se prouve : témoignages, résultats, régularité et transparence.",
       "xp": 10,
       "cards": [
@@ -994,13 +994,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les façons de monétiser",
-          "body": "- **Produits physiques** (ta boutique)\n- **Produits digitaux** : guides, templates, formations\n- **Services** : coaching, freelance, consulting\n- **Affiliation** : commission sur des produits recommandés\n- **Partenariats** de marques\nLe chemin classique : réseaux → **liste email** → offre."
+          "title": "Les modèles de monétisation",
+          "body": "- **Produits physiques** (ta boutique)\n- **Produits digitaux** : guides, templates, formations\n- **Services** : coaching, freelance, consulting\n- **Affiliation** : commission sur des produits recommandés\n- **Partenariats** de marques\nLe chemin classique : réseaux → **liste email** → offre. Au début, choisis un seul modèle : celui qui répond le mieux à ce que ton audience te demande déjà."
         },
         {
           "type": "example",
           "title": "Le calcul de Margaux",
-          "body": "Margaux a **10 000 abonnés** Instagram. **5 %** s'inscrivent à sa newsletter avec un guide gratuit → 500 inscrits. **4 %** achètent sa mini-formation à 97 € → **20 ventes = 1 940 €**. Pas besoin de millions d'abonnés : il faut une offre qui répond à un vrai besoin."
+          "body": "Margaux a **10 000 abonnés** Instagram. **5 %** s'inscrivent à sa newsletter en échange d'un guide gratuit, soit 500 inscrits. Parmi eux, **4 %** achètent sa mini-formation à 97 €, soit **20 ventes et 1 940 €**. Pas besoin de millions d'abonnés : il faut une offre qui répond à un vrai besoin."
         },
         {
           "type": "warning",
@@ -1132,7 +1132,7 @@
     {
       "id": "m22-g01",
       "type": "builder",
-      "title": "Écris une bio qui donne envie",
+      "title": "Rédiger une bio Instagram efficace",
       "intro": "Tu es Inès, tu aides les artisans à vendre en ligne. Assemble ta bio Instagram pièce par pièce.",
       "afterLesson": 2,
       "xp": 20,
@@ -1183,7 +1183,7 @@
     {
       "id": "m22-g02",
       "type": "spot_error",
-      "title": "Ce post casse ta crédibilité",
+      "title": "Repérer ce qui nuit à la crédibilité",
       "intro": "Inès veut prouver son expertise, mais 3 éléments de son post font fuir les clients. Trouve-les !",
       "afterLesson": 7,
       "xp": 20,
@@ -1294,7 +1294,7 @@
       {
         "id": "m22-q01",
         "type": "mcq",
-        "prompt": "Le personal branding, c'est avant tout…",
+        "prompt": "Que désigne avant tout le personal branding ?",
         "choices": [
           "Un logo professionnel",
           "La réputation que les gens associent à toi sur un sujet",

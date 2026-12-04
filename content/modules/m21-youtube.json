@@ -2,7 +2,7 @@
   "id": "m21-youtube",
   "order": 21,
   "parcours": "vendre",
-  "title": "YouTube",
+  "title": "YouTube pour l'e-commerce",
   "emoji": "▶️",
   "description": "Fais de YouTube une machine à clients : idées, titres, miniatures, rétention, SEO et monétisation, sans te perdre dans l'algorithme.",
   "objectives": [
@@ -18,7 +18,7 @@
   "lessons": [
     {
       "id": "m21-l01",
-      "title": "Pourquoi YouTube pour un business",
+      "title": "L'intérêt de YouTube pour vendre",
       "summary": "YouTube est un moteur de recherche vidéo : une bonne vidéo t'apporte des clients pendant des années.",
       "xp": 10,
       "cards": [
@@ -30,7 +30,7 @@
         {
           "type": "example",
           "title": "Léa et ses savons",
-          "body": "Léa vend des savons artisanaux. Elle publie « Comment fabriquer un savon à froid (débutant) ». Deux ans plus tard, la vidéo fait encore **environ 1 500 vues par mois**. Dans la description, un lien vers ses kits. Résultat : des ventes chaque semaine… sans repasser une seule fois devant la caméra."
+          "body": "Léa vend des savons artisanaux. Elle publie « Comment fabriquer un savon à froid (débutant) ». Deux ans plus tard, la vidéo fait encore **environ 1 500 vues par mois**. Dans la description, elle a placé un lien vers ses kits de fabrication. Résultat : des ventes chaque semaine, sans repasser une seule fois devant la caméra. La vidéo a été tournée une fois, mais elle continue de vendre."
         },
         {
           "type": "tip",
@@ -56,7 +56,7 @@
           "type": "true_false",
           "statement": "Sur YouTube, une vidéo publiée il y a deux ans peut encore t'apporter des clients aujourd'hui.",
           "answer": true,
-          "explanation": "Oui ! Tant que la vidéo répond à une recherche que les gens font encore, YouTube continue de la proposer. C'est l'effet « longue traîne »."
+          "explanation": "Oui ! Tant que la vidéo répond à une recherche que les gens font encore, YouTube continue de la proposer. C'est la force des contenus **intemporels**."
         },
         {
           "id": "m21-l01-e03",
@@ -160,13 +160,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Ta chaîne, c'est ta vitrine",
+          "title": "La page de chaîne comme vitrine",
           "body": "Quand quelqu'un aime ta vidéo, il clique sur ton nom. Il doit comprendre **en 3 secondes** : qui tu aides, sur quel sujet, et ce qu'il gagne à s'abonner. Les éléments clés :\n- **Nom** facile à retenir\n- **Photo de profil** lisible en tout petit\n- **Bannière** avec ta promesse\n- **Description** avec tes mots-clés\n- **Liens** vers ta boutique"
         },
         {
           "type": "example",
-          "title": "Avant / après",
-          "body": "Avant : « Chaîne de Thomas », bannière floue, aucune description.\nAprès : « Thomas | Café maison », bannière « Un café de barista chez toi, sans matériel hors de prix », description qui parle de **café, cafetière, mouture**, et un lien vers sa boutique de grains. Même Thomas, mais tout est clair."
+          "title": "Une chaîne avant et après optimisation",
+          "body": "Avant : « Chaîne de Thomas », une bannière floue et aucune description.\nAprès : « Thomas | Café maison », une bannière « Un café de barista chez toi, sans matériel hors de prix », une description qui parle de **café, cafetière, mouture**, et un lien vers sa boutique de grains. Le contenu n'a pas changé, mais un visiteur comprend désormais en un coup d'œil s'il est au bon endroit."
         },
         {
           "type": "tip",
@@ -256,7 +256,7 @@
               "Envoyer vers ta boutique"
             ]
           ],
-          "explanation": "Chaque élément a un job précis. Ensemble, ils transforment un visiteur curieux en abonné… puis en client."
+          "explanation": "Chaque élément a un rôle précis. Ensemble, ils transforment un visiteur curieux en abonné, puis en client."
         },
         {
           "id": "m21-l02-e07",
@@ -293,18 +293,18 @@
     },
     {
       "id": "m21-l03",
-      "title": "Vidéos longues vs Shorts",
+      "title": "Vidéos longues et Shorts",
       "summary": "Les Shorts font découvrir, les vidéos longues font confiance et vendent.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
           "title": "Deux formats, deux missions",
-          "body": "**Shorts** : vidéos verticales courtes, dans un fil qu'on fait défiler. Parfaits pour **être découvert** par plein de nouvelles personnes.\n**Vidéos longues** : souvent 8 à 20 minutes, trouvées via la recherche et les suggestions. Parfaites pour **expliquer, rassurer et vendre**."
+          "body": "**Shorts** : des vidéos verticales courtes, dans un fil qu'on fait défiler. Ils sont parfaits pour **être découvert** par beaucoup de nouvelles personnes.\n**Vidéos longues** : souvent 8 à 20 minutes, trouvées via la recherche et les suggestions. Elles sont parfaites pour **expliquer, rassurer et vendre**.\nLes deux se complètent : les Shorts attirent de nouveaux spectateurs, les vidéos longues les transforment en clients."
         },
         {
           "type": "example",
-          "title": "Le duo gagnant",
+          "title": "Shorts et vidéo longue : le cas de Marie",
           "body": "Marie vend des moules à gâteaux. Short : « Le démoulage parfait en 3 secondes 🤯 » → **60 000 vues**, des curieux découvrent la chaîne. Vidéo longue : « Réussir son premier fraisier : le guide complet » → **4 000 vues**, mais un vrai public qui achète ses moules via le lien."
         },
         {
@@ -431,7 +431,7 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Pars de ce que les gens cherchent",
+          "title": "Partir des recherches réelles",
           "body": "Ne te demande pas « de quoi j'ai envie de parler ? » mais « **qu'est-ce que mes clients tapent dans la barre de recherche ?** ». Les sources gratuites :\n- L'**autocomplétion** de YouTube\n- Les **commentaires** de tes concurrents\n- Les questions de tes **clients** (SAV, DM)\n- Les vidéos qui marchent bien chez les autres"
         },
         {
@@ -570,13 +570,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le CTR, ton premier score",
-          "body": "Le **taux de clics (CTR)** = clics ÷ impressions. Si ta vidéo est affichée 10 000 fois et cliquée 500 fois, ton CTR est de **5 %**. Titre et miniature sont les deux leviers qui font monter ce chiffre. Une vidéo géniale que personne ne clique… reste invisible."
+          "title": "Le CTR : le premier indicateur",
+          "body": "Le **taux de clics (CTR)** = clics ÷ impressions. Si ta vidéo est affichée 10 000 fois et cliquée 500 fois, ton CTR est de **5 %**. Titre et miniature sont les deux leviers qui font monter ce chiffre : une excellente vidéo que personne ne clique reste invisible. Compare ton CTR à celui de tes autres vidéos plutôt qu'à une norme universelle, car il varie selon la niche et la source de trafic."
         },
         {
           "type": "example",
-          "title": "Le duo titre + miniature",
-          "body": "Titre : « J'ai testé 5 aspirateurs à moins de 150 € ».\nMiniature : 5 aspirateurs alignés, un gros ✅ sur l'un d'eux, ton visage surpris, 3 mots max : « LE MEILLEUR ? ».\nLe titre **informe**, la miniature **intrigue**. Ils se complètent sans se répéter mot pour mot."
+          "title": "Associer titre et miniature",
+          "body": "Titre : « J'ai testé 5 aspirateurs à moins de 150 € ».\nMiniature : 5 aspirateurs alignés, un gros ✅ sur l'un d'eux, ton visage surpris et 3 mots au maximum : « LE MEILLEUR ? ».\nLe titre **informe** et contient le mot-clé, la miniature **intrigue**. Ils se complètent sans se répéter mot pour mot."
         },
         {
           "type": "warning",
@@ -710,13 +710,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La rétention, c'est quoi ?",
-          "body": "La **rétention** mesure combien de temps les gens restent. Si ta vidéo dure 10 min et que la durée moyenne de visionnage est 4 min, la rétention moyenne est de **40 %**. Plus les gens restent, plus YouTube a de raisons de recommander ta vidéo."
+          "title": "La rétention : définition et calcul",
+          "body": "La **rétention** mesure combien de temps les gens restent sur ta vidéo. Si elle dure 10 min et que la durée moyenne de visionnage est de 4 min, la rétention moyenne est de **40 %**. Plus les gens restent, plus YouTube a de raisons de recommander ta vidéo. Ce pourcentage n'est ni bon ni mauvais en soi : compare-le à celui de tes vidéos de durée similaire."
         },
         {
           "type": "example",
-          "title": "Une structure qui tient",
-          "body": "1. **Accroche** (0-10 s) : « Ton pain est plat ? C'est sûrement à cause de cette erreur. »\n2. **Promesse** : « À la fin, tu sauras le rattraper. »\n3. **Contenu** en étapes claires, avec des relances (« et l'erreur n°3 est la plus courante… »)\n4. **Appel à l'action** : lien vers ton kit levain, vidéo suivante."
+          "title": "Une structure qui retient l'audience",
+          "body": "1. **Accroche** (0-10 s) : « Ton pain est plat ? C'est sûrement à cause de cette erreur. »\n2. **Promesse** : « À la fin, tu sauras le rattraper. »\n3. **Contenu** en étapes claires, avec des relances : « Et l'erreur n°3 est la plus courante. »\n4. **Appel à l'action** : invite à découvrir ton kit levain (lien en description), puis propose la vidéo suivante."
         },
         {
           "type": "tip",
@@ -842,23 +842,23 @@
     },
     {
       "id": "m21-l07",
-      "title": "SEO YouTube",
+      "title": "Le référencement sur YouTube",
       "summary": "Aide YouTube à comprendre ta vidéo pour qu'il la montre aux bonnes personnes.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les signaux qui comptent",
-          "body": "Le SEO YouTube, c'est aider l'algorithme à comprendre **de quoi parle ta vidéo**. Les éléments clés :\n- **Titre** avec le mot-clé principal\n- **Description** : 2-3 premières lignes claires, puis détails\n- **Chapitres** (horodatages)\n- **Sous-titres** soignés\n- Et surtout : CTR et rétention, qui prouvent que la vidéo plaît."
+          "title": "Les signaux du référencement",
+          "body": "Le SEO YouTube consiste à aider l'algorithme à comprendre **de quoi parle ta vidéo**. Les éléments clés :\n- **Titre** avec le mot-clé principal\n- **Description** : 2 ou 3 premières lignes claires, puis les détails\n- **Chapitres** (horodatages)\n- **Sous-titres** soignés\n- Et surtout : le CTR et la rétention, qui prouvent que la vidéo plaît."
         },
         {
           "type": "example",
-          "title": "Une description bien faite",
+          "title": "Rédiger une description efficace",
           "body": "« Ton espresso est amer ? Dans cette vidéo, je t'explique comment **régler la mouture** de ta machine à café.\n🛒 Mon moulin recommandé : [lien]\n00:00 Le problème\n01:15 Mouture trop fine\n03:40 Le bon réglage »\nMot-clé au début, lien utile, chapitres : YouTube et le spectateur comprennent tout."
         },
         {
           "type": "warning",
-          "body": "Le **bourrage de mots-clés** (répéter « café café café ») est inutile, voire pénalisant. Et les tags ont aujourd'hui un rôle mineur selon YouTube. Les limites de caractères des champs peuvent changer : vérifie-les dans YouTube Studio."
+          "body": "Le **bourrage de mots-clés** (répéter « café café café ») est inutile, voire pénalisant. Selon YouTube, les tags jouent aujourd'hui un rôle mineur, surtout utile pour les mots souvent mal orthographiés. Les limites de caractères des champs peuvent changer : vérifie-les dans YouTube Studio."
         }
       ],
       "exercises": [
@@ -980,14 +980,14 @@
     },
     {
       "id": "m21-l08",
-      "title": "Monétisation : partenariat, affiliation, produits",
+      "title": "Monétiser sa chaîne YouTube",
       "summary": "La pub YouTube n'est qu'une source de revenus parmi d'autres, et rarement la plus grosse.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Trois façons de gagner de l'argent",
-          "body": "- **Programme Partenaire YouTube** : une part des revenus publicitaires, une fois certains seuils atteints (abonnés + heures de visionnage ou vues de Shorts).\n- **Affiliation** : une commission sur les produits que tu recommandes via un lien.\n- **Tes propres produits** : ta boutique, tes formations, tes services. Souvent la source la plus rentable."
+          "title": "Les sources de revenus d'une chaîne",
+          "body": "- **Programme Partenaire YouTube** : une part des revenus publicitaires, une fois certains seuils atteints (abonnés + heures de visionnage ou vues de Shorts).\n- **Affiliation** : une commission sur les produits que tu recommandes via un lien.\n- **Partenariats de marque** : une marque te paie pour présenter son produit.\n- **Tes propres produits** : ta boutique, tes formations, tes services. C'est souvent la source la plus rentable."
         },
         {
           "type": "example",
@@ -1119,19 +1119,19 @@
     },
     {
       "id": "m21-l09",
-      "title": "YouTube Ads (notions)",
+      "title": "Les bases de YouTube Ads",
       "summary": "Payer pour montrer ta vidéo aux bonnes personnes, en surveillant ce que coûte chaque client.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Comment ça marche",
+          "title": "Le fonctionnement de YouTube Ads",
           "body": "YouTube Ads se gère depuis **Google Ads**. Tu choisis une vidéo, une audience (centres d'intérêt, recherches, mots-clés…) et un budget. Formats courants : annonces **désactivables** (skippables), **non désactivables** courtes, et annonces dans les résultats ou suggestions. Les noms et options exacts évoluent : vérifie dans Google Ads."
         },
         {
           "type": "example",
-          "title": "Lire les chiffres",
-          "body": "Tu dépenses **150 €**. Coût par vue (CPV) : 0,05 € → 3 000 vues. 1 % cliquent = 30 visites. 10 % achètent = **3 ventes**. Coût par acquisition (CPA) : 150 ÷ 3 = **50 €**. Si ton produit rapporte 20 € de marge, tu perds de l'argent. Les chiffres décident, pas les vues."
+          "title": "Calculer le coût d'une vente",
+          "body": "Tu dépenses **150 €** avec un coût par vue (CPV) de 0,05 € : tu obtiens 3 000 vues. Si 1 % des spectateurs cliquent, cela fait 30 visites, et si 10 % de ces visiteurs achètent, **3 ventes**. Ton coût par acquisition (CPA) est donc de 150 ÷ 3 = **50 €**. Si chaque vente te laisse 20 € de marge, tu perds 30 € par client. Ce sont ces chiffres qui décident, pas le nombre de vues."
         },
         {
           "type": "tip",
@@ -1259,11 +1259,11 @@
     {
       "id": "m21-g01",
       "type": "swipe",
-      "title": "Bon titre ou titre mou ?",
-      "intro": "Ta chaîne parle d'e-commerce. Glisse chaque titre : est-ce qu'il donne envie de cliquer… et tient-il sa promesse ?",
+      "title": "Titre efficace ou titre faible",
+      "intro": "Ta chaîne parle d'e-commerce. Glisse chaque titre : donne-t-il envie de cliquer, et tient-il sa promesse ?",
       "afterLesson": 5,
       "xp": 20,
-      "leftLabel": "Titre mou",
+      "leftLabel": "Titre faible",
       "rightLabel": "Bon titre",
       "cards": [
         {
@@ -1316,7 +1316,7 @@
     {
       "id": "m21-g02",
       "type": "simulator",
-      "title": "Ta chaîne, combien ça rapporte ?",
+      "title": "Calculer les revenus d'une chaîne",
       "intro": "Avec la pub YouTube seule, ta chaîne rapporte des miettes. Atteins 600 € par mois en combinant pub et lien vers ton produit.",
       "afterLesson": 8,
       "xp": 25,
@@ -1363,7 +1363,7 @@
     {
       "id": "m21-g03",
       "type": "speed_round",
-      "title": "Chrono YouTube",
+      "title": "Révision chronométrée : YouTube",
       "intro": "Vrai ou faux ? Révise tout le module YouTube avant que le chrono ne tombe à zéro.",
       "afterLesson": 9,
       "xp": 20,

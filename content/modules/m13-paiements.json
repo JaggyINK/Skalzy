@@ -2,7 +2,7 @@
   "id": "m13-paiements",
   "order": 13,
   "parcours": "construire",
-  "title": "Mettre en place les paiements",
+  "title": "Les paiements en ligne",
   "emoji": "💳",
   "description": "Encaisse tes premières ventes sereinement : solutions, frais, sécurité, litiges, remboursements et TVA, sans jargon.",
   "objectives": [
@@ -16,23 +16,23 @@
   "lessons": [
     {
       "id": "m13-l01",
-      "title": "Le voyage d'un paiement",
+      "title": "Le parcours d'un paiement en ligne",
       "summary": "Ce qui se passe entre le clic sur « Payer » et l'argent sur ton compte.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Quatre acteurs en coulisses",
+          "title": "Les quatre acteurs d'un paiement",
           "body": "Quand Léa paie avec sa carte, plusieurs acteurs entrent en scène :\n- **Le client** et **sa banque** (la banque émettrice de la carte)\n- **Toi**, le marchand\n- **Le prestataire de paiement** (PSP) qui encaisse pour toi\n- **Le réseau de carte** (Visa, Mastercard, CB…) qui relie tout ce petit monde."
         },
         {
           "type": "concept",
-          "title": "Autorisation, puis règlement",
+          "title": "De l'autorisation au versement",
           "body": "1. **Autorisation** : la banque du client vérifie en quelques secondes qu'il y a assez d'argent et que la carte est valide.\n2. **Capture** : le paiement est confirmé.\n3. **Règlement** : l'argent arrive sur ton solde chez le PSP.\n4. **Versement** : le PSP vire ton solde sur ton compte bancaire, souvent quelques jours plus tard."
         },
         {
           "type": "example",
-          "title": "La bougie de Léa",
+          "title": "Exemple : le délai de versement",
           "body": "Lundi, Léa achète une bougie à **28 €**. Le paiement est accepté en 3 secondes. Mais tu ne vois l'argent sur ton compte pro que **quelques jours après**, une fois les frais déduits. C'est normal : on appelle ça le **délai de versement**."
         },
         {
@@ -165,13 +165,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Deux grandes familles",
+          "title": "Paiement intégré ou prestataire indépendant",
           "body": "- **Le paiement intégré à ta plateforme** (ex. Shopify Payments) : rien à brancher, tout est dans ton back-office.\n- **Les prestataires indépendants** (ex. Stripe, PayPal, Mollie, Adyen…) : tu les connectes à ta boutique, ton site ou ton app.\nBeaucoup de boutiques combinent les deux : un paiement par carte principal + PayPal en option."
         },
         {
           "type": "example",
-          "title": "Trois profils, trois choix",
-          "body": "- **Inès**, boutique Shopify : elle active le paiement intégré en 10 minutes.\n- **Hugo**, site WooCommerce : il installe l'extension Stripe.\n- **Malik**, vend des formations : il ajoute PayPal, car une partie de ses clients ne veut pas sortir sa carte."
+          "title": "Trois boutiques, trois solutions de paiement",
+          "body": "- **Inès**, boutique Shopify : elle active le paiement intégré en 10 minutes.\n- **Hugo**, site WooCommerce : il installe l'extension Stripe.\n- **Malik**, vend des formations : il ajoute PayPal, car une partie de ses clients ne veut pas sortir sa carte.\nLe bon choix dépend d'abord de ta plateforme, puis des habitudes de paiement de tes clients."
         },
         {
           "type": "tip",
@@ -311,12 +311,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Un pourcentage + un fixe",
+          "title": "Structure des frais : pourcentage et fixe",
           "body": "La plupart des prestataires prennent **un pourcentage du montant** + **un petit montant fixe** par transaction. Exemple fictif : **1,5 % + 0,25 €**. Les frais varient selon le pays de la carte, le type de carte et ton abonnement."
         },
         {
           "type": "example",
-          "title": "Calcul sur une commande",
+          "title": "Calculer les frais d'une commande de 40 €",
           "body": "Avec des frais d'exemple de **1,5 % + 0,25 €** sur une commande de **40 €** :\n- 1,5 % de 40 € = **0,60 €**\n- + 0,25 € de fixe\n- Frais totaux : **0,85 €**\nTu touches donc **39,15 €**."
         },
         {
@@ -444,18 +444,18 @@
     },
     {
       "id": "m13-l04",
-      "title": "Quels moyens de paiement proposer ?",
+      "title": "Choisir ses moyens de paiement",
       "summary": "Carte, wallets, paiement en plusieurs fois : les bons choix pour vendre plus.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le trio de base",
+          "title": "Carte, wallets et paiement fractionné",
           "body": "- **La carte bancaire** : incontournable.\n- **Les wallets** (Apple Pay, Google Pay, PayPal…) : payer en 2 clics, surtout sur mobile.\n- **Le paiement fractionné** (« payer en 3 ou 4 fois ») : utile pour les paniers plus élevés.\nSelon les pays, des moyens locaux comptent aussi (ex. Bancontact en Belgique, TWINT en Suisse)."
         },
         {
           "type": "example",
-          "title": "Le canapé de Sami",
+          "title": "Cas pratique : le paiement en 4 fois de Sami",
           "body": "Sami vend des fauteuils à **480 €**. Il active le paiement en 4 fois : la cliente paie **120 €** par échéance. Le prestataire de paiement fractionné prend le risque et verse en général le montant à Sami, contre une commission plus élevée qu'une carte classique."
         },
         {
@@ -601,12 +601,12 @@
         },
         {
           "type": "concept",
-          "title": "3D Secure, l'outil",
+          "title": "3D Secure : l'outil d'authentification",
           "body": "**3D Secure** est le système qui réalise cette authentification : c'est l'écran où la banque demande de valider dans son appli. Bonus : quand le paiement a été authentifié, la responsabilité en cas de fraude est souvent **transférée à la banque** du client."
         },
         {
           "type": "concept",
-          "title": "PCI-DSS, la norme des données de carte",
+          "title": "PCI-DSS : la norme des données de carte",
           "body": "**PCI-DSS** est la norme de sécurité pour tous ceux qui traitent des numéros de carte. Bonne nouvelle : si tu passes par un prestataire reconnu et ne stockes **jamais** de numéros de carte toi-même, c'est lui qui gère l'essentiel."
         },
         {
@@ -733,23 +733,23 @@
     },
     {
       "id": "m13-l06",
-      "title": "Fraude et litiges",
+      "title": "Prévenir la fraude et les litiges",
       "summary": "Repérer une commande suspecte et réagir à un chargeback.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le chargeback, c'est quoi ?",
+          "title": "Le chargeback : définition et coûts",
           "body": "Un **chargeback** (ou litige, rétrofacturation) arrive quand un client conteste un paiement **auprès de sa banque** plutôt qu'auprès de toi. La banque reprend l'argent en attendant l'enquête, et ton prestataire facture souvent des **frais de litige**, même si tu gagnes."
         },
         {
           "type": "concept",
-          "title": "Les signaux d'alerte",
+          "title": "Les signaux d'alerte de fraude",
           "body": "Une commande mérite un second regard si :\n- l'adresse de livraison est très loin du pays de la carte\n- plusieurs cartes différentes sont testées en quelques minutes\n- le panier est énorme pour un nouveau client\n- l'email ressemble à « xkq8821@… »\nUn seul signal ne prouve rien : c'est l'accumulation qui compte."
         },
         {
           "type": "tip",
-          "title": "Ton dossier de défense",
+          "title": "Constituer son dossier de défense",
           "body": "Pour répondre à un litige, garde des **preuves** : numéro de suivi avec livraison confirmée, échanges avec le client, description du produit, conditions de vente acceptées. Réponds dans le **délai** indiqué par ton prestataire."
         },
         {
@@ -794,7 +794,7 @@
         {
           "id": "m13-l06-e04",
           "type": "scenario",
-          "context": "Nouvelle commande : 6 casques audio à **1 200 €**, carte émise au Canada, livraison express dans un autre pays, email « zz91kq@… ». Ton premier gros client ?",
+          "context": "Nouvelle commande : 6 casques audio pour **1 200 €** au total, carte émise au Canada, livraison express dans un autre pays, email « zz91kq@… ». Ton premier gros client ?",
           "prompt": "Quelle est la meilleure réaction ?",
           "choices": [
             "Mettre la commande en attente et vérifier (contact client, outils anti-fraude)",
@@ -878,23 +878,23 @@
     },
     {
       "id": "m13-l07",
-      "title": "Remboursements et politique de retour",
+      "title": "Remboursements et retours",
       "summary": "Rembourser proprement et écrire une politique de retour claire.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le droit de rétractation",
+          "title": "Le droit de rétractation de 14 jours",
           "body": "Dans l'Union européenne, un particulier qui achète en ligne dispose en principe d'un **droit de rétractation de 14 jours** pour changer d'avis, sans se justifier. Il existe des exceptions (produits personnalisés, denrées périssables, contenus numériques déjà téléchargés avec accord…). Vérifie les règles de ton pays."
         },
         {
           "type": "concept",
-          "title": "Ta politique de retour",
+          "title": "Rédiger sa politique de retour",
           "body": "Ta page « Retours » doit répondre clairement à :\n- **Combien de temps** pour retourner ?\n- **Qui paie** le retour ?\n- **Dans quel état** le produit doit revenir ?\n- **Comment** et **quand** le client est remboursé ?\nUne politique claire rassure avant l'achat. Et depuis juin 2026, ton site doit aussi proposer une **fonction de rétractation en ligne**."
         },
         {
           "type": "example",
-          "title": "Un remboursement partiel",
+          "title": "Exemple de remboursement partiel",
           "body": "Julie commande 3 t-shirts à **25 €** et en renvoie 1. Tu fais un **remboursement partiel** de 25 € depuis ton back-office, sur le moyen de paiement d'origine. Elle garde les 2 autres. Simple et propre."
         },
         {
@@ -1028,22 +1028,22 @@
       "cards": [
         {
           "type": "concept",
-          "title": "HT, TVA, TTC",
+          "title": "HT, TVA et TTC : les définitions",
           "body": "- **HT** : hors taxes, ce que tu gardes (avant tes charges).\n- **TVA** : la taxe que tu collectes pour l'État.\n- **TTC** : toutes taxes comprises, ce que paie le client.\nEn France, le taux normal est de **20 %** sur la plupart des produits. TTC = HT × 1,20."
         },
         {
           "type": "example",
-          "title": "Le carnet à 24 € TTC",
+          "title": "Calculer la TVA d'un carnet à 24 € TTC",
           "body": "Ton carnet est affiché **24 € TTC**. Avec une TVA à 20 % :\n- HT = 24 ÷ 1,20 = **20 €**\n- TVA = 24 − 20 = **4 €**\nCes 4 € ne sont pas à toi : tu les reverses à l'État."
         },
         {
           "type": "concept",
-          "title": "La facture",
+          "title": "Les mentions obligatoires d'une facture",
           "body": "Une facture contient au minimum : un **numéro unique** et chronologique, la date, ton identité et celle du client, la désignation des produits, les montants HT, la TVA et le TTC. Si tu bénéficies d'une franchise de TVA, une **mention spéciale** remplace la TVA."
         },
         {
           "type": "warning",
-          "body": "Seuils de franchise, taux, vente à l'étranger (guichet unique OSS), facturation électronique : ces règles **changent régulièrement**. Ex. : depuis septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques ; les petites devront les émettre dès septembre 2027. Vérifie sur le site officiel des impôts ou avec un comptable."
+          "body": "Seuils de franchise, taux, vente à l'étranger (guichet unique OSS), facturation électronique : ces règles **changent régulièrement**. Par exemple, depuis septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques, et les PME et micro-entreprises devront les émettre dès septembre 2027. Vérifie sur le site officiel des impôts ou avec un comptable."
         }
       ],
       "exercises": [
@@ -1169,7 +1169,7 @@
     {
       "id": "m13-g01",
       "type": "simulator",
-      "title": "Dilue les frais fixes",
+      "title": "Diluer les frais fixes par panier",
       "intro": "Les frais te mangent 4,6 % de chaque vente. Ajuste le prix et le nombre d'articles par panier pour descendre à 2,5 % ou moins.",
       "afterLesson": 3,
       "xp": 20,
@@ -1207,7 +1207,7 @@
     {
       "id": "m13-g02",
       "type": "spot_error",
-      "title": "L'email de confirmation piégé",
+      "title": "Corriger un email de confirmation",
       "intro": "Cet email de confirmation de commande contient 3 erreurs qui peuvent coûter cher. Trouve-les !",
       "afterLesson": 7,
       "xp": 20,
@@ -1268,7 +1268,7 @@
     {
       "id": "m13-g03",
       "type": "speed_round",
-      "title": "Chrono de la caisse",
+      "title": "Paiements : vrai ou faux en chrono",
       "intro": "Frais, sécurité, litiges, TVA : vrai ou faux ? Réponds avant que le client ne s'impatiente au checkout !",
       "afterLesson": 8,
       "xp": 20,

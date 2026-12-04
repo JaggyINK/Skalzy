@@ -2,7 +2,7 @@
   "id": "m20-meta-ads",
   "order": 20,
   "parcours": "vendre",
-  "title": "Meta Ads (Facebook & Instagram)",
+  "title": "Meta Ads : Facebook et Instagram",
   "emoji": "📘",
   "description": "Pixel, audiences, créas, métriques et scaling : lance des pubs Facebook et Instagram rentables, chiffres à l'appui.",
   "objectives": [
@@ -17,18 +17,18 @@
   "lessons": [
     {
       "id": "m20-l01",
-      "title": "L'écosystème Meta en 4 pièces",
+      "title": "L'écosystème Meta et ses accès",
       "summary": "Portefeuille business, compte pub, Page, Instagram : qui fait quoi, et comment tout relier proprement.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les 4 pièces du puzzle",
+          "title": "Les quatre éléments de l'écosystème Meta",
           "body": "- **Le portefeuille business** (anciennement appelé Business Manager) : le coffre-fort qui rassemble tous tes actifs\n- **Le compte publicitaire** : là où vivent tes campagnes et ton moyen de paiement\n- **La Page Facebook** : l'identité au nom de laquelle tes pubs sont publiées\n- **Le compte Instagram** : relié pour diffuser aussi au nom de ton profil Insta"
         },
         {
           "type": "concept",
-          "title": "Les accès, sans partager ton mot de passe",
+          "title": "Donner des accès sans partager ses identifiants",
           "body": "Un freelance ou un associé doit t'aider ? Ajoute-le **comme personne** dans ton portefeuille business, avec uniquement les **droits nécessaires**.\n\nNe donne jamais tes identifiants Facebook. Active la **double authentification** : un compte pub piraté, c'est ta carte bancaire qui paie les pubs de quelqu'un d'autre."
         },
         {
@@ -38,7 +38,7 @@
         },
         {
           "type": "tip",
-          "body": "Les noms des menus et des outils Meta changent régulièrement (Business Manager, Meta Business Suite, portefeuille business…). Retiens le rôle de chaque pièce : lui ne change pas."
+          "body": "Les noms des menus et des outils Meta changent régulièrement (Business Manager, Meta Business Suite, portefeuille business, etc.). Retiens plutôt le rôle de chaque élément : lui ne change pas."
         }
       ],
       "exercises": [
@@ -167,27 +167,27 @@
     {
       "id": "m20-l02",
       "title": "Le pixel et l'API de conversions",
-      "summary": "Sans mesure, Meta vise à l'aveugle. Comprends comment remonter les ventes de ta boutique.",
+      "summary": "Sans mesure, Meta vise à l'aveugle. Comprends comment faire remonter les ventes de ta boutique jusqu'à Meta.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le pixel",
+          "title": "Le pixel Meta : la mesure côté navigateur",
           "body": "Le **pixel Meta** est un bout de code installé sur ton site. Il envoie à Meta les **événements** des visiteurs :\n- vue de page\n- vue de produit\n- ajout au panier\n- début de paiement\n- achat\n\nGrâce à ça, Meta sait **qui achète** et peut trouver des gens qui leur ressemblent."
         },
         {
           "type": "concept",
-          "title": "L'API de conversions",
+          "title": "L'API de conversions : la mesure côté serveur",
           "body": "Le pixel passe par le **navigateur** : bloqueurs de pub, refus de cookies et restrictions des téléphones lui font perdre des données.\n\nL'**API de conversions** envoie les événements depuis ton **serveur** ou ta boutique. Le mieux : utiliser **les deux**, avec un identifiant d'événement commun pour que Meta **déduplique** (ne compte pas deux fois la même vente)."
         },
         {
           "type": "example",
-          "title": "Sur Shopify ou autre",
-          "body": "Inès a une boutique Shopify. Elle n'a pas codé une ligne : elle a connecté l'intégration officielle Meta depuis sa boutique, qui installe pixel + API de conversions.\n\nPuis elle a fait un achat test et vérifié dans l'outil de test des événements que l'**achat** remontait bien, une seule fois."
+          "title": "Installer le suivi sans coder",
+          "body": "Inès a une boutique Shopify. Elle n'a pas codé une ligne : elle a connecté l'intégration officielle Meta depuis sa boutique, qui installe le pixel et l'API de conversions. La plupart des plateformes e-commerce proposent une intégration similaire.\n\nEnsuite, elle a fait un achat test et vérifié dans l'outil de test des événements que l'**achat** remontait bien, une seule fois."
         },
         {
           "type": "warning",
-          "body": "Lancer une campagne Ventes sans pixel qui fonctionne, c'est demander à Meta de trouver des acheteurs… sans lui dire qui achète. Teste toujours avant de dépenser."
+          "body": "Lancer une campagne Ventes sans pixel qui fonctionne, c'est demander à Meta de trouver des acheteurs sans lui dire qui achète. Teste toujours le suivi avant de dépenser."
         }
       ],
       "exercises": [
@@ -313,24 +313,24 @@
     },
     {
       "id": "m20-l03",
-      "title": "Campagne, ensemble, publicité",
+      "title": "Structurer une campagne Meta",
       "summary": "La structure à 3 étages de Meta Ads, et une organisation simple pour débuter.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les 3 étages",
-          "body": "- **Campagne** : l'**objectif** (ventes, trafic…), et éventuellement le budget\n- **Ensemble de publicités** : **qui** (audience), **où** (placements), **combien** et **quand**, et l'événement d'optimisation\n- **Publicité** : la **créa** (image, vidéo), le texte, le titre, le lien et le bouton\n\nUne campagne contient des ensembles, qui contiennent des pubs."
+          "title": "Campagne, ensemble et publicité",
+          "body": "- **Campagne** : l'**objectif** (ventes, trafic, etc.) et, éventuellement, le budget\n- **Ensemble de publicités** : **qui** (audience), **où** (placements), **combien** et **quand**, et l'événement d'optimisation\n- **Publicité** : la **créa** (image, vidéo), le texte, le titre, le lien et le bouton\n\nUne campagne contient des ensembles, qui contiennent des pubs."
         },
         {
           "type": "concept",
-          "title": "Où mettre le budget ?",
-          "body": "Deux options :\n- **Budget au niveau campagne** : Meta répartit lui-même entre les ensembles (option souvent nommée Advantage campaign budget)\n- **Budget au niveau ensemble** : tu fixes le budget de chaque ensemble\n\nLe 1er simplifie, le 2e donne plus de contrôle pour tester. Les deux se valent pour débuter."
+          "title": "Budget de campagne ou budget d'ensemble",
+          "body": "Deux options :\n- **Budget au niveau de la campagne** : Meta répartit lui-même l'argent entre les ensembles (option rattachée à la gamme Advantage+, longtemps appelée CBO)\n- **Budget au niveau de l'ensemble** : tu fixes le budget de chaque ensemble\n\nLa première option simplifie la gestion ; la seconde te donne plus de contrôle pour tester. Pour débuter, les deux fonctionnent."
         },
         {
           "type": "example",
-          "title": "Une structure de débutant",
-          "body": "Paul vend des tapis de bain en terre de diatomée :\n- 1 campagne **Ventes**, 40 €/jour\n- 1 ensemble : France, 25–60 ans, audience large\n- 4 pubs : 2 vidéos, 1 image, 1 carrousel\n\nSimple, lisible, et l'algorithme a assez de budget par ensemble pour apprendre."
+          "title": "Une structure simple pour débuter",
+          "body": "Paul vend des tapis de bain en terre de diatomée :\n- 1 campagne **Ventes**, 40 €/jour\n- 1 ensemble : France, 25–60 ans, audience large\n- 4 pubs : 2 vidéos, 1 image, 1 carrousel\n\nLa structure est simple et lisible. Avec un seul ensemble, tout le budget est concentré : l'algorithme reçoit assez de données pour apprendre."
         },
         {
           "type": "tip",
@@ -454,24 +454,24 @@
     },
     {
       "id": "m20-l04",
-      "title": "Objectifs et optimisation",
+      "title": "Choisir le bon objectif de campagne",
       "summary": "Meta te donne exactement ce que tu demandes. Apprends à lui demander des ventes, pas juste des clics.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Tu obtiens ce que tu demandes",
-          "body": "L'objectif dit à Meta **quel type de personne chercher**. Les grandes familles (les noms peuvent évoluer) :\n- **Notoriété** : être vu\n- **Trafic** : des clics vers ton site\n- **Interactions** : likes, commentaires, messages\n- **Prospects** : récolter des contacts\n- **Ventes** : des achats\n\nObjectif Trafic = Meta trouve des **cliqueurs**, pas forcément des acheteurs."
+          "title": "L'objectif détermine le résultat",
+          "body": "L'objectif dit à Meta **quel type de personne chercher**. Les grandes familles (les noms peuvent évoluer) :\n- **Notoriété** : être vu\n- **Trafic** : des clics vers ton site\n- **Interactions** : likes, commentaires, messages\n- **Prospects** : récolter des contacts\n- **Ventes** : des achats\n\nAvec l'objectif Trafic, Meta trouve des **cliqueurs**, pas forcément des acheteurs."
         },
         {
           "type": "concept",
           "title": "L'événement d'optimisation",
-          "body": "En campagne Ventes, tu choisis l'**événement** visé : achat, ajout au panier, début de paiement…\n\nL'idéal : **Achat**. Si tu n'as presque pas de ventes, un événement plus haut dans l'entonnoir (ajout au panier) peut aider l'algo à démarrer.\n\nAu début, l'ensemble passe par une **phase d'apprentissage** : les résultats sont instables, évite de tout modifier."
+          "body": "En campagne Ventes, tu choisis l'**événement** visé : achat, ajout au panier, début de paiement, etc.\n\nL'idéal : **Achat**. Si tu n'as presque pas de ventes, un événement plus haut dans l'entonnoir (ajout au panier) peut aider l'algo à démarrer.\n\nAu début, l'ensemble passe par une **phase d'apprentissage** : les résultats sont instables, évite de tout modifier."
         },
         {
           "type": "example",
-          "title": "Le piège d'Hugo",
-          "body": "Hugo vend des lunettes de lecture. Il choisit **Trafic** : 300 € dépensés, clics à 0,20 €, il est ravi… mais **2 ventes**.\n\nIl relance en **Ventes**, optimisé sur Achat : clics à 0,90 €, plus chers, mais **12 ventes** pour 300 €. Des clics moins nombreux, mais de bien meilleure qualité."
+          "title": "Trafic ou Ventes : le cas d'Hugo",
+          "body": "Hugo vend des lunettes de lecture. Il choisit **Trafic** : 300 € dépensés, clics à 0,20 €. Il est ravi, mais il n'obtient que **2 ventes**.\n\nIl relance en **Ventes**, optimisé sur Achat : clics à 0,90 €, plus chers, mais **12 ventes** pour 300 €. Des clics moins nombreux, mais de bien meilleure qualité."
         },
         {
           "type": "warning",
@@ -601,24 +601,24 @@
     },
     {
       "id": "m20-l05",
-      "title": "Ciblage et audiences",
+      "title": "Ciblage et audiences sur Meta",
       "summary": "Large, personnalisée, similaire : à qui montrer tes pubs, et pourquoi la créa est devenue ton meilleur ciblage.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "3 types d'audiences",
-          "body": "- **Large** : juste un pays, un âge, parfois un genre. L'algo trouve lui-même les acheteurs grâce aux signaux du pixel\n- **Personnalisée** : des gens qui te connaissent déjà (visiteurs du site, clients, personnes qui ont interagi avec ton Insta)\n- **Similaire** : des gens qui **ressemblent** à une source, par exemple tes clients"
+          "title": "Les trois types d'audiences",
+          "body": "- **Large** : juste un pays, un âge, parfois un genre. L'algo trouve lui-même les acheteurs grâce aux signaux du pixel\n- **Personnalisée** : des gens qui te connaissent déjà (visiteurs du site, clients, personnes qui ont interagi avec ton Insta)\n- **Similaire** : des gens qui **ressemblent** à une source, par exemple tes clients\n\nCes audiences se combinent : tu peux viser large tout en excluant tes clients récents."
         },
         {
           "type": "concept",
-          "title": "Froid, chaud et exclusions",
+          "title": "Audiences froides, chaudes et exclusions",
           "body": "- **Froid** : des inconnus (large ou similaire). Tu te présentes.\n- **Chaud** : ils t'ont déjà vu (visiteurs, paniers abandonnés). Tu relances : c'est le **retargeting**.\n- **Exclusions** : retire les acheteurs récents des pubs d'acquisition, pour ne pas payer pour quelqu'un qui vient d'acheter."
         },
         {
           "type": "example",
-          "title": "La créa qui cible",
-          "body": "Lucie vend des gants de jardinage renforcés. Ciblage : France, 30–65 ans, **large**.\n\nSa vidéo commence par « Les ronces, c'est plus un problème 🌹 ». Ce sont surtout des jardiniers qui s'arrêtent… et l'algo apprend vite à montrer la pub à des profils similaires. **C'est la créa qui fait le tri.**"
+          "title": "Quand la créa fait le ciblage",
+          "body": "Lucie vend des gants de jardinage renforcés. Ciblage : France, 30–65 ans, **large**.\n\nSa vidéo commence par « Les ronces, c'est plus un problème 🌹 ». Ce sont surtout des jardiniers qui s'arrêtent, et l'algo apprend vite à montrer la pub à des profils similaires. **C'est la créa qui fait le tri**, bien plus que les réglages d'audience."
         },
         {
           "type": "warning",
@@ -747,23 +747,23 @@
     },
     {
       "id": "m20-l06",
-      "title": "Les campagnes automatisées Advantage+",
+      "title": "Les campagnes Advantage+",
       "summary": "Quand l'algorithme pilote presque tout : ce qu'il faut lui donner, et ce que tu perds en contrôle.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le principe",
+          "title": "Le fonctionnement d'Advantage+",
           "body": "Meta propose une gamme d'options automatisées appelée **Advantage+**. Dans une campagne très automatisée, tu fournis surtout :\n- un **objectif** et un **budget**\n- un **pays**\n- de **bonnes créas**, variées\n\nL'algo gère une grande partie de l'audience, des placements, voire des variantes de créas. Les noms et options exacts évoluent souvent."
         },
         {
           "type": "concept",
-          "title": "Pour et contre",
+          "title": "Avantages et limites de l'automatisation",
           "body": "**Pour** : très simple à lancer, souvent performant quand le pixel a déjà des données d'achat.\n\n**Contre** : moins de contrôle, moins de visibilité sur qui voit quoi, mélange possible de nouveaux et d'anciens clients.\n\nTon vrai levier devient : **les créas**. L'algo ne peut pas vendre avec une mauvaise vidéo."
         },
         {
           "type": "example",
-          "title": "Le duel de Rachid",
+          "title": "Manuel contre Advantage+ : le test de Rachid",
           "body": "Rachid vend des couteaux de cuisine. Il fait tourner côte à côte :\n- sa campagne manuelle : ROAS **2,4**\n- une campagne Advantage+ avec les mêmes créas : ROAS **3,1**\n\nMais il voit que **35 %** de la dépense Advantage+ touche des clients existants. Il vérifie donc ce qui vient vraiment de **nouveaux** clients."
         },
         {
@@ -869,7 +869,7 @@
           "context": "Campagne manuelle : ROAS **2,4**, presque 100 % nouveaux clients.\nCampagne Advantage+ : ROAS **3,1**, dont 35 % du budget sur des clients existants.",
           "prompt": "Quelle est la conclusion la plus prudente ?",
           "choices": [
-            "ROAS pas comparables tels quels : je regarde les ventes de nouveaux clients",
+            "Les ROAS ne se comparent pas tels quels : je regarde les nouveaux clients",
             "Il faut arrêter la pub",
             "Advantage+ est forcément meilleure, ROAS plus haut",
             "La manuelle est forcément meilleure"
@@ -893,24 +893,24 @@
     },
     {
       "id": "m20-l07",
-      "title": "Créas : image, vidéo, carrousel, UGC",
+      "title": "Concevoir des créas publicitaires",
       "summary": "Le bon format au bon endroit, et une structure de pub qui donne envie de cliquer.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les formats",
+          "title": "Les formats publicitaires",
           "body": "- **Image** : rapide à produire, idéale pour une offre claire\n- **Vidéo** : montre le produit en action, souvent la plus efficace\n- **Carrousel** : plusieurs cartes à faire défiler (plusieurs produits, ou étapes)\n- **UGC** : vidéo façon « vrai client » filmée au téléphone\n\nCôté cadrage : **vertical** (9:16) pour Stories et Reels, **4:5** ou **1:1** pour le fil."
         },
         {
           "type": "concept",
-          "title": "Anatomie d'une pub",
-          "body": "- **Le visuel** : 80 % du travail. Le hook est dedans\n- **Le texte principal** : au-dessus du visuel, la promesse et la preuve\n- **Le titre** : court, sous le visuel\n- **Le bouton** : Acheter, En savoir plus…\n\nStructure qui marche bien en vidéo : **hook → problème → solution → preuve → appel à l'action**."
+          "title": "Anatomie d'une publicité",
+          "body": "- **Le visuel** : l'essentiel du travail, car c'est lui qui porte le hook\n- **Le texte principal** : au-dessus du visuel, la promesse et la preuve\n- **Le titre** : court, sous le visuel\n- **Le bouton** : « Acheter », « En savoir plus », etc.\n\nEn vidéo, une structure qui marche bien : **hook → problème → solution → preuve → appel à l'action**."
         },
         {
           "type": "example",
-          "title": "L'UGC de Camille",
-          "body": "Camille vend une brosse lissante. Sa pub studio : CTR **0,6 %**.\n\nElle envoie le produit à 3 clientes qui se filment au réveil : « Mes cheveux le matin… et 4 min après 😳 ». CTR : **1,8 %**, et le coût par achat baisse de moitié. Vraies personnes, vrais résultats, tournées au téléphone."
+          "title": "Studio contre UGC : le cas de Camille",
+          "body": "Camille vend une brosse lissante. Sa pub studio : CTR **0,6 %**.\n\nElle envoie le produit à 3 clientes qui se filment au réveil : « Mes cheveux le matin… et 4 min après 😳 ». CTR : **1,8 %**, et le coût par achat baisse de moitié. De vraies personnes, de vrais résultats, le tout filmé au téléphone : c'est ce qui rend l'UGC crédible."
         },
         {
           "type": "tip",
@@ -1034,7 +1034,7 @@
             "« Fini les douleurs de nuque !! » avec deux points d'exclamation"
           ],
           "answer": 0,
-          "explanation": "Varier, c'est changer d'**angle** (preuve sociale, cadeau, sommeil…), pas juste la couleur. Sinon tu testes la même idée 4 fois."
+          "explanation": "Varier, c'est changer d'**angle** (preuve sociale, cadeau, sommeil, etc.), pas juste la couleur. Sinon tu testes la même idée 4 fois."
         }
       ]
     },
@@ -1047,21 +1047,21 @@
         {
           "type": "concept",
           "title": "Les colonnes essentielles",
-          "body": "- **Portée** : personnes touchées · **Impressions** : affichages\n- **Fréquence** = impressions ÷ portée\n- **CPM** = dépense ÷ impressions × 1 000\n- **CTR (lien)** = clics sur le lien ÷ impressions × 100\n- **CPC (lien)** = dépense ÷ clics sur le lien\n- **Coût par résultat** (CPA) et **ROAS** = valeur des achats ÷ dépense\n\nTu peux personnaliser les colonnes pour les afficher."
+          "body": "- **Portée** : personnes touchées · **Impressions** : affichages\n- **Fréquence** = impressions ÷ portée\n- **CPM** = dépense ÷ impressions × 1 000\n- **CTR (lien)** = clics sur le lien ÷ impressions × 100\n- **CPC (lien)** = dépense ÷ clics sur le lien\n- **Coût par résultat** (CPA) et **ROAS** = valeur des achats ÷ dépense\n\nSi certaines n'apparaissent pas, personnalise les colonnes du gestionnaire pour les ajouter."
         },
         {
           "type": "concept",
-          "title": "Lire en entonnoir",
+          "title": "Lire ses résultats en entonnoir",
           "body": "Descends étape par étape :\n1. **CPM** : combien coûte l'attention ?\n2. **CTR** : la pub donne-t-elle envie de cliquer ? Sinon → **créa**\n3. **Taux de conversion** du site (achats ÷ clics) : la page convainc-t-elle ? Sinon → **page produit, prix, livraison**\n4. **CPA / ROAS** : au final, est-ce rentable ?"
         },
         {
           "type": "example",
-          "title": "La semaine de Zoé",
-          "body": "Zoé vend une lampe de bureau à **45 €**. Sur 7 jours :\n- Dépense : 120 €\n- Impressions : 45 000 · Portée : 15 000\n- Clics sur le lien : 400\n- Achats : 8\n\nOn va tout calculer ensemble dans les exercices 👇"
+          "title": "Cas pratique : la semaine de Zoé",
+          "body": "Zoé vend une lampe de bureau à **45 €**. Sur 7 jours :\n- Dépense : 120 €\n- Impressions : 45 000 · Portée : 15 000\n- Clics sur le lien : 400\n- Achats : 8\n\nCes chiffres suffisent pour calculer sa fréquence, son CPM, son CPC, son taux de conversion et son ROAS. Tu vas le faire dans les exercices qui suivent 👇"
         },
         {
           "type": "warning",
-          "body": "Les chiffres Meta et ceux de ta boutique ne collent jamais parfaitement (fenêtre d'attribution, données perdues…). Compare toujours avec tes vraies ventes, et vérifie la fenêtre d'attribution utilisée."
+          "body": "Les chiffres Meta et ceux de ta boutique ne collent jamais parfaitement (fenêtre d'attribution, données perdues, etc.). Compare toujours avec tes vraies ventes, et vérifie la fenêtre d'attribution utilisée."
         }
       ],
       "exercises": [
@@ -1124,7 +1124,7 @@
             "Le ciblage, trop large",
             "La créa, personne ne clique",
             "Le CPM, trop cher",
-            "La page du site (prix, confiance, livraison…) qui ne convertit pas"
+            "La page du site (prix, confiance, livraison), qui ne convertit pas"
           ],
           "answer": 3,
           "explanation": "Les gens cliquent beaucoup : la pub fait son job. Mais 1 achat sur 900 clics (≈ 0,1 %), c'est la page qui ne convainc pas. Revois photos, prix, avis, frais de port."
@@ -1168,7 +1168,7 @@
           "type": "true_false",
           "statement": "Les achats affichés par Meta correspondent toujours exactement aux commandes de ta boutique.",
           "answer": false,
-          "explanation": "Fenêtres d'attribution, données perdues, achats sur plusieurs appareils… Les chiffres diffèrent. Croise toujours avec tes ventes réelles."
+          "explanation": "Fenêtres d'attribution, données perdues, achats sur plusieurs appareils : les chiffres diffèrent. Croise toujours avec tes ventes réelles."
         },
         {
           "id": "m20-l08-e10",
@@ -1187,24 +1187,24 @@
     },
     {
       "id": "m20-l09",
-      "title": "Tester comme un pro",
+      "title": "Tester ses publicités avec méthode",
       "summary": "Une variable à la fois, des règles de coupe fixées à l'avance, et la patience d'attendre assez de données.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Une variable à la fois",
+          "title": "Tester une variable à la fois",
           "body": "Si tu changes la vidéo, le texte **et** l'audience en même temps, tu ne sauras jamais ce qui a fait la différence.\n\nTeste **une seule chose** à la fois. Et commence par les **créas** : c'est en général le levier qui change le plus les résultats, bien avant les réglages fins d'audience."
         },
         {
           "type": "concept",
-          "title": "Des règles avant de commencer",
+          "title": "Fixer ses règles avant le test",
           "body": "Décide **avant** de lancer :\n- **Ton CPA cible** (sous ta marge)\n- **Ta règle de coupe** : par exemple, couper une pub qui a dépensé 2 à 3 fois ton CPA cible sans aucun achat\n- **Ta règle de victoire** : CPA sous la cible sur plusieurs jours\n\nMeta propose aussi un outil de test A/B pour comparer proprement deux versions."
         },
         {
           "type": "example",
           "title": "Le plan de test de Malik",
-          "body": "Malik vend un support d'ordinateur. CPA cible : **20 €**.\n- Il lance **5 vidéos**, même audience, même texte\n- Règle : coupe à **50 €** dépensés sans achat (2,5 × 20 €)\n- Il garde les vidéos sous 20 € de CPA après 5 jours\n\nRésultat : 2 coupées vite, 1 moyenne, 2 gagnantes. Il décline les gagnantes avec de nouveaux hooks."
+          "body": "Malik vend un support d'ordinateur. CPA cible : **20 €**.\n- Il lance **5 vidéos**, même audience, même texte\n- Règle : coupe à **50 €** dépensés sans achat (2,5 × 20 €)\n- Il garde les vidéos sous 20 € de CPA après 5 jours\n\nRésultat : 2 vidéos coupées rapidement, 1 moyenne et 2 gagnantes. Il décline ensuite les gagnantes avec de nouveaux hooks."
         },
         {
           "type": "warning",
@@ -1320,23 +1320,23 @@
     },
     {
       "id": "m20-l10",
-      "title": "Scaler sans tout casser",
+      "title": "Scaler une campagne rentable",
       "summary": "Augmenter le budget, dupliquer, élargir : fais grandir ce qui marche en gardant ta rentabilité.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Deux façons de grandir",
+          "title": "Scaling vertical et scaling horizontal",
           "body": "- **Scaling vertical** : augmenter le budget de ce qui marche, **par paliers**. Un conseil répandu (pas une règle officielle) : environ +20 % tous les quelques jours, pour ne pas trop perturber l'algo\n- **Scaling horizontal** : ajouter de nouvelles créas, de nouvelles audiences, de nouveaux pays\n\nPlus tu dépenses, plus chaque vente supplémentaire coûte en général un peu plus cher."
         },
         {
           "type": "concept",
-          "title": "Ton ROAS seuil",
-          "body": "Avant de scaler, connais ton **ROAS de rentabilité** :\n\n**ROAS seuil = prix de vente ÷ marge avant pub**\n\nExemple : produit à 50 €, marge avant pub 20 € → ROAS seuil = **2,5**. En dessous, tu perds de l'argent sur chaque vente."
+          "title": "Le ROAS seuil de rentabilité",
+          "body": "Avant de scaler, connais ton **ROAS de rentabilité** :\n\n**ROAS seuil = prix de vente ÷ marge avant pub**\n\nExemple : produit à 50 €, marge avant pub 20 € → ROAS seuil = **2,5**. En dessous, tu perds de l'argent sur chaque vente ; au-dessus, tu gagnes. C'est ce chiffre, propre à ton produit, qui te dit si tu peux augmenter le budget."
         },
         {
           "type": "example",
-          "title": "Le scale de Léna",
+          "title": "Scaler par paliers : le cas de Léna",
           "body": "Léna vend des sets de pinceaux à 50 € (marge 20 €). Sa campagne fait un ROAS de **3,5** à 50 €/jour.\n\nElle monte à 60 €, puis 72 €, puis 86 €/jour, en surveillant le ROAS à chaque palier. À 86 €, il tombe à **2,8** : encore au-dessus de 2,5. Elle ajoute alors de **nouvelles créas** au lieu de pousser encore le budget."
         },
         {
@@ -1457,7 +1457,7 @@
     },
     {
       "id": "m20-l11",
-      "title": "Règles pub et compte protégé",
+      "title": "Règles publicitaires et sécurité",
       "summary": "Évite les refus de pubs et les restrictions de compte : les pièges classiques de l'e-commerce.",
       "xp": 10,
       "cards": [
@@ -1468,12 +1468,12 @@
         },
         {
           "type": "concept",
-          "title": "Ton site compte aussi",
+          "title": "Une page de destination conforme",
           "body": "La page de destination est contrôlée elle aussi. Elle doit :\n- correspondre à ce que promet la pub\n- afficher prix, livraison, contact, mentions légales et CGV\n- livrer vraiment ce qui est vendu\n\nTrop de plaintes clients (retards, produit différent) peut aussi pénaliser ton compte."
         },
         {
           "type": "example",
-          "title": "Réécrire au lieu de tricher",
+          "title": "Réécrire une publicité refusée",
           "body": "❌ « Tu as des rides ? Ce sérum les efface en 3 jours ! »\n\n✅ « Notre sérum à l'acide hyaluronique, pensé pour hydrater la peau au quotidien. 4,7/5 sur 2 300 avis. »\n\nPas d'interpellation sur un défaut personnel, pas de promesse miracle, une preuve vérifiable."
         },
         {
@@ -1514,7 +1514,7 @@
             "Uniquement un bouton Acheter"
           ],
           "answer": 0,
-          "explanation": "Une boutique transparente rassure les clients… et les équipes de vérification. Un site vide ou opaque est un signal d'alerte."
+          "explanation": "Une boutique transparente rassure les clients, mais aussi les équipes de vérification. Un site vide ou opaque est un signal d'alerte."
         },
         {
           "id": "m20-l11-e04",
@@ -1573,7 +1573,7 @@
             "restreints"
           ],
           "answer": 3,
-          "explanation": "Produits **restreints** (alcool, certains compléments…) : autorisés sous conditions. Vérifie les règles actuelles avant de lancer."
+          "explanation": "Produits **restreints** (alcool, certains compléments, etc.) : autorisés sous conditions. Vérifie les règles actuelles avant de lancer."
         },
         {
           "id": "m20-l11-e08",
@@ -1587,7 +1587,7 @@
             "Une baisse du CPM"
           ],
           "answer": 2,
-          "explanation": "Les plateformes tiennent compte de l'expérience client. Une pub trompeuse peut te coûter le compte… et ta réputation."
+          "explanation": "Les plateformes tiennent compte de l'expérience client. Une pub trompeuse peut te coûter ton compte, et ta réputation avec."
         },
         {
           "id": "m20-l11-e09",
@@ -1609,7 +1609,7 @@
     {
       "id": "m20-g01",
       "type": "spot_error",
-      "title": "Pub Insta : repère les fuites",
+      "title": "Diagnostiquer une pub Instagram",
       "intro": "Cette pub Instagram pour un tapis de yoga n'attire aucun clic. Touche les 3 éléments qui la sabotent.",
       "afterLesson": 7,
       "xp": 20,
@@ -1670,7 +1670,7 @@
     {
       "id": "m20-g02",
       "type": "simulator",
-      "title": "Remonte l'entonnoir",
+      "title": "Optimiser l'entonnoir de conversion",
       "intro": "Ta campagne à 300 € a un ROAS sous 1 : elle perd de l'argent. Joue sur les 3 étages de l'entonnoir pour atteindre un ROAS de 2,5.",
       "afterLesson": 8,
       "xp": 25,
@@ -1717,7 +1717,7 @@
     {
       "id": "m20-g03",
       "type": "swipe",
-      "title": "Couper ou scaler ?",
+      "title": "Couper ou scaler une publicité",
       "intro": "Chaque vente te laisse 25 € de marge avant pub. Pour chaque pub, tranche : on coupe, ou on met plus de budget ?",
       "afterLesson": 10,
       "xp": 20,

@@ -2,7 +2,7 @@
   "id": "m01-bienvenue",
   "order": 1,
   "parcours": "demarrer",
-  "title": "Bienvenue sur Skalzy",
+  "title": "Introduction à l'e-commerce",
   "emoji": "👋",
   "description": "Découvre le e-commerce, ses grands modèles et comment Skalzy va t'aider à passer de l'idée à ta première vente, 5 minutes par jour.",
   "objectives": [
@@ -15,13 +15,13 @@
   "lessons": [
     {
       "id": "m01-l01",
-      "title": "Le e-commerce, c'est quoi ?",
+      "title": "L'e-commerce : définition et enjeux",
       "summary": "Vendre en ligne, ce n'est pas que des colis : on fait le tour de ce qu'on peut vendre sur Internet.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Vendre sur Internet",
+          "title": "Vendre en ligne : le principe de base",
           "body": "Le **e-commerce**, c'est vendre quelque chose en ligne : le client découvre, commande et paie sur Internet.\n\nOn peut vendre :\n- des **produits physiques** (bougies, coques, vêtements)\n- des **produits digitaux** (ebook, formation, template)\n- des **services** (montage vidéo, coaching)\n\nLe point commun : un client trouve ton offre en ligne et passe à l'action."
         },
         {
@@ -31,7 +31,7 @@
         },
         {
           "type": "concept",
-          "title": "Où se passe la vente ?",
+          "title": "Les canaux de vente en ligne",
           "body": "Tu peux vendre :\n- sur **ton propre site** (tu contrôles tout, mais tu dois attirer les visiteurs)\n- sur une **marketplace** comme Amazon, Etsy ou Vinted (du trafic existant, mais des règles et des commissions)\n- sur les **réseaux sociaux** qui intègrent des boutiques\n\nBeaucoup commencent sur une marketplace, puis ouvrent leur site."
         },
         {
@@ -154,24 +154,24 @@
     },
     {
       "id": "m01-l02",
-      "title": "Les 6 grands modèles",
+      "title": "Les six modèles d'e-commerce",
       "summary": "Dropshipping, marque propre, print on demand, digital, services, affiliation : qui fait quoi ?",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
           "title": "Les modèles avec produit physique",
-          "body": "- **Dropshipping** : tu vends, un fournisseur expédie directement au client. Pas de stock, mais peu de contrôle.\n- **Marque propre** : ton produit, ton logo, souvent ton stock. Plus d'investissement, plus de valeur.\n- **Print on demand** : un prestataire imprime ton design (t-shirt, mug) seulement quand quelqu'un commande."
+          "body": "Trois modèles reposent sur un produit que le client reçoit chez lui :\n- **Dropshipping** : tu vends, un fournisseur expédie directement au client. Pas de stock, mais peu de contrôle.\n- **Marque propre** : ton produit, ton logo, souvent ton stock. Plus d'investissement, plus de valeur.\n- **Print on demand** : un prestataire imprime ton design (t-shirt, mug) seulement quand quelqu'un commande.\n\nLa différence : qui fabrique, qui stocke, qui expédie."
         },
         {
           "type": "concept",
-          "title": "Les modèles sans colis",
-          "body": "- **Produits digitaux** : ebook, formation, template. Créés une fois, vendus à l'infini.\n- **Services** : tu vends ton temps et ta compétence (design, montage, coaching).\n- **Affiliation** : tu recommandes le produit d'un autre et touches une **commission** sur chaque vente via ton lien."
+          "title": "Les modèles sans expédition",
+          "body": "Trois autres modèles n'envoient aucun colis :\n- **Produits digitaux** : ebook, formation, template. Créés une fois, vendus à l'infini.\n- **Services** : tu vends ton temps et ta compétence (design, montage, coaching).\n- **Affiliation** : tu recommandes le produit d'un autre et touches une **commission** sur chaque vente via ton lien.\n\nPas de stock ni de frais de port : ton principal investissement, c'est ton temps."
         },
         {
           "type": "example",
-          "title": "Un même thème, six modèles",
-          "body": "Thème : **le yoga**.\n- Dropshipping : tapis expédié par un fournisseur\n- Marque propre : « Zenya », tes tapis en liège\n- Print on demand : t-shirts « Namasté mais pas avant mon café »\n- Digital : programme PDF de 30 jours\n- Service : cours en visio\n- Affiliation : lien vers une appli de méditation"
+          "title": "Un même thème décliné en six modèles",
+          "body": "Prenons un même thème, **le yoga**, décliné dans les six modèles :\n- Dropshipping : un tapis expédié par un fournisseur\n- Marque propre : « Zenya », tes propres tapis en liège\n- Print on demand : des t-shirts « Namasté mais pas avant mon café »\n- Digital : un programme PDF de 30 jours\n- Service : des cours en visio\n- Affiliation : un lien vers une appli de méditation\n\nUne même passion peut donc donner six business très différents."
         },
         {
           "type": "warning",
@@ -307,19 +307,19 @@
     },
     {
       "id": "m01-l03",
-      "title": "Comment marche Skalzy",
+      "title": "Fonctionnement de Skalzy",
       "summary": "Parcours, leçons, XP, séries et vies : le mode d'emploi de ton entraînement quotidien.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Parcours → modules → leçons",
+          "title": "Parcours, modules et leçons",
           "body": "Skalzy est rangé en **5 parcours** : Démarrer, Trouver son business, Construire, Vendre, IA & automatisation.\n\nChaque parcours contient des **modules**, chaque module des **leçons** de 3 à 5 minutes, et chaque leçon des **exercices**. À la fin d'un module : un quiz et un badge. 🏅"
         },
         {
           "type": "concept",
-          "title": "XP, séries et vies",
-          "body": "- **XP** : tu en gagnes à chaque leçon terminée. Ils font monter ton niveau.\n- **Série** : le nombre de jours d'affilée où tu as appris. Un jour sauté et elle repart de zéro.\n- **Vies** : une erreur peut te coûter une vie. Plus de vies ? Une pause s'impose (ou on révise !)."
+          "title": "XP, séries et vies : le système de progression",
+          "body": "- **XP** : tu en gagnes à chaque leçon terminée. Ils font monter ton niveau.\n- **Série** : le nombre de jours d'affilée où tu as appris. Un jour sauté et elle repart de zéro.\n- **Vies** : une erreur peut te coûter une vie. Quand tu n'en as plus, fais une pause ou profites-en pour réviser."
         },
         {
           "type": "tip",
@@ -447,13 +447,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le parcours type",
-          "body": "1. **Trouver une idée** et une niche\n2. **Valider** qu'il y a une vraie demande\n3. **Trouver le produit** (fabriquer, sourcer, créer)\n4. **Construire** la boutique ou la page de vente\n5. **Attirer** des visiteurs (contenu, pub)\n6. **Vendre**, puis **analyser** et améliorer\n\nC'est exactement l'ordre des parcours Skalzy."
+          "title": "Les étapes types d'un lancement",
+          "body": "Voici les six grandes étapes, dans l'ordre :\n- **Trouver une idée** et une niche\n- **Valider** qu'il y a une vraie demande\n- **Trouver le produit** (fabriquer, sourcer, créer)\n- **Construire** la boutique ou la page de vente\n- **Attirer** des visiteurs (contenu, pub)\n- **Vendre**, puis **analyser** et améliorer\n\nC'est exactement l'ordre des parcours Skalzy."
         },
         {
           "type": "example",
-          "title": "Léa et ses bougies",
-          "body": "Léa remarque que ses amies adorent ses bougies maison (**idée**). Elle demande à 30 personnes si elles en achèteraient à 24 € : 11 disent oui (**validation**). Elle commande cire et parfums (**produit**), crée une boutique simple (**construire**), poste sur TikTok (**attirer**). 3 semaines plus tard : **première vente**. 🎉"
+          "title": "Cas pratique : les bougies de Léa",
+          "body": "Léa remarque que ses amies adorent ses bougies maison (**idée**). Elle demande à 30 personnes si elles en achèteraient à 24 € : 11 disent oui (**validation**). Elle commande cire et parfums (**produit**), crée une boutique simple (**construire**), poste sur TikTok (**attirer**). Trois semaines plus tard, elle décroche sa **première vente**. 🎉"
         },
         {
           "type": "warning",
@@ -504,7 +504,7 @@
           "answer": 37,
           "tolerance": 0.5,
           "unit": "%",
-          "explanation": "11 ÷ 30 = 0,366… soit environ **37 %**. Encourageant, mais attention : dire « oui » n'est pas acheter. Une précommande est un test plus fiable."
+          "explanation": "11 ÷ 30 ≈ 0,367, soit environ **37 %**. Encourageant, mais attention : dire « oui » n'est pas acheter. Une précommande est un test plus fiable."
         },
         {
           "id": "m01-l04-e05",
@@ -581,23 +581,23 @@
     },
     {
       "id": "m01-l05",
-      "title": "Mythes et réalité",
+      "title": "Idées reçues sur l'e-commerce",
       "summary": "Argent facile, revenus passifs, succès en une semaine : on remet les pendules à l'heure.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les mythes qui circulent",
+          "title": "Les idées reçues les plus répandues",
           "body": "Sur les réseaux, tu verras :\n- « 10 000 € en 30 jours sans rien faire »\n- « Le dropshipping, c'est de l'argent facile »\n- « Un revenu 100 % passif dès le premier mois »\n\nCes contenus servent souvent à **vendre une formation**. Ils montrent le chiffre d'affaires, rarement les dépenses ni les échecs."
         },
         {
           "type": "concept",
-          "title": "La réalité",
+          "title": "Ce que montre la réalité du terrain",
           "body": "- La plupart des premiers projets **ne marchent pas** du premier coup. C'est normal : on apprend en testant.\n- Il faut en général **plusieurs mois** de travail régulier avant des revenus stables.\n- Le **chiffre d'affaires n'est pas le bénéfice** : pub, produits et frais passent avant toi."
         },
         {
           "type": "example",
-          "title": "La capture d'écran trompeuse",
+          "title": "Cas pratique : la capture d'écran trompeuse",
           "body": "Un influenceur poste « **8 000 € de ventes ce mois-ci !** ». Ce qu'il ne montre pas : 3 500 € de pub, 2 500 € de produits et livraison, 600 € de frais divers. Il lui reste **1 400 €** avant impôts. Bien, mais très loin du rêve affiché."
         },
         {
@@ -721,18 +721,18 @@
     },
     {
       "id": "m01-l06",
-      "title": "Ton objectif et ton rythme",
+      "title": "Fixer son objectif et son rythme",
       "summary": "Fixe un objectif clair et un rythme que tu peux tenir, même les semaines chargées.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un objectif SMART",
-          "body": "Un bon objectif est **SMART** :\n- **S**pécifique : quoi exactement ?\n- **M**esurable : un chiffre\n- **A**tteignable : à ta portée, mais motivant\n- **R**éaliste et pertinent : utile à ton projet\n- **T**emporel : une date\n\n« Réussir en ligne » ❌\n« Faire ma première vente d'ici le 31 mars » ✅"
+          "title": "Définir un objectif SMART",
+          "body": "Un bon objectif est **SMART** :\n- **S**pécifique : quoi exactement ?\n- **M**esurable : avec un chiffre\n- **A**tteignable : à ta portée, mais motivant\n- **R**éaliste et pertinent : utile à ton projet\n- **T**emporel : avec une date\n\n« Réussir en ligne » est trop flou ❌\n« Faire ma première vente d'ici le 31 mars » est un vrai objectif ✅"
         },
         {
           "type": "example",
-          "title": "Le plan de Mélissa",
+          "title": "Cas pratique : le plan de Mélissa",
           "body": "Mélissa est étudiante. Son objectif : **lancer une boutique de bijoux et faire 10 ventes d'ici 4 mois**.\n\nSon rythme : **10 minutes de Skalzy** chaque matin dans le métro, et **3 heures** le dimanche pour avancer concrètement. Pas énorme, mais tenable chaque semaine."
         },
         {
@@ -864,7 +864,7 @@
     {
       "id": "m01-g01",
       "type": "swipe",
-      "title": "Colis ou pas colis ?",
+      "title": "Produit physique ou dématérialisé",
       "intro": "Pour chaque business, un colis part-il chez le client ? Glisse à gauche s'il y a un colis, à droite s'il n'y a rien à expédier.",
       "afterLesson": 2,
       "xp": 15,
@@ -904,7 +904,7 @@
         {
           "text": "« Zenya », ta propre marque de tapis en liège",
           "side": "left",
-          "why": "Marque propre : ton produit, ton logo, souvent ton stock… et tes colis à envoyer."
+          "why": "Marque propre : ton produit, ton logo, souvent ton stock, et donc des colis à envoyer."
         },
         {
           "text": "Un programme PDF de yoga sur 30 jours",
@@ -921,11 +921,11 @@
     {
       "id": "m01-g02",
       "type": "simulator",
-      "title": "Le vrai bénéfice de tes bougies",
+      "title": "Calculer son bénéfice réel du mois",
       "intro": "Les captures d'écran montrent le chiffre d'affaires. Toi, vise le vrai bénéfice : au moins 300 € dans ta poche ce mois-ci.",
       "afterLesson": 5,
       "xp": 20,
-      "context": "Tu vends des bougies. Chacune te coûte **9 €** (cire, parfum, emballage, envoi). En moyenne, il te faut **15 € de pub** pour décrocher une vente. Avec 1 000 € de pub à 20 € la bougie, ton CA dépasse 1 300 €… mais regarde ton bénéfice.",
+      "context": "Tu vends des bougies. Chacune te coûte **9 €** (cire, parfum, emballage, envoi). En moyenne, il te faut **15 € de pub** pour décrocher une vente. Avec 1 000 € de pub à 20 € la bougie, ton CA dépasse 1 300 €, mais regarde ce qu'il te reste vraiment.",
       "variables": [
         {
           "id": "prix",
@@ -953,13 +953,13 @@
         "min": 300,
         "max": 100000
       },
-      "successText": "Bravo ! Une bougie doit d'abord couvrir produit + pub (9 + 15 = 24 €). En dessous, plus de pub = plus de ventes… et plus de pertes. Le CA impressionne, le bénéfice paie.",
+      "successText": "Bravo ! Une bougie doit d'abord couvrir produit + pub (9 + 15 = 24 €). En dessous, plus de pub apporte plus de ventes, mais aussi plus de pertes. Le CA impressionne, le bénéfice paie.",
       "hint": "À 20 €, chaque vente te coûte 24 €. Monter la pub ne fait que creuser le trou : commence par le prix."
     },
     {
       "id": "m01-g03",
       "type": "builder",
-      "title": "Fabrique ton objectif SMART",
+      "title": "Construire un objectif SMART",
       "intro": "Assemble un objectif qui donne envie ET que tu tiendras vraiment. Une pièce par case !",
       "afterLesson": 6,
       "xp": 20,
@@ -1003,7 +1003,7 @@
             "10 min de Skalzy par jour + 3 h le dimanche"
           ],
           "answer": 2,
-          "why": "Un rythme **régulier et tenable**, même pendant une semaine chargée. Le sprint de 8 h/jour s'essouffle vite, et « quand j'ai le temps »… n'arrive jamais."
+          "why": "Un rythme **régulier et tenable**, même pendant une semaine chargée. Le sprint de 8 h/jour s'essouffle vite, et le « moment de libre » n'arrive presque jamais."
         }
       ]
     }
@@ -1026,7 +1026,7 @@
       {
         "id": "m01-q02",
         "type": "true_false",
-        "statement": "Un service (montage vidéo, coaching…) peut se vendre en ligne : c'est aussi du business en ligne.",
+        "statement": "Un service, comme le montage vidéo ou le coaching, peut se vendre en ligne : c'est aussi du business en ligne.",
         "answer": true,
         "explanation": "Vrai. Le client trouve ton offre en ligne et paie en ligne : c'est du business en ligne, même sans produit physique."
       },

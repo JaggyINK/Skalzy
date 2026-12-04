@@ -2,7 +2,7 @@
   "id": "m19-tiktok",
   "order": 19,
   "parcours": "vendre",
-  "title": "TikTok",
+  "title": "TikTok pour l'e-commerce",
   "emoji": "🎵",
   "description": "Hooks qui stoppent le scroll, TikTok Shop, pubs et lives : transforme le fil Pour toi en machine à ventes.",
   "objectives": [
@@ -17,24 +17,24 @@
   "lessons": [
     {
       "id": "m19-l01",
-      "title": "Comment pense l'algorithme",
+      "title": "Comprendre l'algorithme de TikTok",
       "summary": "TikTok te montre des vidéos selon tes intérêts, pas selon tes abonnements : une chance énorme pour démarrer.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Un réseau d'intérêts",
+          "title": "Un fil fondé sur les intérêts",
           "body": "Sur TikTok, le fil **Pour toi** te montre des vidéos selon ce que tu regardes, pas seulement selon les comptes que tu suis.\n\nConséquence géniale : un compte à **0 abonné** peut faire des milliers de vues si sa vidéo plaît. C'est la vidéo qui est jugée, pas la taille du compte."
         },
         {
           "type": "concept",
-          "title": "Le test en petit comité",
+          "title": "La diffusion par paliers",
           "body": "En principe, ça marche comme ça :\n- ta vidéo est d'abord montrée à un **petit groupe test**\n- TikTok observe les réactions : regardée jusqu'au bout, revue, partagée, enregistrée, commentée\n- si les signaux sont bons, elle part vers un public plus large\n\nLa recette exacte est secrète et évolue tout le temps. Retiens le principe, pas les « hacks »."
         },
         {
           "type": "example",
-          "title": "Léa et ses bougies",
-          "body": "Léa vend des bougies artisanales. Ses 3 premières vidéos : ~300 vues chacune, presque personne ne va au bout.\n\nVidéo n°4 : « Je verse 2 kg de cire dans un bocal de confiture 🫙 ». **70 %** des gens regardent jusqu'à la fin, plein d'enregistrements. Résultat : **48 000 vues**… avec toujours 40 abonnés au compteur."
+          "title": "Une vidéo virale avec 40 abonnés",
+          "body": "Léa vend des bougies artisanales. Ses 3 premières vidéos : ~300 vues chacune, presque personne ne va au bout.\n\nVidéo n°4 : « Je verse 2 kg de cire dans un bocal de confiture 🫙 ». **70 %** des gens regardent jusqu'à la fin, plein d'enregistrements. Résultat : **48 000 vues**, alors que son compte n'affiche toujours que 40 abonnés. Ce qui a changé : une image intrigante dès la 1re seconde, pas la taille du compte."
         },
         {
           "type": "tip",
@@ -69,7 +69,7 @@
           "items": [
             "Tu publies ta vidéo",
             "Elle est montrée à un petit groupe test",
-            "TikTok mesure les réactions (visionnage, partages…)",
+            "TikTok mesure les réactions (visionnage, partages, commentaires)",
             "Si les signaux sont bons, elle est poussée plus largement"
           ],
           "explanation": "Publication → petit test → mesure des signaux → diffusion élargie (ou essoufflement). C'est le principe général, même si les détails changent."
@@ -169,24 +169,24 @@
     },
     {
       "id": "m19-l02",
-      "title": "Un compte qui donne envie",
+      "title": "Configurer un profil qui convertit",
       "summary": "Compte perso ou pro, nom, bio, lien : configure un profil qui transforme les curieux en clients.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Perso ou pro ?",
+          "title": "Compte personnel ou professionnel",
           "body": "TikTok propose en général un compte **personnel** et un compte **professionnel** (pour les marques).\n\nLe compte pro donne accès à des outils business (statistiques, pub, boutique selon les pays). En contrepartie, le choix de musiques est souvent limité aux sons **libres de droits pour un usage commercial**.\n\nLes options changent : vérifie dans les paramètres au moment de créer."
         },
         {
           "type": "concept",
-          "title": "Un profil compris en 3 secondes",
+          "title": "Un profil lisible en 3 secondes",
           "body": "Quand quelqu'un arrive sur ton profil, il doit piger tout de suite :\n- **Photo** : ton logo ou ton visage, bien lisible\n- **Nom** : avec un mot-clé (« Léa | Bougies naturelles »)\n- **Bio** : pour qui + ta promesse + un appel à l'action\n- **Lien** vers ta boutique, quand la fonction est disponible pour ton compte"
         },
         {
           "type": "example",
-          "title": "Bio avant / après",
-          "body": "Avant : « Passionnée 🌸 Vis tes rêves ✨ »\n\nAprès : « Bougies 100 % cire de soja, coulées à Lyon 🕯️ Odeurs qui tiennent 50 h. 👇 Ta bougie ici »\n\nLa 2e dit quoi, pour qui, pourquoi, et où cliquer."
+          "title": "Réécrire une bio : avant et après",
+          "body": "Avant : « Passionnée 🌸 Vis tes rêves ✨ »\n\nAprès : « Bougies 100 % cire de soja, coulées à Lyon 🕯️ Odeurs qui tiennent 50 h. 👇 Ta bougie ici »\n\nLa 2e bio dit ce que Léa vend, ce qui la distingue et où cliquer. La 1re pourrait appartenir à n'importe quel compte : elle ne donne aucune raison de s'abonner ni d'acheter."
         },
         {
           "type": "warning",
@@ -318,24 +318,24 @@
     },
     {
       "id": "m19-l03",
-      "title": "Le hook : 3 secondes pour séduire",
+      "title": "Le hook : capter en 3 secondes",
       "summary": "Les premières secondes décident de tout. Apprends à écrire des accroches qui stoppent le scroll.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le hook, c'est quoi ?",
-          "body": "Le **hook**, c'est l'accroche du début : en gros les **1 à 3 premières secondes**. Il combine :\n- une **image** qui intrigue\n- un **texte à l'écran**\n- une **première phrase** percutante\n\nSi le hook rate, personne ne voit le reste. Même si ton produit est génial."
+          "title": "Définition du hook",
+          "body": "Le **hook**, c'est l'accroche du début : en gros les **1 à 3 premières secondes**. Il combine :\n- une **image** qui intrigue\n- un **texte à l'écran**\n- une **première phrase** percutante\n\nSi le hook rate, personne ne voit le reste, même si ton produit est génial."
         },
         {
           "type": "concept",
-          "title": "5 hooks qui marchent",
-          "body": "- **Résultat d'abord** : montrer l'avant/après dès la 1re seconde\n- **Question** : « Pourquoi ta bougie coule de travers ? »\n- **Contre-intuitif** : « Arrête de laver tes pinceaux comme ça »\n- **Curiosité** : « J'ai testé la gourde la moins chère d'Internet »\n- **Preuve sociale** : « Le produit qui a fait 3 000 commandes cet été »"
+          "title": "Cinq types de hooks efficaces",
+          "body": "Cinq familles d'accroches à tester :\n- **Résultat d'abord** : montrer l'avant/après dès la 1re seconde\n- **Question** : « Pourquoi ta bougie coule de travers ? »\n- **Contre-intuitif** : « Arrête de laver tes pinceaux comme ça »\n- **Curiosité** : « J'ai testé la gourde la moins chère d'Internet »\n- **Preuve sociale** : « Le produit qui a fait 3 000 commandes cet été »\n\nVarie les types et garde ceux que tes statistiques valident."
         },
         {
           "type": "example",
-          "title": "Gourde isotherme",
-          "body": "❌ « Bonjour à tous ! Aujourd'hui je vais vous présenter notre nouvelle gourde… »\n\n✅ Plan serré sur des glaçons qui tintent + texte : « Laissée 24 h dans une voiture en plein soleil 🥵 »\n\nLe 2e hook crée une question dans la tête : « Alors, il reste des glaçons ? ». On reste pour la réponse."
+          "title": "Le hook d'une gourde isotherme",
+          "body": "❌ « Bonjour à tous ! Aujourd'hui je vais vous présenter notre nouvelle gourde isotherme. »\n\n✅ Plan serré sur des glaçons qui tintent + texte : « Laissée 24 h dans une voiture en plein soleil 🥵 »\n\nLe 2e hook crée une question dans la tête : « Alors, il reste des glaçons ? ». On reste pour la réponse."
         },
         {
           "type": "tip",
@@ -472,21 +472,21 @@
         {
           "type": "concept",
           "title": "Les formats qui vendent",
-          "body": "Quelques formats qui marchent bien pour un produit :\n- **Démo** : le produit en action\n- **Avant/après** : la transformation\n- **Coulisses** : fabrication, préparation des colis\n- **Tuto** : « 3 façons d'utiliser… »\n- **Réponse à un commentaire** : tu réponds en vidéo à une question\n- **Témoignage / UGC** : un client parle du produit"
+          "body": "Quelques formats qui marchent bien pour un produit :\n- **Démo** : le produit en action\n- **Avant/après** : la transformation\n- **Coulisses** : fabrication, préparation des colis\n- **Tuto** : « 3 façons d'utiliser ce produit »\n- **Réponse à un commentaire** : tu réponds en vidéo à une question\n- **Témoignage / UGC** : un client parle du produit\n\nAlterne-les et compare leurs ventes, pas seulement leurs vues."
         },
         {
           "type": "concept",
-          "title": "Tendances et sons",
+          "title": "Utiliser les tendances et les sons",
           "body": "Une **tendance** (un format, un son, une blague qui circule) peut donner un coup de pouce, à condition qu'elle colle à ta niche.\n\nCôté **sons** : un son qui monte peut aider, mais pour une marque, vérifie qu'il est autorisé pour un usage commercial. Et ajoute toujours du texte à l'écran : une partie des gens regarde sans le son."
         },
         {
           "type": "example",
-          "title": "Les coulisses de Sami",
+          "title": "Des coulisses qui multiplient les vues",
           "body": "Sami vend des carnets en cuir. Ses vidéos de démo font ~1 000 vues.\n\nIl filme « Je prépare ta commande » : découpe, gravure du prénom, papier kraft, ruban. Bruits ASMR, zéro blabla. Ses vidéos coulisses tournent autour de **15 000 vues** et les commentaires demandent : « Je peux en commander un avec mon prénom ? »"
         },
         {
           "type": "warning",
-          "body": "Forcer une tendance qui n'a rien à voir avec ton produit attire des vues… mais pas des acheteurs. Mieux vaut 5 000 vues de vrais intéressés que 100 000 curieux de passage."
+          "body": "Forcer une tendance qui n'a rien à voir avec ton produit attire des vues, mais pas des acheteurs. Mieux vaut 5 000 vues de vrais intéressés que 100 000 curieux de passage."
         }
       ],
       "exercises": [
@@ -559,7 +559,7 @@
             "Parce que TikTok interdit les vidéos sans texte"
           ],
           "answer": 2,
-          "explanation": "Dans les transports, au bureau… beaucoup regardent en muet. Le texte garantit que ton message passe quand même."
+          "explanation": "Dans les transports ou au bureau, beaucoup regardent en muet. Le texte garantit que ton message passe quand même."
         },
         {
           "id": "m19-l04-e06",
@@ -595,7 +595,7 @@
             "L'adapter avec ton produit au centre",
             "Publier vite, tant qu'elle est encore chaude"
           ],
-          "explanation": "On repère, on filtre, on vérifie les droits, on adapte… et on publie vite, car les tendances passent vite."
+          "explanation": "On repère, on filtre, on vérifie les droits, on adapte, puis on publie vite, car les tendances passent vite."
         },
         {
           "id": "m19-l04-e09",
@@ -625,13 +625,13 @@
         },
         {
           "type": "concept",
-          "title": "Le rythme",
+          "title": "Le rythme et la durée",
           "body": "Sur TikTok, ça bouge. En général, un nouveau plan, un zoom ou un texte toutes les **1 à 3 secondes** aide à garder l'attention.\n\nCommence court (15–30 s). Tu allongeras quand tu sauras retenir les gens. La musique de fond reste **discrète** si tu parles."
         },
         {
           "type": "example",
           "title": "Un montage en 15 minutes",
-          "body": "Inès vend des bijoux. Sa routine :\n1. Elle importe 2 min de rushs\n2. Elle garde les 5 meilleurs moments\n3. Elle coupe tous les blancs → 22 s\n4. Elle ajoute le texte du hook + les sous-titres auto (corrigés)\n5. Musique basse, export en haute qualité\n\nRésultat : une vidéo propre, sans studio ni logiciel cher."
+          "body": "Inès vend des bijoux. Sa routine :\n- Elle importe 2 min de rushs\n- Elle garde les 5 meilleurs moments\n- Elle coupe tous les blancs → 22 s\n- Elle ajoute le texte du hook + les sous-titres auto (corrigés)\n- Musique basse, export en haute qualité\n\nRésultat : une vidéo propre, sans studio ni logiciel cher."
         },
         {
           "type": "tip",
@@ -760,7 +760,7 @@
     },
     {
       "id": "m19-l06",
-      "title": "Publier et lire ses stats",
+      "title": "Publier et analyser ses statistiques",
       "summary": "Rythme de publication, statistiques clés et décisions : transforme tes chiffres en prochaines vidéos.",
       "xp": 10,
       "cards": [
@@ -771,12 +771,12 @@
         },
         {
           "type": "concept",
-          "title": "Les stats qui comptent",
-          "body": "- **Durée moyenne de visionnage** et **% de visionnage complet** : ta vidéo retient-elle ?\n- **Rétention à 3 s** : ton hook marche-t-il ?\n- **Sources de trafic** : Pour toi, profil, recherche…\n- **Partages, enregistrements** : ça donne envie de réagir ?\n- **Abonnés gagnés, clics** : ça mène quelque part ?"
+          "title": "Les statistiques à suivre",
+          "body": "Chaque statistique répond à une question précise :\n- **Durée moyenne de visionnage** et **% de visionnage complet** : ta vidéo retient-elle ?\n- **Rétention à 3 s** : ton hook marche-t-il ?\n- **Sources de trafic** : fil Pour toi, profil, recherche, abonnements\n- **Partages, enregistrements** : ça donne envie de réagir ?\n- **Abonnés gagnés, clics** : ça mène quelque part ?"
         },
         {
           "type": "example",
-          "title": "Lire, puis décider",
+          "title": "Du diagnostic à la décision",
           "body": "Vidéo de Karim (coque de téléphone) : 70 % des gens partent avant 3 s, mais ceux qui restent regardent jusqu'au bout.\n\nDiagnostic : le **fond** est bon, le **hook** est faible. Karim garde la même vidéo et tourne juste un nouveau début. Il ne jette pas tout !"
         },
         {
@@ -917,23 +917,23 @@
     },
     {
       "id": "m19-l07",
-      "title": "TikTok Shop : vendre sans quitter l'appli",
+      "title": "TikTok Shop : vendre dans l'appli",
       "summary": "Comprends comment fonctionne une boutique intégrée à TikTok, ce qu'elle coûte et ce qu'elle exige.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le principe",
+          "title": "Le principe de TikTok Shop",
           "body": "**TikTok Shop** permet de vendre directement dans l'appli : le client voit le produit dans une vidéo ou un live, touche le lien produit et paie **sans quitter TikTok**.\n\nMoins d'étapes = moins de clients perdus en route. Le service est disponible dans certains pays seulement (dont plusieurs en Europe) : vérifie pour le tien."
         },
         {
           "type": "concept",
-          "title": "Comment on vend dessus",
+          "title": "Les canaux de vente de TikTok Shop",
           "body": "En général, trois vitrines :\n- **Vidéos** avec un lien produit attaché\n- **Lives** avec produits épinglés\n- **Vitrine / onglet boutique** sur ton profil\n\nEt des **affiliés** (créateurs) peuvent promouvoir tes produits contre une commission. Toi, tu gères stock, expédition et service client."
         },
         {
           "type": "example",
-          "title": "Le calcul de Nora",
+          "title": "Calculer sa marge sur TikTok Shop",
           "body": "Nora vend un sérum à **25 €** sur TikTok Shop. Imaginons une commission plateforme de **8 %** (les taux réels varient selon le pays et la catégorie).\n\n25 € − 2 € de commission − 6 € de produit − 4 € d'envoi = **13 € de marge** avant pub et affiliés. Elle fait toujours ce calcul avant de fixer une commission d'affiliation."
         },
         {
@@ -994,7 +994,7 @@
           "answer": 19,
           "tolerance": 0.01,
           "unit": "€",
-          "explanation": "Commission : 40 × 10 % = 4 €. Marge = 40 − 4 − 12 − 5 = **19 €**. C'est ce qui reste pour payer la pub, les affiliés… et toi."
+          "explanation": "Commission : 40 × 10 % = 4 €. Marge = 40 − 4 − 12 − 5 = **19 €**. C'est ce qui reste pour payer la pub, les affiliés et ta propre rémunération."
         },
         {
           "id": "m19-l07-e05",
@@ -1069,17 +1069,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "3 façons de collaborer",
+          "title": "Trois modes de collaboration",
           "body": "- **Forfait** : tu paies un montant fixe pour une ou plusieurs vidéos\n- **Affiliation** : le créateur touche une **commission par vente** (souvent via TikTok Shop)\n- **Envoi de produits** (seeding) : tu offres le produit, sans obligation, en espérant une vidéo\n\nAu début, l'affiliation limite ton risque : tu paies seulement quand ça vend."
         },
         {
           "type": "concept",
-          "title": "Bien choisir",
+          "title": "Choisir les bons créateurs",
           "body": "Le nombre d'abonnés ne fait pas tout. Regarde :\n- **La cohérence** : son public correspond-il à tes clients ?\n- **L'engagement** : commentaires réels, pas juste des vues\n- **Sa façon de parler des produits** : naturelle ou pub forcée ?\n\nLes **micro-créateurs** (quelques milliers à quelques dizaines de milliers d'abonnés) ont souvent une communauté très engagée."
         },
         {
           "type": "example",
-          "title": "Le brief de Julien",
+          "title": "Rédiger un brief efficace",
           "body": "Julien vend des chaussettes de rando. Son brief tient en 5 lignes :\n- 1 message clé : « zéro ampoule après 20 km »\n- 1 chose à montrer : le talon renforcé\n- 1 interdit : ne pas dire « imperméable » (c'est faux)\n- Liberté totale sur le ton\n- Mention claire du partenariat\n\nIl guide sans transformer le créateur en robot."
         },
         {
@@ -1202,23 +1202,23 @@
     },
     {
       "id": "m19-l09",
-      "title": "TikTok Ads : ta première campagne",
+      "title": "TikTok Ads : lancer une campagne",
       "summary": "Campagne, groupe d'annonces, annonce : comprends la structure et les chiffres clés d'une pub TikTok.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "3 étages",
-          "body": "Dans le gestionnaire de pubs TikTok, une pub s'organise en 3 niveaux :\n- **Campagne** : ton **objectif** (notoriété, trafic, ventes…)\n- **Groupe d'annonces** : **qui** (audience), **où**, **combien** (budget) et **quand**\n- **Annonce** : la **vidéo**, le texte et le bouton d'action\n\nLes noms exacts des menus peuvent changer, la logique reste."
+          "title": "Les trois niveaux d'une campagne",
+          "body": "Dans le gestionnaire de pubs TikTok, une pub s'organise en 3 niveaux :\n- **Campagne** : ton **objectif** (par exemple notoriété, trafic ou ventes)\n- **Groupe d'annonces** : **qui** (audience), **où**, **combien** (budget) et **quand**\n- **Annonce** : la **vidéo**, le texte et le bouton d'action\n\nLes noms exacts des menus peuvent changer, la logique reste."
         },
         {
           "type": "concept",
-          "title": "Les chiffres à connaître",
+          "title": "Les indicateurs clés : CPM, CTR, CPA, ROAS",
           "body": "- **CPM** = dépense ÷ impressions × 1 000 (coût pour 1 000 affichages)\n- **CTR** = clics ÷ impressions × 100\n- **CPA** = dépense ÷ nombre d'achats\n- **ROAS** = chiffre d'affaires ÷ dépense pub\n\nPour mesurer les achats, installe le **pixel TikTok** (ou une intégration équivalente) sur ton site."
         },
         {
           "type": "example",
-          "title": "Le test de Marc",
+          "title": "Un premier test de campagne",
           "body": "Marc vend un organiseur de voiture à **39 €**. Sa marge avant pub : **15 €**. Donc son **CPA maximal** = 15 € : au-delà, il perd de l'argent.\n\nIl lance 1 campagne Ventes, 1 groupe d'annonces avec audience large, 3 vidéos différentes, 20 €/jour. Il attend quelques jours avant de juger."
         },
         {
@@ -1350,23 +1350,23 @@
     },
     {
       "id": "m19-l10",
-      "title": "Spark Ads et pubs qui ne ressemblent pas à des pubs",
+      "title": "Spark Ads et publicités natives",
       "summary": "Booste des vidéos organiques qui marchent déjà et crée des pubs aussi naturelles qu'un TikTok.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Les Spark Ads",
+          "title": "Le principe des Spark Ads",
           "body": "Les **Spark Ads** permettent de transformer une **publication organique existante** en pub : la tienne, ou celle d'un créateur qui t'a donné son autorisation.\n\nAvantage : la pub s'affiche comme un vrai TikTok, avec le compte, les likes et les commentaires, et les interactions s'ajoutent en général à la publication d'origine. Les modalités exactes d'autorisation évoluent : vérifie-les."
         },
         {
           "type": "concept",
-          "title": "Fais des TikToks, pas des pubs",
+          "title": "Créer des publicités natives",
           "body": "Sur TikTok, une pub trop « pub » (studio, voix off corporate, logo géant) se fait zapper.\n\nCe qui marche mieux en général :\n- filmé au **téléphone**, face caméra\n- une vraie personne, un vrai problème\n- un **hook** dès la 1re seconde\n- le style des vidéos qui tournent dans ta niche"
         },
         {
           "type": "example",
-          "title": "Studio vs téléphone",
+          "title": "Vidéo studio ou vidéo au téléphone",
           "body": "Une marque de gourdes teste 2 pubs avec **200 € chacune** :\n- Pub studio, musique épique : **8 ventes**\n- Une cliente qui filme sa gourde au bureau, en mode « ma routine » : **16 ventes**\n\nMême produit, même budget. La vidéo « native » vend deux fois plus."
         },
         {
@@ -1503,17 +1503,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi le live vend",
-          "body": "En live, les gens posent leurs questions et obtiennent la réponse **tout de suite**. Tu montres le produit sous tous les angles, tu rassures en direct.\n\nAvec une boutique intégrée, tu peux souvent **épingler** le produit pendant le live pour un achat en quelques touches. L'accès au live dépend de conditions (âge, compte…) qui changent : vérifie les tiennes."
+          "title": "Pourquoi le live fait vendre",
+          "body": "En live, les gens posent leurs questions et obtiennent la réponse **tout de suite**. Tu montres le produit sous tous les angles, tu rassures en direct.\n\nAvec une boutique intégrée, tu peux souvent **épingler** le produit pendant le live pour un achat en quelques touches. L'accès au live dépend de conditions (âge, nombre d'abonnés, type de compte) qui changent : vérifie les tiennes."
         },
         {
           "type": "concept",
           "title": "Préparer son live",
-          "body": "- **Un plan** : intro, démos, questions, offre, rappel\n- **Bonne lumière** et son clair (un micro-cravate change tout)\n- **Stock vérifié** pour les produits présentés\n- **Un co-animateur** si possible, pour lire les commentaires\n- **Annonce** le live à l'avance dans tes vidéos"
+          "body": "- **Un plan** : intro, démos, questions, offre, rappel\n- **Bonne lumière** et son clair (un micro-cravate change tout)\n- **Stock vérifié** pour les produits présentés\n- **Un co-animateur** si possible, pour lire les commentaires\n- **Annonce** le live à l'avance dans tes vidéos\n\nAvec ce plan en main, tu évites les blancs et tu peux te concentrer sur les questions des spectateurs."
         },
         {
           "type": "example",
-          "title": "Le live de Clara",
+          "title": "Un live hebdomadaire qui vend",
           "body": "Clara vend des bijoux en acier. Chaque jeudi 20 h, live de 45 min :\n- démo de 5 bijoux portés\n- réponses aux questions (« ça noircit ? »)\n- une offre réservée au live, limitée dans le temps\n\nMoyenne : **400 spectateurs**, **12 commandes**. Elle répète les infos clés toutes les 10 min, car les gens arrivent en cours de route."
         },
         {
@@ -1643,7 +1643,7 @@
     {
       "id": "m19-g01",
       "type": "builder",
-      "title": "Monte ton script de 30 secondes",
+      "title": "Construire un script de 30 secondes",
       "intro": "Tu vends une brosse anti-poils pour canapé. Choisis la bonne pièce pour chaque moment de ta vidéo TikTok.",
       "afterLesson": 3,
       "xp": 20,
@@ -1652,7 +1652,7 @@
         {
           "label": "Hook (0-3 s)",
           "options": [
-            "« Salut tout le monde, aujourd'hui je vais vous présenter un produit… »",
+            "« Salut tout le monde, aujourd'hui je vais vous présenter un produit. »",
             "Mon canapé avant / après 10 secondes avec ce truc 😳",
             "Ton logo en plein écran pendant 3 secondes, en musique"
           ],
@@ -1704,7 +1704,7 @@
     {
       "id": "m19-g02",
       "type": "simulator",
-      "title": "Garde-les jusqu'à l'offre",
+      "title": "Retenir l'audience jusqu'à l'offre",
       "intro": "Ta vidéo est montrée à 10 000 personnes. Règle ton hook et ta durée pour qu'au moins 4 000 d'entre elles voient ton offre à la fin.",
       "afterLesson": 6,
       "xp": 25,
@@ -1742,7 +1742,7 @@
     {
       "id": "m19-g03",
       "type": "swipe",
-      "title": "Natif ou pub ratée ?",
+      "title": "Contenu natif ou publicité visible",
       "intro": "Sur TikTok, les pubs qui marchent ne ressemblent pas à des pubs. Glisse chaque idée de vidéo du bon côté.",
       "afterLesson": 10,
       "xp": 20,

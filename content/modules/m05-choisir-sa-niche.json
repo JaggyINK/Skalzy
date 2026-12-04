@@ -2,7 +2,7 @@
   "id": "m05-choisir-sa-niche",
   "order": 5,
   "parcours": "trouver",
-  "title": "Choisir sa niche",
+  "title": "Trouver et valider sa niche",
   "emoji": "🎯",
   "description": "Vendre à tout le monde, c'est ne vendre à personne. Trouve, valide et choisis la niche où ton business a toutes ses chances.",
   "objectives": [
@@ -15,19 +15,19 @@
   "lessons": [
     {
       "id": "m05-l01",
-      "title": "C'est quoi une niche ?",
+      "title": "La niche : définition",
       "summary": "Un groupe précis de personnes, avec un besoin précis.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Une niche, c'est un public précis",
-          "body": "Une **niche**, c'est une partie d'un grand marché : un groupe de personnes bien défini, avec des besoins communs.\n\n- Marché : les vêtements\n- Niche : les vêtements de randonnée\n- Niche encore plus précise : les vêtements de randonnée pour femmes grandes tailles"
+          "title": "Une niche : un public précis",
+          "body": "Une **niche**, c'est une partie d'un grand marché : un groupe de personnes bien défini, avec des besoins communs. Par exemple, du plus large au plus précis :\n\n- Marché : les vêtements\n- Niche : les vêtements de randonnée\n- Niche encore plus précise : les vêtements de randonnée pour femmes grandes tailles"
         },
         {
           "type": "example",
-          "title": "Pourquoi se spécialiser ?",
-          "body": "« Accessoires pour animaux » : tu affrontes des géants avec des milliers de produits.\n\n« Accessoires pour chats d'appartement » : ton message est clair, tes clients se reconnaissent, tes pubs touchent les bonnes personnes, et tu deviens **la** référence de ton petit coin."
+          "title": "Les avantages de la spécialisation",
+          "body": "Avec une boutique « Accessoires pour animaux », tu affrontes des géants qui proposent des milliers de produits.\n\nAvec « Accessoires pour chats d'appartement », ton message est clair, tes clients se reconnaissent, tes pubs touchent les bonnes personnes, et tu deviens **la** référence de ton petit coin."
         },
         {
           "type": "tip",
@@ -94,7 +94,7 @@
         {
           "id": "m05-l01-e05",
           "type": "fill_blank",
-          "prompt": "Une bonne niche se résume en une phrase : « J'aide ___ à … »",
+          "prompt": "Une bonne niche se résume en une phrase : « J'aide ___ à résoudre tel problème. »",
           "choices": [
             "tout le monde",
             "un public précis",
@@ -125,7 +125,7 @@
           "answer": 4,
           "tolerance": 0,
           "unit": "",
-          "explanation": "20 ÷ 5 = **4 fois** mieux. Quand le message colle au public, beaucoup plus de gens passent à l'achat. Chiffres d'exemple, mais la logique est réelle."
+          "explanation": "20 ÷ 5 = **4 fois** mieux. Quand le message colle au public, beaucoup plus de gens passent à l'achat. Ces chiffres sont des exemples, mais la logique est réelle."
         },
         {
           "id": "m05-l01-e08",
@@ -150,17 +150,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les 5 critères",
-          "body": "- **Passion / intérêt** : tu vas en parler tous les jours.\n- **Problème** : les gens ont un besoin réel.\n- **Pouvoir d'achat** : ils peuvent et veulent payer.\n- **Taille** : assez de clients potentiels.\n- **Concurrence** : de la place pour toi."
+          "title": "Les cinq critères d'évaluation",
+          "body": "Pour évaluer une niche, passe-la au crible de cinq critères :\n- **Passion / intérêt** : tu vas en parler tous les jours.\n- **Problème** : les gens ont un besoin réel.\n- **Pouvoir d'achat** : ils peuvent et veulent payer.\n- **Taille** : il y a assez de clients potentiels.\n- **Concurrence** : il reste de la place pour toi.\n\nUne bonne niche n'a pas besoin d'être parfaite partout, mais elle ne doit avoir aucun gros point faible."
         },
         {
           "type": "example",
-          "title": "Les golfeurs vs les étudiants",
-          "body": "Accessoires de golf : public passionné, prêt à dépenser pour son loisir. Gadgets pour étudiants : public nombreux, mais petit budget et très sensible au prix. Les deux peuvent marcher, mais pas avec la même stratégie de prix."
+          "title": "Golfeurs et étudiants : deux niches comparées",
+          "body": "Les accessoires de golf visent un public passionné, prêt à dépenser pour son loisir. Les gadgets pour étudiants touchent un public nombreux, mais au petit budget et très sensible au prix. Les deux peuvent marcher, mais pas avec la même stratégie de prix."
         },
         {
           "type": "warning",
-          "body": "La passion seule ne suffit pas. Tu peux adorer les timbres anciens, si personne n'est prêt à payer tes produits, ce sera un loisir, pas un business."
+          "body": "La passion seule ne suffit pas. Tu peux adorer les timbres anciens : si personne n'est prêt à payer tes produits, ce sera un loisir, pas un business."
         }
       ],
       "exercises": [
@@ -207,7 +207,7 @@
           "choices": [
             "Les stickers sont forcément meilleurs car le public est plus large",
             "Les deux niches ont exactement le même potentiel",
-            "Les cavaliers dépensent volontiers pour leur passion : marges possibles plus élevées",
+            "Les cavaliers paient volontiers pour leur passion : des marges plus élevées sont possibles",
             "Il ne faut jamais vendre à des passionnés"
           ],
           "answer": 2,
@@ -221,7 +221,7 @@
           "answer": 18000,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "40 000 × 1 % = 400 clients. 400 × 45 € = **18 000 €**. Une estimation grossière, mais utile pour voir si la niche peut faire vivre un projet."
+          "explanation": "40 000 × 1 % = 400 clients, soit 400 × 45 € = **18 000 €**. C'est une estimation grossière, mais utile pour voir si la niche peut faire vivre un projet."
         },
         {
           "id": "m05-l02-e05",
@@ -247,7 +247,7 @@
             "Ta passion ou ton intérêt pour le sujet"
           ],
           "answer": 3,
-          "explanation": "Créer du contenu, répondre aux clients, chercher des produits… C'est bien plus facile quand le sujet t'intéresse vraiment."
+          "explanation": "Créer du contenu, répondre aux clients, chercher des produits : tout cela est bien plus facile quand le sujet t'intéresse vraiment."
         },
         {
           "id": "m05-l02-e07",
@@ -271,7 +271,7 @@
           "answer": 1200,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "2 000 × 2 % = 40 clients. 40 × 30 € = **1 200 €**. Trop peu pour un business, sauf si les clients rachètent souvent ou si le panier est bien plus élevé."
+          "explanation": "2 000 × 2 % = 40 clients, soit 40 × 30 € = **1 200 €**. C'est trop peu pour un business, sauf si les clients rachètent souvent ou si le panier est bien plus élevé."
         },
         {
           "id": "m05-l02-e09",
@@ -284,18 +284,18 @@
     },
     {
       "id": "m05-l03",
-      "title": "Evergreen ou tendance ?",
+      "title": "Niche evergreen ou tendance",
       "summary": "Les niches durables face aux modes qui flambent puis s'éteignent.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
           "title": "Deux profils de niches",
-          "body": "**Evergreen** (« toujours vert ») : la demande dure des années. Santé du dos, animaux, bébé, cuisine, sommeil…\n\n**Tendance** : une mode qui explose vite… et retombe souvent aussi vite. Un gadget viral, un jouet du moment."
+          "body": "**Evergreen** (« toujours vert ») : la demande dure des années. C'est le cas de la santé du dos, des animaux, du bébé, de la cuisine ou du sommeil.\n\n**Tendance** : une mode qui explose vite, puis retombe souvent aussi vite, comme un gadget viral ou le jouet du moment. Elle peut rapporter gros, à condition d'arriver tôt et de repartir à temps."
         },
         {
           "type": "example",
-          "title": "Le hand spinner",
+          "title": "Cas pratique : le hand spinner",
           "body": "Le hand spinner a explosé en quelques semaines, puis la demande s'est effondrée. Ceux qui ont commandé un gros stock trop tard sont restés avec des cartons sur les bras. À l'inverse, les coussins ergonomiques se vendent année après année."
         },
         {
@@ -356,7 +356,7 @@
             "Ignorer la courbe, elle ne veut rien dire"
           ],
           "answer": 2,
-          "explanation": "Pic soudain puis chute rapide : profil typique de **tendance** en fin de course. Gros stock = gros risque."
+          "explanation": "Un pic soudain suivi d'une chute rapide, c'est le profil typique d'une **tendance** en fin de course. Commander un gros stock maintenant, ce serait prendre un gros risque."
         },
         {
           "id": "m05-l03-e05",
@@ -366,7 +366,7 @@
           "answer": 350,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "Stock restant : 500 − 150 = 350. À 1 € pièce : **350 €**, alors qu'il les avait payés 1 400 €. Le sur-stock sur une tendance coûte cher."
+          "explanation": "Il lui reste 500 − 150 = 350 gadgets. À 1 € pièce, ils lui rapportent **350 €**, alors qu'il les avait payés 1 400 €. Le sur-stock sur une tendance coûte cher."
         },
         {
           "id": "m05-l03-e06",
@@ -378,7 +378,7 @@
             "evergreen"
           ],
           "answer": 2,
-          "explanation": "**Evergreen**, comme un arbre qui reste vert toute l'année. Idéal pour construire un business durable."
+          "explanation": "On dit **evergreen**, comme un arbre qui reste vert toute l'année. Idéal pour construire un business durable."
         },
         {
           "id": "m05-l03-e07",
@@ -412,12 +412,12 @@
         {
           "type": "concept",
           "title": "Trois sources d'idées",
-          "body": "- **Tes passions** : ce que tu connais déjà, ce dont tu parles sans te lasser.\n- **Tes problèmes** : ce qui t'agace au quotidien. Si ça t'agace, ça agace sûrement d'autres gens.\n- **Les communautés** : forums, groupes Facebook, Reddit, Discord, commentaires YouTube… Là où les gens partagent leurs galères."
+          "body": "Les bonnes idées de niches viennent souvent de trois sources :\n- **Tes passions** : ce que tu connais déjà, ce dont tu parles sans te lasser.\n- **Tes problèmes** : ce qui t'agace au quotidien. Si ça t'agace, ça agace sûrement d'autres gens.\n- **Les communautés** : forums, groupes Facebook, Reddit, Discord ou commentaires YouTube, là où les gens racontent leurs galères avec leurs propres mots."
         },
         {
           "type": "example",
-          "title": "L'idée de Bastien",
-          "body": "Bastien, gaucher, galère depuis toujours avec les ustensiles de cuisine pensés pour les droitiers. Dans un groupe de gauchers, il voit des dizaines de messages sur le même sujet. Idée de niche : **ustensiles pour gauchers**. Problème vécu + communauté active."
+          "title": "Cas pratique : l'idée de Bastien",
+          "body": "Bastien, gaucher, galère depuis toujours avec les ustensiles de cuisine pensés pour les droitiers. Dans un groupe de gauchers, il voit des dizaines de messages sur le même sujet. Il tient son idée de niche : les **ustensiles pour gauchers**. Elle réunit un problème vécu et une communauté active."
         },
         {
           "type": "tip",
@@ -456,7 +456,7 @@
             "Dans les conditions générales de vente"
           ],
           "answer": 2,
-          "explanation": "Les gens racontent leurs problèmes avec leurs propres mots dans les **communautés**. Une mine d'or pour trouver des niches."
+          "explanation": "Les gens racontent leurs problèmes avec leurs propres mots dans les **communautés**. C'est une mine d'or pour trouver des niches."
         },
         {
           "id": "m05-l04-e03",
@@ -502,7 +502,7 @@
             "souvent"
           ],
           "answer": 2,
-          "explanation": "Un problème **fréquent** et **partagé** = une demande potentielle. Un problème rare ou isolé ne fera pas vivre une boutique."
+          "explanation": "Un problème **fréquent** et **partagé** signale une demande potentielle. Un problème rare ou isolé ne fera pas vivre une boutique."
         },
         {
           "id": "m05-l04-e07",
@@ -538,13 +538,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Google Trends, mode d'emploi",
-          "body": "Google Trends montre l'**intérêt relatif** pour un mot-clé, sur une échelle de 0 à 100. 100 = le moment où il a été le plus recherché sur la période.\n\nCe n'est **pas** un nombre de recherches ! Mais c'est parfait pour voir si un sujet monte, stagne ou baisse, et pour comparer deux mots-clés."
+          "title": "Utiliser Google Trends",
+          "body": "Google Trends montre l'**intérêt relatif** pour un mot-clé, sur une échelle de 0 à 100. La valeur 100 correspond au moment où il a été le plus recherché sur la période.\n\nCe n'est **pas** un nombre de recherches ! Mais c'est parfait pour voir si un sujet monte, stagne ou baisse, et pour comparer deux mots-clés."
         },
         {
           "type": "example",
-          "title": "Les réseaux, un thermomètre",
-          "body": "Sur TikTok, Instagram ou YouTube, tape ton sujet. Beaucoup de vidéos récentes ? Des commentaires du type « Où l'acheter ? » ? Des créateurs dédiés ? C'est un bon signe d'intérêt.\n\nZéro contenu et zéro commentaire : soit tu as trouvé une pépite, soit… personne ne s'y intéresse."
+          "title": "Les réseaux sociaux comme baromètre",
+          "body": "Sur TikTok, Instagram ou YouTube, tape ton sujet et observe. Beaucoup de vidéos récentes, des commentaires du type « Où l'acheter ? », des créateurs dédiés : ce sont de bons signes d'intérêt.\n\nSi tu ne trouves ni contenu ni commentaire, soit tu tiens une pépite, soit, plus probablement, personne ne s'y intéresse."
         },
         {
           "type": "warning",
@@ -557,7 +557,7 @@
           "type": "true_false",
           "statement": "Sur Google Trends, une valeur de 100 signifie que le mot-clé a été recherché 100 fois.",
           "answer": false,
-          "explanation": "100 = le **pic d'intérêt** sur la période choisie. C'est une échelle relative, pas un nombre de recherches."
+          "explanation": "La valeur 100 correspond au **pic d'intérêt** sur la période choisie. C'est une échelle relative, pas un nombre de recherches."
         },
         {
           "id": "m05-l05-e02",
@@ -632,7 +632,7 @@
             "Copier la vidéo à l'identique"
           ],
           "answer": 2,
-          "explanation": "Des vues « divertissement » ne sont pas des intentions d'achat. Cherche des commentaires d'achat, des boutiques qui vendent déjà, une courbe Trends."
+          "explanation": "Des vues « divertissement » ne sont pas des intentions d'achat. Cherche des commentaires qui parlent d'achat, des boutiques qui vendent déjà ce produit et une courbe Trends qui confirme l'intérêt."
         },
         {
           "id": "m05-l05-e07",
@@ -676,13 +676,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "La concurrence, bonne nouvelle ?",
+          "title": "La concurrence, un signal positif",
           "body": "Des concurrents, c'est la preuve qu'il y a de la demande. **Zéro concurrent** est souvent un signal d'alarme : peut-être que personne n'achète.\n\nCe qui compte : y a-t-il un **angle** qu'ils oublient ? Un public mal servi, des avis négatifs récurrents, un style différent ?"
         },
         {
           "type": "example",
-          "title": "La grille d'Amélie",
-          "body": "Amélie étudie 5 boutiques de bougies. Pour chacune, elle note : prix, gamme, style, livraison, note moyenne des avis, et les plaintes fréquentes. Elle découvre que 4 sur 5 ont des avis négatifs sur des **odeurs trop chimiques**. Son angle : bougies 100 % cire végétale, parfums doux."
+          "title": "Cas pratique : la grille d'Amélie",
+          "body": "Amélie étudie 5 boutiques de bougies. Pour chacune, elle note : prix, gamme, style, livraison, note moyenne des avis, et les plaintes fréquentes. Elle découvre que 4 sur 5 ont des avis négatifs sur des **odeurs trop chimiques**. Elle choisit donc son angle : des bougies 100 % cire végétale aux parfums doux."
         },
         {
           "type": "tip",
@@ -695,7 +695,7 @@
           "type": "true_false",
           "statement": "Une niche sans aucun concurrent est forcément une mine d'or.",
           "answer": false,
-          "explanation": "Pas forcément ! Zéro concurrent signifie souvent zéro demande. Ça arrive qu'on trouve une vraie pépite, mais il faut redoubler de vérifications."
+          "explanation": "Pas forcément ! Zéro concurrent signifie souvent zéro demande. Il arrive qu'on trouve une vraie pépite, mais il faut redoubler de vérifications."
         },
         {
           "id": "m05-l06-e02",
@@ -796,7 +796,7 @@
             "Le marché semble saturé : chercher un angle très précis ou une autre niche"
           ],
           "answer": 3,
-          "explanation": "Marché ultra-concurrentiel + prix écrasés + pas d'angle = terrain très difficile pour un débutant. Il faut une niche plus précise ou changer de cible."
+          "explanation": "Un marché ultra-concurrentiel, des prix écrasés et aucun angle : c'est un terrain très difficile pour un débutant. Il faut une niche plus précise ou changer de cible."
         },
         {
           "id": "m05-l06-e09",
@@ -819,12 +819,12 @@
         {
           "type": "concept",
           "title": "L'entonnoir des niches",
-          "body": "On peut descendre par étages :\n- Marché : **animaux**\n- Niche : **chiens**\n- Sous-niche : **chiens seniors**\n- Micro-niche : **confort articulaire pour chiens seniors**\n\nPlus tu descends, moins il y a de concurrence… mais aussi moins de clients."
+          "body": "On peut descendre par étages :\n- Marché : **animaux**\n- Niche : **chiens**\n- Sous-niche : **chiens seniors**\n- Micro-niche : **confort articulaire pour chiens seniors**\n\nPlus tu descends, moins il y a de concurrence, mais aussi moins de clients."
         },
         {
           "type": "example",
-          "title": "La micro-niche de Chloé",
-          "body": "Chloé voulait vendre « du matériel de couture ». Trop large. Elle a creusé : couture → couture pour enfants → **kits de couture pour enfants de 7 à 10 ans**. Son message parle directement aux parents et grands-parents. Elle pourra élargir plus tard."
+          "title": "Cas pratique : la micro-niche de Chloé",
+          "body": "Chloé voulait vendre « du matériel de couture ». C'était trop large, alors elle a creusé : de la couture à la couture pour enfants, puis jusqu'aux **kits de couture pour enfants de 7 à 10 ans**. Son message parle directement aux parents et grands-parents. Elle pourra élargir plus tard."
         },
         {
           "type": "warning",
@@ -862,7 +862,7 @@
           "type": "true_false",
           "statement": "Plus une niche est étroite, mieux c'est, sans aucune limite.",
           "answer": false,
-          "explanation": "Une niche trop étroite n'a plus assez de clients. Le bon niveau : assez précis pour se démarquer, assez large pour vivre."
+          "explanation": "Une niche trop étroite n'a plus assez de clients. Le bon niveau est assez précis pour se démarquer, et assez large pour vivre."
         },
         {
           "id": "m05-l07-e04",
@@ -876,7 +876,7 @@
             "Le matériel compact pour s'entraîner dans un petit appartement"
           ],
           "answer": 3,
-          "explanation": "Il connaît ce besoin de l'intérieur, le public est précis, et c'est un vrai problème (manque de place). Bon point de départ."
+          "explanation": "Il connaît ce besoin de l'intérieur, le public est précis, et c'est un vrai problème (manque de place). C'est un bon point de départ."
         },
         {
           "id": "m05-l07-e05",
@@ -910,7 +910,7 @@
           "answer": 1500000,
           "tolerance": 0,
           "unit": "",
-          "explanation": "10 000 000 × 0,15 = **1 500 000** chiens seniors. Ordre de grandeur, mais ça montre qu'une sous-niche peut rester très grande."
+          "explanation": "10 000 000 × 0,15 = **1 500 000** chiens seniors. C'est un ordre de grandeur, mais il montre qu'une sous-niche peut rester très grande."
         },
         {
           "id": "m05-l07-e07",
@@ -936,7 +936,7 @@
             "Elle garantit des ventes sans concurrence"
           ],
           "answer": 0,
-          "explanation": "Les personnes aux peaux sensibles cherchent activement des bijoux qui ne les irritent pas : besoin clair, public identifiable. Rien n'est garanti, mais c'est un bon angle."
+          "explanation": "Les personnes aux peaux sensibles cherchent activement des bijoux qui ne les irritent pas : le besoin est clair et le public identifiable. Rien n'est garanti, mais c'est un bon angle."
         }
       ]
     },
@@ -948,13 +948,13 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Trois familles à risque",
-          "body": "- **Réglementées** : compléments alimentaires, cosmétiques, produits pour bébés, électronique, jouets… Souvent soumis à des normes, tests ou déclarations obligatoires.\n- **Saturées** : des milliers de vendeurs, prix écrasés.\n- **À forts retours** : vêtements et chaussures (tailles), objets fragiles."
+          "title": "Trois familles de niches à risque",
+          "body": "Pour un premier projet, trois familles de niches demandent de la prudence :\n- **Réglementées** : compléments alimentaires, cosmétiques, produits pour bébés, électronique ou jouets, souvent soumis à des normes, des tests ou des déclarations obligatoires.\n- **Saturées** : des milliers de vendeurs s'y battent à coups de prix écrasés.\n- **À forts retours** : vêtements et chaussures (à cause des tailles), ou objets fragiles."
         },
         {
           "type": "example",
-          "title": "Le piège de Max",
-          "body": "Max voulait vendre une crème « miracle » trouvée chez un fournisseur étranger. En se renseignant, il découvre que les cosmétiques sont souvent soumis à des obligations précises (composition, étiquetage, responsable légal…) et que promettre de « soigner » est très encadré. Il a préféré commencer par des accessoires de salle de bain."
+          "title": "Cas pratique : le piège de Max",
+          "body": "Max voulait vendre une crème « miracle » trouvée chez un fournisseur étranger. En se renseignant, il découvre que les cosmétiques sont souvent soumis à des obligations précises (composition, étiquetage, personne responsable, etc.) et que promettre de « soigner » est très encadré. Il a préféré commencer par des accessoires de salle de bain."
         },
         {
           "type": "warning",
@@ -997,7 +997,7 @@
             "Parce qu'ils sont impossibles à photographier"
           ],
           "answer": 1,
-          "explanation": "Une taille qui ne va pas = un retour. Les retours coûtent en frais de port, en temps et parfois en produits invendables."
+          "explanation": "Une taille qui ne va pas, c'est un retour. Les retours coûtent en frais de port, en temps et parfois en produits invendables."
         },
         {
           "id": "m05-l08-e03",
@@ -1007,7 +1007,7 @@
           "answer": 160,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "100 × 20 % = 20 retours. 20 × 8 € = **160 €**, sans compter les paires parfois invendables ensuite. Les retours mangent vite la marge."
+          "explanation": "100 × 20 % = 20 retours, soit 20 × 8 € = **160 €**, sans compter les paires parfois invendables ensuite. Les retours mangent vite la marge."
         },
         {
           "id": "m05-l08-e04",
@@ -1028,7 +1028,7 @@
             "Promettre de soigner une maladie est une allégation très encadrée et risquée"
           ],
           "answer": 3,
-          "explanation": "Une allégation de type « soigne » ou « guérit » relève en général de la santé et est très encadrée. C'est risqué légalement et trompeur si non prouvé."
+          "explanation": "Une allégation de type « soigne » ou « guérit » relève en général de la santé et est très encadrée. C'est risqué légalement et trompeur si ce n'est pas prouvé."
         },
         {
           "id": "m05-l08-e06",
@@ -1040,7 +1040,7 @@
             "saturé"
           ],
           "answer": 2,
-          "explanation": "Un marché **saturé** n'est pas impossible, mais sans angle fort, tu te bats uniquement sur le prix. Mauvais combat pour débuter."
+          "explanation": "Un marché **saturé** n'est pas impossible, mais sans angle fort, tu te bats uniquement sur le prix. C'est un mauvais combat pour débuter."
         },
         {
           "id": "m05-l08-e07",
@@ -1050,7 +1050,7 @@
           "answer": 1225,
           "tolerance": 0,
           "unit": "€",
-          "explanation": "Les 45 vases intacts rapportent 45 × 30 € = 1 350 €. Les 5 cassés coûtent 5 × 25 € = 125 €. Marge : 1 350 − 125 = **1 225 €**."
+          "explanation": "Les 45 vases intacts rapportent 45 × 30 € = 1 350 €. Les 5 cassés coûtent 5 × 25 € = 125 €. Il te reste 1 350 − 125 = **1 225 €** de marge."
         },
         {
           "id": "m05-l08-e08",
@@ -1064,7 +1064,7 @@
             "Elles sont toutes aussi risquées"
           ],
           "answer": 0,
-          "explanation": "Les jouets pour bébés sont très réglementés, les robes génèrent beaucoup de retours de taille. Les organisateurs de bureau : pas de taille, peu de normes spécifiques, peu fragiles."
+          "explanation": "Les jouets pour bébés sont très réglementés, les robes génèrent beaucoup de retours de taille. Les organisateurs de bureau, eux, n'ont pas de tailles, peu de normes spécifiques et sont peu fragiles."
         },
         {
           "id": "m05-l08-e09",
@@ -1077,19 +1077,19 @@
     },
     {
       "id": "m05-l09",
-      "title": "Scorer et choisir sa niche",
+      "title": "Noter et choisir sa niche",
       "summary": "Une grille simple pour départager tes idées, sans te fier qu'à ton instinct.",
       "xp": 15,
       "cards": [
         {
           "type": "concept",
-          "title": "La grille de scoring",
-          "body": "Liste tes 3 à 5 meilleures idées. Pour chacune, donne une note de **1 à 5** sur chaque critère : passion, problème, pouvoir d'achat, taille, concurrence (5 = peu de concurrence), facilité (peu de risques, retours, réglementation).\n\nAdditionne. La meilleure note n'est pas une vérité absolue, mais un vrai garde-fou."
+          "title": "La grille de notation",
+          "body": "Liste tes 3 à 5 meilleures idées. Pour chacune, donne une note de **1 à 5** sur chaque critère : passion, problème, pouvoir d'achat, taille, concurrence (5 signifiant peu de concurrence), facilité (peu de risques, retours, réglementation).\n\nAdditionne ensuite les notes. La meilleure note n'est pas une vérité absolue, mais un vrai garde-fou."
         },
         {
           "type": "example",
-          "title": "Le duel de Sam",
-          "body": "Idée A, **matériel de café filtre** : passion 5, problème 3, pouvoir d'achat 4, taille 3, concurrence 3, facilité 4 = **22**.\nIdée B, **robes de mariée** : passion 2, problème 4, pouvoir d'achat 5, taille 3, concurrence 2, facilité 1 = **17**.\nSam part sur le café."
+          "title": "Cas pratique : le choix de Sam",
+          "body": "Sam note deux idées sur la même grille.\nIdée A, **matériel de café filtre** : passion 5, problème 3, pouvoir d'achat 4, taille 3, concurrence 3, facilité 4 = **22**.\nIdée B, **robes de mariée** : passion 2, problème 4, pouvoir d'achat 5, taille 3, concurrence 2, facilité 1 = **17**.\nAvec 5 points d'écart, Sam part sur le café."
         },
         {
           "type": "tip",
@@ -1105,12 +1105,12 @@
           "answer": 22,
           "tolerance": 0,
           "unit": "points",
-          "explanation": "4 + 4 + 3 + 4 + 2 + 5 = **22 points** sur 30."
+          "explanation": "4 + 4 + 3 + 4 + 2 + 5 = **22 points** sur 30. C'est une idée solide, avec un point faible : la concurrence."
         },
         {
           "id": "m05-l09-e02",
           "type": "calc",
-          "context": "Tu fais compter **double** le pouvoir d'achat. Idée : passion **3**, problème **4**, pouvoir d'achat **5**, taille **3**, concurrence **3**, facilité **4**.",
+          "context": "Tu fais compter **double** le pouvoir d'achat. Ton idée obtient : passion **3**, problème **4**, pouvoir d'achat **5**, taille **3**, concurrence **3**, facilité **4**.",
           "prompt": "Quel est le score pondéré ?",
           "answer": 27,
           "tolerance": 0,
@@ -1133,7 +1133,7 @@
         {
           "id": "m05-l09-e04",
           "type": "scenario",
-          "context": "Idée A : 24 points. Idée B : 23 points. Idée C : 14 points.",
+          "context": "Tes trois idées obtiennent 24 points (A), 23 points (B) et 14 points (C).",
           "prompt": "Que fais-tu ?",
           "choices": [
             "Choisir A sans réfléchir, elle a 1 point de plus",
@@ -1149,7 +1149,7 @@
           "type": "true_false",
           "statement": "Pour le critère concurrence, une note de 5 signifie qu'il y a énormément de concurrents.",
           "answer": false,
-          "explanation": "Dans notre grille, 5 = situation **favorable**, donc peu de concurrence ou facile à dépasser. Tous les critères vont dans le même sens : plus c'est haut, mieux c'est."
+          "explanation": "Dans notre grille, une note de 5 signale une situation **favorable**, c'est-à-dire peu de concurrence ou une concurrence facile à dépasser. Tous les critères vont dans le même sens : plus c'est haut, mieux c'est."
         },
         {
           "id": "m05-l09-e06",
@@ -1185,7 +1185,7 @@
           "answer": 76.7,
           "tolerance": 0.1,
           "unit": "%",
-          "explanation": "Total : 5 + 5 + 3 + 2 + 4 + 4 = 23. 23 ÷ 30 × 100 ≈ **76,7 %**. Belle idée, avec un point d'attention : la taille du marché."
+          "explanation": "Le total est de 5 + 5 + 3 + 2 + 4 + 4 = 23, soit 23 ÷ 30 × 100 ≈ **76,7 %**. C'est une belle idée, avec un point d'attention : la taille du marché."
         },
         {
           "id": "m05-l09-e09",
@@ -1248,7 +1248,7 @@
         "type": "true_false",
         "statement": "Sur Google Trends, l'échelle de 0 à 100 indique un intérêt relatif, pas un nombre de recherches.",
         "answer": true,
-        "explanation": "100 = le pic d'intérêt sur la période et la zone choisies. Parfait pour comparer et voir une évolution."
+        "explanation": "La valeur 100 correspond au pic d'intérêt sur la période et la zone choisies. Parfait pour comparer et voir une évolution."
       },
       {
         "id": "m05-q04",
@@ -1262,7 +1262,7 @@
           "Attendre qu'il remonte forcément"
         ],
         "answer": 1,
-        "explanation": "Pic puis chute = mode en déclin. Un gros stock maintenant risque de rester invendu."
+        "explanation": "Un pic suivi d'une chute signale une mode en déclin. Un gros stock maintenant risque de rester invendu."
       },
       {
         "id": "m05-q05",
@@ -1272,7 +1272,7 @@
         "answer": 12000,
         "tolerance": 0,
         "unit": "€",
-        "explanation": "60 000 × 0,5 % = 300 clients. 300 × 40 € = **12 000 €**."
+        "explanation": "60 000 × 0,5 % = 300 clients, soit 300 × 40 € = **12 000 €** de chiffre d'affaires la première année."
       },
       {
         "id": "m05-q06",
@@ -1315,7 +1315,7 @@
       {
         "id": "m05-q09",
         "type": "calc",
-        "context": "Grille avec pouvoir d'achat compté **double**. Idée : passion **4**, problème **3**, pouvoir d'achat **4**, taille **4**, concurrence **2**, facilité **3**.",
+        "context": "Dans ta grille, le pouvoir d'achat compte **double**. Ton idée obtient : passion **4**, problème **3**, pouvoir d'achat **4**, taille **4**, concurrence **2**, facilité **3**.",
         "prompt": "Quel est le score pondéré ?",
         "answer": 24,
         "tolerance": 0,
@@ -1345,7 +1345,7 @@
     {
       "id": "m05-g01",
       "type": "simulator",
-      "title": "Ta niche peut-elle te nourrir ?",
+      "title": "Estimer le potentiel d'une niche",
       "intro": "Bouge le prix, la marge et les ventes pour dégager au moins 2 000 € de marge par mois. Spoiler : le volume ne fera pas tout.",
       "afterLesson": 2,
       "xp": 20,
@@ -1387,13 +1387,13 @@
         "max": 1000000
       },
       "successText": "Avec un panier de 20 €, même 150 ventes ne suffisent pas. Le **pouvoir d'achat** de ta niche change tout : un public prêt à payer rend l'objectif réaliste.",
-      "hint": "Même à 150 ventes, un petit panier plafonne vite. Regarde le prix… et donc qui peut le payer."
+      "hint": "Même à 150 ventes, un petit panier plafonne vite. Regarde le prix, et donc qui peut le payer."
     },
     {
       "id": "m05-g02",
       "type": "swipe",
-      "title": "Signal ou mirage ?",
-      "intro": "Tu valides la demande pour ta niche. Chaque indice : vrai signal de demande, ou mirage qui fait juste plaisir à voir ?",
+      "title": "Vrai signal ou fausse piste",
+      "intro": "Tu valides la demande pour ta niche. Pour chaque indice, décide : vrai signal de demande, ou mirage qui fait juste plaisir à voir ?",
       "afterLesson": 6,
       "xp": 20,
       "leftLabel": "Mirage",
@@ -1449,7 +1449,7 @@
     {
       "id": "m05-g03",
       "type": "spot_error",
-      "title": "La boutique de Léo prend l'eau",
+      "title": "Diagnostiquer la boutique de Léo",
       "intro": "Léo lance sa boutique et te montre sa page d'accueil. Touche les erreurs de débutant qui risquent de couler son projet.",
       "afterLesson": 8,
       "xp": 25,
@@ -1500,7 +1500,7 @@
       "errors": [
         {
           "blockId": "b1",
-          "why": "« Tout pour tous les animaux » : aucune niche, et des géants en face. Et viser le prix le plus bas, c'est une guerre perdue d'avance pour un débutant."
+          "why": "« Tout pour tous les animaux », ce n'est pas une niche, et des géants occupent déjà le terrain. Et viser le prix le plus bas, c'est une guerre perdue d'avance pour un débutant."
         },
         {
           "blockId": "b4",

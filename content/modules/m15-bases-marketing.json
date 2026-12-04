@@ -2,7 +2,7 @@
   "id": "m15-bases-marketing",
   "order": 15,
   "parcours": "vendre",
-  "title": "Les bases du marketing",
+  "title": "Les fondamentaux du marketing",
   "emoji": "📚",
   "description": "Comprendre ce qui donne envie d'acheter : cible, 4P, positionnement, marque, tunnel de vente, copywriting et mesure.",
   "objectives": [
@@ -16,23 +16,23 @@
   "lessons": [
     {
       "id": "m15-l01",
-      "title": "C'est quoi, le marketing ?",
+      "title": "Le marketing : définition et cible",
       "summary": "Bien plus que de la pub : comprendre un besoin et y répondre.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Une définition simple",
+          "title": "Le marketing : définition",
           "body": "Le marketing, c'est **comprendre ce que veulent des gens précis**, leur proposer une offre qui y répond, et le **leur faire savoir** de la bonne façon. La pub n'est qu'une petite partie du marketing : tout commence par le client."
         },
         {
           "type": "concept",
-          "title": "La cible",
+          "title": "Définir sa cible",
           "body": "Ta **cible**, c'est le groupe de personnes à qui tu t'adresses en priorité. « Tout le monde » n'est pas une cible ! Plus tu la connais (âge, habitudes, problèmes, envies, lieux où elle traîne en ligne), plus ton message touche juste."
         },
         {
           "type": "example",
-          "title": "Le persona de Lina",
+          "title": "Exemple de persona : la cliente type de Lina",
           "body": "Lina vend des gourdes isothermes. Son persona : **Chloé, 28 ans**, cycliste urbaine, travaille en open space, veut réduire le plastique, suit des comptes zéro déchet sur Instagram. Chaque photo, chaque texte, Lina l'imagine pour Chloé."
         },
         {
@@ -169,17 +169,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les 4P",
+          "title": "Les 4P : produit, prix, place, promotion",
           "body": "- **Produit** : ce que tu vends (qualité, design, emballage)\n- **Prix** : combien, et comment (promos, paiement fractionné)\n- **Place** (distribution) : où on l'achète (ton site, marketplace, boutique)\n- **Promotion** (communication) : comment on en entend parler (réseaux, emails, pub)"
         },
         {
           "type": "concept",
-          "title": "La clé : la cohérence",
+          "title": "La cohérence entre les 4P",
           "body": "Les 4P doivent **raconter la même histoire**. Un parfum de luxe à 4 € vendu en promo dans un bac en vrac ? Personne n'y croit. Chaque P doit correspondre à ta cible et à ton positionnement."
         },
         {
           "type": "example",
-          "title": "Les bougies de Maya",
+          "title": "Cas pratique : le mix marketing de Maya",
           "body": "- **Produit** : bougie en cire de soja, pot en verre ambré\n- **Prix** : **32 €**, prix premium\n- **Place** : son site + 3 concept stores\n- **Promotion** : Instagram ambiance cocooning, newsletter\nTout respire le haut de gamme artisanal."
         },
         {
@@ -315,17 +315,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le positionnement",
+          "title": "Le positionnement : définition et formule",
           "body": "Le positionnement, c'est **la place que tu veux occuper dans la tête de ta cible** face aux concurrents. Une phrase pour le résumer :\n« Pour [cible] qui [besoin], [marque] est [catégorie] qui [bénéfice unique], contrairement à [alternative]. »"
         },
         {
           "type": "concept",
-          "title": "Se différencier",
+          "title": "Les axes de différenciation",
           "body": "Tu peux te démarquer par : le **prix**, la **qualité**, le **design**, une **spécialisation** (niche), le **service**, des **valeurs** (local, éthique), ou une **personnalité** de marque. Choisis 1 ou 2 axes forts, pas 10 moyens."
         },
         {
           "type": "example",
-          "title": "Le positionnement de Lina",
+          "title": "Exemple de phrase de positionnement",
           "body": "« Pour les citadines actives qui veulent zéro plastique, **Gourdi** est la gourde isotherme qui tient 12 h et se glisse dans un sac à main, contrairement aux gourdes sportives trop encombrantes. »"
         },
         {
@@ -462,17 +462,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Une marque, c'est quoi ?",
+          "title": "Les composantes d'une marque",
           "body": "Une marque, ce n'est pas qu'un logo. C'est **l'ensemble de ce que les gens ressentent** quand ils pensent à toi :\n- le **nom**\n- l'**identité visuelle** (logo, couleurs, typos, photos)\n- le **ton** (ta façon de parler)\n- la **promesse** (ce que tu garantis)"
         },
         {
           "type": "concept",
-          "title": "Un bon nom",
+          "title": "Les critères d'un bon nom de marque",
           "body": "Un bon nom de marque est :\n- **facile** à prononcer et à écrire\n- **mémorable**\n- **disponible** (nom de domaine, réseaux sociaux)\n- **pas déjà protégé** par quelqu'un d'autre : vérifie les bases de marques (en France, l'INPI)"
         },
         {
           "type": "example",
-          "title": "La promesse de Gourdi",
+          "title": "Exemple : l'identité de la marque Gourdi",
           "body": "**Promesse** : « Ta boisson à la bonne température toute la journée. »\n**Ton** : complice et léger (« Ton thé t'attend, bien au chaud »).\n**Couleurs** : vert sauge et crème.\nTout est **cohérent** : site, colis, posts, emails."
         },
         {
@@ -614,17 +614,17 @@
         },
         {
           "type": "concept",
-          "title": "TOFU, MOFU, BOFU",
+          "title": "Les trois étages du tunnel : TOFU, MOFU, BOFU",
           "body": "- **TOFU** (haut du tunnel) : faire connaître, attirer. Ex. vidéos TikTok, articles de blog.\n- **MOFU** (milieu) : rassurer, éduquer. Ex. guides, newsletter, avis.\n- **BOFU** (bas) : convaincre d'acheter. Ex. offre, relance de panier, garantie."
         },
         {
           "type": "example",
-          "title": "Le tunnel de Gourdi",
+          "title": "Cas pratique : le tunnel de vente de Gourdi",
           "body": "10 000 personnes voient une vidéo (**TOFU**). 300 cliquent et visitent le site (**MOFU** : avis, guide « Comment choisir sa gourde »). 6 achètent (**BOFU** : livraison offerte dès 40 €). À chaque étape, il y a des pertes : c'est normal."
         },
         {
           "type": "tip",
-          "body": "Identifie l'étape où tu perds le plus de monde : c'est là que tu dois agir en priorité."
+          "body": "Compare le nombre de personnes à chaque étape (vues, visites, paniers, achats) et repère où tu perds le plus de monde : c'est là que tu dois agir en priorité. Inutile d'attirer plus de visiteurs si presque tous abandonnent leur panier."
         }
       ],
       "exercises": [
@@ -756,13 +756,13 @@
         },
         {
           "type": "concept",
-          "title": "La formule PAS",
-          "body": "Une structure simple pour écrire un texte qui vend :\n- **P**roblème : nomme ce qui gêne ton client\n- **A**gitation : montre pourquoi c'est pénible\n- **S**olution : présente ton produit comme la réponse"
+          "title": "La formule PAS : problème, agitation, solution",
+          "body": "Une structure simple pour écrire un texte qui vend :\n- **P**roblème : nomme ce qui gêne ton client\n- **A**gitation : montre pourquoi c'est pénible\n- **S**olution : présente ton produit comme la réponse\nExemple : « Ton café est froid avant 10 h ? Réchauffé trois fois, il devient amer. Ce mug isotherme le garde chaud jusqu'à midi. »"
         },
         {
           "type": "example",
-          "title": "Avant / après",
-          "body": "**Avant** : « Sac à dos 25 L en polyester recyclé avec compartiment ordinateur. »\n**Après** : « Ton ordi, ton déj et ta veste de pluie, tout tient dedans. Et il est fait à partir de bouteilles recyclées. »"
+          "title": "Réécrire une fiche produit : avant et après",
+          "body": "**Avant** : « Sac à dos 25 L en polyester recyclé avec compartiment ordinateur. »\n**Après** : « Ton ordi, ton déj et ta veste de pluie, tout tient dedans. Et il est fait à partir de bouteilles recyclées. »\nLa seconde version parle du quotidien du client, et la matière recyclée devient un argument au lieu d'une ligne de fiche technique."
         },
         {
           "type": "tip",
@@ -893,19 +893,19 @@
     },
     {
       "id": "m15-l07",
-      "title": "Psychologie d'achat",
+      "title": "La psychologie d'achat",
       "summary": "Preuve sociale, rareté, réciprocité : comprendre les ressorts, les utiliser honnêtement.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Trois grands principes",
+          "title": "Preuve sociale, rareté et réciprocité",
           "body": "- **Preuve sociale** : on fait confiance à ce que d'autres ont choisi (« 1 200 clientes ravies »).\n- **Rareté** : ce qui est limité paraît plus précieux (« Série limitée de 50 pièces »).\n- **Réciprocité** : quand on reçoit, on a envie de rendre (un guide gratuit, un échantillon)."
         },
         {
           "type": "concept",
-          "title": "Et aussi…",
-          "body": "- **Autorité** : l'avis d'un expert rassure.\n- **Ancrage** : le premier prix vu sert de référence (un prix barré, un modèle premium affiché en premier).\n- **Engagement** : après un petit « oui » (inscription), un plus grand devient plus facile."
+          "title": "Autorité, ancrage et engagement",
+          "body": "D'autres ressorts influencent aussi la décision d'achat :\n- **Autorité** : l'avis d'un expert rassure.\n- **Ancrage** : le premier prix vu sert de référence (un prix barré, un modèle premium affiché en premier).\n- **Engagement** : après un petit « oui » (inscription), un plus grand devient plus facile.\nComme les trois premiers, ils ne sont légitimes que s'ils reposent sur des faits vrais."
         },
         {
           "type": "warning",
@@ -1038,17 +1038,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les indicateurs de base",
+          "title": "Les indicateurs marketing de base",
           "body": "- **Taux de clic (CTR)** = clics ÷ impressions\n- **Taux de conversion** = ventes ÷ visiteurs\n- **Coût d'acquisition client (CAC)** = dépenses marketing ÷ nouveaux clients\n- **ROAS** = chiffre d'affaires généré ÷ dépense pub\nChoisis 3 ou 4 indicateurs selon ton objectif."
         },
         {
           "type": "example",
-          "title": "La campagne de Malik",
+          "title": "Cas pratique : CAC et ROAS d'une campagne",
           "body": "Malik dépense **300 €** en pub. Résultat : **15 nouveaux clients** et **1 200 €** de ventes.\n- CAC = 300 ÷ 15 = **20 €**\n- ROAS = 1 200 ÷ 300 = **4**\nChaque euro de pub a généré 4 € de chiffre d'affaires."
         },
         {
           "type": "concept",
-          "title": "Tester, mesurer, ajuster",
+          "title": "Le test A/B : tester, mesurer, ajuster",
           "body": "Un **test A/B** compare deux versions (titre, photo, prix) en ne changeant **qu'une chose** à la fois. Laisse tourner assez longtemps pour avoir assez de données, puis garde la gagnante."
         },
         {
@@ -1310,7 +1310,7 @@
     {
       "id": "m15-g01",
       "type": "builder",
-      "title": "Monte le tunnel de Maya",
+      "title": "Construire le tunnel AIDA de Maya",
       "intro": "Maya vend des bougies à 32 €. Choisis le bon contenu pour chaque marche du tunnel, de l'inconnue qui scrolle à la cliente ravie.",
       "afterLesson": 5,
       "xp": 20,
@@ -1361,7 +1361,7 @@
     {
       "id": "m15-g02",
       "type": "spot_error",
-      "title": "La fiche qui ne vend pas",
+      "title": "Corriger une fiche produit inefficace",
       "intro": "La fiche produit de Gourdi cache 3 erreurs de débutant. Touche-les avant qu'elles ne fassent fuir Chloé !",
       "afterLesson": 7,
       "xp": 20,
@@ -1422,8 +1422,8 @@
     {
       "id": "m15-g03",
       "type": "simulator",
-      "title": "Rentable ou pas ?",
-      "intro": "Ta pub affiche un ROAS de 4. Champagne ? Pas si vite ! Ajuste ROAS et marge pour dégager au moins 60 € de bénéfice.",
+      "title": "Rentabilité d'une pub : ROAS et marge",
+      "intro": "Ta pub affiche un ROAS de 4. Champagne ? Pas si vite ! Ajuste le ROAS et la marge pour dégager au moins 60 € de bénéfice.",
       "afterLesson": 8,
       "xp": 25,
       "context": "Tu vends des plaids et tu dépenses **300 €** en pub. Ta **marge**, c'est la part de chaque vente qui te reste après produit, emballage et livraison (avant pub). Rappel : **ROAS** = chiffre d'affaires généré ÷ dépense pub.",

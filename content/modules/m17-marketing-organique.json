@@ -2,7 +2,7 @@
   "id": "m17-marketing-organique",
   "order": 17,
   "parcours": "vendre",
-  "title": "Le marketing organique",
+  "title": "Marketing organique et contenu",
   "emoji": "🌱",
   "description": "Attire des clients sans payer la pub : contenus qui accrochent, régularité, communauté et SEO. Le temps devient ton meilleur investissement.",
   "objectives": [
@@ -15,23 +15,23 @@
   "lessons": [
     {
       "id": "m17-l01",
-      "title": "Organique vs payant",
+      "title": "Organique ou payant : bien choisir",
       "summary": "Deux façons d'attirer du monde, deux rythmes différents.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "L'organique, c'est quoi ?",
+          "title": "Le marketing organique : définition",
           "body": "Le **marketing organique**, c'est tout ce qui attire des clients **sans payer la diffusion** : posts, vidéos, articles de blog, SEO, newsletter, bouche-à-oreille. Tu paies avec ton **temps** et ta créativité, pas avec un budget pub."
         },
         {
           "type": "concept",
-          "title": "Le match",
+          "title": "Organique et payant : forces et limites",
           "body": "- **Organique** : lent à démarrer, gratuit en budget, construit la confiance, effet cumulatif (tes anciens contenus continuent de travailler)\n- **Payant** : rapide, prévisible, ciblé, mais s'arrête dès que tu coupes le budget\nLes meilleurs business combinent souvent les deux."
         },
         {
           "type": "example",
-          "title": "Le tremplin de Jade",
+          "title": "Cas pratique : les vidéos organiques de Jade",
           "body": "Jade vend des carnets illustrés. Pendant 4 mois, elle poste 4 vidéos par semaine sur TikTok et Instagram : 0 € de pub. Une vidéo « comment je relie mes carnets » fait 300 000 vues. Elle sait maintenant **quel message plaît**… et pourra le réutiliser en pub."
         },
         {
@@ -165,18 +165,18 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Une stratégie, pas des posts au hasard",
+          "title": "Les trois questions d'une stratégie de contenu",
           "body": "Une **stratégie de contenu** répond à 3 questions :\n- **Pour qui** ? Ton client idéal\n- **Pour quoi** ? Faire connaître, convaincre, fidéliser\n- **De quoi parler** ? Tes **piliers de contenu**\nSans ça, tu postes au hasard et ton audience ne sait pas pourquoi te suivre."
         },
         {
           "type": "concept",
-          "title": "Les piliers de contenu",
+          "title": "Les cinq piliers de contenu classiques",
           "body": "Les **piliers** sont 3 à 5 grands thèmes que tu reprends sans cesse. Un classique :\n- **Éduquer** : conseils, tutos\n- **Inspirer** : avant/après, résultats\n- **Divertir** : humour, tendances\n- **Coulisses** : fabrication, ton quotidien\n- **Vendre** : produit, offre, avis clients"
         },
         {
           "type": "example",
-          "title": "Les piliers de Mehdi",
-          "body": "Sauces piquantes :\n- **Recettes** express avec ses sauces (éduquer)\n- **Défis piquants** entre amis (divertir)\n- **Fabrication** : du piment au flacon (coulisses)\n- **Avis clients** et nouveautés (vendre)\nChaque idée de vidéo rentre dans une case."
+          "title": "Cas pratique : les piliers de contenu de Mehdi",
+          "body": "Mehdi vend des sauces piquantes. Ses quatre piliers :\n- **Recettes** express avec ses sauces (éduquer)\n- **Défis piquants** entre amis (divertir)\n- **Fabrication** : du piment au flacon (coulisses)\n- **Avis clients** et nouveautés (vendre)\nChaque idée de vidéo rentre dans un pilier : il ne part plus jamais de zéro."
         },
         {
           "type": "tip",
@@ -302,19 +302,19 @@
     },
     {
       "id": "m17-l03",
-      "title": "Les formats qui marchent",
+      "title": "Choisir ses formats de contenu",
       "summary": "Vidéo courte, carrousel, live : chaque format a son rôle.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Trois formats stars",
+          "title": "Vidéo courte, carrousel et live",
           "body": "- **Vidéo courte** (Reels, TikTok, Shorts) : idéale pour être **découvert** par de nouvelles personnes\n- **Carrousel** (plusieurs images à faire défiler) : parfait pour **éduquer** et être enregistré\n- **Live** : vidéo en direct pour **créer du lien** et répondre aux questions en temps réel"
         },
         {
           "type": "example",
-          "title": "Un sujet, trois formats",
-          "body": "Sujet : « bien entretenir ses bijoux en argent ».\n- **Vidéo courte** : 20 s, le bijou noirci qui redevient brillant\n- **Carrousel** : 6 slides « 5 gestes pour éviter que ton argent noircisse »\n- **Live** : 30 min de questions-réponses sur l'entretien"
+          "title": "Décliner un sujet en trois formats",
+          "body": "Prenons un même sujet, « bien entretenir ses bijoux en argent », décliné en trois formats :\n- **Vidéo courte** : 20 s, le bijou noirci qui redevient brillant\n- **Carrousel** : 6 slides « 5 gestes pour éviter que ton argent noircisse »\n- **Live** : 30 min de questions-réponses sur l'entretien"
         },
         {
           "type": "tip",
@@ -440,24 +440,24 @@
     },
     {
       "id": "m17-l04",
-      "title": "Les hooks : 3 secondes pour accrocher",
+      "title": "Le hook : capter l'attention",
       "summary": "L'art de stopper le scroll.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le hook, ton arrêt sur image",
+          "title": "Le hook : définition et rôle",
           "body": "Le **hook** (accroche), ce sont les **premières secondes** d'une vidéo ou la **première ligne** d'un post. Son seul job : faire arrêter le pouce qui scrolle. Si le hook rate, personne ne voit le reste, même s'il est génial."
         },
         {
           "type": "concept",
-          "title": "Les familles de hooks",
+          "title": "Les cinq familles de hooks",
           "body": "- **Curiosité** : « Personne ne parle de cette astuce… »\n- **Problème** : « Ta bougie creuse au milieu ? »\n- **Résultat** : « De 0 à 100 commandes en 30 jours »\n- **Erreur** : « Arrête de laver ta poêle comme ça »\n- **Visuel fort** : un geste surprenant dès la 1re image"
         },
         {
           "type": "example",
-          "title": "Avant / après",
-          "body": "❌ « Bonjour à tous, aujourd'hui je vais vous présenter notre nouvelle sauce… »\n✅ « Cette sauce a fait pleurer mon père. (De bonheur.) »\nLe deuxième crée une question dans la tête : on veut savoir la suite."
+          "title": "Comparatif : un hook faible, un hook fort",
+          "body": "❌ « Bonjour à tous, aujourd'hui je vais vous présenter notre nouvelle sauce… »\n✅ « Cette sauce a fait pleurer mon père. (De bonheur.) »\nLe deuxième crée une question dans la tête : on veut savoir la suite. Le premier parle de la marque, le second crée une émotion et une surprise dès les premiers mots."
         },
         {
           "type": "tip",
@@ -581,23 +581,23 @@
     },
     {
       "id": "m17-l05",
-      "title": "Les algorithmes : les grands principes",
+      "title": "Le fonctionnement des algorithmes",
       "summary": "Comprendre ce que les plateformes cherchent à récompenser.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Le but d'un algorithme",
+          "title": "L'objectif d'un algorithme de recommandation",
           "body": "Un réseau social veut une chose : que les gens **restent** sur l'appli. Son algorithme montre donc à chacun les contenus qui ont le plus de chances de **l'intéresser**. Il teste ton contenu sur un petit groupe, regarde les réactions, puis le montre (ou non) à plus de monde."
         },
         {
           "type": "concept",
-          "title": "Les signaux qui comptent souvent",
+          "title": "Les signaux d'engagement les plus suivis",
           "body": "- **Temps de visionnage** et vidéos regardées en entier\n- **Partages** et **enregistrements** (signaux forts : « ça vaut le coup »)\n- **Commentaires** et réponses\n- **Likes**\n- **Pertinence** : le contenu correspond-il aux centres d'intérêt de la personne ?\nLe poids exact de chaque signal varie selon la plateforme et change souvent."
         },
         {
           "type": "example",
-          "title": "Pourquoi cette vidéo a décollé",
+          "title": "Cas pratique : deux vidéos, deux trajectoires",
           "body": "Jade publie 2 vidéos. A : 3 % des gens la regardent jusqu'au bout, peu de partages. B : 40 % la finissent, beaucoup l'envoient à une amie. B est montrée à de plus en plus de monde ; A s'arrête vite. L'algorithme a suivi les spectateurs."
         },
         {
@@ -715,17 +715,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Le calendrier éditorial",
+          "title": "Le calendrier éditorial : définition et usage",
           "body": "Un **calendrier éditorial**, c'est un planning de tes contenus : quoi, où, quand. Un simple tableau suffit : date, réseau, pilier, idée, statut (idée / tourné / publié). Fini le « je poste quoi aujourd'hui ? » à 22 h."
         },
         {
           "type": "concept",
-          "title": "Régularité > intensité",
+          "title": "Privilégier la régularité à l'intensité",
           "body": "Mieux vaut **3 posts par semaine pendant 6 mois** que 3 posts par jour pendant 2 semaines puis plus rien. La régularité t'aide à progresser, habitue ton audience et te donne assez de données pour voir ce qui marche."
         },
         {
           "type": "example",
-          "title": "La méthode du batch",
+          "title": "La production par lots (batch)",
           "body": "Le dimanche, Mehdi tourne **6 vidéos d'un coup** en 2 h (même décor, même lumière). Il les monte le lundi soir et les programme pour 2 semaines. Résultat : 3 vidéos par semaine, sans stress quotidien."
         },
         {
@@ -855,17 +855,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Audience ≠ communauté",
+          "title": "Audience et communauté : la différence",
           "body": "Une **audience**, ce sont des gens qui te regardent. Une **communauté**, ce sont des gens qui **interagissent** : avec toi, et entre eux. Ils commentent, posent des questions, partagent leurs photos, défendent ta marque. 1 000 fans engagés valent souvent plus que 50 000 abonnés passifs."
         },
         {
           "type": "concept",
-          "title": "Comment la faire grandir",
+          "title": "Quatre leviers pour animer une communauté",
           "body": "- **Réponds** aux commentaires et messages, vite et avec ta personnalité\n- **Pose des questions** et implique les gens dans tes choix (couleurs, noms)\n- **Mets en avant** tes clients (partage leurs photos, avec leur accord)\n- Donne-leur un **espace** : groupe privé, newsletter, serveur Discord…"
         },
         {
           "type": "example",
-          "title": "Le vote de Lou",
+          "title": "Cas pratique : le vote produit de Lou",
           "body": "Lou hésite entre 3 couleurs pour sa nouvelle laine. Elle fait voter sa communauté en story. 1 200 votes ! La couleur gagnante est nommée par une abonnée. Au lancement, les votantes se sentent impliquées… et achètent."
         },
         {
@@ -993,23 +993,23 @@
     },
     {
       "id": "m17-l08",
-      "title": "SEO et blog",
+      "title": "Le blog au service du SEO",
       "summary": "Écrire des articles que Google montre pendant des années.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi un blog ?",
+          "title": "L'intérêt d'un blog pour l'organique",
           "body": "Un réseau social montre ton post quelques jours. Un **article de blog** bien référencé peut être trouvé sur Google pendant **des années**. Il répond à une question que ta cible tape, et l'amène vers ta boutique. C'est l'organique à long terme par excellence."
         },
         {
           "type": "concept",
-          "title": "Les bases d'un article qui ranke",
+          "title": "Les bases d'un article bien référencé",
           "body": "- Un **mot-clé** précis : ce que les gens tapent vraiment\n- Un **titre** clair qui contient ce mot-clé\n- Une **structure** avec intertitres\n- Une réponse **complète et utile**, mieux que les concurrents\n- Des **liens** vers tes produits et tes autres articles"
         },
         {
           "type": "example",
-          "title": "La longue traîne",
+          "title": "La longue traîne : définition et intérêt",
           "body": "« Thé » : énormément de concurrence. « Comment préparer un matcha sans fouet » : bien moins de recherches, mais des lecteurs très ciblés et peu de concurrents. Ces requêtes longues et précises, c'est la **longue traîne**. Idéal pour démarrer."
         },
         {
@@ -1128,21 +1128,21 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Créer une fois, diffuser partout",
-          "body": "Le **recyclage de contenu**, c'est transformer une seule idée en plusieurs formats, pour plusieurs plateformes. Tu gagnes un temps fou, et ton message touche des gens qui n'étaient pas là la première fois."
+          "title": "Le recyclage de contenu : principe",
+          "body": "Le **recyclage de contenu**, c'est transformer une seule idée en plusieurs formats, pour plusieurs plateformes. Tu gagnes un temps fou, et ton message touche des gens qui n'étaient pas là la première fois. Exemple : un tuto vidéo devient aussi un carrousel, une newsletter et un article de blog."
         },
         {
           "type": "example",
-          "title": "La pyramide de Jade",
+          "title": "Cas pratique : une vidéo, onze contenus",
           "body": "Jade tourne **1 vidéo YouTube** de 12 min : « Comment je fabrique un carnet ». Elle en tire :\n- 4 vidéos courtes (TikTok, Reels, Shorts)\n- 1 carrousel « les 5 étapes »\n- 1 article de blog\n- 1 newsletter\n- 3 épingles Pinterest\nUne journée de tournage = 11 contenus (la vidéo + 10 déclinaisons)."
         },
         {
           "type": "tip",
-          "body": "Décliner ≠ copier-coller. Adapte à chaque plateforme : format (vertical, carré), durée, ton, texte à l'écran. Et retire les filigranes d'une autre appli : certaines plateformes les apprécient peu."
+          "body": "Décliner, ce n'est pas copier-coller. Adapte à chaque plateforme : format (vertical, carré), durée, ton, texte à l'écran. Et retire les filigranes d'une autre appli : certaines plateformes les apprécient peu."
         },
         {
           "type": "concept",
-          "title": "Republier tes meilleurs contenus",
+          "title": "Republier ses contenus les plus performants",
           "body": "Un contenu qui a cartonné il y a 6 mois ? La plupart de tes abonnés actuels ne l'ont jamais vu. Tu peux le **republier**, le mettre à jour ou le refaire avec un nouveau hook. Tes « hits » méritent une deuxième vie."
         }
       ],
@@ -1401,7 +1401,7 @@
     {
       "id": "m17-g01",
       "type": "swipe",
-      "title": "Stop le scroll !",
+      "title": "Tri express : hooks mous ou accrocheurs",
       "intro": "Ce hook arrête le pouce… ou le fait filer ? Glisse à gauche les hooks mous, à droite ceux qui accrochent.",
       "afterLesson": 4,
       "xp": 15,
@@ -1463,7 +1463,7 @@
     {
       "id": "m17-g02",
       "type": "builder",
-      "title": "La semaine de Lou",
+      "title": "Planifier la semaine éditoriale de Lou",
       "intro": "Lou vend de la laine teinte à la main. Remplis son calendrier éditorial : bon contenu, bon rythme, bonne organisation.",
       "afterLesson": 6,
       "xp": 20,
@@ -1507,7 +1507,7 @@
             "Un post quand l'inspiration arrive"
           ],
           "answer": 1,
-          "why": "**Régularité > intensité** : un rythme tenable habitue ton audience et te donne assez de données pour progresser."
+          "why": "**La régularité prime sur l'intensité** : un rythme tenable habitue ton audience et te donne assez de données pour progresser."
         },
         {
           "label": "L'organisation",
@@ -1524,8 +1524,8 @@
     {
       "id": "m17-g03",
       "type": "speed_round",
-      "title": "Chrono organique",
-      "intro": "Vrai ou faux ? Réponds le plus vite possible pour réviser tout le marketing organique. Prêt ? Partez !",
+      "title": "Chrono : marketing organique",
+      "intro": "Vrai ou faux ? Réponds le plus vite possible pour réviser tout le marketing organique. Prêt ? C'est parti !",
       "afterLesson": 9,
       "xp": 25,
       "durationSec": 75,

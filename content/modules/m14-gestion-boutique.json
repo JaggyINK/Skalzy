@@ -2,7 +2,7 @@
   "id": "m14-gestion-boutique",
   "order": 14,
   "parcours": "construire",
-  "title": "Gérer sa boutique e-commerce",
+  "title": "Gérer sa boutique au quotidien",
   "emoji": "🏪",
   "description": "Commandes, stocks, colis, service client, avis, KPI : le quotidien d'une boutique qui tourne, sans y laisser tes soirées.",
   "objectives": [
@@ -22,12 +22,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les étapes clés",
+          "title": "Les cinq étapes d'une commande",
           "body": "1. **Commande reçue** et paiement validé\n2. **Préparation** : on prélève les articles, on emballe\n3. **Expédition** : étiquette, dépôt, numéro de suivi\n4. **Livraison** au client\n5. **Après-vente** : avis, retour éventuel, fidélisation\nChaque étape a un **statut** dans ton back-office."
         },
         {
           "type": "example",
-          "title": "La commande n°1042",
+          "title": "Exemple : le suivi de la commande n° 1042",
           "body": "Mardi 10 h : Camille commande un savon et une serviette (**34 €**). Statut « payée ». 14 h : tu emballes, statut « en préparation ». Mercredi : dépôt au point relais, statut « expédiée » + email de suivi automatique. Vendredi : « livrée ». Lundi : email pour demander son avis."
         },
         {
@@ -160,7 +160,7 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Les deux ennemis",
+          "title": "Rupture et surstock : les deux risques",
           "body": "- **La rupture** : un client veut acheter, tu n'as plus rien. Vente perdue, et parfois client perdu.\n- **Le surstock** : des cartons qui dorment. C'est de l'argent bloqué, de la place prise et un risque d'invendus.\nLe but : avoir **assez**, mais pas trop."
         },
         {
@@ -170,7 +170,7 @@
         },
         {
           "type": "example",
-          "title": "Les tasses de Zoé",
+          "title": "Calculer le seuil : l'exemple des tasses de Zoé",
           "body": "Zoé vend **5 tasses par jour**. Son fournisseur livre en **10 jours**. Elle garde **20 tasses** de sécurité. Seuil = 5 × 10 + 20 = **70 tasses**. Dès qu'il en reste 70, elle recommande."
         },
         {
@@ -309,12 +309,12 @@
         },
         {
           "type": "concept",
-          "title": "Ce qui fait le prix",
+          "title": "Ce qui détermine le prix d'un envoi",
           "body": "Le tarif d'envoi dépend surtout du **poids**, des **dimensions** du colis, de la **destination** et du **mode** choisi. Un emballage adapté (pas un carton géant pour une paire de chaussettes) fait baisser la note."
         },
         {
           "type": "example",
-          "title": "Livraison offerte… mais calculée",
+          "title": "Fixer un seuil de livraison offerte",
           "body": "Ton panier moyen est de **38 €**. Tu offres la livraison **dès 50 €**. Résultat : beaucoup de clients ajoutent un petit article pour atteindre le seuil. Tu paies le port, mais ton panier moyen monte."
         },
         {
@@ -441,24 +441,24 @@
     },
     {
       "id": "m14-l04",
-      "title": "Le service client",
+      "title": "Organiser son service client",
       "summary": "Les bons canaux, les bons délais, les bons mots.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "Choisir ses canaux",
+          "title": "Choisir ses canaux de contact",
           "body": "Email, chat sur le site, messages Instagram, WhatsApp, téléphone… Inutile d'être partout. Choisis **2 ou 3 canaux** que tu peux tenir et indique-les clairement (page Contact, pied de page). Mieux vaut un email qui répond vite qu'un chat qui ne répond jamais."
         },
         {
           "type": "concept",
-          "title": "Délais et modèles",
+          "title": "Délais de réponse et modèles de messages",
           "body": "Fixe-toi un objectif : par exemple répondre **sous 24 h ouvrées**. Prépare des **modèles de réponse** pour les questions fréquentes : où est mon colis, retour, taille, délai. Tu personnalises 2 lignes et c'est envoyé."
         },
         {
           "type": "example",
-          "title": "La méthode en 4 temps",
-          "body": "Pour un client mécontent :\n1. **Remercier** et nommer le problème\n2. **S'excuser** sincèrement\n3. **Proposer une solution** concrète\n4. **Confirmer** la suite\n« Merci Inès, désolée pour ce pull taché ! Je vous envoie un neuf dès aujourd'hui. Vous recevrez le suivi ce soir. »"
+          "title": "Répondre à un client mécontent en 4 étapes",
+          "body": "Pour un client mécontent :\n1. **Remercier** et nommer le problème\n2. **S'excuser** sincèrement\n3. **Proposer une solution** concrète\n4. **Confirmer** la suite\n« Merci Inès, désolée pour ce pull taché ! Je vous envoie un pull neuf dès aujourd'hui. Vous recevrez le suivi ce soir. »"
         },
         {
           "type": "tip",
@@ -596,12 +596,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi c'est puissant",
+          "title": "La preuve sociale : définition et rôle",
           "body": "Avant d'acheter à une boutique inconnue, on regarde ce que disent **les autres**. C'est la **preuve sociale**. Des avis récents, nombreux et détaillés rassurent bien plus qu'un beau slogan."
         },
         {
           "type": "concept",
-          "title": "Récolter des avis",
+          "title": "Collecter des avis clients",
           "body": "Le meilleur moment : quelques jours **après la livraison**, quand le client a testé le produit. Envoie un email court avec un lien direct. Les avis avec **photo** sont particulièrement convaincants."
         },
         {
@@ -736,17 +736,17 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Pourquoi fidéliser ?",
+          "title": "Les enjeux de la fidélisation",
           "body": "Faire revenir un client qui te connaît déjà coûte en général **bien moins cher** que d'en convaincre un nouveau. Il a déjà confiance, il connaît tes produits. Les clients fidèles sont souvent ceux qui dépensent le plus sur la durée."
         },
         {
           "type": "concept",
-          "title": "Les leviers",
+          "title": "Les leviers de fidélisation",
           "body": "- **Emails** : remerciement après achat, conseils d'utilisation, nouveautés, relance quand le produit doit être racheté.\n- **Programme de fidélité** : points, paliers, avantages.\n- **Petites attentions** : mot manuscrit, échantillon, offre d'anniversaire."
         },
         {
           "type": "example",
-          "title": "Le café de Romain",
+          "title": "Cas pratique : la relance de réachat de Romain",
           "body": "Romain vend du café en grains. Un paquet de 250 g dure environ **3 semaines**. Il programme un email automatique 18 jours après l'achat : « Ton café arrive bientôt au bout ? Recommande en 1 clic. » Son taux de réachat grimpe."
         },
         {
@@ -871,24 +871,24 @@
     },
     {
       "id": "m14-l07",
-      "title": "Les KPI de ta boutique",
+      "title": "Piloter sa boutique avec les KPI",
       "summary": "Les quelques chiffres qui disent si ta boutique va bien.",
       "xp": 10,
       "cards": [
         {
           "type": "concept",
-          "title": "La formule magique",
+          "title": "La formule du chiffre d'affaires",
           "body": "**Chiffre d'affaires = visiteurs × taux de conversion × panier moyen**\nPour vendre plus, tu as 3 leviers : attirer plus de **visiteurs**, en convertir **plus**, ou vendre **plus par commande**."
         },
         {
           "type": "concept",
-          "title": "Les KPI essentiels",
+          "title": "Les KPI essentiels d'une boutique",
           "body": "- **Taux de conversion** = commandes ÷ visiteurs\n- **Panier moyen** = chiffre d'affaires ÷ commandes\n- **Taux de réachat** : part des clients qui reviennent\n- **Taux d'abandon de panier** : paniers créés mais non payés\n- **Marge** : ce qu'il te reste après le coût des produits"
         },
         {
           "type": "example",
-          "title": "Le mois de Sofia",
-          "body": "Sofia a eu **3 000 visiteurs** et **60 commandes** pour **2 400 €**.\n- Conversion : 60 ÷ 3 000 = **2 %**\n- Panier moyen : 2 400 ÷ 60 = **40 €**\nElle sait maintenant où agir."
+          "title": "Cas pratique : le bilan mensuel de Sofia",
+          "body": "Sofia a eu **3 000 visiteurs** et **60 commandes** pour **2 400 €**.\n- Conversion : 60 ÷ 3 000 = **2 %**\n- Panier moyen : 2 400 ÷ 60 = **40 €**\nElle sait maintenant sur quoi agir : de meilleures fiches produit pour convertir plus, ou des lots pour augmenter le panier. Passer à 2,5 % de conversion lui rapporterait **600 €** de plus par mois."
         },
         {
           "type": "tip",
@@ -1017,12 +1017,12 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Trois techniques",
+          "title": "Upsell, cross-sell et bundle",
           "body": "- **Upsell** : proposer une version **supérieure** (le grand format plutôt que le petit).\n- **Cross-sell** : proposer un produit **complémentaire** (la housse avec le téléphone).\n- **Bundle** : vendre un **lot** à prix avantageux (le kit savon + porte-savon + serviette)."
         },
         {
           "type": "example",
-          "title": "Le kit thé de Jade",
+          "title": "Exemple de bundle : le kit thé de Jade",
           "body": "Jade vend un thé à **15 €**, une théière à **25 €** et une tasse à **10 €**. Séparément : 50 €. Le **kit découverte** : **44 €**. Les clients ont l'impression de faire une affaire, et son panier moyen grimpe."
         },
         {
@@ -1042,7 +1042,7 @@
             ],
             [
               "Cross-sell",
-              "Proposer des mèches de rechange avec la bougie"
+              "Proposer un éteignoir assorti avec la bougie"
             ],
             [
               "Bundle",
@@ -1152,18 +1152,18 @@
       "cards": [
         {
           "type": "concept",
-          "title": "Repère les tâches répétitives",
+          "title": "Repérer les tâches répétitives",
           "body": "Pendant une semaine, note tout ce que tu fais. Tu verras vite les tâches qui reviennent : emails de confirmation, mise à jour des stocks, relances, publications… Ce sont tes **candidates à l'automatisation**."
         },
         {
           "type": "concept",
-          "title": "Ce qu'on peut automatiser",
+          "title": "Les tâches à automatiser en priorité",
           "body": "- Emails de commande, d'expédition, de demande d'avis\n- Relance des paniers abandonnés\n- Alertes de stock bas\n- Étiquettes d'expédition en lot\n- Publication programmée sur les réseaux\nTa plateforme e-commerce, des applis ou des outils comme Zapier ou Make peuvent s'en charger."
         },
         {
           "type": "example",
-          "title": "La semaine type de Yasmine",
-          "body": "- **Lundi** : KPI + commandes fournisseurs\n- **Mardi à vendredi** : commandes à 10 h, service client à 16 h\n- **Mercredi** : création de contenu\n- **Vendredi** : bilan et préparation de la semaine\nElle a gagné ses soirées."
+          "title": "Exemple d'organisation hebdomadaire",
+          "body": "- **Lundi** : KPI + commandes fournisseurs\n- **Mardi à vendredi** : commandes à 10 h, service client à 16 h\n- **Mercredi** : création de contenu\n- **Vendredi** : bilan et préparation de la semaine\nEn regroupant ses tâches par blocs, elle n'est plus interrompue toute la journée et elle a retrouvé ses soirées."
         },
         {
           "type": "warning",
@@ -1296,8 +1296,8 @@
     {
       "id": "m14-g01",
       "type": "simulator",
-      "title": "Ni rupture, ni cartons qui dorment",
-      "intro": "Les ventes de Zoé explosent ! Règle son seuil de réapprovisionnement et son fournisseur pour que la livraison arrive pile au bon moment.",
+      "title": "Régler son seuil de réapprovisionnement",
+      "intro": "Les ventes de Zoé explosent ! Règle son seuil de réapprovisionnement et le délai de son fournisseur pour que la livraison arrive pile au bon moment.",
       "afterLesson": 2,
       "xp": 25,
       "context": "Depuis un passage dans un podcast, Zoé vend **8 tasses par jour**. Elle recommande dès que son stock passe sous un **seuil**. Objectif : quand le carton arrive, il doit lui rester un coussin de sécurité de **2 à 5 jours de ventes**. Pas moins (rupture), pas plus (argent qui dort).",
@@ -1334,7 +1334,7 @@
     {
       "id": "m14-g02",
       "type": "builder",
-      "title": "Sauve le client furieux",
+      "title": "Répondre à un client mécontent",
       "intro": "Construis la réponse parfaite, phrase par phrase, avec la méthode en 4 temps : remercier, s'excuser, proposer, confirmer.",
       "afterLesson": 4,
       "xp": 20,
@@ -1385,7 +1385,7 @@
     {
       "id": "m14-g03",
       "type": "swipe",
-      "title": "Upsell ou cross-sell ?",
+      "title": "Distinguer upsell et cross-sell",
       "intro": "Glisse à gauche si on propose une version supérieure (upsell), à droite si on propose un produit complémentaire (cross-sell).",
       "afterLesson": 8,
       "xp": 15,
