@@ -163,6 +163,7 @@ Notifications et alertes (si autorisées) :
 - [x] Rappel quotidien à l'heure choisie, série en danger à 21:00, vies rechargées, fin d'énergie, récap du dimanche, fin d'essai — max 2/jour, rien de 22:00 à 8:00 — 42 tests
 - [x] Réglages par type de notification + messages de Puffy variés (jamais deux fois de suite le même)
 - [x] Centre d'alertes dans l'app (cloche + badge) : badges, parrainage, vies, énergie
+- [x] Barre du haut touchable : feuilles « Ta série » (calendrier, gels, rappel), « XP et énergie » (barèmes, packs, Pro) et « Tes vies » (recharge en direct, révision, packs, Pro) ; erreur RevenueCat d'Expo Go interceptée — 344 tests
 - [ ] Vérifier les notifications sur un vrai iPhone (heure d'arrivée app fermée, tap, changement d'heure)
 - [ ] Notifications push serveur (nouveau module dispo, filleul inscrit) — clé APNs + serveur, plus tard
 
@@ -181,6 +182,9 @@ Motivation façon Duolingo :
 - [x] Gemmes, gels, trophées, tenues et quêtes synchronisés avec Supabase (mode local conservé en invité)
 - [x] Sons (désactivables) et mode sombre
 - [x] Parcours de module vivant : tracé en pointillés (Bézier), fond aquatique (bulles, parallaxe), Puffy sur le nœud en cours, étapes, en-tête éditorial (captures `docs/screenshots/v10/`)
+- [x] Onboarding complet : objectif, niveau, rythme, thème, compte (Apple / e-mail, « Plus tard »), offre Pro douce (« Continuer gratuitement ») — tests des étapes et du saut du compte
+- [x] Onglet Modules : niveau (4 choix, modifiable dans le Profil), module recommandé, parcours recommandé par niveau (`lib/levelPath.ts`, testé), étapes reliées en pointillés (captures `docs/screenshots/v13/`)
+- [ ] Synchroniser le niveau avec Supabase (colonne `profiles.level` à ajouter ; gardé en local pour l'instant)
 - [ ] Widgets iOS (série du jour)
 
 ### Phase 4 — Backend & monétisation

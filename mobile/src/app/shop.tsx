@@ -8,6 +8,7 @@ import { AnimatedNumber } from "../components/AnimatedNumber";
 import { Pressable3D } from "../components/Pressable3D";
 import { Puffy } from "../components/Puffy";
 import { Txt } from "../components/Txt";
+import { confirmGemsPurchase } from "../features/motivation/confirmGemsPurchase";
 import { ScreenNav } from "../features/motivation/ScreenNav";
 import { useStreakRepair } from "../features/motivation/StreakNoticeCard";
 import { useLives } from "../features/lives/useLives";
@@ -21,35 +22,13 @@ import {
   type Outfit,
   type OutfitId,
   OUTFITS,
-  SHOP_REFUSAL_TEXT,
 } from "../lib/motivation/shop";
 import { useIsPro } from "../store/entitlementsStore";
-import { purchaseWithGems, type ShopOutcome } from "../services/gems";
+import { purchaseWithGems } from "../services/gems";
 import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon, IconText, type IconName } from "../components/Icon";
-
-/** Confirme un achat en gemmes, puis l'exécute (haptique et message d'erreur en français). */
-function confirmPurchase(title: string, cost: number, run: () => Promise<ShopOutcome>, onDone?: () => void, onCancel?: () => void) {
-  Alert.alert(title, `Ça te coûtera ${formatGems(cost)} gemmes.`, [
-    { text: "Annuler", style: "cancel", onPress: onCancel },
-    {
-      text: "Acheter",
-      onPress: async () => {
-        const result = await run();
-        if (result.ok) {
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-          onDone?.();
-        } else {
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-          Alert.alert("Achat impossible", SHOP_REFUSAL_TEXT[result.reason]);
-          onCancel?.();
-        }
-      },
-    },
-  ]);
-}
 
 /** Boutique à gemmes : gel de série, réparation, recharge de vies, tenues de Puffy. */
 export default function Shop() {
@@ -78,7 +57,7 @@ export default function Shop() {
         return;
       }
       setPreview(outfit.id);
-      confirmPurchase(
+      confirmGemsPurchase(
         outfit.name,
         outfit.cost,
         () => purchaseWithGems({ kind: "outfit", id: outfit.id }),
@@ -142,7 +121,7 @@ export default function Shop() {
           gems={freezes < MAX_FREEZES}
           affordable={gems >= FREEZE_COST && freezes < MAX_FREEZES}
           disabled={freezes >= MAX_FREEZES}
-          onPress={() => confirmPurchase("Gel de série", FREEZE_COST, () => purchaseWithGems({ kind: "freeze" }), celebrate)}
+          onPress={() => confirmGemsPurchase("Gel de série", FREEZE_COST, () => purchaseWithGems({ kind: "freeze" }), celebrate)}
         />
 
         {!isPro && (
@@ -153,7 +132,7 @@ export default function Shop() {
             price={formatGems(HEARTS_REFILL_COST)}
             gems
             affordable={gems >= HEARTS_REFILL_COST}
-            onPress={() => confirmPurchase(`+${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
+            onPress={() => confirmGemsPurchase(`+${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
           />
         )}
 

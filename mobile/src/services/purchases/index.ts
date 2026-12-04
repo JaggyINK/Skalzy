@@ -14,13 +14,20 @@ import { createRevenueCatPurchases } from "./revenuecat";
 export * from "./catalog";
 export { describePurchaseError, PURCHASE_MESSAGES } from "./errors";
 export { alertConfirm, createMockPurchases } from "./mock";
-export { createRevenueCatPurchases, toCustomerInfo } from "./revenuecat";
+export { createRevenueCatPurchases, isKeyUsableWithoutNativeStore, toCustomerInfo } from "./revenuecat";
 
 interface SelectOptions {
   apiKey: string | undefined;
   /** Usine du service RevenueCat (injectable pour les tests). */
   revenueCat: (apiKey: string) => PurchasesService;
   mock: () => PurchasesService;
+}
+
+/** Erreur RevenueCat non bloquante : journalisée en développement seulement (rien en production). */
+export function warnInDev(error: unknown): void {
+  if (!__DEV__) return;
+  const message = error instanceof Error ? error.message : String(error);
+  console.warn(`[achats] RevenueCat indisponible : ${message}`);
 }
 
 /** RevenueCat quand la clé publique est présente, sinon le mock (aucun débit). */
@@ -40,6 +47,7 @@ export const purchases: PurchasesService = selectPurchasesService({
       sdk: Purchases,
       nativeStoreAvailable: !isExpoGo,
       nonSubscriptionCategory: PRODUCT_CATEGORY.NON_SUBSCRIPTION,
+      onConfigureError: warnInDev,
     }),
   mock: () => createMockPurchases({ confirm: alertConfirm }),
 });

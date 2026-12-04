@@ -1,4 +1,3 @@
-import * as Haptics from "expo-haptics";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { ScrollView, StyleSheet, Switch, View } from "react-native";
@@ -8,17 +7,12 @@ import { Button } from "../components/Button";
 import { IconButton } from "../components/IconButton";
 import { Txt } from "../components/Txt";
 import { KIND_META } from "../features/notifications/kinds";
+import { ReminderTimeStepper } from "../features/notifications/ReminderTimeStepper";
 import { useNotificationPermission } from "../features/notifications/useNotificationPermission";
-import {
-  formatMinutes,
-  NOTIFICATION_KINDS,
-  REMINDER_MAX_MINUTES,
-  REMINDER_MIN_MINUTES,
-  REMINDER_STEP_MINUTES,
-} from "../lib/notifications/types";
+import { NOTIFICATION_KINDS } from "../lib/notifications/types";
 import { refreshPermission } from "../services/notifications/session";
 import { useNotifications } from "../store/notificationsStore";
-import { fonts, radius, space } from "../theme/tokens";
+import { radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon } from "../components/Icon";
 
@@ -28,7 +22,6 @@ export default function NotificationsSettings() {
   const insets = useSafeAreaInsets();
   const prefs = useNotifications((s) => s.prefs);
   const setKindEnabled = useNotifications((s) => s.setKindEnabled);
-  const setReminderMinutes = useNotifications((s) => s.setReminderMinutes);
   const { status, canAskAgain, ask, openSettings } = useNotificationPermission();
 
   // L'autorisation a pu changer dans les Réglages iOS.
@@ -38,15 +31,7 @@ export default function NotificationsSettings() {
     }, []),
   );
 
-  const step = (delta: number) => {
-    const next = prefs.reminderMinutes + delta * REMINDER_STEP_MINUTES;
-    if (next < REMINDER_MIN_MINUTES || next > REMINDER_MAX_MINUTES) return;
-    void Haptics.selectionAsync();
-    setReminderMinutes(next);
-  };
-
   const granted = status === "granted";
-  const time = formatMinutes(prefs.reminderMinutes);
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
@@ -103,31 +88,7 @@ export default function NotificationsSettings() {
                     <Txt variant="body" style={styles.flex}>
                       Heure du rappel
                     </Txt>
-                    <View
-                      style={styles.stepper}
-                      accessible
-                      accessibilityRole="adjustable"
-                      accessibilityLabel="Heure du rappel"
-                      accessibilityValue={{ text: time }}
-                      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
-                      onAccessibilityAction={(e) => step(e.nativeEvent.actionName === "increment" ? 1 : -1)}
-                    >
-                      <IconButton
-                        symbol="minus.circle.fill"
-                        size={26}
-                        color={prefs.reminderMinutes > REMINDER_MIN_MINUTES ? c.accent : c.line}
-                        onPress={() => step(-1)}
-                        accessibilityLabel="30 minutes plus tôt"
-                      />
-                      <Txt style={styles.time}>{time}</Txt>
-                      <IconButton
-                        symbol="plus.circle.fill"
-                        size={26}
-                        color={prefs.reminderMinutes < REMINDER_MAX_MINUTES ? c.accent : c.line}
-                        onPress={() => step(1)}
-                        accessibilityLabel="30 minutes plus tard"
-                      />
-                    </View>
+                    <ReminderTimeStepper />
                   </View>
                 )}
               </View>
@@ -157,6 +118,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md, minHeight: 64 },
   flex: { flex: 1 },
   timeRow: { flexDirection: "row", alignItems: "center", paddingLeft: space.lg + 30 + space.md, paddingRight: space.sm, minHeight: 56 },
-  stepper: { flexDirection: "row", alignItems: "center" },
-  time: { fontFamily: fonts.black, fontSize: 20, lineHeight: 26, minWidth: 64, textAlign: "center", fontVariant: ["tabular-nums"] },
 });

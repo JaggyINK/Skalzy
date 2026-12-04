@@ -12,14 +12,21 @@ import { ReferralCodeInput } from "../components/ReferralCodeInput";
 import { Puffy } from "../components/Puffy";
 import { ThemePicker } from "../components/ThemePicker";
 import { Txt } from "../components/Txt";
+import { LevelPicker } from "../features/level/LevelPicker";
+import { AccountStep } from "../features/onboarding/AccountStep";
+import { ProStep } from "../features/onboarding/ProStep";
+import { usePlans } from "../features/purchases/useCatalog";
+import { nextStep, type OnboardingContext, type OnboardingStep, previousStep, resolveStep, stepProgress } from "../features/onboarding/steps";
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { isSupabaseConfigured } from "../services/supabase/config";
+import { useIsSignedIn } from "../store/accountStore";
+import { useIsPro } from "../store/entitlementsStore";
 import { DAILY_MINUTES, GOALS, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { IconText } from "../components/Icon";
 
-// Les notifications ne sont plus demandées ici : Puffy les propose après la 1re leçon.
-const STEPS = ["welcome", "goal", "pace", "theme"] as const;
-type Step = (typeof STEPS)[number];
+// Ordre des étapes et sauts (compte déjà connecté, déjà Pro) : features/onboarding/steps.ts.
 
 const PACE_LABELS: Record<number, string> = {
   5: "Tranquille",
@@ -31,11 +38,21 @@ const PACE_LABELS: Record<number, string> = {
 export default function Onboarding() {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const [index, setIndex] = useState(0);
-  const step: Step = STEPS[index];
+  const reduceMotion = useReduceMotion();
+  const signedIn = useIsSignedIn();
+  const isPro = useIsPro();
+  // Déjà Pro en arrivant : pas d'offre. Un achat pendant l'étape Pro ne la fait pas disparaître (écran « Tu es Pro »).
+  const [proAtStart] = useState(isPro);
+  const ctx: OnboardingContext = { signedIn, accountsAvailable: isSupabaseConfigured, proAtStart };
+  const [current, setCurrent] = useState<OnboardingStep>("welcome");
+  // Connexion réussie sur « Crée ton compte » (Apple, ou feuille e-mail refermée) : l'étape disparaît
+  // et l'écran affiche directement la suivante.
+  const step = resolveStep(current, ctx);
 
   const goal = useSettings((s) => s.goal);
   const setGoal = useSettings((s) => s.setGoal);
+  const level = useSettings((s) => s.level);
+  const setLevel = useSettings((s) => s.setLevel);
   const dailyMinutes = useSettings((s) => s.dailyMinutes);
   const setDailyMinutes = useSettings((s) => s.setDailyMinutes);
   const completeOnboarding = useSettings((s) => s.completeOnboarding);
@@ -45,25 +62,28 @@ export default function Onboarding() {
     router.replace("/learn");
   };
 
-  const next = () => setIndex((i) => Math.min(i + 1, STEPS.length - 1));
-  const back = () => setIndex((i) => Math.max(i - 1, 0));
+  const following = nextStep(step, ctx);
+  const previous = previousStep(step, ctx);
+  const next = () => (following ? setCurrent(following) : finish());
+  const back = () => previous && setCurrent(previous);
 
-  const canContinue = step !== "goal" || goal !== null;
+  const canContinue = (step !== "goal" || goal !== null) && (step !== "level" || level !== null);
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom + space.md }]}>
       <View style={styles.topBar}>
-        {index > 0 ? (
+        {previous ? (
           <IconButton symbol="chevron.left" onPress={back} accessibilityLabel="Retour" />
         ) : (
           <View style={styles.spacer} />
         )}
-        <ProgressBar value={index / (STEPS.length - 1)} height={12} accessibilityLabel="Étapes de l'accueil" />
+        <ProgressBar value={stepProgress(step, ctx)} height={12} accessibilityLabel="Étapes de l'accueil" />
         <View style={styles.spacer} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Animated.View key={step} entering={FadeInRight.duration(250)} style={styles.stepBody}>
+      {/* Étape Pro : indicateur de défilement visible, pour que les conditions de l'abonnement (règle App Store 3.1.2) se voient. */}
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={step === "pro"} persistentScrollbar={step === "pro"}>
+        <Animated.View key={step} entering={reduceMotion ? undefined : FadeInRight.duration(250)} style={styles.stepBody}>
           {step === "welcome" && (
             <View style={styles.welcome}>
               <Puffy size={220} accessibilityLabel="Puffy, le poisson-globe mascotte de Skalzy" />
@@ -97,6 +117,17 @@ export default function Onboarding() {
             </>
           )}
 
+          {step === "level" && (
+            <>
+              <Header
+                pose="reflechit"
+                title="Ton niveau"
+                subtitle="Je te prépare un parcours sur mesure. Tu pourras le changer dans le Profil."
+              />
+              <LevelPicker value={level} onChange={setLevel} delay={120} />
+            </>
+          )}
+
           {step === "pace" && (
             <>
               <Header title="Ton rythme quotidien" subtitle="Tu pourras le changer quand tu veux." />
@@ -126,18 +157,49 @@ export default function Onboarding() {
               <ThemePicker />
             </>
           )}
+
+          {step === "account" && <AccountStep />}
+
+          {step === "pro" && <ProStep />}
         </Animated.View>
       </ScrollView>
 
       <View style={styles.footer}>
-        {step === "theme" ? (
-          <Button label="C'est parti !" onPress={finish} />
-        ) : (
-          <Button label={step === "welcome" ? "C'est parti" : "Continuer"} onPress={next} disabled={!canContinue} />
-        )}
+        <Footer step={step} isLast={following === null} isPro={isPro} canContinue={canContinue} onNext={next} />
       </View>
     </View>
   );
+}
+
+interface FooterProps {
+  step: OnboardingStep;
+  isLast: boolean;
+  isPro: boolean;
+  canContinue: boolean;
+  onNext: () => void;
+}
+
+/** Boutons du bas : « Plus tard » (compte) et « Continuer gratuitement » (Pro) aussi visibles que l'action principale. */
+function Footer({ step, isLast, isPro, canContinue, onNext }: FooterProps) {
+  const plans = usePlans();
+  const trial = plans.find((p) => p.id === "annual")?.trialDays ?? 0;
+  if (step === "account") {
+    return <Button label="Plus tard" variant="secondary" onPress={onNext} accessibilityHint="Continuer sans compte" />;
+  }
+  if (step === "pro" && !isPro) {
+    return (
+      <>
+        <Button
+          label={trial > 0 ? "Essayer gratuitement" : "Voir les offres Pro"}
+          onPress={() => router.push("/paywall")}
+          accessibilityHint="Ouvre les offres Skalzy Pro"
+        />
+        <Button label="Continuer gratuitement" variant="secondary" onPress={onNext} />
+      </>
+    );
+  }
+  const label = isLast ? "C'est parti !" : step === "welcome" ? "C'est parti" : "Continuer";
+  return <Button label={label} onPress={onNext} disabled={!canContinue} />;
 }
 
 function Header({ title, subtitle, pose }: { title: string; subtitle: string; pose?: "reflechit" }) {

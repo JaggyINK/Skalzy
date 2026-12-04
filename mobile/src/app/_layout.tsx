@@ -10,8 +10,8 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
-import { useEffect } from "react";
-import { Appearance } from "react-native";
+import { type ComponentProps, useEffect } from "react";
+import { Appearance, useWindowDimensions } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -42,6 +42,17 @@ export default function RootLayout() {
   const scheme = useColorSchemeSetting();
   const appearance = useSettings((s) => s.appearance);
   const ready = fontsLoaded && hydrated;
+  const { fontScale } = useWindowDimensions();
+  // Feuilles de la barre du haut (série, XP et énergie, vies) : moitié d'écran puis plein écran.
+  // Avec de grands textes, elles s'ouvrent directement en grand.
+  const sheetOptions: ComponentProps<typeof Stack.Screen>["options"] = {
+    presentation: "formSheet",
+    sheetAllowedDetents: [0.62, 1],
+    sheetInitialDetentIndex: fontScale > 1.3 ? "last" : 0,
+    sheetGrabberVisible: true,
+    sheetCornerRadius: 28,
+    contentStyle: { backgroundColor: c.bg },
+  };
 
   // Composants natifs (alertes, clavier, interrupteurs) alignés sur le réglage du profil.
   useEffect(() => {
@@ -104,6 +115,9 @@ export default function RootLayout() {
         />
         <Stack.Screen name="notifications-settings" />
         <Stack.Screen name="shop" options={{ presentation: "modal" }} />
+        <Stack.Screen name="sheets/streak" options={sheetOptions} />
+        <Stack.Screen name="sheets/energy" options={sheetOptions} />
+        <Stack.Screen name="sheets/lives" options={sheetOptions} />
         <Stack.Screen name="trophies" />
         <Stack.Screen name="stats" />
         <Stack.Screen name="alerts" options={{ presentation: "modal" }} />

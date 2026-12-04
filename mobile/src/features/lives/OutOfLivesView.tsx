@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
@@ -28,9 +28,10 @@ import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { SHINE_SOFT } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
 import { LegalLinks } from "../legal/LegalLinks";
-import { useConsumables, usePlans } from "../purchases/useCatalog";
+import { usePlans } from "../purchases/useCatalog";
 import { PackCheckoutSheet } from "./PackCheckoutSheet";
-import { useBuyConsumable, useLives, useReviewAvailability } from "./useLives";
+import { useLives, useReviewAvailability } from "./useLives";
+import { usePackCheckout } from "./usePackCheckout";
 import { Icon, IconText } from "../../components/Icon";
 
 /** Captures en dev : ouvre directement la feuille d'achat d'un pack (ex. « hearts5 »). */
@@ -55,17 +56,10 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
   const insets = useSafeAreaInsets();
   const lives = useLives(1000);
   const review = useReviewAvailability();
-  const { buy, pending } = useBuyConsumable();
-  const consumables = useConsumables();
   const plans = usePlans();
   const trialPlan = useMemo(() => plans.find((p) => p.trialDays), [plans]);
-  const energyPacks = useMemo(() => consumables.filter((p) => p.grant.kind === "energy"), [consumables]);
-  const heartPacks = useMemo(() => consumables.filter((p) => p.grant.kind === "hearts"), [consumables]);
   // Pack en cours de confirmation (feuille avec la renonciation obligatoire).
-  const [checkout, setCheckout] = useState<Consumable | null>(() => consumables.find((p) => p.id === DEV_CHECKOUT) ?? null);
-  const openCheckout = useCallback((product: Consumable) => setCheckout(product), []);
-  const closeCheckout = useCallback(() => setCheckout(null), []);
-  const buyProduct = useCallback((product: Consumable) => buy(product.id), [buy]);
+  const { energyPacks, heartPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout(DEV_CHECKOUT);
 
   if (!lives.blocked && !checkout) return <Recovered unlimited={lives.unlimited} count={lives.count} onResume={onResume} label={resumeLabel} />;
 
@@ -184,8 +178,8 @@ const Countdown = memo(function Countdown({ ms }: { ms: number }) {
   );
 });
 
-/** Carte Skalzy Pro, mise en avant, avec un reflet qui passe. */
-function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan | undefined }) {
+/** Carte Skalzy Pro, mise en avant, avec un reflet qui passe (aussi dans les feuilles Vies et Énergie). */
+export function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan | undefined }) {
   const c = useColors();
   const reduceMotion = useReduceMotion();
   const shine = useSharedValue(-1);
@@ -243,13 +237,13 @@ function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan 
   );
 }
 
-interface PackTileProps {
+export interface PackTileProps {
   product: Consumable;
   pending: ConsumableId | null;
   onSelect: (product: Consumable) => void;
 }
 
-const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTileProps) {
+export const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTileProps) {
   const c = useColors();
   const isEnergy = product.grant.kind === "energy";
   const busy = pending === product.id;

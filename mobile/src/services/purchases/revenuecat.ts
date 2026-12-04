@@ -59,6 +59,22 @@ export interface RevenueCatOptions {
   nativeStoreAvailable?: boolean;
   /** PRODUCT_CATEGORY.NON_SUBSCRIPTION (passé par l'appelant : ce module n'importe pas le SDK). */
   nonSubscriptionCategory?: PRODUCT_CATEGORY;
+  /**
+   * Échec de configuration (clé refusée…). L'app ne le signale qu'en développement (`console.warn`) ;
+   * dans tous les cas les offres retombent sur le catalogue et aucune promesse n'est rejetée.
+   */
+  onConfigureError?: (error: unknown) => void;
+}
+
+/** Préfixes de clé acceptés par le « Preview API Mode » (Expo Go) : Test Store et Web Billing. */
+const PREVIEW_KEY_PREFIXES = ["test_", "rcb_"];
+
+/**
+ * Expo Go n'a pas StoreKit : le SDK y refuse une clé App Store (`appl_…`) en levant
+ * « Invalid API key… » (et en l'écrivant avec console.error). On le détecte avant d'appeler le SDK.
+ */
+export function isKeyUsableWithoutNativeStore(apiKey: string): boolean {
+  return PREVIEW_KEY_PREFIXES.some((prefix) => apiKey.startsWith(prefix));
 }
 
 /** Droits RevenueCat -> droits de l'app (entitlement `pro`). */
@@ -141,8 +157,11 @@ export function createRevenueCatPurchases({
   initialUserId = () => null,
   nativeStoreAvailable = true,
   nonSubscriptionCategory,
+  onConfigureError,
 }: RevenueCatOptions): PurchasesService {
   let configured = false;
+  // Configuration refusée une fois : on ne réessaie pas (même clé, même environnement).
+  let configureError: unknown = null;
   let currentUserId: string | null = null;
   let packages = new Map<PlanId, PurchasesPackage>();
   const storeProducts = new Map<string, PurchasesStoreProduct>();
@@ -152,8 +171,18 @@ export function createRevenueCatPurchases({
 
   const ensureConfigured = (userId: string | null = initialUserId()) => {
     if (configured) return;
+    if (configureError) throw configureError;
+    try {
+      if (!nativeStoreAvailable && !isKeyUsableWithoutNativeStore(apiKey)) {
+        throw new Error("Clé RevenueCat App Store inutilisable dans Expo Go : achats indisponibles (utilise une clé Test Store ou un build de développement).");
+      }
+      sdk.configure({ apiKey, appUserID: userId });
+    } catch (error) {
+      configureError = error;
+      onConfigureError?.(error);
+      throw error;
+    }
     currentUserId = userId;
-    sdk.configure({ apiKey, appUserID: currentUserId });
     sdk.addCustomerInfoUpdateListener((info) => {
       const customer = toCustomerInfo(info);
       listeners.forEach((listener) => listener(customer));
@@ -252,7 +281,11 @@ export function createRevenueCatPurchases({
       const run = async (): Promise<CustomerInfo | null> => {
         // Premier appel : `configure` directement avec le bon appUserID (pas de logIn superflu).
         if (!configured) {
-          ensureConfigured(userId);
+          try {
+            ensureConfigured(userId);
+          } catch {
+            // Déjà signalé par onConfigureError : pas de promesse rejetée (« Uncaught (in promise) »).
+          }
           return null;
         }
         if (userId === currentUserId) return null;

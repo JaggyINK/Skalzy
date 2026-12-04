@@ -12,6 +12,7 @@ import { useNotifications } from "./notificationsStore";
 import { useProgress } from "./progressStore";
 import { useSocial } from "./socialStore";
 import type { IconName } from "../icons/icons.generated";
+import { isLevel, type Level } from "../lib/levelPath";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
 
@@ -37,6 +38,8 @@ interface SettingsData {
   onboarded: boolean;
   themeId: ThemeId;
   goal: GoalId | null;
+  /** Niveau déclaré (onboarding, onglet Modules, Profil) : oriente le parcours recommandé. null = pas encore dit. */
+  level: Level | null;
   dailyMinutes: DailyMinutes;
   appearance: Appearance;
   soundsEnabled: boolean;
@@ -45,6 +48,7 @@ interface SettingsData {
 interface SettingsActions {
   setTheme: (themeId: ThemeId) => void;
   setGoal: (goal: GoalId) => void;
+  setLevel: (level: Level) => void;
   setDailyMinutes: (minutes: DailyMinutes) => void;
   setAppearance: (appearance: Appearance) => void;
   setSoundsEnabled: (enabled: boolean) => void;
@@ -56,10 +60,23 @@ const initial: SettingsData = {
   onboarded: false,
   themeId: "menthe",
   goal: null,
+  level: null,
   dailyMinutes: 10,
   appearance: "auto",
   soundsEnabled: true,
 };
+
+/** v2 : ajout du niveau (`level`). */
+export const SETTINGS_VERSION = 2;
+
+/**
+ * Relecture des réglages enregistrés par une version précédente : un `level` absent (v1) ou invalide
+ * devient null, et l'onglet Modules proposera de le choisir. Les autres champs sont gardés tels quels.
+ */
+export function migrateSettings(persisted: unknown): Partial<SettingsData> {
+  const data = (persisted && typeof persisted === "object" ? persisted : {}) as Partial<SettingsData> & { level?: unknown };
+  return { ...data, level: isLevel(data.level) ? data.level : null };
+}
 
 export const useSettings = create<SettingsData & SettingsActions>()(
   persist(
@@ -67,6 +84,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       ...initial,
       setTheme: (themeId) => set({ themeId }),
       setGoal: (goal) => set({ goal }),
+      setLevel: (level) => set({ level }),
       setDailyMinutes: (dailyMinutes) => set({ dailyMinutes }),
       setAppearance: (appearance) => set({ appearance }),
       setSoundsEnabled: (soundsEnabled) => set({ soundsEnabled }),
@@ -75,13 +93,15 @@ export const useSettings = create<SettingsData & SettingsActions>()(
     }),
     {
       name: "skalzy.settings.v1",
-      version: 1,
+      version: SETTINGS_VERSION,
       storage: createJSONStorage(() => AsyncStorage),
+      migrate: migrateSettings,
       // Les champs ajoutés après coup (apparence, sons) prennent leur valeur par défaut à la relecture.
-      partialize: ({ onboarded, themeId, goal, dailyMinutes, appearance, soundsEnabled }) => ({
+      partialize: ({ onboarded, themeId, goal, level, dailyMinutes, appearance, soundsEnabled }) => ({
         onboarded,
         themeId,
         goal,
+        level,
         dailyMinutes,
         appearance,
         soundsEnabled,
