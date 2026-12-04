@@ -33,22 +33,28 @@ const THEMES = {
   sun: { bg: "linear-gradient(170deg,#FFF8E1 0%,#FFEDB3 55%,#FFDB73 100%)", accent: "#9A6A00" },
 };
 
-/** Capture vitrine : titre en haut, iPhone dont le bas sort du cadre, Puffy en accent. */
-function slide({ shot, kicker, title, theme, puffy, puffySide = "right" }) {
+/**
+ * Capture vitrine : titre en haut, iPhone dont le bas sort du cadre, Puffy en accent.
+ * W × H : 1206 × 2622 (iPhone 6,3") ou 2007 × 2853 (iPhone Duo) ; tout est proportionnel à la hauteur.
+ */
+function slide({ shot, kicker, title, theme, puffy, puffySide = "right" }, W = 1206, H = 2622) {
   const t = THEMES[theme];
-  const W = 1206;
-  const phoneW = 880;
-  const pad = 22;
-  const screenW = phoneW - pad * 2;
+  const k = H / 2622;
+  const phoneW = Math.round(880 * k);
+  const pad = Math.round(22 * k);
+  const radius = Math.round(130 * k);
+  const phoneLeft = Math.round((W - phoneW) / 2);
+  const puffyW = Math.round(330 * k);
+  const puffyLeft = puffySide === "right" ? phoneLeft + phoneW - Math.round(180 * k) : phoneLeft - Math.round(150 * k);
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${BASE_CSS}
-body{background:${t.bg};width:${W}px;height:2622px;position:relative}
-.text{position:absolute;top:150px;left:90px;right:90px;text-align:center}
-.kicker{font-weight:900;font-size:40px;letter-spacing:5px;text-transform:uppercase;color:${t.accent};margin-bottom:26px}
-h1{font-weight:900;font-size:104px;line-height:1.06;letter-spacing:-1.5px}
-.phone{left:${(W - phoneW) / 2}px;top:720px;width:${phoneW}px;padding:${pad}px;border-radius:130px}
-.phone img.screen{border-radius:${130 - pad}px;width:${screenW}px}
-.island{top:${pad + 30}px;width:230px;height:66px}
-.puffy{width:330px;${puffySide}:20px;top:560px}
+body{background:${t.bg};width:${W}px;height:${H}px;position:relative}
+.text{position:absolute;top:${Math.round(150 * k)}px;left:${Math.round(90 * k)}px;right:${Math.round(90 * k)}px;text-align:center}
+.kicker{font-weight:900;font-size:${Math.round(40 * k)}px;letter-spacing:${Math.round(5 * k)}px;text-transform:uppercase;color:${t.accent};margin-bottom:${Math.round(26 * k)}px}
+h1{font-weight:900;font-size:${Math.round(104 * k)}px;line-height:1.06;letter-spacing:-1.5px;max-width:${Math.round(1030 * k)}px;margin:0 auto}
+.phone{left:${phoneLeft}px;top:${Math.round(720 * k)}px;width:${phoneW}px;padding:${pad}px;border-radius:${radius}px}
+.phone img.screen{border-radius:${radius - pad}px;width:${phoneW - pad * 2}px}
+.island{top:${pad + Math.round(30 * k)}px;width:${Math.round(230 * k)}px;height:${Math.round(66 * k)}px}
+.puffy{width:${puffyW}px;left:${puffyLeft}px;top:${Math.round(560 * k)}px}
 </style></head><body>
 <div class="text"><p class="kicker">${kicker}</p><h1>${title}</h1></div>
 <div class="phone"><img class="screen" src="${url(`assets/app-store/captures/${shot}`)}"><div class="island"></div></div>
@@ -120,9 +126,9 @@ const SLIDES = [
   { file: "06-ligues", shot: "06-league.png", kicker: "Ligues", title: "Chaque semaine, grimpe jusqu'au Diamant", theme: "coral", puffy: "assets/mascot/poses/puffy-menthe-bravo.png", puffySide: "left" },
 ];
 
-function render(html, name, w, h) {
-  const dir = mkdtempSync(join(tmpdir(), "skalzy-mkt-"));
-  const file = join(dir, `${name}.html`);
+function render(html, name, w, h, dest = out) {
+  const tmp = mkdtempSync(join(tmpdir(), "skalzy-mkt-"));
+  const file = join(tmp, `${name}.html`);
   writeFileSync(file, html);
   execFileSync(CHROME, [
     "--headless=new",
@@ -132,14 +138,18 @@ function render(html, name, w, h) {
     "--force-device-scale-factor=1",
     "--virtual-time-budget=3000",
     `--window-size=${w},${h}`,
-    `--screenshot=${join(out, `${name}.png`)}`,
+    `--screenshot=${join(dest, `${name}.png`)}`,
     pathToFileURL(file).href,
   ], { stdio: "ignore" });
-  rmSync(dir, { recursive: true, force: true });
+  rmSync(tmp, { recursive: true, force: true });
 }
 
 mkdirSync(out, { recursive: true });
 for (const s of SLIDES) render(slide(s), s.file, 1206, 2622);
+// iPhone Duo (écran plus large) : mêmes visuels, cadrés pour 2007 × 2853.
+const duo = join(out, "iphone-duo");
+mkdirSync(duo, { recursive: true });
+for (const s of SLIDES) render(slide(s, 2007, 2853), s.file, 2007, 2853, duo);
 render(header(), "en-tete", 5244, 2950);
 render(searchResult(), "resultats-recherche", 3840, 2560);
 console.log(`[marketing] ${SLIDES.length} captures, en-tête et résultats de recherche -> assets/app-store/marketing/`);
