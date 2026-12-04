@@ -455,10 +455,10 @@ write("404.html", notFound());
 write(
   "_redirects",
   [
-    "# Liens de parrainage skalzy.app/r/CODE : même page, le code est lu dans l'adresse.",
-    "/r/* /r/ 200",
     "/cgv /cgu/ 301",
     "/privacy /confidentialite/ 301",
+    "# Liens de parrainage skalzy.app/r/CODE : même page, le code est lu dans l'adresse.",
+    "/r/* /r/ 200",
     "",
   ].join("\n"),
 );
