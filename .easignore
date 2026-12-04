@@ -22,8 +22,17 @@ node_modules/
 
 # Règles ancrées à la racine (« / ») : sans elles, « supabase/ » exclurait aussi mobile/src/services/supabase/.
 # Inutiles pour fabriquer l'app (content/, assets/mascot et assets/modules restent : le build en a besoin)
-/docs/*
-!/docs/legal/
+# docs/ : seuls les documents légaux sont nécessaires au build (copiés dans l'app par sync-content).
+# Pas de règle « ! » : EAS ne les applique pas comme Git.
+/docs/app-store-connect-fiche.md
+/docs/apple-revenuecat-setup.md
+/docs/cahier-des-charges.md
+/docs/supabase-setup.md
+/docs/design/
+/docs/relecture/
+/docs/screenshots/
+/site/
+/marketing/
 /supabase/
 /assets/mascot/drafts/
 /assets/app-store/
