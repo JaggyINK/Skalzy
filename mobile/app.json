@@ -3,7 +3,7 @@
     "name": "Skalzy",
     "slug": "skalzy",
     "scheme": "skalzy",
-    "version": "0.1.0",
+    "version": "1.0",
     "platforms": [
       "ios"
     ],
@@ -13,7 +13,7 @@
     "backgroundColor": "#FFFFFF",
     "ios": {
       "bundleIdentifier": "app.skalzy.ios",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "appleTeamId": "6DKW9Y76F7",
       "supportsTablet": false,
       "infoPlist": {
