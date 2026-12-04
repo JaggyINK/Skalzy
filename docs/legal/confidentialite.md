@@ -2,7 +2,7 @@
 
 _Date d'entrée en vigueur : [À COMPLÉTER : date d'entrée en vigueur]_
 
-Bienvenue sur Skalzy ! Ici, on t'explique simplement quelles données on utilise, pourquoi, combien de temps on les garde, et comment tu gardes la main dessus. Cette politique s'applique à l'application iOS Skalzy. Elle respecte le Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et la loi n° 78-17 du 6 janvier 1978 « Informatique et Libertés ».
+Bienvenue sur Skalzy ! Ici, on t'explique simplement quelles données on utilise, pourquoi, combien de temps on les garde, et comment tu gardes la main dessus. Cette politique s'applique à l'application iOS Skalzy et au site skalzy.app. Elle respecte le Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et la loi n° 78-17 du 6 janvier 1978 « Informatique et Libertés ».
 
 En bref :
 
@@ -42,6 +42,7 @@ Tu peux commencer sans compte. Dans ce cas, ta progression, tes réglages (thèm
 | **Achats** : identifiant de compte, produit acheté, identifiant de transaction Apple, date, type d'événement (achat, renouvellement, essai, annulation, remboursement), statut de l'abonnement, fin de la période Pro ou des vies illimitées, gemmes créditées | Activer Skalzy Pro, créditer les packs de vies, de vies illimitées et de gemmes, restaurer tes achats | Exécution du contrat |
 | **Pièces liées aux ventes** (registre des transactions, sans données bancaires) | Tenir notre comptabilité | Obligation légale (comptable et fiscale) |
 | **Données techniques** : adresse IP, type d'appareil, version d'iOS et de l'app, journaux techniques de nos prestataires | Faire fonctionner et sécuriser le service, corriger les bugs, livrer les mises à jour | Intérêt légitime (sécurité et bon fonctionnement) |
+| **Liste d'attente (site skalzy.app)** : adresse email, date et preuve de ton accord | Te prévenir par un email du lancement de l'app | Consentement (case cochée, puis confirmation par email), retirable à tout moment |
 | **Échanges avec nous** : email et contenu de tes messages | Te répondre | Intérêt légitime (répondre à tes demandes) |
 
 On ne collecte **pas** : ta localisation, tes contacts, tes photos, ton identifiant publicitaire (IDFA), ni de données sensibles au sens de l'article 9 du RGPD. Merci de ne pas en indiquer dans ton pseudo.
@@ -72,6 +73,7 @@ Aucune décision produisant des effets juridiques te concernant n'est prise de f
 | Parrainage | Tant que ton compte existe. Si ton parrain ou ton filleul supprime son compte, le lien avec lui est effacé. |
 | Registre des achats | Lors de la suppression du compte, le lien avec ton compte est retiré. Les informations de transaction (sans nom, email ni données bancaires) sont conservées le temps de nos obligations comptables et fiscales, **jusqu'à 10 ans** (article L123-22 du Code de commerce). |
 | Journaux techniques | Durée courte fixée par nos hébergeurs (quelques jours à quelques semaines), sauf incident de sécurité nécessitant une conservation plus longue. |
+| Liste d'attente | Jusqu'à l'email de lancement, puis suppression au plus tard 6 mois après. Désinscription en un clic à tout moment. |
 | Échanges par email | 3 ans après notre dernier échange. |
 | Mode invité | Sur ton iPhone uniquement, jusqu'à la désinstallation de l'app. |
 
@@ -86,7 +88,8 @@ Elles sont traitées, pour notre compte, par des prestataires techniques (sous-t
 | Prestataire | Rôle | Localisation |
 |---|---|---|
 | **Supabase Pte. Ltd.** (Singapour) | Hébergement de la base de données, authentification, fonctions serveur | Données hébergées dans l'Union européenne |
-| **Brevo (Sendinblue SAS)** (France) | Envoi des emails de connexion (confirmation, lien magique, mot de passe oublié) | Union européenne |
+| **Brevo (Sendinblue SAS)** (France) | Envoi des emails de connexion (confirmation, lien magique, mot de passe oublié) et de l'email de lancement à la liste d'attente | Union européenne |
+| **Cloudflare, Inc.** | Hébergement du site skalzy.app (pages, protection contre les attaques), journaux techniques de courte durée | États-Unis (réseau mondial) |
 | **RevenueCat, Inc.** | Gestion des abonnements et des achats intégrés (vérification des reçus Apple, statut Pro) | États-Unis |
 
 **Apple** (Apple Distribution International Ltd.) intervient en tant que **responsable de traitement indépendant** : c'est Apple qui distribue l'app, encaisse les paiements, gère les essais gratuits, les renouvellements, les remboursements et Sign in with Apple. Apple traite ces données selon sa propre politique de confidentialité (https://www.apple.com/fr/legal/privacy/). **Nous ne recevons jamais tes données bancaires.**
@@ -95,7 +98,7 @@ Nous pouvons aussi communiquer des données si la loi nous y oblige (par exemple
 
 ## 5. Transferts hors de l'Union européenne
 
-Certains prestataires sont situés hors de l'Union européenne : RevenueCat aux États-Unis, et Supabase Pte. Ltd. à Singapour (tes données sont hébergées dans l'Union européenne, mais la société peut y accéder pour assurer le service). Ces transferts sont encadrés par :
+Certains prestataires sont situés hors de l'Union européenne : RevenueCat et Cloudflare aux États-Unis, et Supabase Pte. Ltd. à Singapour (tes données sont hébergées dans l'Union européenne, mais la société peut y accéder pour assurer le service). Ces transferts sont encadrés par :
 
 - la décision d'adéquation de la Commission européenne relative au **Data Privacy Framework UE–États-Unis**, lorsque le prestataire y est certifié ;
 - à défaut, les **clauses contractuelles types** adoptées par la Commission européenne (décision 2021/914), intégrées aux contrats de traitement des données (DPA) de ces prestataires, complétées si nécessaire par des mesures de sécurité supplémentaires (chiffrement en transit et au repos).

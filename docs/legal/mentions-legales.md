@@ -30,6 +30,11 @@ L'application Skalzy est éditée par :
 - Site : https://supabase.com
 - Région d'hébergement des données : Union européenne
 
+**Hébergement du site skalzy.app :**
+
+- Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis
+- Site : https://www.cloudflare.com
+
 **Distribution de l'application et paiements :**
 
 - Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, République d'Irlande
