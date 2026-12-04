@@ -62,6 +62,7 @@ function fakeSdk(overrides: Partial<RevenueCatSdk> = {}) {
     purchaseStoreProduct: jest.fn(async () => ({ transaction: { transactionIdentifier: "tx-1" } }) as never),
     restorePurchases: jest.fn(async () => rcInfo() as never),
     getCustomerInfo: jest.fn(async () => rcInfo() as never),
+    showManageSubscriptions: jest.fn(async () => undefined),
     logIn: jest.fn(async (id: string) => {
       calls.push(`logIn:${id}`);
       return { customerInfo: rcInfo({ productIdentifier: "app.skalzy.ios.pro.monthly" }) as never, created: false };
@@ -305,5 +306,20 @@ describe("renonciation obligatoire avant achat", () => {
 describe("entitlement RevenueCat", () => {
   it("lit l'identifiant réel du tableau de bord (skalzy_pro), pas son nom affiché", () => {
     expect(PRO_ENTITLEMENT).toBe("skalzy_pro");
+  });
+});
+
+describe("gérer l'abonnement", () => {
+  it("fenêtre native d'iOS ; false si elle échoue ou sans StoreKit (Expo Go) : la page web prend le relais", async () => {
+    const { sdk } = fakeSdk();
+    expect(await createRevenueCatPurchases({ apiKey: "appl_abc", sdk }).manageSubscriptions()).toBe(true);
+    expect(sdk.showManageSubscriptions).toHaveBeenCalledTimes(1);
+
+    const failing = fakeSdk({ showManageSubscriptions: jest.fn(async () => Promise.reject(new Error("indisponible"))) });
+    expect(await createRevenueCatPurchases({ apiKey: "appl_abc", sdk: failing.sdk }).manageSubscriptions()).toBe(false);
+
+    const expoGo = fakeSdk();
+    expect(await createRevenueCatPurchases({ apiKey: "test_abc", sdk: expoGo.sdk, nativeStoreAvailable: false }).manageSubscriptions()).toBe(false);
+    expect(expoGo.sdk.showManageSubscriptions).not.toHaveBeenCalled();
   });
 });

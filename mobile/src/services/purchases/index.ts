@@ -5,7 +5,10 @@
 // (NON_RENEWING_PURCHASE / INITIAL_PURCHASE) qui écrit dans la table `purchases_ledger`, puis la synchro
 // relit le solde côté serveur. Cela couvre aussi les achats en attente validés plus tard.
 import Constants, { ExecutionEnvironment } from "expo-constants";
+import { Linking } from "react-native";
 import Purchases, { PRODUCT_CATEGORY } from "react-native-purchases";
+
+import { MANAGE_SUBSCRIPTIONS_URL } from "../../lib/legal";
 
 import type { PurchasesService } from "./catalog";
 import { alertConfirm, createMockPurchases } from "./mock";
@@ -51,6 +54,15 @@ export const purchases: PurchasesService = selectPurchasesService({
     }),
   mock: () => createMockPurchases({ confirm: alertConfirm }),
 });
+
+/**
+ * « Gérer mon abonnement » / « Changer de formule » : fenêtre native d'iOS, sinon la page web des
+ * abonnements (qui peut afficher « Connexion impossible » en sandbox).
+ */
+export async function openManageSubscriptions(): Promise<void> {
+  if (await purchases.manageSubscriptions()) return;
+  await Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => undefined);
+}
 
 /** Mode des achats affiché dans les Outils de test. */
 export type PurchasesMode = "aperçu" | "réel" | "simulé";

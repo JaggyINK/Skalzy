@@ -61,6 +61,9 @@ export function createMockPurchases({ confirm = async () => true, delayMs = 600 
     async getCustomerInfo() {
       return null;
     },
+    async manageSubscriptions() {
+      return false;
+    },
     async identify() {
       return null;
     },

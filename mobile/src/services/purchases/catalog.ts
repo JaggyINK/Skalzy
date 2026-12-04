@@ -97,6 +97,8 @@ export interface PurchasesService {
   purchaseConsumable(id: ConsumableId): Promise<ConsumablePurchaseResult>;
   restore(): Promise<RestoreResult>;
   getCustomerInfo(): Promise<CustomerInfo | null>;
+  /** Fenêtre native « Abonnements » d'iOS (marche aussi en sandbox). false si indisponible : ouvrir la page web. */
+  manageSubscriptions(): Promise<boolean>;
   /** Compte Supabase connecté (`logIn`) ou invité (`logOut`, client anonyme). */
   identify(userId: string | null): Promise<CustomerInfo | null>;
   /** Changements de droits poussés par le store (renouvellement, expiration). */

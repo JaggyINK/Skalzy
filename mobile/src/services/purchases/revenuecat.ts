@@ -44,6 +44,7 @@ export interface RevenueCatSdk {
   logIn(appUserID: string): Promise<{ customerInfo: RcCustomerInfo; created: boolean }>;
   logOut(): Promise<RcCustomerInfo>;
   isAnonymous(): Promise<boolean>;
+  showManageSubscriptions(): Promise<void>;
   addCustomerInfoUpdateListener(listener: CustomerInfoUpdateListener): void;
 }
 
@@ -274,6 +275,17 @@ export function createRevenueCatPurchases({
         return toCustomerInfo(await sdk.getCustomerInfo());
       } catch {
         return null;
+      }
+    },
+
+    async manageSubscriptions() {
+      if (!nativeStoreAvailable) return false;
+      try {
+        ensureConfigured();
+        await sdk.showManageSubscriptions();
+        return true;
+      } catch {
+        return false;
       }
     },
 

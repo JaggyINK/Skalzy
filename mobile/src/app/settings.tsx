@@ -14,7 +14,7 @@ import { SettingsBlock, SettingsRow, SettingsSection } from "../features/setting
 import { appVersionLabel, freshStart } from "../features/testTools/actions";
 import { confirmAndRun, restartAtWelcome } from "../features/testTools/confirm";
 import { AppVersion } from "../features/testTools/ProfileTestTools";
-import { LEGAL_TITLES, type LegalPage, MANAGE_SUBSCRIPTIONS_URL, SUPPORT_EMAIL } from "../lib/legal";
+import { LEGAL_TITLES, type LegalPage, SUPPORT_EMAIL } from "../lib/legal";
 import { levelLabel, LEVELS } from "../lib/levelPath";
 import { formatMinutes, NOTIFICATION_KINDS } from "../lib/notifications/types";
 import { TEST_TOOLS_ENABLED } from "../lib/testTools";
@@ -27,6 +27,7 @@ import { useNotifications } from "../store/notificationsStore";
 import { APPEARANCES, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { openManageSubscriptions } from "../services/purchases";
 
 const LEGAL_ORDER: LegalPage[] = ["terms", "privacy", "legalNotice"];
 
@@ -170,7 +171,7 @@ function PurchasesSection({ index }: { index: number }) {
           title="Gérer mon abonnement"
           detail="Changer de formule ou résilier, dans l'App Store"
           external
-          onPress={() => void Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => undefined)}
+          onPress={() => void openManageSubscriptions()}
         />
       )}
       <SettingsRow
