@@ -214,6 +214,8 @@ créer un compte, accord parental pour les achats des mineurs).
 
 ## F. Confidentialité de l'app (« étiquettes » App Store)
 
+**Demande à Puffy :** les questions tapées restent sur l'iPhone (recherche locale et modèle d'Apple sur l'appareil) ; elles ne sont ni envoyées ni enregistrées, donc rien à déclarer pour cette fonction.
+
 **Suivi (tracking) : Non.** Aucune donnée n'est utilisée pour du suivi publicitaire ni partagée avec des courtiers.
 
 Données collectées, toutes **liées à l'identité de l'utilisateur**, **non utilisées pour le suivi** :

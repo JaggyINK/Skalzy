@@ -8,8 +8,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ModuleArt } from "../../components/ModuleArt";
 import { Puffy } from "../../components/Puffy";
 import { Txt } from "../../components/Txt";
+import { AskPuffyCard } from "../../features/ask/AskPuffyCard";
 import { GoalCard } from "../../features/goals/GoalCard";
 import { useReduceMotion } from "../../hooks/useReduceMotion";
+import { looksLikeQuestion } from "../../lib/ask";
 import { GOALS, goalProgress } from "../../lib/goals";
 import { type MatchField, searchModules, type SearchResult } from "../../lib/search";
 import { SEARCH_INDEX } from "../../lib/searchIndex";
@@ -34,6 +36,7 @@ export default function Explore() {
   const deferred = useDeferredValue(query);
   const results = useMemo(() => searchModules(SEARCH_INDEX, deferred), [deferred]);
   const hasQuery = deferred.trim().length > 0;
+  const askable = looksLikeQuestion(deferred);
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top + space.sm }]}>
@@ -74,8 +77,11 @@ export default function Explore() {
             Hmm, rien sur « {deferred.trim()} »
           </Txt>
           <Txt variant="body" muted center>
-            Essaie un autre mot : « pub », « fournisseur », « prix »… Puffy cherche encore.
+            Essaie un autre mot : « pub », « fournisseur », « prix »… ou pose ta question à Puffy.
           </Txt>
+          <View style={styles.emptyAsk}>
+            <AskPuffyCard question={deferred.trim()} />
+          </View>
         </Animated.View>
       ) : (
         <FlatList
@@ -85,9 +91,12 @@ export default function Explore() {
           onScrollBeginDrag={Keyboard.dismiss}
           contentContainerStyle={styles.list}
           ListHeaderComponent={
-            <Txt variant="caption" muted accessibilityLiveRegion="polite">
-              {results.length} module{results.length > 1 ? "s" : ""}
-            </Txt>
+            <View style={styles.listHead}>
+              {askable && <AskPuffyCard question={deferred.trim()} />}
+              <Txt variant="caption" muted accessibilityLiveRegion="polite">
+                {results.length} module{results.length > 1 ? "s" : ""}
+              </Txt>
+            </View>
           }
           renderItem={({ item, index }) => <ResultRow result={item} index={index} />}
         />
@@ -113,6 +122,9 @@ function GoalsHome({ onSuggestion }: { onSuggestion: (s: string) => void }) {
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" onScrollBeginDrag={Keyboard.dismiss} contentContainerStyle={styles.home}>
+      <Animated.View entering={reduceMotion ? undefined : FadeInDown.springify().damping(16)}>
+        <AskPuffyCard />
+      </Animated.View>
       <View style={styles.sectionHead}>
         <Txt variant="heading" accessibilityRole="header">
           Par objectif
@@ -219,6 +231,8 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: fonts.bold },
   empty: { flex: 1, alignItems: "center", justifyContent: "center", padding: space.xl, gap: space.md, paddingBottom: 120 },
   list: { padding: space.lg, gap: space.sm },
+  listHead: { gap: space.sm },
+  emptyAsk: { alignSelf: "stretch", marginTop: space.sm },
   row: {
     flexDirection: "row",
     alignItems: "center",
