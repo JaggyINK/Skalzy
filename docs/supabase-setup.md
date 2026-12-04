@@ -41,7 +41,7 @@ de sécurité à jour. Il n'efface aucune donnée.
 
 | Table | Contenu |
 |---|---|
-| `profiles` | Un profil par compte : pseudo, thème, objectif, code de parrainage (6 caractères), parrain, fin du Pro offert, fin de l'énergie |
+| `profiles` | Un profil par compte : pseudo, thème, objectif, code de parrainage (6 caractères), parrain, fin du Pro offert, fin des vies illimitées (`energy_until`) |
 | `user_stats` | XP total, série (nombre + dernier jour), vies, vies achetées, révisions du jour, dernier module |
 | `lesson_completions`, `module_starts`, `quiz_results`, `game_completions` | Leçons terminées, modules démarrés (limite de 3 en gratuit), quiz réussis (= badges), mini-jeux |
 | `daily_xp` | XP gagnés chaque jour (calendrier de série, stats) |
@@ -372,7 +372,7 @@ Saisis-les dans le dashboard :
 6. **Save**, puis **Send test event** : RevenueCat doit afficher une réponse **200** (la fonction répond `ignore`
    pour l'événement de test, c'est normal).
 7. Après un vrai achat de test d'un pack : **Table Editor** → `purchases_ledger` : une ligne apparaît, avec
-   `applied_at` rempli et l'effet (`extra_lives`, `energy_until`).
+   `applied_at` rempli et l'effet (`extra_lives`, `energy_until`, ou `gems` après la migration 0003).
 
 Une réponse **401** dans RevenueCat = le secret ne correspond pas (vérifie l'espace après `Bearer`).
 Une réponse **500** = regarde **Edge Functions** → `revenuecat-webhook` → **Logs**. RevenueCat réessaie tout seul ;
@@ -418,14 +418,40 @@ le refresh token chiffré côté serveur. Plus de code à maintenir, et un jeton
 docker run -d --rm --name skalzy-pg -e POSTGRES_PASSWORD=test postgres:17
 cd supabase
 for f in tests/_auth_stub.sql migrations/0001_initial.sql migrations/0002_gamification_social.sql \
-         migrations/0002_gamification_social.sql tests/0001_initial.test.sql tests/0002_gamification_social.test.sql; do
+         migrations/0003_gem_packs_skins.sql migrations/0002_gamification_social.sql migrations/0003_gem_packs_skins.sql \
+         tests/0001_initial.test.sql tests/0002_gamification_social.test.sql tests/0003_gem_packs_skins.test.sql; do
   docker exec -i skalzy-pg psql -U postgres -v ON_ERROR_STOP=1 -q < "$f" || break
 done
 docker stop skalzy-pg
 cd .. && node --test supabase/functions/_tests/edge-logic.test.ts   # règles des Edge Functions (Node ≥ 22.18)
 ```
 
-Dernières lignes attendues : `NOTICE:  TOUS LES TESTS 0002 SONT PASSÉS`, puis `ℹ fail 0`.
+Dernières lignes attendues : `NOTICE:  TOUS LES TESTS 0002 SONT PASSÉS`, `NOTICE:  TOUS LES TESTS 0003 SONT PASSÉS`,
+puis `ℹ fail 0`.
+
+---
+
+## Migration 0003 : packs de gemmes et nouvelles tenues
+
+Compte environ 10 minutes. Il faut que les migrations 0001 et 0002 soient déjà installées.
+
+Ce qu'elle change :
+- le webhook RevenueCat **crédite les gemmes** des packs `app.skalzy.ios.gems500` / `gems1500` / `gems4000`
+  (500, 1 500, 4 000) et les **retire en cas de remboursement**, sans jamais passer sous 0 ;
+- **12 nouvelles tenues** de Puffy achetables avec `spend_gems('outfit:<id>')` : `courier`, `headset`, `hardhat`,
+  `suit`, `summer`, `party`, `witch`, `santa`, `hero`, `astronaut`, `boss`, `diamond-crown` (prix dans `game_config`) ;
+- les gemmes achetées ne comptent pas dans le plafond quotidien des gemmes gagnées (`cap.daily_gems`).
+
+1. **SQL Editor** → **+ New query** → colle tout `supabase/migrations/0003_gem_packs_skins.sql` → **Run**.
+   Résultat attendu : **« Success. No rows returned »**. Renomme le snippet « 0003 gemmes ».
+2. **Vérifier :** colle `supabase/tests/0003_gem_packs_skins.test.sql` → **Run** → « Success. No rows returned ».
+3. Redéploie le webhook (le code connaît maintenant les packs de gemmes) :
+   ```
+   ! cd ~/Documents/Projets/elearning && supabase functions deploy revenuecat-webhook --no-verify-jwt
+   ```
+
+Rejouable sans danger. ⚠️ Si tu relances un jour la 0002, relance la 0003 juste après : la 0002 remettrait
+l'ancienne version de `apply_revenuecat_event`, qui ignore les gemmes.
 
 ---
 
@@ -439,7 +465,7 @@ Elles échouent avec une erreur `28000` si personne n'est connecté.
 | RPC | Paramètres | Réponse |
 |---|---|---|
 | `claim_gems` | `source`, `ref` (voir ci-dessous) | `{status, amount, gems}` ; `status` : `ok`, `deja_reclame`, `plafond`, `non_merite`, `ref_invalide`, `hors_delai`, `source_inconnue` |
-| `spend_gems` | `item` : `streak_freeze`, `hearts_refill`, `streak_repair`, `outfit:glasses` / `cap` / `scarf` / `crown` | `{status, price, gems, streak_freezes, lives, outfit}` ; `status` : `ok`, `insuffisant`, `max`, `deja_possede`, `pro`, `inconnu` |
+| `spend_gems` | `item` : `streak_freeze`, `hearts_refill`, `streak_repair`, `outfit:<id>` (16 tenues : `glasses`, `cap`, `scarf`, `crown` + les 12 de la migration 0003) | `{status, price, gems, streak_freezes, lives, outfit}` ; `status` : `ok`, `insuffisant`, `max`, `deja_possede`, `pro`, `inconnu` |
 
 Sources et références de `claim_gems` (montants dans `game_config`) :
 
@@ -499,4 +525,4 @@ Jamais l'email ni le code de parrainage. Bloquer retire l'amitié et rend les de
 | Fonction | Appel | Rôle |
 |---|---|---|
 | `delete-account` | `supabase.functions.invoke("delete-account", { body: { authorization_code } })` | Supprime le compte ; révoque Apple si code fourni (voir plus haut). Repli : RPC `delete_my_account()`. |
-| `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies / énergie. L'app relit ensuite `user_stats.extra_lives` et `profiles.energy_until`. |
+| `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies, vies illimitées et gemmes (gemmes : migration 0003). L'app relit ensuite `user_stats.extra_lives`, `user_stats.gems` et `profiles.energy_until`. |

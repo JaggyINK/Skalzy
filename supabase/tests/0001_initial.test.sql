@@ -45,7 +45,7 @@ begin
   assert p.pseudo = 'Alice', 'T1 : le pseudo doit venir des métadonnées d''inscription';
   assert p.referral_code ~ '^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$',
     format('T1 : code de parrainage mal formé : %s', p.referral_code);
-  assert p.pro_until is null and p.energy_until is null, 'T1 : pas de Pro ni d''énergie au départ';
+  assert p.pro_until is null and p.energy_until is null, 'T1 : pas de Pro ni de vies illimitées au départ';
 
   select count(distinct referral_code) into n from public.profiles
    where id::text like '00000000-0000-0000-0000-0000000000%';

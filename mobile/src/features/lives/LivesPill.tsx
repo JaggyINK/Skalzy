@@ -15,14 +15,14 @@ function accessibilityText(lives: LivesStatus): string {
     case "pro":
       return "Vies illimitées avec Skalzy Pro";
     case "energy":
-      return `Vies illimitées, énergie active encore ${formatDuration(lives.energyMsLeft ?? 0)}`;
+      return `Vies illimitées encore ${formatDuration(lives.energyMsLeft ?? 0)}`;
     case "hearts":
       return `${lives.count} vie${lives.count > 1 ? "s" : ""}`;
   }
 }
 
 /**
- * Compteur de vies des en-têtes : nombre de vies, ou ∞ pendant l'énergie et avec Pro.
+ * Compteur de vies des en-têtes : nombre de vies, ou ∞ pendant les vies illimitées (pack) et avec Pro.
  * Un appui ouvre la feuille « Tes vies » (recharge, révision, packs, Pro), aussi à 0 vie.
  */
 export const LivesPill = memo(function LivesPill() {

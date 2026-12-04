@@ -61,7 +61,7 @@ function TestTools() {
     lives.mode === "pro"
       ? "Pro : vies illimitées"
       : lives.mode === "energy"
-        ? "Énergie active : vies illimitées"
+        ? "Vies illimitées (pack 24 h / 7 jours)"
         : `${lives.count} vie${lives.count > 1 ? "s" : ""}`;
 
   return (
@@ -98,7 +98,7 @@ function TestTools() {
             onPress={() =>
               confirmAndRun({
                 title: "Mettre à 0 vie ?",
-                message: "Les vies tombent à 0 et l'énergie est coupée (avec Pro, les vies restent illimitées).",
+                message: "Les vies tombent à 0 et les vies illimitées achetées sont coupées (avec Pro, elles restent illimitées).",
                 run: emptyLives,
               })
             }
@@ -109,10 +109,10 @@ function TestTools() {
             onPress={() => confirmAndRun({ title: "Remettre 5 vies ?", message: "La recharge en cours est terminée.", run: refillLives })}
           />
           <Button
-            label="Activer l'énergie 24 h"
+            label="Activer les vies illimitées 24 h"
             variant="secondary"
             onPress={() =>
-              confirmAndRun({ title: "Activer l'énergie 24 h ?", message: "Vies illimitées pendant 24 h, sans achat.", run: activateEnergy24h })
+              confirmAndRun({ title: "Activer les vies illimitées 24 h ?", message: "Vies illimitées pendant 24 h, sans achat.", run: activateEnergy24h })
             }
           />
         </Section>

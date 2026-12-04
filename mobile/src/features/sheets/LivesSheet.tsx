@@ -19,18 +19,17 @@ import { PackTile, ProCard } from "../lives/OutOfLivesView";
 import { useLives, useReviewAvailability } from "../lives/useLives";
 import { usePackCheckout } from "../lives/usePackCheckout";
 import { usePlans } from "../purchases/useCatalog";
-import { ProActive } from "./EnergySheet";
 import { InfoRow, SheetCard, SheetScaffold, SheetSection } from "./SheetScaffold";
 
 const REGEN_HOURS = HEART_REGEN_MS / 3_600_000;
 
-/** Feuille « Tes vies » : stock, recharge en direct, révision (+1 vie), packs et Skalzy Pro. */
+/** Feuille « Tes vies » : stock, recharge en direct, révision (+1 vie), packs (5 vies, illimitées 24 h / 7 jours) et Skalzy Pro. */
 export function LivesSheet() {
   const lives = useLives(60_000);
   const review = useReviewAvailability();
   const plans = usePlans();
   const trialPlan = useMemo(() => plans.find((p) => p.trialDays), [plans]);
-  const { heartPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout();
+  const { livesPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout();
   const unlimited = unlimitedState(lives);
   const full = lives.count >= MAX_HEARTS;
 
@@ -55,7 +54,7 @@ export function LivesSheet() {
   const packsBlock = (title: string) => (
     <SheetSection title={title} icon="heart">
       <View style={styles.packs}>
-        {heartPacks.map((p) => (
+        {livesPacks.map((p) => (
           <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
         ))}
       </View>
@@ -105,7 +104,7 @@ function HeartsHero() {
   const hearts = useProgress((s) => s.hearts);
   const lives = useLives(1000);
   const unlimited = unlimitedState(lives);
-  // Vies illimitées (Pro ou énergie) : cœurs pleins et « ∞ », jamais un compteur « 4 / 5 » trompeur.
+  // Vies illimitées (Pro ou pack 24 h / 7 jours) : cœurs pleins et « ∞ », jamais un compteur « 4 / 5 » trompeur.
   const { slots, extra } = unlimited ? { slots: heartSlots(MAX_HEARTS).slots, extra: 0 } : heartSlots(lives.count);
   const timers = heartsTimers(hearts, now);
   const full = lives.count >= MAX_HEARTS;
@@ -132,12 +131,12 @@ function HeartsHero() {
 
       {unlimited ? (
         <View style={[styles.badge, { backgroundColor: c.inverseBg }]} accessible accessibilityLabel={unlimited.kind === "pro" ? "Vies illimitées avec Skalzy Pro" : `Vies illimitées encore ${formatDuration(unlimited.msLeft)}`}>
-          <IconText icon={unlimited.kind === "pro" ? "star" : "bolt"} iconSize={20} variant="bodyBold" color={c.inverseInk} center>
+          <IconText icon={unlimited.kind === "pro" ? "star" : "hourglass"} iconSize={20} variant="bodyBold" color={c.inverseInk} center>
             {unlimited.kind === "pro" ? "Illimitées avec Skalzy Pro" : `Illimitées encore ${formatDuration(unlimited.msLeft)}`}
           </IconText>
           {unlimited.kind === "energy" && (
             <Txt variant="caption" color={c.inverseMuted} center>
-              Énergie active jusqu&apos;à {formatEnergyEnd(unlimited.until)}
+              Jusqu&apos;à {formatEnergyEnd(unlimited.until)}
             </Txt>
           )}
         </View>
@@ -155,6 +154,22 @@ function HeartsHero() {
         </View>
       )}
     </Animated.View>
+  );
+}
+
+/** Abonné Pro : pas d'offre, juste l'état. */
+function ProActive() {
+  const c = useColors();
+  return (
+    <View style={[styles.proActive, { borderColor: c.primary, backgroundColor: c.tint }]} accessible accessibilityLabel="Skalzy Pro actif : vies illimitées">
+      <Icon name="star" size={34} />
+      <View style={styles.flex}>
+        <Txt variant="bodyBold">Pro actif : vies illimitées</Txt>
+        <Txt variant="caption" muted>
+          Tous les modules et mini-jeux sont ouverts. Merci !
+        </Txt>
+      </View>
+    </View>
   );
 }
 
@@ -183,4 +198,6 @@ const styles = StyleSheet.create({
   timer: { flex: 1, borderRadius: radius.md, paddingVertical: space.sm, paddingHorizontal: space.sm, gap: 2 },
   timerValue: { fontFamily: fonts.black, fontSize: 24, lineHeight: 30, fontVariant: ["tabular-nums"] },
   packs: { flexDirection: "row", marginHorizontal: -6 },
+  flex: { flex: 1 },
+  proActive: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg },
 });

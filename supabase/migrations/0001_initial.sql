@@ -95,7 +95,7 @@ create table if not exists public.profiles (
   -- Fin du Pro « daté » : jours offerts par le parrainage, et plus tard l'expiration
   -- de l'abonnement recopiée par le webhook RevenueCat.
   pro_until      timestamptz,
-  -- Fin de l'énergie achetée (vies illimitées).
+  -- Fin des vies illimitées achetées (packs 24 h / 7 jours).
   energy_until   timestamptz,
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()

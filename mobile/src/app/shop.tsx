@@ -1,38 +1,54 @@
+import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
-import { useCallback, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Alert, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AnimatedNumber } from "../components/AnimatedNumber";
+import { Button } from "../components/Button";
+import { Icon, IconText, type IconName } from "../components/Icon";
 import { Pressable3D } from "../components/Pressable3D";
 import { Puffy } from "../components/Puffy";
 import { Txt } from "../components/Txt";
+import { LegalLinks } from "../features/legal/LegalLinks";
+import { PackCheckoutSheet } from "../features/lives/PackCheckoutSheet";
+import { PackTile } from "../features/lives/OutOfLivesView";
+import { useLives } from "../features/lives/useLives";
+import { usePackCheckout } from "../features/lives/usePackCheckout";
 import { confirmGemsPurchase } from "../features/motivation/confirmGemsPurchase";
 import { ScreenNav } from "../features/motivation/ScreenNav";
 import { useStreakRepair } from "../features/motivation/StreakNoticeCard";
-import { useLives } from "../features/lives/useLives";
 import { formatDuration } from "../lib/gamification";
 import { formatGems } from "../lib/motivation/gems";
 import {
   FREEZE_COST,
+  getOutfit,
   HEARTS_REFILL_AMOUNT,
   HEARTS_REFILL_COST,
   MAX_FREEZES,
-  type Outfit,
+  OUTFIT_CATEGORIES,
+  type OutfitCategoryId,
   type OutfitId,
   OUTFITS,
+  outfitsIn,
 } from "../lib/motivation/shop";
-import { useIsPro } from "../store/entitlementsStore";
+import { getOutfitImage, type PuffyPose } from "../mascot/getPuffy";
 import { purchaseWithGems } from "../services/gems";
+import { useIsPro } from "../store/entitlementsStore";
 import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
-import { useColors } from "../theme/useTheme";
-import { Icon, IconText, type IconName } from "../components/Icon";
+import { useColors, useTheme } from "../theme/useTheme";
 
-/** Boutique à gemmes : gel de série, réparation, recharge de vies, tenues de Puffy. */
+/**
+ * Garde-robe de Puffy : grand aperçu dans le thème de l'utilisateur, catégories de skins, vignettes
+ * (possédé, équipé, prix), actions Acheter / Équiper / Retirer. Puis les bonus (gel de série, réparation,
+ * recharge de vies) et les packs de gemmes (achats intégrés, renonciation obligatoire).
+ */
 export default function Shop() {
   const c = useColors();
+  const themeId = useTheme().id;
   const insets = useSafeAreaInsets();
   const gems = useProgress((s) => s.gems);
   const freezes = useProgress((s) => s.streakFreezes);
@@ -42,53 +58,155 @@ export default function Shop() {
   const isPro = useIsPro();
   const lives = useLives();
   const repair = useStreakRepair();
-  const [preview, setPreview] = useState<OutfitId | null>(null);
+  const { gemPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout();
+  // Lien direct vers une catégorie (`/shop?category=prestige`), sinon celle du skin porté.
+  const params = useLocalSearchParams<{ category?: string }>();
+  const linked = OUTFIT_CATEGORIES.find((cat) => cat.id === params.category);
+  const [selected, setSelected] = useState<OutfitId>(() => (linked ? outfitsIn(linked.id)[0].id : (equipped ?? OUTFITS[0].id)));
+  const [category, setCategory] = useState<OutfitCategoryId>(() => linked?.id ?? getOutfit(equipped ?? OUTFITS[0].id).category);
   const [bounce, setBounce] = useState(0);
-  const celebrate = useCallback(() => setBounce((n) => n + 1), []);
-  const shown = preview ?? equipped;
+  const [pose, setPose] = useState<PuffyPose>("base");
+  const scroll = useRef<ScrollViewInstance>(null);
+  const gemsY = useRef(0);
 
-  const onOutfit = useCallback(
-    (outfit: Outfit) => {
+  const outfit = getOutfit(selected);
+  const has = owned.includes(selected);
+  const worn = equipped === selected;
+  const missing = Math.max(0, outfit.cost - gems);
+  const items = useMemo(() => outfitsIn(category), [category]);
+
+  const celebrate = useCallback(() => {
+    setPose("fete");
+    setBounce((n) => n + 1);
+  }, []);
+
+  const pickCategory = useCallback((id: OutfitCategoryId) => {
+    void Haptics.selectionAsync();
+    setCategory(id);
+    setSelected(outfitsIn(id)[0].id);
+    setPose("base");
+  }, []);
+
+  const pickOutfit = useCallback((id: OutfitId) => {
+    void Haptics.selectionAsync();
+    setSelected(id);
+    setPose("base");
+    setBounce((n) => n + 1);
+  }, []);
+
+  const showGemPacks = useCallback(() => scroll.current?.scrollTo({ y: gemsY.current, animated: true }), []);
+
+  const onAction = useCallback(() => {
+    if (has) {
       void Haptics.selectionAsync();
-      if (owned.includes(outfit.id)) {
-        equipOutfit(equipped === outfit.id ? null : outfit.id);
-        setPreview(null);
-        celebrate();
-        return;
-      }
-      setPreview(outfit.id);
-      confirmGemsPurchase(
-        outfit.name,
-        outfit.cost,
-        () => purchaseWithGems({ kind: "outfit", id: outfit.id }),
-        () => {
-          setPreview(null);
-          celebrate();
-        },
-        () => setPreview(null),
-      );
-    },
-    [owned, equipped, equipOutfit, celebrate],
-  );
+      equipOutfit(worn ? null : selected);
+      if (worn) setPose("degonfle");
+      else celebrate();
+      return;
+    }
+    if (missing > 0) {
+      showGemPacks();
+      return;
+    }
+    confirmGemsPurchase(outfit.name, outfit.cost, () => purchaseWithGems({ kind: "outfit", id: selected }), celebrate);
+  }, [has, worn, selected, missing, outfit, equipOutfit, celebrate, showGemPacks]);
+
+  const actionLabel = has ? (worn ? "Retirer" : "Équiper") : missing > 0 ? "Obtenir des gemmes" : `Acheter · ${formatGems(outfit.cost)} gemmes`;
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
-      <ScreenNav title="Boutique" modal />
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
+      <ScreenNav title="Garde-robe de Puffy" modal />
+      <ScrollView ref={scroll} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <View style={[styles.hero, { backgroundColor: c.tint }]}>
-          <Puffy size={150} outfit={shown} reactKey={bounce} pose={shown ? "bravo" : "base"} accessibilityLabel="Puffy" />
-          <View style={styles.balance} accessible accessibilityLabel={`Tu as ${gems} gemmes`}>
-            <View style={styles.balanceRow}>
-              <Icon name="gem" size={34} />
-              <AnimatedNumber value={gems} style={styles.balanceValue} color={c.gem} durationMs={500} />
-            </View>
-            <Txt variant="caption" muted>
-              Gagnées en jouant : leçons, mini-jeux, quêtes, trophées
-            </Txt>
+          <View style={[styles.balancePill, { backgroundColor: c.bg }]} accessible accessibilityLabel={`Tu as ${gems} gemmes`}>
+            <Icon name="gem" size={22} />
+            <AnimatedNumber value={gems} style={styles.balanceValue} color={c.gem} durationMs={500} />
           </View>
+          <Puffy size={170} outfit={selected} pose={pose} reactKey={bounce} accessibilityLabel={`Puffy avec le skin ${outfit.name}`} />
+          <Txt variant="heading" center accessibilityRole="header">
+            {outfit.name}
+          </Txt>
+          <Txt variant="caption" muted center>
+            {outfit.description}
+          </Txt>
+          <Button
+            label={actionLabel}
+            icon={has ? undefined : "gem"}
+            variant={worn ? "secondary" : "primary"}
+            onPress={onAction}
+            style={styles.action}
+            accessibilityHint={!has && missing > 0 ? `Il te manque ${formatGems(missing)} gemmes : affiche les packs de gemmes` : undefined}
+          />
+          {!has && missing > 0 && (
+            <Txt variant="caption" muted center>
+              Il te manque {formatGems(missing)} gemmes. Gagne-en en jouant, ou prends un pack plus bas.
+            </Txt>
+          )}
         </View>
 
-        <Txt variant="heading" accessibilityRole="header">
+        <View style={styles.categories} accessibilityRole="tablist">
+          {OUTFIT_CATEGORIES.map((cat) => {
+            const active = cat.id === category;
+            const image = getOutfitImage(themeId, cat.cover);
+            return (
+              <Pressable
+                key={cat.id}
+                onPress={() => pickCategory(cat.id)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`${cat.name}, de ${formatGems(cat.range[0])} à ${formatGems(cat.range[1])} gemmes`}
+                style={[styles.category, { borderColor: active ? c.primary : c.line, backgroundColor: active ? c.tint : c.bg }]}
+              >
+                {image !== null && <Image source={image} style={styles.categoryImage} contentFit="contain" />}
+                <Txt variant="caption" center numberOfLines={1} maxFontSizeMultiplier={FONT_SCALE.compact} style={active ? styles.categoryActive : undefined} color={active ? c.ink : c.muted}>
+                  {cat.name}
+                </Txt>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <View style={styles.grid}>
+          {items.map((item, i) => {
+            const mine = owned.includes(item.id);
+            const on = equipped === item.id;
+            const picked = selected === item.id;
+            const image = getOutfitImage(themeId, item.id);
+            return (
+              <Animated.View key={item.id} entering={FadeInDown.delay(50 * i).duration(260)} style={styles.cell}>
+                <Pressable3D
+                  face={picked ? c.tint : c.bg}
+                  edge={picked ? c.primaryDark : c.line}
+                  border={picked ? c.primary : c.line}
+                  borderWidth={2}
+                  onPress={() => pickOutfit(item.id)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: picked }}
+                  accessibilityLabel={`${item.name}. ${mine ? (on ? "Équipé" : "Possédé") : `${item.cost} gemmes`}`}
+                  faceStyle={styles.thumb}
+                >
+                  {image !== null && <Image source={image} style={styles.thumbImage} contentFit="contain" />}
+                  <Txt variant="bodyBold" center numberOfLines={1}>
+                    {item.name}
+                  </Txt>
+                  <View style={[styles.tag, { backgroundColor: on ? c.primary : mine ? c.surface : c.tint }]}>
+                    {mine ? (
+                      <Txt style={styles.tagText} color={on ? c.onPrimary : c.ink} maxFontSizeMultiplier={FONT_SCALE.badge}>
+                        {on ? "Équipé" : "Possédé"}
+                      </Txt>
+                    ) : (
+                      <IconText icon="gem" iconSize={16} gap={3} trailing style={styles.tagText} color={gems >= item.cost ? c.gem : c.muted} maxFontSizeMultiplier={FONT_SCALE.badge}>
+                        {formatGems(item.cost)}
+                      </IconText>
+                    )}
+                  </View>
+                </Pressable3D>
+              </Animated.View>
+            );
+          })}
+        </View>
+
+        <Txt variant="heading" accessibilityRole="header" style={styles.sectionTitle}>
           Bonus
         </Txt>
 
@@ -128,7 +246,7 @@ export default function Shop() {
           <ShopRow
             icon="heart"
             title={`Recharge de vies (+${HEARTS_REFILL_AMOUNT})`}
-            subtitle={lives.unlimited ? "Ton énergie est active : garde-la pour plus tard" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
+            subtitle={lives.unlimited ? "Tes vies sont déjà illimitées : garde-la pour plus tard" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
             price={formatGems(HEARTS_REFILL_COST)}
             gems
             affordable={gems >= HEARTS_REFILL_COST}
@@ -136,53 +254,27 @@ export default function Shop() {
           />
         )}
 
-        <Txt variant="heading" accessibilityRole="header">
-          Tenues de Puffy
-        </Txt>
-        <View style={styles.grid}>
-          {OUTFITS.map((outfit, i) => {
-            const has = owned.includes(outfit.id);
-            const worn = equipped === outfit.id;
-            return (
-              <Animated.View key={outfit.id} entering={FadeInDown.delay(60 * i).duration(300)} style={styles.cell}>
-                <Pressable3D
-                  face={worn ? c.tint : c.bg}
-                  edge={worn ? c.primaryDark : c.line}
-                  border={worn ? c.primary : c.line}
-                  borderWidth={2}
-                  onPress={() => onOutfit(outfit)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${outfit.name}. ${has ? (worn ? "Portée, touche pour l'enlever" : "Touche pour la porter") : `${outfit.cost} gemmes`}`}
-                  faceStyle={styles.outfit}
-                >
-                  <Icon name={outfit.icon} size={52} style={styles.outfitIcon} />
-                  <Txt variant="bodyBold" center numberOfLines={1}>
-                    {outfit.name}
-                  </Txt>
-                  <Txt variant="caption" muted center numberOfLines={2} style={styles.outfitDesc}>
-                    {outfit.description}
-                  </Txt>
-                  <View style={[styles.tag, { backgroundColor: has ? (worn ? c.primary : c.surface) : c.tint }]}>
-                    {has ? (
-                      <Txt style={styles.tagText} color={worn ? c.onPrimary : c.ink}>
-                        {worn ? "Portée" : "Porter"}
-                      </Txt>
-                    ) : (
-                      <IconText icon="gem" iconSize={16} gap={3} trailing style={styles.tagText} color={gems >= outfit.cost ? c.gem : c.muted}>
-                        {formatGems(outfit.cost)}
-                      </IconText>
-                    )}
-                  </View>
-                </Pressable3D>
-              </Animated.View>
-            );
-          })}
+        <View
+          style={styles.gemsSection}
+          onLayout={(e) => {
+            gemsY.current = e.nativeEvent.layout.y;
+          }}
+        >
+          <Txt variant="heading" accessibilityRole="header" style={styles.sectionTitle}>
+            Gemmes
+          </Txt>
+          <View style={styles.packs}>
+            {gemPacks.map((p) => (
+              <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
+            ))}
+          </View>
+          <Txt variant="caption" muted center>
+            Les gemmes sont la monnaie du jeu, sans valeur en argent réel. Tu en gagnes aussi avec les leçons, les mini-jeux, les quêtes et les trophées.
+          </Txt>
         </View>
-
-        <Txt variant="caption" muted center>
-          Les gemmes ne s’achètent pas : elles se gagnent en apprenant.
-        </Txt>
+        <LegalLinks />
       </ScrollView>
+      <PackCheckoutSheet product={checkout} busy={pending !== null} onBuy={buyProduct} onClose={closeCheckout} />
     </View>
   );
 }
@@ -244,20 +336,26 @@ function ShopRow({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { paddingHorizontal: space.lg, gap: space.md, paddingTop: space.sm },
-  hero: { borderRadius: radius.lg, padding: space.lg, alignItems: "center", gap: space.sm },
-  balance: { alignItems: "center", gap: 2 },
-  balanceRow: { flexDirection: "row", alignItems: "center", gap: space.xs },
-  balanceValue: { fontFamily: fonts.black, fontSize: 30, lineHeight: 36 },
+  hero: { borderRadius: radius.lg, padding: space.lg, alignItems: "center", gap: space.xs },
+  balancePill: { position: "absolute", top: space.md, right: space.md, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4, zIndex: 1 },
+  balanceValue: { fontFamily: fonts.black, fontSize: 18, lineHeight: 24, fontVariant: ["tabular-nums"] },
+  action: { alignSelf: "stretch", marginTop: space.sm },
+  categories: { flexDirection: "row", gap: space.sm },
+  category: { flex: 1, alignItems: "center", borderWidth: 2, borderRadius: radius.md, paddingVertical: space.xs, paddingHorizontal: 2, minHeight: 44 },
+  categoryImage: { width: 48, height: 48 },
+  categoryActive: { fontFamily: fonts.black },
+  grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
+  cell: { width: "50%", padding: 6 },
+  thumb: { alignItems: "center", padding: space.sm, gap: 2 },
+  thumbImage: { width: 96, height: 96 },
+  tag: { marginTop: 4, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
+  tagText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },
+  sectionTitle: { marginTop: space.sm },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.md, minHeight: 72 },
   rowIcon: { width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   price: { borderRadius: radius.pill, borderWidth: 2, paddingHorizontal: space.md, paddingVertical: 4 },
   priceText: { fontFamily: fonts.black, fontSize: 14, lineHeight: 19 },
-  grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
-  cell: { width: "50%", padding: 6 },
-  outfit: { alignItems: "center", padding: space.md, gap: 4, minHeight: 168 },
-  outfitIcon: { marginBottom: 2 },
-  outfitDesc: { minHeight: 38 },
-  tag: { marginTop: 4, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
-  tagText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },
+  gemsSection: { gap: space.md },
+  packs: { flexDirection: "row", marginHorizontal: -6 },
   flex: { flex: 1 },
 });

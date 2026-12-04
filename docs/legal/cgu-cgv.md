@@ -92,32 +92,54 @@ La résiliation prend effet à la fin de la période déjà payée : tu gardes S
 
 Si tu changes d'iPhone ou réinstalles l'app, utilise « Restaurer mes achats » avec le même identifiant Apple pour récupérer ton abonnement.
 
-## 7. Packs de vies et d'énergie (achats consommables)
+## 7. Packs de vies et vies illimitées (achats consommables)
 
 | Pack | Contenu | Prix TTC |
 |---|---|---|
 | 5 vies | 5 vies ajoutées à ton stock | **0,99 €** |
-| 15 vies | 15 vies ajoutées à ton stock | **2,49 €** |
-| Énergie 24 h | Vies illimitées pendant 24 heures | **1,99 €** |
-| Énergie 7 jours | Vies illimitées pendant 7 jours | **4,99 €** |
+| Vies illimitées 24 h | Aucune vie perdue pendant 24 heures | **3,99 €** |
+| Vies illimitées 7 jours | Aucune vie perdue pendant 7 jours | **6,99 €** |
 
 - Les vies achetées s'ajoutent à ton stock, qui peut alors dépasser 5. Elles sont utilisées avant les vies qui se rechargent.
-- L'énergie démarre **dès l'achat** et se décompte en continu, que tu utilises l'app ou non. Elle ne peut pas être mise en pause.
+- Les vies illimitées démarrent **dès l'achat** et se décomptent en continu, que tu utilises l'app ou non. Elles ne peuvent pas être mises en pause et ne se renouvellent pas automatiquement.
 - Les packs sont **consommables** : une fois utilisés ou expirés, ils ne sont pas restaurables.
-- Les vies et l'énergie n'ont **aucune valeur monétaire** : elles ne peuvent être ni échangées contre de l'argent, ni transférées à un autre compte, ni revendues.
+- Les vies et les vies illimitées n'ont **aucune valeur monétaire** : elles ne peuvent être ni échangées contre de l'argent, ni transférées à un autre compte, ni revendues.
 - Elles sont liées à ton compte Skalzy (ou à ton iPhone en mode invité) et sont **perdues en cas de suppression du compte**.
+
+## 7 bis. Gemmes (monnaie virtuelle)
+
+### 7 bis.1 Ce que sont les gemmes
+
+Les **gemmes** sont la monnaie virtuelle de Skalzy. Tu peux les **gagner en jouant** (leçons, mini-jeux, quêtes du jour, trophées…) ou les **acheter** :
+
+| Pack | Contenu | Prix TTC |
+|---|---|---|
+| 500 gemmes | 500 gemmes ajoutées à ton solde | **0,99 €** |
+| 1 500 gemmes | 1 500 gemmes ajoutées à ton solde | **2,99 €** |
+| 4 000 gemmes | 4 000 gemmes ajoutées à ton solde | **6,99 €** |
+
+Les gemmes s'utilisent **uniquement dans la boutique de l'app**, par exemple pour des tenues de Puffy, un gel de série ou une recharge de vies. Le prix en gemmes de chaque article est affiché dans la boutique avant l'échange. L'XP sert seulement à mesurer ta progression : il ne s'achète pas et ne s'échange contre rien.
+
+### 7 bis.2 Règles qui s'appliquent aux gemmes
+
+- Les gemmes n'ont **aucune valeur monétaire** et ne constituent ni de la monnaie, ni un moyen de paiement, ni un instrument financier.
+- Elles ne sont **ni remboursables, ni échangeables contre de l'argent ou un autre bien, ni transférables** à un autre compte, ni revendables, **sauf lorsque la loi l'impose** (par exemple au titre de la garantie légale de conformité, article 10).
+- Les gemmes achetées sont créditées sur ton compte dès la confirmation du paiement par Apple. Si Apple te rembourse un pack, les gemmes correspondantes sont retirées de ton solde (sans que ton solde puisse devenir négatif).
+- Les articles obtenus avec des gemmes (par exemple une tenue de Puffy) sont des contenus numériques liés à ton compte. Un article consommable (gel de série, recharge de vies) disparaît une fois utilisé.
+- Les gemmes sont liées à ton compte Skalzy (ou à ton iPhone en mode invité). Elles sont **définitivement perdues en cas de suppression du compte**, comme le reste de ta progression.
+- Nous pouvons faire évoluer la boutique (articles proposés, prix en gemmes, façons d'en gagner). Une telle évolution ne retire jamais un article que tu as déjà obtenu ni les gemmes déjà présentes sur ton solde, sauf en cas de fraude (article 14).
 
 ## 8. Paiement et remboursements
 
 Tous les achats sont effectués via le **système d'achat intégré d'Apple**. Apple encaisse le paiement, émet le reçu et gère la facturation. **Nous n'avons jamais accès à tes données bancaires.**
 
-Les **demandes de remboursement sont traitées par Apple**, selon ses propres règles : https://reportaproblem.apple.com. Nous ne pouvons pas rembourser directement un achat effectué sur l'App Store. En cas de problème technique avec un achat (Pro non activé, pack non crédité), écris-nous à app.skalzy@gmail.com : on vérifie et on corrige.
+Les **demandes de remboursement sont traitées par Apple**, selon ses propres règles : https://reportaproblem.apple.com. Nous ne pouvons pas rembourser directement un achat effectué sur l'App Store. En cas de problème technique avec un achat (Pro non activé, pack ou gemmes non crédités), écris-nous à app.skalzy@gmail.com : on vérifie et on corrige.
 
 ## 9. Droit de rétractation
 
 En principe, tu disposes d'un délai de 14 jours pour te rétracter d'un achat à distance. Toutefois, l'article **L221-28 13° du Code de la consommation** prévoit que ce droit ne peut pas être exercé pour la fourniture d'un **contenu numérique non fourni sur un support matériel** dont l'exécution a commencé avec ton **accord préalable exprès** et ta **renonciation expresse** à ton droit de rétractation.
 
-Skalzy Pro et les packs de vies et d'énergie sont des contenus numériques activés **immédiatement** après l'achat. Avant de valider ton achat, tu es invité à :
+Skalzy Pro, les packs de vies, les vies illimitées (24 h ou 7 jours) et les packs de gemmes sont des **contenus numériques fournis immédiatement** après l'achat : l'accès Pro est activé, les vies ou les gemmes sont créditées sur ton compte, la durée des vies illimitées commence à courir. Avant de valider ton achat, tu es invité à :
 
 1. **demander expressément** que l'accès commence immédiatement ;
 2. **reconnaître** que tu perds ainsi ton droit de rétractation.
@@ -177,7 +199,7 @@ Nous t'accordons un **droit d'utilisation personnel, non exclusif, non transfér
 
 - de copier, reproduire, diffuser, traduire ou revendre tout ou partie du contenu (par exemple republier les leçons sur un site, une formation ou un réseau social) ;
 - d'extraire le contenu de façon automatisée ;
-- de décompiler, modifier ou contourner les mesures techniques de l'app (notamment pour obtenir Pro, des vies ou de l'énergie sans payer).
+- de décompiler, modifier ou contourner les mesures techniques de l'app (notamment pour obtenir Pro, des vies, des vies illimitées ou des gemmes sans payer).
 
 Tu peux bien sûr partager des captures d'écran de ta progression ou ton lien de parrainage.
 
@@ -187,13 +209,13 @@ Tu t'engages à ne pas utiliser Skalzy de manière illégale, frauduleuse ou nui
 
 En cas de manquement, nous pouvons, de façon proportionnée et après t'avoir prévenu lorsque c'est possible (sauf urgence, fraude ou obligation légale) :
 
-- annuler les avantages obtenus irrégulièrement ;
+- annuler les avantages obtenus irrégulièrement (y compris les gemmes et les articles de la boutique) ;
 - suspendre temporairement ton compte ;
 - en cas de manquement grave ou répété, supprimer ton compte.
 
 Nous t'indiquons le motif par email et tu peux nous répondre pour contester. La suspension d'un compte pour un manquement ne donne pas lieu à remboursement par nos soins, sans préjudice de tes droits légaux.
 
-**De ton côté**, tu peux supprimer ton compte à tout moment depuis l'app (**Profil → Réglages → « Supprimer mon compte »**). Cela efface ta progression et tes avantages (vies, énergie, jours Pro offerts). **Pense à résilier ton abonnement dans les réglages Apple** : la suppression du compte ne l'arrête pas.
+**De ton côté**, tu peux supprimer ton compte à tout moment depuis l'app (**Profil → Réglages → « Supprimer mon compte »**). Cela efface ta progression et tes avantages (vies, vies illimitées, gemmes et articles de la boutique, jours Pro offerts). **Pense à résilier ton abonnement dans les réglages Apple** : la suppression du compte ne l'arrête pas.
 
 ## 15. Disponibilité du service
 

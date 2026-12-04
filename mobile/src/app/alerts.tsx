@@ -15,7 +15,7 @@ import { radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon } from "../components/Icon";
 
-/** Centre d'alertes : événements récents (badges, parrainage, vies, énergie). Tout est marqué lu à l'ouverture. */
+/** Centre d'alertes : événements récents (badges, parrainage, vies, vies illimitées). Tout est marqué lu à l'ouverture. */
 export default function Alerts() {
   const c = useColors();
   const insets = useSafeAreaInsets();

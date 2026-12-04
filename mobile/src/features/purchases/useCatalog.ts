@@ -22,7 +22,7 @@ export function usePlans(): readonly Plan[] {
   return plans;
 }
 
-/** Packs de vies et d'énergie avec les prix du store (repli : catalogue codé en dur). */
+/** Packs (vies, vies illimitées, gemmes) avec les prix du store (repli : catalogue codé en dur). */
 export function useConsumables(): readonly Consumable[] {
   const [items, setItems] = useState(consumablesCache);
   useEffect(() => {

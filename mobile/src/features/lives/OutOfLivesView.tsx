@@ -49,7 +49,7 @@ interface OutOfLivesViewProps {
 
 /**
  * « Plus de vies » : Puffy dégonflé et compte à rebours, Skalzy Pro mis en avant,
- * packs d'énergie et de vies, révision pour regagner une vie, ou attendre.
+ * packs de vies (5 vies, vies illimitées 24 h / 7 jours), révision pour regagner une vie, ou attendre.
  */
 export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutOfLivesViewProps) {
   const c = useColors();
@@ -59,7 +59,7 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
   const plans = usePlans();
   const trialPlan = useMemo(() => plans.find((p) => p.trialDays), [plans]);
   // Pack en cours de confirmation (feuille avec la renonciation obligatoire).
-  const { energyPacks, heartPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout(DEV_CHECKOUT);
+  const { livesPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout(DEV_CHECKOUT);
 
   if (!lives.blocked && !checkout) return <Recovered unlimited={lives.unlimited} count={lives.count} onResume={onResume} label={resumeLabel} />;
 
@@ -88,22 +88,11 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(200).springify().damping(16)} style={styles.section}>
-        <IconText icon="bolt" iconSize={20} variant="label" muted>
-          Énergie · vies illimitées
-        </IconText>
-        <View style={styles.tiles}>
-          {energyPacks.map((p) => (
-            <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
-          ))}
-        </View>
-      </Animated.View>
-
-      <Animated.View entering={FadeInDown.delay(260).springify().damping(16)} style={styles.section}>
         <IconText icon="heart" iconSize={20} variant="label" muted>
           Packs de vies
         </IconText>
         <View style={styles.tiles}>
-          {heartPacks.map((p) => (
+          {livesPacks.map((p) => (
             <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
           ))}
         </View>
@@ -178,7 +167,7 @@ const Countdown = memo(function Countdown({ ms }: { ms: number }) {
   );
 });
 
-/** Carte Skalzy Pro, mise en avant, avec un reflet qui passe (aussi dans les feuilles Vies et Énergie). */
+/** Carte Skalzy Pro, mise en avant, avec un reflet qui passe (aussi dans la feuille des vies). */
 export function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan | undefined }) {
   const c = useColors();
   const reduceMotion = useReduceMotion();
@@ -245,10 +234,11 @@ export interface PackTileProps {
 
 export const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTileProps) {
   const c = useColors();
-  const isEnergy = product.grant.kind === "energy";
+  const kind = product.grant.kind;
   const busy = pending === product.id;
   const disabled = pending !== null;
-  const accent = isEnergy ? c.xp : c.heart;
+  const accent = kind === "gems" ? c.gem : c.heart;
+  const caption = kind === "gems" ? "gemmes" : kind === "energy" ? "illimitées" : "vies";
   return (
     <View style={styles.tileCell}>
       <Pressable3D
@@ -274,12 +264,12 @@ export const PackTile = memo(function PackTile({ product, pending, onSelect }: P
             </Txt>
           </View>
         )}
-        <Icon name={isEnergy ? "bolt" : "heart"} size={34} />
-        <Txt style={styles.tileValue} color={accent}>
+        <Icon name={kind === "gems" ? "gem" : "heart"} size={34} />
+        <Txt style={styles.tileValue} color={accent} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={FONT_SCALE.compact}>
           {product.shortLabel}
         </Txt>
         <Txt variant="caption" muted numberOfLines={1}>
-          {isEnergy ? "illimitées" : "vies"}
+          {caption}
         </Txt>
         <View style={[styles.price, { backgroundColor: c.tint }]}>
           <Txt style={styles.priceText} color={c.accent}>
@@ -335,7 +325,7 @@ const styles = StyleSheet.create({
   tileValue: { fontFamily: fonts.black, fontSize: 24, lineHeight: 30 },
   price: { marginTop: space.sm, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
   priceText: { fontFamily: fonts.black, fontSize: 15, lineHeight: 20 },
-  ribbon: { position: "absolute", top: -11, right: 10, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, zIndex: 1 },
+  ribbon: { position: "absolute", top: -11, alignSelf: "center", borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, zIndex: 1 },
   ribbonText: { fontFamily: fonts.black, fontSize: 11, letterSpacing: 0.5 },
   recovered: { flex: 1, paddingHorizontal: space.xl },
   recoveredBody: { flex: 1, alignItems: "center", justifyContent: "center", gap: space.md },

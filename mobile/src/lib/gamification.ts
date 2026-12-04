@@ -43,7 +43,7 @@ export function displayStreak(streak: Streak, now: Date): number {
 // --- Vies (cœurs) -----------------------------------------------------------
 //
 // Version gratuite : 5 vies en recharge naturelle (+1 toutes les 4 h). Les packs de vies
-// peuvent faire dépasser 5 ; au-dessus de 5, la recharge est en pause. L'énergie et Skalzy Pro
+// peuvent faire dépasser 5 ; au-dessus de 5, la recharge est en pause. Les vies illimitées (packs 24 h / 7 jours) et Skalzy Pro
 // rendent les vies illimitées (Pro prioritaire). La révision rend 1 vie (3 fois par jour, plafond 5).
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -102,12 +102,12 @@ export function heartsFullAt(hearts: Hearts): number | null {
   return hearts.updatedAt + (MAX_HEARTS - Math.max(0, hearts.count)) * HEART_REGEN_MS;
 }
 
-// --- Énergie (vies illimitées temporaires) -----------------------------------
+// --- Vies illimitées temporaires (packs, « energy » dans le code) --------------------------
 
 export const ENERGY_24H_MS = DAY_MS;
 export const ENERGY_7D_MS = 7 * DAY_MS;
 
-/** Prolonge l'énergie : la durée s'ajoute à la fin actuelle si elle est encore active, sinon part de `now`. */
+/** Prolonge les vies illimitées : la durée s'ajoute à la fin actuelle si elle est encore active, sinon part de `now`. */
 export function extendEnergy(energyUntil: number | null, durationMs: number, now: number): number {
   const base = energyUntil !== null && energyUntil > now ? energyUntil : now;
   return base + durationMs;
@@ -129,19 +129,19 @@ export interface LivesInput {
 
 export interface LivesStatus {
   mode: LivesMode;
-  /** Vies illimitées (Pro ou énergie). */
+  /** Vies illimitées (Pro ou pack 24 h / 7 jours). */
   unlimited: boolean;
-  /** Vies en stock (recharge comprise), même pendant l'énergie ou le Pro. */
+  /** Vies en stock (recharge comprise), même pendant les vies illimitées ou le Pro. */
   count: number;
   /** Plus aucune vie et rien d'illimité : on ne peut pas jouer. */
   blocked: boolean;
-  /** Fin de l'énergie (null si inactive ou si le Pro prime). */
+  /** Fin des vies illimitées achetées (null si inactive ou si le Pro prime). */
   energyUntil: number | null;
   energyMsLeft: number | null;
   nextHeartMs: number | null;
 }
 
-/** État des vies à l'instant `now`. Skalzy Pro est prioritaire sur l'énergie et le stock. */
+/** État des vies à l'instant `now`. Skalzy Pro est prioritaire sur les vies illimitées achetées et le stock. */
 export function livesStatus({ hearts, energyUntil, isPro }: LivesInput, now: number): LivesStatus {
   const count = normalizeHearts(hearts, now).count;
   const nextHeartMs = msUntilNextHeart(hearts, now);
@@ -166,7 +166,7 @@ export function isPracticeMode(mode: SessionMode): boolean {
   return mode === "review" || mode === "training";
 }
 
-/** Une erreur coûte une vie, sauf en révision ou entraînement, pendant l'énergie ou avec Pro. */
+/** Une erreur coûte une vie, sauf en révision ou entraînement, pendant les vies illimitées ou avec Pro. */
 export function mistakeCostsHeart(input: Omit<LivesInput, "hearts">, mode: SessionMode, now: number): boolean {
   if (isPracticeMode(mode) || input.isPro) return false;
   return !isEnergyActive(input.energyUntil, now);

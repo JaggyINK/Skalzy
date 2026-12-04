@@ -37,9 +37,9 @@ export const MESSAGES: Record<NotificationKind, readonly Template[]> = {
     () => ({ title: "Vies au max", body: "Tes vies sont au max : c'est le moment parfait pour reprendre." }),
   ],
   energyEnding: [
-    () => ({ title: "Ton énergie s'épuise", body: "Plus qu'une heure de vies illimitées. Profites-en pour enchaîner !" }),
-    () => ({ title: "Dernière heure d'énergie", body: "Encore 60 minutes sans compter les erreurs. Une dernière leçon ?" }),
-    () => ({ title: "Tic-tac", body: "Ton pack d'énergie se termine dans 1 h. Fonce !" }),
+    () => ({ title: "Tes vies illimitées s'achèvent", body: "Plus qu'une heure de vies illimitées. Profites-en pour enchaîner !" }),
+    () => ({ title: "Dernière heure de vies illimitées", body: "Encore 60 minutes sans compter les erreurs. Une dernière leçon ?" }),
+    () => ({ title: "Tic-tac", body: "Tes vies illimitées se terminent dans 1 h. Fonce !" }),
   ],
   weeklyRecap: [
     ({ weekXp }) => ({ title: "Ton récap de la semaine", body: `${weekXp} XP cette semaine. Puffy est fier de toi (et un peu jaloux).` }),

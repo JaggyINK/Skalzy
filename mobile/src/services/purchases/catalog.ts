@@ -46,11 +46,17 @@ export interface PurchaseResult {
   customer: CustomerInfo;
 }
 
-/** Achats consommables (packs de vies et d'énergie). */
-export type ConsumableId = "hearts5" | "hearts15" | "energy24h" | "energy7d";
+/**
+ * Achats consommables : vies (5 vies, vies illimitées 24 h / 7 jours) et packs de gemmes.
+ * `energy24h` / `energy7d` : noms internes historiques (identifiants Apple figés) des vies illimitées.
+ */
+export type ConsumableId = "hearts5" | "energy24h" | "energy7d" | "gems500" | "gems1500" | "gems4000";
 
 /** Ce que l'achat crédite, appliqué côté app après confirmation du store. */
-export type ConsumableGrant = { kind: "hearts"; amount: number } | { kind: "energy"; durationMs: number };
+export type ConsumableGrant =
+  | { kind: "hearts"; amount: number }
+  | { kind: "energy"; durationMs: number }
+  | { kind: "gems"; amount: number };
 
 export interface Consumable {
   id: ConsumableId;
@@ -87,7 +93,7 @@ export interface PurchasesService {
   getPlans(): Promise<Plan[]>;
   purchase(planId: PlanId): Promise<PurchaseResult>;
   getConsumables(): Promise<Consumable[]>;
-  /** Achète un consommable. Le crédit (vies, énergie) est appliqué par l'appelant si `ok`. */
+  /** Achète un consommable. Le crédit (vies, gemmes) est appliqué par l'appelant si `ok`. */
   purchaseConsumable(id: ConsumableId): Promise<ConsumablePurchaseResult>;
   restore(): Promise<RestoreResult>;
   getCustomerInfo(): Promise<CustomerInfo | null>;
@@ -132,35 +138,58 @@ export const CONSUMABLES: readonly Consumable[] = [
     grant: { kind: "hearts", amount: 5 },
   },
   {
-    id: "hearts15",
-    productId: "app.skalzy.ios.hearts15",
-    title: "15 vies",
-    shortLabel: "×15",
-    price: 2.49,
-    priceLabel: "2,49 €",
-    grant: { kind: "hearts", amount: 15 },
-    highlight: "−16 %",
-  },
-  {
     id: "energy24h",
     productId: "app.skalzy.ios.energy24h",
-    title: "Énergie 24 h",
+    title: "Vies illimitées 24 h",
     shortLabel: "24 h",
-    price: 1.99,
-    priceLabel: "1,99 €",
+    price: 3.99,
+    priceLabel: "3,99 €",
     grant: { kind: "energy", durationMs: ENERGY_24H_MS },
   },
   {
     id: "energy7d",
     productId: "app.skalzy.ios.energy7d",
-    title: "Énergie 7 jours",
+    title: "Vies illimitées 7 jours",
     shortLabel: "7 jours",
-    price: 4.99,
-    priceLabel: "4,99 €",
+    price: 6.99,
+    priceLabel: "6,99 €",
     grant: { kind: "energy", durationMs: ENERGY_7D_MS },
-    highlight: "−64 %",
+    highlight: "Meilleur prix",
+  },
+  {
+    id: "gems500",
+    productId: "app.skalzy.ios.gems500",
+    title: "500 gemmes",
+    shortLabel: "500",
+    price: 0.99,
+    priceLabel: "0,99 €",
+    grant: { kind: "gems", amount: 500 },
+  },
+  {
+    id: "gems1500",
+    productId: "app.skalzy.ios.gems1500",
+    title: "1\u00a0500 gemmes",
+    shortLabel: "1\u00a0500",
+    price: 2.99,
+    priceLabel: "2,99 €",
+    grant: { kind: "gems", amount: 1500 },
+    highlight: "Populaire",
+  },
+  {
+    id: "gems4000",
+    productId: "app.skalzy.ios.gems4000",
+    title: "4\u00a0000 gemmes",
+    shortLabel: "4\u00a0000",
+    price: 6.99,
+    priceLabel: "6,99 €",
+    grant: { kind: "gems", amount: 4000 },
+    highlight: "Meilleur prix",
   },
 ];
+
+/** Packs de vies (5 vies et vies illimitées) : feuille des vies et écran « Plus de vies » seulement. */
+export const isLivesPack = (item: Pick<Consumable, "grant">): boolean => item.grant.kind !== "gems";
+export const isGemsPack = (item: Pick<Consumable, "grant">): boolean => item.grant.kind === "gems";
 
 export function getConsumable(id: ConsumableId): Consumable {
   return CONSUMABLES.find((p) => p.id === id)!;

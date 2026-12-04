@@ -1,6 +1,6 @@
 // Point d'entrée de la couche d'achats : RevenueCat si une clé est fournie, sinon le mock.
 //
-// TODO(RevenueCat → serveur) : aujourd'hui un consommable acheté est crédité localement (vies, énergie)
+// TODO(RevenueCat → serveur) : aujourd'hui un consommable acheté est crédité localement (vies, vies illimitées ; gemmes en invité)
 // dès que le store confirme la transaction. La source de vérité devra être un webhook RevenueCat
 // (NON_RENEWING_PURCHASE / INITIAL_PURCHASE) qui écrit dans la table `purchases_ledger`, puis la synchro
 // relit le solde côté serveur. Cela couvre aussi les achats en attente validés plus tard.

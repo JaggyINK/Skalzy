@@ -2,6 +2,7 @@ import { Image } from "expo-image";
 import { useEffect } from "react";
 import { type StyleProp, type ViewStyle } from "react-native";
 import Animated, {
+  cancelAnimation,
   Easing,
   useAnimatedStyle,
   useSharedValue,
@@ -13,7 +14,7 @@ import Animated, {
 
 import { useReduceMotion } from "../hooks/useReduceMotion";
 import type { OutfitId } from "../lib/motivation/shop";
-import { getPuffyDressed, type PuffyPose } from "../mascot/getPuffy";
+import { getOutfitImage, getPuffy, POSE_MOTION_TARGET, poseMotion, type PuffyPose } from "../mascot/getPuffy";
 import { useProgress } from "../store/progressStore";
 import type { ThemeId } from "../theme/themes";
 import { useTheme } from "../theme/useTheme";
@@ -29,19 +30,32 @@ interface PuffyProps {
   reactKey?: number | string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
-  /** Tenue portée : par défaut celle choisie dans la boutique ; null = aucune. */
+  /** Skin porté : par défaut celui choisi dans la garde-robe ; null = aucun. */
   outfit?: OutfitId | null;
 }
 
-/** Puffy le poisson-globe, à la couleur du thème : flotte, respire et rebondit quand il réagit. */
+/**
+ * Puffy le poisson-globe, à la couleur du thème : flotte, respire et rebondit quand il réagit.
+ * Avec un skin (une seule image, de face), la pose passe par une animation : bravo et fête sautent,
+ * oups secoue, réfléchit s'incline, gonfle grossit, dégonfle rétrécit. « Réduire les animations » :
+ * rien ne bouge (seule la taille finale de gonfle / dégonfle est appliquée, sans mouvement).
+ */
 export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit }: PuffyProps) {
   const current = useTheme();
   const equipped = useProgress((s) => s.equippedOutfit);
   const worn = outfit === undefined ? equipped : outfit;
+  const themeId = theme ?? current.id;
+  const dressed = getOutfitImage(themeId, worn);
+  const motion = dressed ? poseMotion(pose) : "none";
   const reduceMotion = useReduceMotion();
   const offset = useSharedValue(0);
   const breath = useSharedValue(1);
   const bounce = useSharedValue(1);
+  const shiftX = useSharedValue(0);
+  const shiftY = useSharedValue(0);
+  const tilt = useSharedValue(0);
+  const poseScale = useSharedValue(1);
+  const fade = useSharedValue(1);
 
   useEffect(() => {
     if (!float || reduceMotion) {
@@ -69,8 +83,62 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
     );
   }, [reactKey, reduceMotion, bounce]);
 
+  // Pose exprimée par le mouvement (Puffy habillé). Rejouée à chaque réaction (reactKey).
+  useEffect(() => {
+    [shiftX, shiftY, tilt, poseScale, fade].forEach((v) => cancelAnimation(v));
+    const target = POSE_MOTION_TARGET[motion];
+    if (reduceMotion) {
+      shiftX.value = 0;
+      shiftY.value = 0;
+      tilt.value = 0;
+      poseScale.value = target.scale;
+      fade.value = target.opacity;
+      return;
+    }
+    const ease = Easing.inOut(Easing.sin);
+    shiftX.value = withTiming(0, { duration: 120 });
+    shiftY.value = withTiming(0, { duration: 120 });
+    tilt.value = withTiming(0, { duration: 200 });
+    poseScale.value = withSpring(target.scale, { damping: 10, stiffness: 140 });
+    fade.value = withTiming(target.opacity, { duration: 500 });
+    switch (motion) {
+      case "jump":
+        shiftY.value = withRepeat(
+          withSequence(
+            withTiming(-size * 0.16, { duration: 200, easing: Easing.out(Easing.quad) }),
+            withSpring(0, { damping: 7, stiffness: 320 }),
+          ),
+          2,
+        );
+        break;
+      case "shake": {
+        const d = size * 0.05;
+        shiftX.value = withSequence(
+          withTiming(-d, { duration: 60 }),
+          withRepeat(withSequence(withTiming(d, { duration: 90 }), withTiming(-d, { duration: 90 })), 3),
+          withTiming(0, { duration: 70 }),
+        );
+        break;
+      }
+      case "tilt":
+        tilt.value = withSequence(
+          withTiming(-10, { duration: 900, easing: ease }),
+          withRepeat(withSequence(withTiming(-4, { duration: 1500, easing: ease }), withTiming(-10, { duration: 1500, easing: ease })), -1),
+        );
+        break;
+      default:
+        break;
+    }
+  }, [motion, reduceMotion, reactKey, size, shiftX, shiftY, tilt, poseScale, fade]);
+
   const anim = useAnimatedStyle(() => ({
-    transform: [{ translateY: offset.value }, { scale: breath.value * bounce.value }],
+    opacity: fade.value,
+    transform: [
+      { translateX: shiftX.value },
+      { translateY: offset.value + shiftY.value },
+      { rotate: `${tilt.value}deg` },
+      { scale: breath.value * bounce.value * poseScale.value },
+    ],
   }));
 
   return (
@@ -83,10 +151,11 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
       importantForAccessibility={accessibilityLabel ? "yes" : "no-hide-descendants"}
     >
       <Image
-        source={getPuffyDressed(theme ?? current.id, pose, worn)}
+        source={dressed ?? getPuffy(themeId, pose)}
         style={{ width: size, height: size }}
         contentFit="contain"
-        transition={150}
+        // Habillé : même image pour toutes les poses (aucun fondu, donc aucun clignotement).
+        transition={dressed ? 0 : 150}
       />
     </Animated.View>
   );

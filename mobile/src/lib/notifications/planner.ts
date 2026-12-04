@@ -4,7 +4,7 @@
 // puis annule tout et reprogramme le résultat (services/notifications). Règles :
 // - rien sans autorisation iOS, rien pour un type désactivé ;
 // - rien entre 22:00 et 8:00 : une notif « après » (vies) part à 8:00, une notif « avant échéance »
-//   (énergie, essai) part la veille à 21:30 ;
+//   (vies illimitées, essai) part la veille à 21:30 ;
 // - au plus MAX_PER_DAY par jour (celles déjà parties aujourd'hui comptent), par priorité ;
 // - formulations tirées sans répétition immédiate.
 import { dayKey, type Hearts, heartsFullAt, normalizeHearts, previousDayKey, type Streak } from "../gamification";
@@ -131,14 +131,14 @@ function collectCandidates(s: PlannerState): Candidate[] {
     }
   }
 
-  // Vies rechargées : version gratuite seulement, et pas si l'énergie couvre ce moment.
+  // Vies rechargées : version gratuite seulement, et pas si les vies illimitées couvrent ce moment.
   if (!s.isPro) {
     const fullAt = heartsFullAt(normalizeHearts(s.hearts, s.now));
     const energyCovers = s.energyUntil !== null && fullAt !== null && s.energyUntil >= fullAt;
     if (fullAt !== null && !energyCovers) {
       out.push({ kind: "heartsRefilled", date: fullAt, path: HOME_PATH, shift: "later", ctx: base });
     }
-    // Fin d'énergie : 1 h avant la fin du pack.
+    // Fin des vies illimitées : 1 h avant la fin du pack.
     if (s.energyUntil !== null && s.energyUntil > s.now) {
       out.push({ kind: "energyEnding", date: s.energyUntil - ENERGY_WARNING_MS, path: "/paywall", shift: "earlier", ctx: base });
     }

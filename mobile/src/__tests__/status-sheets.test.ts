@@ -2,7 +2,7 @@ import { HEART_REGEN_MS, livesStatus, MAX_HEARTS, PERFECT_BONUS_XP, QUIZ_XP } fr
 import { TRAINING_XP_PER_CORRECT } from "../lib/motivation/training";
 import {
   dailyGoalProgress,
-  energyStatusLabel,
+  unlimitedStatusLabel,
   formatLiveCountdown,
   heartSlots,
   heartsTimers,
@@ -56,22 +56,22 @@ describe("rangée de cœurs", () => {
 
 describe("état illimité", () => {
   const hearts = { count: 1, updatedAt: NOW };
-  it("Pro prioritaire sur l'énergie", () => {
+  it("Pro prioritaire sur les vies illimitées achetées", () => {
     const lives = livesStatus({ hearts, energyUntil: NOW + HOUR, isPro: true }, NOW);
     expect(unlimitedState(lives)).toEqual({ kind: "pro" });
-    expect(energyStatusLabel(lives)).toBe("Pro actif : vies illimitées");
+    expect(unlimitedStatusLabel(lives)).toBe("Pro actif : vies illimitées");
   });
 
-  it("énergie active : temps restant en direct", () => {
+  it("vies illimitées : temps restant en direct", () => {
     const until = NOW + 5 * HOUR + 12 * 60_000;
     const lives = livesStatus({ hearts, energyUntil: until, isPro: false }, NOW);
     expect(unlimitedState(lives)).toEqual({ kind: "energy", msLeft: 5 * HOUR + 12 * 60_000, until });
-    expect(energyStatusLabel(lives)).toBe("Vies illimitées encore 5 h 12 min");
+    expect(unlimitedStatusLabel(lives)).toBe("Vies illimitées encore 5 h 12 min");
   });
 
-  it("énergie terminée ou absente : rien d'illimité", () => {
+  it("pack terminé ou absent : rien d'illimité", () => {
     expect(unlimitedState(livesStatus({ hearts, energyUntil: NOW - 1, isPro: false }, NOW))).toBeNull();
-    expect(energyStatusLabel(livesStatus({ hearts, energyUntil: null, isPro: false }, NOW))).toBe("Aucune énergie active");
+    expect(unlimitedStatusLabel(livesStatus({ hearts, energyUntil: null, isPro: false }, NOW))).toBe("Pas de vies illimitées");
   });
 });
 

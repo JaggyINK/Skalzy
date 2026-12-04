@@ -35,8 +35,8 @@ test("autorisation : Bearer ou secret seul, rien d'autre", () => {
   assert.equal(safeEqual("abc", "abc"), true);
 });
 
-test("pack de vies : +5 / +15, clé = transaction_id", () => {
-  for (const [product, lives] of [["app.skalzy.ios.hearts5", 5], ["app.skalzy.ios.hearts15", 15]] as const) {
+test("pack de vies : +5, clé = transaction_id", () => {
+  for (const [product, lives] of [["app.skalzy.ios.hearts5", 5]] as const) {
     const plan = planEvent({
       id: "evt", type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: product,
       transaction_id: "2000000123", purchased_at_ms: 1764800000000, environment: "PRODUCTION",
@@ -51,7 +51,7 @@ test("pack de vies : +5 / +15, clé = transaction_id", () => {
   }
 });
 
-test("énergie : 24 h et 7 j en secondes, INITIAL_PURCHASE accepté aussi", () => {
+test("vies illimitées : 24 h et 7 j en secondes, INITIAL_PURCHASE accepté aussi", () => {
   const p24 = planEvent({ type: "INITIAL_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.energy24h", transaction_id: "t1" });
   const p7 = planEvent({ type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.energy7d", transaction_id: "t2", environment: "SANDBOX" });
   assert.ok(p24.action === "apply" && p24.write.p_effect.energy_seconds === 86400);
@@ -60,17 +60,63 @@ test("énergie : 24 h et 7 j en secondes, INITIAL_PURCHASE accepté aussi", () =
 
 test("remboursement d'un pack : effet inverse, clé distincte de l'achat", () => {
   const plan = planEvent({
-    id: "evt-c", type: "CANCELLATION", app_user_id: USER, product_id: "app.skalzy.ios.hearts15",
+    id: "evt-c", type: "CANCELLATION", app_user_id: USER, product_id: "app.skalzy.ios.hearts5",
     transaction_id: "t9", cancel_reason: "CUSTOMER_SUPPORT",
   });
   assert.ok(plan.action === "apply");
   if (plan.action !== "apply") return;
   assert.equal(plan.write.p_ledger_key, "CANCELLATION:t9");
-  assert.equal(plan.write.p_effect.extra_lives, -15);
+  assert.equal(plan.write.p_effect.extra_lives, -5);
   assert.equal(plan.write.p_effect.cancel_reason, "CUSTOMER_SUPPORT");
 });
 
-test("abonnement Pro : registre seulement, jamais de vies ni d'énergie ni pro_until", () => {
+test("packs de gemmes : +500 / +1 500 / +4 000, clé = transaction_id, rien d'autre", () => {
+  for (const [product, gems] of [
+    ["app.skalzy.ios.gems500", 500], ["app.skalzy.ios.gems1500", 1500], ["app.skalzy.ios.gems4000", 4000],
+  ] as const) {
+    for (const type of ["NON_RENEWING_PURCHASE", "INITIAL_PURCHASE"]) {
+      const plan = planEvent({
+        id: `evt-${type}`, type, app_user_id: USER, product_id: product,
+        transaction_id: "2000000777", purchased_at_ms: 1764800000000, environment: "PRODUCTION",
+      });
+      assert.ok(plan.action === "apply", `${product} ${type}`);
+      if (plan.action !== "apply") return;
+      assert.deepEqual(plan.write.p_effect, { gems }, `${product} ${type}`);
+      assert.equal(plan.write.p_ledger_key, "2000000777", "clé = transaction_id, pas l'id de l'événement");
+      assert.equal(plan.write.p_product_id, product);
+    }
+  }
+});
+
+test("packs de gemmes : idempotence par transaction_id (webhook rejoué = même clé)", () => {
+  const event = { type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.gems1500", transaction_id: "tx-g" };
+  const a = planEvent({ ...event, id: "envoi-1" });
+  const b = planEvent({ ...event, id: "envoi-2-rejoue" });
+  assert.ok(a.action === "apply" && b.action === "apply");
+  if (a.action !== "apply" || b.action !== "apply") return;
+  assert.equal(a.write.p_ledger_key, b.write.p_ledger_key, "même transaction = même clé unique au registre");
+  assert.equal(planEvent({ ...event, transaction_id: undefined }).action, "ignore", "sans transaction_id : ignoré");
+});
+
+test("packs de gemmes : remboursement = gemmes retirées, clé distincte de l'achat", () => {
+  const plan = planEvent({
+    id: "evt-g", type: "CANCELLATION", app_user_id: USER, product_id: "app.skalzy.ios.gems4000",
+    transaction_id: "tx-g4", cancel_reason: "CUSTOMER_SUPPORT",
+  });
+  assert.ok(plan.action === "apply");
+  if (plan.action !== "apply") return;
+  assert.equal(plan.write.p_ledger_key, "CANCELLATION:tx-g4");
+  assert.deepEqual(plan.write.p_effect, { gems: -4000, cancel_reason: "CUSTOMER_SUPPORT" });
+  const replay = planEvent({ id: "evt-g-bis", type: "CANCELLATION", app_user_id: USER, product_id: "app.skalzy.ios.gems4000", transaction_id: "tx-g4" });
+  assert.ok(replay.action === "apply" && replay.write.p_ledger_key === "CANCELLATION:tx-g4", "remboursement rejoué : même clé");
+});
+
+test("15 vies abandonné : plus de crédit, gardé au registre comme produit inconnu", () => {
+  const plan = planEvent({ id: "e15", type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.hearts15", transaction_id: "t15" });
+  assert.ok(plan.action === "apply" && plan.write.p_effect.note === "produit_inconnu" && plan.write.p_effect.extra_lives === undefined);
+});
+
+test("abonnement Pro : registre seulement, jamais de vies, de gemmes ni pro_until", () => {
   const cases = [
     { type: "INITIAL_PURCHASE", key: "tx-pro" },
     { type: "RENEWAL", key: "tx-pro" },
@@ -89,6 +135,7 @@ test("abonnement Pro : registre seulement, jamais de vies ni d'énergie ni pro_u
     assert.equal(plan.write.p_effect.pro, "revenuecat");
     assert.equal(plan.write.p_effect.extra_lives, undefined);
     assert.equal(plan.write.p_effect.energy_seconds, undefined);
+    assert.equal(plan.write.p_effect.gems, undefined);
     assert.equal(plan.write.p_effect.expires_at, new Date(1767000000000).toISOString());
     assert.equal(plan.write.p_effect.new_product_id, c.type === "PRODUCT_CHANGE" ? "app.skalzy.ios.pro.yearly" : undefined);
   }

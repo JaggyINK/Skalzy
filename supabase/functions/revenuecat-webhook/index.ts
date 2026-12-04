@@ -1,4 +1,4 @@
-// Edge Function : webhook RevenueCat -> purchases_ledger + vies / énergie.
+// Edge Function : webhook RevenueCat -> purchases_ledger + vies, vies illimitées et gemmes.
 // Déploiement : supabase functions deploy revenuecat-webhook --no-verify-jwt
 // (RevenueCat n'envoie pas de jeton Supabase : on vérifie notre propre secret.)
 // Secrets : REVENUECAT_WEBHOOK_SECRET (+ SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY, fournis par Supabase).
@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Une seule transaction SQL : insertion idempotente au registre puis effet (migration 0002).
+  // Une seule transaction SQL : insertion idempotente au registre puis effet (migrations 0002 et 0003).
   const { data, error } = await supabase.rpc("apply_revenuecat_event", {
     ...plan.write,
     p_raw: body?.event ?? null,

@@ -37,7 +37,7 @@ Tu peux commencer sans compte. Dans ce cas, ta progression, tes réglages (thèm
 | **Progression** : leçons terminées, modules commencés, quiz et badges, mini-jeux, XP, série de jours, XP par jour, vies, révisions, exercices ratés | Sauvegarder ta progression, la synchroniser entre tes appareils, te proposer des révisions | Exécution du contrat |
 | **Parrainage** : ton code de parrainage, ton lien de parrainage, qui t'a parrainé, qui tu as parrainé, date, jours de Pro crédités | Faire fonctionner le parrainage et créditer les jours de Pro offerts | Exécution du contrat |
 | **Contrôle anti-abus du parrainage** : date de création du compte, historique des codes utilisés | Empêcher la triche (propre code, parrainage croisé, comptes multiples) | Intérêt légitime (protéger le programme et les autres utilisateurs) |
-| **Achats** : identifiant de compte, produit acheté, identifiant de transaction Apple, date, type d'événement (achat, renouvellement, essai, annulation, remboursement), statut de l'abonnement, fin de la période Pro ou de l'énergie | Activer Skalzy Pro, les packs de vies et d'énergie, restaurer tes achats | Exécution du contrat |
+| **Achats** : identifiant de compte, produit acheté, identifiant de transaction Apple, date, type d'événement (achat, renouvellement, essai, annulation, remboursement), statut de l'abonnement, fin de la période Pro ou des vies illimitées, gemmes créditées | Activer Skalzy Pro, créditer les packs de vies, de vies illimitées et de gemmes, restaurer tes achats | Exécution du contrat |
 | **Pièces liées aux ventes** (registre des transactions, sans données bancaires) | Tenir notre comptabilité | Obligation légale (comptable et fiscale) |
 | **Notifications push** : jeton de notification de ton appareil, préférences de notifications | T'envoyer les rappels que tu as acceptés (série, vies rechargées, parrainage, fin d'essai…) | Consentement (autorisation iOS), retirable à tout moment |
 | **Données techniques** : adresse IP, type d'appareil, version d'iOS et de l'app, journaux techniques de nos prestataires | Faire fonctionner et sécuriser le service, corriger les bugs, livrer les mises à jour | Intérêt légitime (sécurité et bon fonctionnement) |
@@ -112,7 +112,7 @@ Tu peux obtenir une copie de ces garanties en nous écrivant à app.skalzy@gmail
 - Sur le serveur, chaque compte ne peut lire et modifier que ses propres données (règles de sécurité au niveau de chaque ligne de la base).
 - Les clés d'administration ne sont jamais intégrées à l'app.
 - Les mots de passe ne sont jamais stockés en clair.
-- Les droits sensibles (Pro, énergie, vies achetées) ne peuvent être modifiés que par le serveur, pas par l'app.
+- Les droits sensibles (Pro, vies illimitées, vies et gemmes achetées) ne peuvent être modifiés que par le serveur, pas par l'app.
 
 Aucun système n'est infaillible. En cas de violation de données présentant un risque pour toi, nous préviendrons la CNIL dans les 72 heures et, si le risque est élevé, nous te préviendrons directement.
 

@@ -97,7 +97,7 @@ export function useLessonSession(source: LessonSource) {
         result.correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error,
       );
       playSound(result.correct ? "correct" : "wrong");
-      // Vie retirée selon les règles (révision, énergie et Pro : gratuit) ; ratés mémorisés pour la révision ;
+      // Vie retirée selon les règles (révision, vies illimitées et Pro : gratuit) ; ratés mémorisés pour la révision ;
       // précision du premier coup et quêtes (bonnes réponses, d'affilée).
       answerExercise({ exerciseId: exercise.id, correct: result.correct, mode: source.kind, isPro, firstTry });
       dispatch({ type: "graded", result });

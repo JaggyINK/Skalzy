@@ -21,6 +21,7 @@ export const LOCAL_ONLY_PROGRESS_KEYS = [
   "activeDays",
   "practicedAt",
   "gemsMode",
+  "creditedGemTransactions",
 ] as const satisfies readonly (keyof ProgressData)[];
 
 export type LocalOnlyProgressKey = (typeof LOCAL_ONLY_PROGRESS_KEYS)[number];
@@ -40,6 +41,7 @@ export const initialMotivation = (): Pick<ProgressData, LocalOnlyProgressKey> =>
   learning: emptyLearningStats(),
   activeDays: [],
   practicedAt: {},
+  creditedGemTransactions: [],
   gemsMode: "local",
 });
 
@@ -53,7 +55,7 @@ export function migrateProgress(persisted: unknown, version: number): ProgressDa
     data.lastModuleId = data.startedModules.at(-1) ?? null;
   }
   if (version < 3) {
-    // v2 -> v3 : énergie, révisions, exercices ratés (recharge passée de 30 min à 4 h).
+    // v2 -> v3 : vies illimitées (energyUntil), révisions, exercices ratés (recharge passée de 30 min à 4 h).
     data.energyUntil = null;
     data.reviewLog = { day: null, count: 0 };
     data.missedExercises = {};

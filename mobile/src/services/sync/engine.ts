@@ -34,7 +34,7 @@ export interface SyncDeps {
   getBase: () => SyncBase | null;
   setBase: (base: SyncBase | null) => void;
   getLocal: () => LocalState;
-  /** Applique la progression fusionnée (et l'énergie lue sur le serveur). */
+  /** Applique la progression fusionnée (et la fin des vies illimitées lue sur le serveur). */
   applyMerged: (local: LocalState, serverEnergyUntil: number | null) => void;
   onProfile: (profile: ProfileRow) => void;
   onReferralCount: (count: number) => void;

@@ -6,11 +6,12 @@ import { Alert } from "react-native";
 import { useNow } from "../../hooks/useNow";
 import { canEarnReviewHeart, livesStatus, type LivesStatus, reviewsLeftToday } from "../../lib/gamification";
 import { canBuildReview } from "../../lib/review";
+import { creditPurchasedGems } from "../../services/gems";
 import { type ConsumableId, type ConsumablePurchaseResult, getConsumable, purchases } from "../../services/purchases";
 import { isProAt, useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 
-/** État des vies (stock, énergie, Pro), réévalué toutes les `intervalMs`. */
+/** État des vies (stock, vies illimitées, Pro), réévalué toutes les `intervalMs`. */
 export function useLives(intervalMs = 30_000): LivesStatus {
   const now = useNow(intervalMs);
   const hearts = useProgress((s) => s.hearts);
@@ -51,7 +52,7 @@ export function useReviewAvailability() {
 }
 
 /**
- * Achat d'un pack (vies ou énergie) : appelle la couche d'achats puis crédite le compte.
+ * Achat d'un pack (5 vies, vies illimitées ou gemmes) : appelle la couche d'achats puis crédite le compte.
  * La renonciation au droit de rétractation est vérifiée avant (voir PackCheckoutSheet).
  */
 export function useBuyConsumable() {
@@ -64,9 +65,15 @@ export function useBuyConsumable() {
       try {
         const result = await purchases.purchaseConsumable(id);
         if (result.ok) {
-          // TODO(RevenueCat → serveur) : crédit local provisoire. La source de vérité sera le webhook
-          // RevenueCat -> table `purchases_ledger`, relue par la synchro (voir services/purchases/index.ts).
-          grantConsumable(getConsumable(id).grant);
+          const grant = getConsumable(id).grant;
+          if (grant.kind === "gems") {
+            // Une seule fois par transaction (clé = identifiant Apple / RevenueCat).
+            creditPurchasedGems(result.transactionId ?? `${id}-${Date.now()}`, grant.amount);
+          } else {
+            // TODO(RevenueCat → serveur) : crédit local provisoire. La source de vérité sera le webhook
+            // RevenueCat -> table `purchases_ledger`, relue par la synchro (voir services/purchases/index.ts).
+            grantConsumable(grant);
+          }
           void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         } else if (result.message) {
           void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);

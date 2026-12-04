@@ -59,7 +59,7 @@ export function withoutEmoji(text: string): string {
 
 export const MAX_ALERTS = 50;
 const MAX_KNOWN_IDS = 200;
-/** Les événements calculés après coup (vies, énergie) ne remontent pas au-delà. */
+/** Les événements calculés après coup (vies, vies illimitées) ne remontent pas au-delà. */
 export const TIME_ALERT_WINDOW_MS = 7 * DAY_MS;
 
 export interface AlertLog {
@@ -98,7 +98,7 @@ export interface LivesSnapshot {
 
 /**
  * Événements liés au temps, déduits de l'état (à appeler avec l'état d'AVANT une modification, et au
- * retour au premier plan) : vies rechargées (version gratuite, hors énergie) et énergie terminée.
+ * retour au premier plan) : vies rechargées (version gratuite, hors vies illimitées) et vies illimitées terminées.
  */
 export function timeAlerts(s: LivesSnapshot, now: number): Omit<AppAlert, "read">[] {
   const out: Omit<AppAlert, "read">[] = [];
@@ -120,7 +120,7 @@ export function timeAlerts(s: LivesSnapshot, now: number): Omit<AppAlert, "read"
       out.push({
         id: `energy-${s.energyUntil}`,
         kind: "energyEnded",
-        title: "Énergie terminée",
+        title: "Vies illimitées terminées",
         body: "Tes vies illimitées sont finies. Tes vies normales reprennent le relais.",
         at: s.energyUntil,
         path: "/paywall",

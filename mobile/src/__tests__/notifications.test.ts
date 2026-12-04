@@ -95,7 +95,7 @@ describe("planification : règles générales", () => {
   });
 
   it("jamais plus de 2 notifications par jour", () => {
-    // Aujourd'hui : vies pleines à 14:00, rappel 19:00, série en danger 21:00, énergie qui finit à 20:00 -> 2 gardées.
+    // Aujourd'hui : vies pleines à 14:00, rappel 19:00, série en danger 21:00, vies illimitées qui finissent à 20:00 -> 2 gardées.
     const plan = planNotifications(
       state({
         streak: { count: 4, lastDay: YESTERDAY },
@@ -228,7 +228,7 @@ describe("planification : vies rechargées (recharge 4 h)", () => {
     expect(heartsPlan({ hearts }).map((n) => n.date)).toEqual([NOW + 4 * HOUR]);
   });
 
-  it("rien en Pro, pendant l'énergie, à 5 vies ou au-dessus (packs)", () => {
+  it("rien en Pro, pendant les vies illimitées, à 5 vies ou au-dessus (packs)", () => {
     const low = { count: 2, updatedAt: at(3, 9) };
     expect(heartsPlan({ hearts: low, isPro: true })).toHaveLength(0);
     expect(heartsPlan({ hearts: low, energyUntil: at(4, 12) })).toHaveLength(0);
@@ -236,13 +236,13 @@ describe("planification : vies rechargées (recharge 4 h)", () => {
     expect(heartsPlan({ hearts: { count: 17, updatedAt: NOW } })).toHaveLength(0);
   });
 
-  it("l'énergie qui finit avant la recharge n'empêche pas la notif", () => {
+  it("les vies illimitées qui finissent avant la recharge n'empêche pas la notif", () => {
     expect(heartsPlan({ hearts: { count: 2, updatedAt: at(3, 9) }, energyUntil: at(3, 11) }).map((n) => n.date)).toEqual([at(3, 21)]);
   });
 });
 
-describe("planification : énergie, récap, essai", () => {
-  it("fin d'énergie 1 h avant, vers le paywall ; rien en Pro", () => {
+describe("planification : vies illimitées, récap, essai", () => {
+  it("fin des vies illimitées 1 h avant, vers le paywall ; rien en Pro", () => {
     const plan = ofKind(planNotifications(state({ prefs: onlyPrefs("energyEnding"), energyUntil: at(4, 15) })), "energyEnding");
     expect(plan.map((n) => n.date)).toEqual([at(4, 14)]);
     expect(plan[0].url).toBe("skalzy://paywall");
@@ -400,7 +400,7 @@ describe("centre d'alertes", () => {
     expect(timeAlerts({ hearts, energyUntil: at(3, 12), isPro: false }, at(3, 11))).toHaveLength(0);
   });
 
-  it("énergie terminée", () => {
+  it("vies illimitées terminées", () => {
     const [ended] = timeAlerts({ hearts: { count: 5, updatedAt: NOW }, energyUntil: at(3, 9), isPro: false }, NOW);
     expect(ended).toMatchObject({ kind: "energyEnded", at: at(3, 9), id: `energy-${at(3, 9)}` });
     expect(timeAlerts({ hearts: { count: 5, updatedAt: NOW }, energyUntil: at(3, 11), isPro: false }, NOW)).toHaveLength(0);

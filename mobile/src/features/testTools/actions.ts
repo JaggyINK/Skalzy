@@ -41,7 +41,7 @@ export async function freshStart(options: { resetRemote: boolean }): Promise<Too
 
 export function emptyLives(): ToolResult {
   useProgress.setState({ hearts: { count: 0, updatedAt: Date.now() }, energyUntil: null });
-  return done("0 vie, énergie coupée");
+  return done("0 vie, vies illimitées coupées");
 }
 
 export function refillLives(): ToolResult {
@@ -52,7 +52,7 @@ export function refillLives(): ToolResult {
 export function activateEnergy24h(): ToolResult {
   const now = Date.now();
   useProgress.setState((s) => ({ energyUntil: extendEnergy(s.energyUntil, ENERGY_24H_MS, now) }));
-  return done("Énergie 24 h activée");
+  return done("Vies illimitées 24 h activées");
 }
 
 // --- Gemmes -------------------------------------------------------------------------------------

@@ -77,23 +77,62 @@ Interdit d'y parler d'offre ou de prix. En-tête : 66 caractères max.
 
 ---
 
-## C. Les 4 achats intégrés (type **Consommable**)
+## C. Les 6 achats intégrés (type **Consommable**)
 
 Réglages communs : disponibles dans tous les pays · catégorie d'imposition = app parente ·
-**Partage familial : non disponible** pour les consommables · capture : `docs/screenshots/v5/02-pack-renonciation.png`.
+**Partage familial : non disponible** pour les consommables.
 
-Images (1024 × 1024) : `assets/app-store/offres/5-vies.png`, `15-vies.png`, `energie-24h.png`, `energie-7-jours.png`.
+Le pack **15 vies** (`app.skalzy.ios.hearts15`) est **abandonné** : il n'a jamais été soumis à Apple.
+Supprime-le dans App Store Connect (Monétisation → Achats intégrés → `15 vies` → Supprimer). Son identifiant ne
+pourra plus jamais être réutilisé, c'est sans conséquence.
+
+### C1. Vies (3 packs)
+
+Capture pour la vérification : `docs/screenshots/v5/02-pack-renonciation.png` (⏳ à refaire si l'écran
+« Plus de vies » affiche encore les anciens noms ou prix).
+
+Images (1024 × 1024) : `assets/app-store/offres/5-vies.png`, `vies-illimitees-24h.png`, `vies-illimitees-7-jours.png`.
 
 | Nom de référence | Identifiant de produit | Prix | FR : nom | FR : description | EN : nom | EN : description |
 |---|---|---|---|---|---|---|
 | `5 vies` | `app.skalzy.ios.hearts5` | 0,99 € | `5 vies` | `5 vies pour continuer ta leçon` | `5 lives` | `5 lives to keep learning` |
-| `15 vies` | `app.skalzy.ios.hearts15` | 2,49 € | `15 vies` | `15 vies, le pack malin` | `15 lives` | `15 lives, the smart pack` |
-| `Énergie 24 h` | `app.skalzy.ios.energy24h` | 1,99 € | `Énergie 24 h` | `Vies illimitées pendant 24 heures` | `Energy 24h` | `Unlimited lives for 24 hours` |
-| `Énergie 7 jours` | `app.skalzy.ios.energy7d` | 4,99 € | `Énergie 7 jours` | `Vies illimitées pendant 7 jours` | `Energy 7 days` | `Unlimited lives for 7 days` |
+| `Vies illimitées 24 h` | `app.skalzy.ios.energy24h` | **3,99 €** | `Vies illimitées 24 h` | `Aucune vie perdue pendant 24 heures` | `Unlimited lives 24h` | `No lives lost for 24 hours` |
+| `Vies illimitées 7 jours` | `app.skalzy.ios.energy7d` | **6,99 €** | `Vies illimitées 7 jours` | `Aucune vie perdue pendant 7 jours` | `Unlimited lives 7 days` | `No lives lost for 7 days` |
 
-Remarques pour la vérification (les 4) :
+Pour les 2 packs de vies illimitées déjà créés : change le **prix** (1,99 € → 3,99 € et 4,99 € → 6,99 €), le
+**nom de référence** et les **localisations FR et EN**. L'identifiant de produit ne change pas (il ne peut pas
+être modifié chez Apple) : `energy24h` et `energy7d` restent des identifiants techniques, jamais affichés.
 
-> Achat consommable utilisé quand l'utilisateur gratuit n'a plus de vies : l'écran « Plus de vies » propose ce pack. Les vies se rechargent aussi gratuitement (1 toutes les 4 h) et en révisant.
+Remarques pour la vérification :
+
+- **5 vies**
+  > Achat consommable utilisé quand l'utilisateur gratuit n'a plus de vies : l'écran « Plus de vies » propose ce pack. Les 5 vies s'ajoutent au stock. Les vies se rechargent aussi gratuitement (1 toutes les 4 h) et en révisant.
+- **Vies illimitées 24 h** et **Vies illimitées 7 jours**
+  > Achat consommable proposé sur l'écran « Plus de vies » quand l'utilisateur gratuit n'a plus de vies. Pendant 24 heures (ou 7 jours) à partir de l'achat, les erreurs ne coûtent plus de vie. La durée se décompte en continu et n'est pas renouvelée automatiquement. Les vies se rechargent aussi gratuitement (1 toutes les 4 h) et en révisant.
+
+### C2. Gemmes (3 packs, nouveaux)
+
+Les gemmes sont la monnaie virtuelle de l'app : elles se **gagnent en jouant** (leçons, quêtes, trophées) et
+peuvent aussi s'acheter. Elles servent uniquement dans la boutique : tenues de Puffy, gel de série, recharge de vies.
+
+Images (1024 × 1024) : ⏳ à créer, `assets/app-store/offres/gemmes-500.png`, `gemmes-1500.png`, `gemmes-4000.png`.
+Capture pour la vérification : ⏳ à prévoir, la boutique avec les 3 packs de gemmes et la case de renonciation
+(par exemple `docs/screenshots/v15/boutique-gemmes.png`).
+
+| Nom de référence | Identifiant de produit | Prix | FR : nom | FR : description | EN : nom | EN : description |
+|---|---|---|---|---|---|---|
+| `500 gemmes` | `app.skalzy.ios.gems500` | 0,99 € | `500 gemmes` | `500 gemmes pour la boutique de Puffy` | `500 gems` | `500 gems for Puffy's shop` |
+| `1 500 gemmes` | `app.skalzy.ios.gems1500` | 2,99 € | `1 500 gemmes` | `1 500 gemmes pour tenues et gels de série` | `1,500 gems` | `1,500 gems for outfits and streak freezes` |
+| `4 000 gemmes` | `app.skalzy.ios.gems4000` | 6,99 € | `4 000 gemmes` | `4 000 gemmes, le pack le plus généreux` | `4,000 gems` | `4,000 gems, our most generous pack` |
+
+Remarques pour la vérification (les 3) :
+
+> Achat consommable de gemmes, la monnaie virtuelle de Skalzy. Les gemmes se gagnent aussi gratuitement en jouant (leçons, quêtes du jour, trophées). Elles s'utilisent uniquement dans la boutique de l'app : tenues pour la mascotte Puffy, gel de série et recharge de vies. Elles n'ont aucune valeur monétaire et ne peuvent être ni échangées, ni transférées, ni converties en argent. Les gemmes achetées sont créditées sur le compte de l'utilisateur dès l'achat.
+
+### C3. Limites Apple (vérifiées par script)
+
+Nom affiché : 30 caractères max · description : 45 caractères max. Plus longs textes de cette section :
+`1 500 gemmes pour tenues et gels de série` (41) et `1,500 gems for outfits and streak freezes` (41).
 
 ---
 
@@ -145,12 +184,14 @@ APPRENDRE EN JOUANT
 
 RESTER MOTIVÉ
 • Série de jours, XP, quêtes du jour et coffres bonus
-• Gemmes, boutique et tenues pour Puffy
+• Gemmes à gagner en jouant, boutique et 16 tenues pour Puffy
 • Trophées, statistiques et rappels (que tu règles toi-même)
 • 4 thèmes de couleurs et un mode sombre
 
 GRATUIT POUR COMMENCER
 Choisis 3 modules gratuitement. Avec Skalzy Pro, débloque les 26 modules, tous les mini-jeux et des vies illimitées. Invite tes amis : tu gagnes 1 jour de Pro par ami inscrit, et ils reçoivent 3 jours offerts.
+
+Achats intégrés facultatifs : packs de vies, vies illimitées 24 h ou 7 jours, et packs de gemmes pour la boutique.
 
 Skalzy Pro : abonnement mensuel ou annuel (7 jours d'essai gratuit sur l'annuel). Le paiement est débité sur ton compte Apple à la confirmation. L'abonnement se renouvelle automatiquement sauf résiliation au moins 24 h avant la fin de la période en cours, depuis les réglages de ton compte Apple.
 

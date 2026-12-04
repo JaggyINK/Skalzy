@@ -25,7 +25,12 @@ const repoRoot = join(mobileRoot, "..");
 
 const THEMES = ["menthe", "indigo", "corail", "lime"];
 const POSES = ["bravo", "oups", "fete", "reflechit", "gonfle", "degonfle"];
-const OUTFITS = ["glasses", "cap", "scarf", "crown"];
+const OUTFITS = [
+  "glasses", "cap", "scarf", "crown",
+  "courier", "suit", "headset", "hardhat",
+  "santa", "summer", "witch", "party",
+  "hero", "diamond-crown", "astronaut", "boss",
+];
 
 const HEADER = "// Fichier généré par scripts/sync-content.mjs : ne pas modifier à la main.\n";
 

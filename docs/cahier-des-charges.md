@@ -35,6 +35,7 @@ Cible : débutants 18-35 ans qui veulent lancer un business en ligne.
 - XP par leçon, niveaux
 - Série de jours (streak) + rappel quotidien (notification)
 - Vies (version gratuite limitée)
+- **Gemmes** : gagnées en jouant et achetables, dépensées dans la boutique (tenues de Puffy, gel de série, recharge de vies)
 - Ligues hebdomadaires (v1.1)
 - Badges par module
 - Mascotte animée qui réagit (bonne réponse, erreur, série)
@@ -56,10 +57,19 @@ Plus tard : analyse avancée des pubs, email marketing, SAV, juridique et statut
 - **Version gratuite** : **3 modules maximum** (au choix de l'utilisateur), **5 vies maximum**
   - Recharge automatique : **1 vie toutes les 4 h** (5 vies pleines en 20 h)
   - **Révision** : une session de 5 exercices déjà vus, réussie, rend 1 vie (3 fois par jour maximum)
-  - Plus de vies → écran avec 3 choix : packs de vies, packs d'énergie, ou Skalzy Pro (mis en avant)
+  - Plus de vies → écran avec 3 choix : pack de vies, vies illimitées 24 h / 7 jours, ou Skalzy Pro (mis en avant)
 - **Packs (achats Apple consommables)** :
-  - Vies : **5 vies = 0,99 €** · **15 vies = 2,49 €** (le stock peut dépasser 5 avec un pack)
-  - Énergie (vies illimitées) : **24 h = 1,99 €** · **7 jours = 4,99 €**
+  - Vies : **5 vies = 0,99 €** (le stock peut dépasser 5 avec un pack). Le pack 15 vies est abandonné (jamais soumis à Apple)
+  - Vies illimitées (anciennement « énergie ») : **24 h = 3,99 €** · **7 jours = 6,99 €**, décomptées dès l'achat
+  - Gemmes : **500 = 0,99 €** · **1 500 = 2,99 €** · **4 000 = 6,99 €**
+- **Économie du jeu** :
+  - **XP** : mesure la progression seulement (niveaux, ligues, objectif du jour), ne s'achète pas et n'achète rien
+  - **Gemmes** : monnaie virtuelle, gagnées en jouant (leçons, mini-jeux, quêtes, coffres, trophées ; plafond anti-triche 800/jour) **et** achetables. Sans valeur monétaire, non remboursables ni échangeables, perdues à la suppression du compte (CGU, article 7 bis)
+  - **Boutique** (prix en gemmes, contrôlés par le serveur) : gel de série 200 (2 max), recharge de vies 350, réparation de série 400, **16 tenues de Puffy**
+    - Classiques : lunettes 250 · casquette 300 · écharpe 350 · couronne 800
+    - Métiers : livreur (courier) 900 · casque support (headset) 1 000 · casque de chantier (hardhat) 1 100 · costume (suit) 1 200
+    - Saisons : été (summer) 1 000 · fête (party) 1 100 · sorcière (witch) 1 200 · père Noël (santa) 1 400
+    - Prestige : super-héros (hero) 2 500 · astronaute (astronaut) 3 000 · boss 3 500 · couronne de diamants (diamond-crown) 4 000
 - **Skalzy Pro** : tous les modules et mini-jeux, vies illimitées
   - **9,99 €/mois**
   - **59,99 €/an** (≈ 5 €/mois, −50 %) avec **7 jours d'essai gratuit** — offre mise en avant
@@ -89,7 +99,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
 | Développeur iOS | App Expo | ✅ fonctionnalités complètes (ligues et amis compris) |
-| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002 + fonctions serveur à installer |
+| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002, 0003 + fonctions serveur à installer |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -129,7 +139,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Fin de leçon : XP, série, mascotte
 - [x] Profil : XP, niveau, série, badges, changement de thème
 - [x] Vies : 5 max, recharge 1 / 4 h, révision = +1 vie (3/jour), écran « Plus de vies » — 21 tests
-- [x] Packs de vies (5 / 15) et d'énergie (24 h / 7 j) — achats simulés, prêts pour RevenueCat
+- [x] Packs de vies et de vies illimitées (24 h / 7 j) — achats simulés, prêts pour RevenueCat
 - [x] Qualité du code : linter à 0 erreur / 0 warning (sans désactivation de règles)
 - [x] Base Supabase : schéma, sécurité (RLS), parrainage et suppression de compte côté serveur — 10 tests passés sur Postgres jetable (`supabase/`)
 - [x] Parrainage : fenêtre de 7 jours + anti-parrainage croisé — 12 tests SQL passés
@@ -160,10 +170,10 @@ Comptes et identification :
 
 Notifications et alertes (si autorisées) :
 - [x] Demande d'autorisation au bon moment (après la 1ère leçon, écran de Puffy ; pas de relance avant 7 jours après un refus)
-- [x] Rappel quotidien à l'heure choisie, série en danger à 21:00, vies rechargées, fin d'énergie, récap du dimanche, fin d'essai — max 2/jour, rien de 22:00 à 8:00 — 42 tests
+- [x] Rappel quotidien à l'heure choisie, série en danger à 21:00, vies rechargées, fin des vies illimitées, récap du dimanche, fin d'essai — max 2/jour, rien de 22:00 à 8:00 — 42 tests
 - [x] Réglages par type de notification + messages de Puffy variés (jamais deux fois de suite le même)
-- [x] Centre d'alertes dans l'app (cloche + badge) : badges, parrainage, vies, énergie
-- [x] Barre du haut touchable : feuilles « Ta série » (calendrier, gels, rappel), « XP et énergie » (barèmes, packs, Pro) et « Tes vies » (recharge en direct, révision, packs, Pro) ; erreur RevenueCat d'Expo Go interceptée — 344 tests
+- [x] Centre d'alertes dans l'app (cloche + badge) : badges, parrainage, vies, vies illimitées
+- [x] Barre du haut touchable : feuilles « Ta série » (calendrier, gels, rappel), « XP » (barèmes, packs, Pro) et « Tes vies » (recharge en direct, révision, packs, Pro) ; erreur RevenueCat d'Expo Go interceptée — 344 tests
 - [ ] Vérifier les notifications sur un vrai iPhone (heure d'arrivée app fermée, tap, changement d'heure)
 - [ ] Notifications push serveur (nouveau module dispo, filleul inscrit) — clé APNs + serveur, plus tard
 
@@ -203,9 +213,21 @@ Motivation façon Duolingo :
 - [x] Clé RevenueCat Test Store reçue (dans `mobile/.env.local`, hors Git)
 - [x] RevenueCat branché (Test Store) : abonnements, packs, restauration, Pro = abonnement OU jours offerts — 116 tests
 - [x] Case de renonciation à la rétractation avant achat, texte d'abonnement, liens CGU / confidentialité / mentions légales
-- [ ] **Toi** : dans le Test Store RevenueCat, mettre l'annuel à 59,99 € avec 7 jours d'essai (il est à 79,99 $) et créer les 4 packs
+- [ ] **Toi** : dans le Test Store RevenueCat, mettre l'annuel à 59,99 € avec 7 jours d'essai (il est à 79,99 $) et créer les 6 packs (5 vies, vies illimitées 24 h et 7 jours, 500 / 1 500 / 4 000 gemmes)
 - [ ] Tester les achats dans un build natif (StoreKit réel) puis passer à la clé `appl_…` avant TestFlight
 - [x] Webhook RevenueCat → `purchases_ledger` (écrit, testé ; à déployer)
+
+Nouvelle économie (04/12/2026) : gemmes achetables, vies illimitées 24 h / 7 jours, 12 nouvelles tenues :
+- [x] Serveur : migration `0003_gem_packs_skins.sql` (webhook qui crédite les packs de gemmes et les retire au remboursement sans passer sous 0, prix des 12 nouvelles tenues dans `game_config`) — tests SQL 0001 + 0002 + 0003 passés sur Postgres 17 (Docker), 15 tests Node des fonctions serveur
+- [x] Documents : fiche App Store Connect (section C, textes FR/EN comptés par script), guide Apple + RevenueCat, CGU/CGV (monnaie virtuelle, rétractation), confidentialité
+- [x] App : feuille « Tes XP » sans achat (total, objectif, ligue, barèmes) ; packs de vies seulement dans la feuille des vies et « Plus de vies » (5 vies 0,99 €, illimitées 24 h 3,99 €, 7 jours 6,99 €, sans `hearts15`) ; « Garde-robe de Puffy » (16 skins en 4 catégories, aperçu dans le thème, Acheter / Équiper / Retirer, bonus, packs de gemmes 500 / 1 500 / 4 000 avec renonciation) ; crédit local unique par transaction en invité, relecture du serveur sur un compte ; skin visible sur toutes les poses (pose exprimée par une animation, figée avec « Réduire les animations ») ; zéro « énergie » dans `src/` — 378 tests, lint 0, tsc, export iOS OK, captures `docs/screenshots/v15/`
+- [x] Vérifier que les prix des 12 tenues de `mobile/src/lib/motivation/shop.ts` sont identiques à ceux de `game_config` (barème ci-dessus, section 5)
+- [ ] **Toi** : App Store Connect → créer 3 consommables `app.skalzy.ios.gems500` (0,99 €), `gems1500` (2,99 €), `gems4000` (6,99 €) avec noms et descriptions FR/EN et remarques de vérification (`docs/app-store-connect-fiche.md`, section C2)
+- [ ] **Toi** : App Store Connect → `energy24h` à 3,99 € et `energy7d` à 6,99 €, renommés « Vies illimitées 24 h » et « Vies illimitées 7 jours » (nom de référence + localisations FR/EN)
+- [ ] **Toi** : App Store Connect → supprimer « 15 vies » (`app.skalzy.ios.hearts15`)
+- [ ] **Toi** : RevenueCat → importer les 3 produits gemmes (consommables, hors entitlement), supprimer `hearts15` s'il a été importé ; mêmes produits et prix dans le Test Store
+- [ ] **Toi** : Supabase → installer la migration 0003, lancer `supabase/tests/0003_gem_packs_skins.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0003)
+- [ ] Images 1024 × 1024 des 3 packs de gemmes et capture de la boutique pour la vérification Apple
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics

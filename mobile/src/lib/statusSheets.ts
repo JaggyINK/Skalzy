@@ -1,4 +1,4 @@
-// Feuilles « Ta série », « XP et énergie » et « Tes vies » : calculs purs (testables sans React).
+// Feuilles « Ta série », « Tes XP » et « Tes vies » : calculs purs (testables sans React).
 import type { PuffyPose } from "../mascot/getPuffy";
 import {
   formatCountdown,
@@ -13,6 +13,7 @@ import {
   QUIZ_XP,
 } from "./gamification";
 import { QUEST_POOL } from "./motivation/quests";
+import { type LeagueView, rankLabel } from "./social/league";
 import { TRAINING_XP_PER_CORRECT } from "./motivation/training";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -66,7 +67,7 @@ export function heartSlots(count: number, max = MAX_HEARTS): { slots: HeartSlot[
 
 export type UnlimitedState = { kind: "pro" } | { kind: "energy"; msLeft: number; until: number } | null;
 
-/** Vies illimitées : Skalzy Pro (prioritaire) ou énergie active, sinon null. */
+/** Vies illimitées : Skalzy Pro (prioritaire) ou pack 24 h / 7 jours en cours, sinon null. */
 export function unlimitedState(lives: LivesStatus): UnlimitedState {
   if (lives.mode === "pro") return { kind: "pro" };
   if (lives.mode === "energy" && lives.energyUntil !== null) {
@@ -75,10 +76,10 @@ export function unlimitedState(lives: LivesStatus): UnlimitedState {
   return null;
 }
 
-/** Libellé de l'énergie : « Vies illimitées encore 5 h 12 min », Pro, ou « Aucune énergie active ». */
-export function energyStatusLabel(lives: LivesStatus): string {
+/** Libellé des vies illimitées : « Vies illimitées encore 5 h 12 min », Pro, ou « Pas de vies illimitées ». */
+export function unlimitedStatusLabel(lives: LivesStatus): string {
   const state = unlimitedState(lives);
-  if (!state) return "Aucune énergie active";
+  if (!state) return "Pas de vies illimitées";
   if (state.kind === "pro") return "Pro actif : vies illimitées";
   return `Vies illimitées encore ${formatDuration(state.msLeft)}`;
 }
@@ -196,4 +197,18 @@ export function dailyGoalProgress(xpToday: number, goal: number): { ratio: numbe
   const safeGoal = Math.max(1, goal);
   const ratio = Math.min(1, Math.max(0, xpToday) / safeGoal);
   return { ratio, done: xpToday >= safeGoal, label: `${Math.max(0, xpToday)} XP sur ${safeGoal} aujourd'hui` };
+}
+
+// --- Ligue de la semaine (feuille « Tes XP ») --------------------------------
+
+export type LeagueSummary =
+  | { kind: "ranked"; tier: number; tierName: string; rank: string; weekXp: number }
+  | { kind: "waiting"; tier: number; tierName: string };
+
+/** Place et ligue de la semaine, si le serveur les a données (null : invité ou pas encore chargé). */
+export function leagueSummary(view: LeagueView | null): LeagueSummary | null {
+  if (!view) return null;
+  const me = view.members.find((m) => m.isMe);
+  if (view.status !== "ok" || view.myRank === null || !me) return { kind: "waiting", tier: view.tier, tierName: view.tierName };
+  return { kind: "ranked", tier: view.tier, tierName: view.tierName, rank: rankLabel(view.myRank), weekXp: me.xp };
 }

@@ -52,7 +52,7 @@ export function createMockPurchases({ confirm = async () => true, delayMs = 600 
       if (!(await confirm(product))) return { ok: false, cancelled: true, productId: id };
       await wait(delayMs);
       transactions += 1;
-      return { ok: true, productId: id, transactionId: `mock-${id}-${transactions}` };
+      return { ok: true, productId: id, transactionId: `mock-${id}-${Date.now()}-${transactions}` };
     },
     async restore() {
       await wait(delayMs);

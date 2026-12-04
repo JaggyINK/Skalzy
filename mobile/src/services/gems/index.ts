@@ -88,3 +88,22 @@ export async function awaitClaim(id: string, timeoutMs = 6_000): Promise<ClaimRe
   clearTimeout(timer);
   return response;
 }
+
+/** Relectures du solde serveur après l'achat d'un pack sur un compte (le webhook crédite en quelques secondes). */
+export const GEM_PACK_RESYNC_DELAYS_MS = [4_000, 15_000] as const;
+
+/**
+ * Pack de gemmes payé (transaction confirmée par le store). Le crédit est unique par transaction.
+ * - Invité, ou sans Supabase : crédit local, qui fait foi.
+ * - Compte (mode serveur) : le webhook RevenueCat crédite le serveur ; l'app affiche le crédit tout de suite
+ *   (optimiste) puis relit le solde serveur, qui fait foi.
+ */
+export function creditPurchasedGems(transactionId: string, amount: number): boolean {
+  const credited = useProgress.getState().creditGemPack(transactionId, amount);
+  if (!credited) return false;
+  const serverMode = !!supabase && !!useAccount.getState().userId && useProgress.getState().gemsMode === "server";
+  if (serverMode) {
+    for (const delay of GEM_PACK_RESYNC_DELAYS_MS) setTimeout(() => syncEngine.request(), delay);
+  }
+  return true;
+}

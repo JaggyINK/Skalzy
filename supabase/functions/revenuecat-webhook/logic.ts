@@ -1,18 +1,25 @@
 // Règles pures du webhook RevenueCat (aucune dépendance Deno ni réseau) :
 // vérification du header d'autorisation et traduction d'un événement en écriture
-// pour apply_revenuecat_event (migration 0002). Testé avec Node (supabase/functions/_tests).
+// pour apply_revenuecat_event (migrations 0002 et 0003). Testé avec Node (supabase/functions/_tests).
 
-export type ProductEffect = { extra_lives?: number; energy_seconds?: number };
+// extra_lives : vies ajoutées au stock · energy_seconds : durée de vies illimitées
+// (colonne historique profiles.energy_until) · gems : gemmes créditées (migration 0003).
+export type ProductEffect = { extra_lives?: number; energy_seconds?: number; gems?: number };
 
 export type ProductDef =
   | { kind: "consumable"; effect: ProductEffect }
   | { kind: "subscription" };
 
+// « hearts15 » (15 vies) a été abandonné avant toute soumission à Apple : aucun achat réel
+// ne peut exister. Retiré de la table ; un événement égaré serait gardé au registre
+// comme « produit_inconnu », sans effet.
 export const PRODUCTS: Readonly<Record<string, ProductDef>> = {
   "app.skalzy.ios.hearts5": { kind: "consumable", effect: { extra_lives: 5 } },
-  "app.skalzy.ios.hearts15": { kind: "consumable", effect: { extra_lives: 15 } },
   "app.skalzy.ios.energy24h": { kind: "consumable", effect: { energy_seconds: 24 * 3600 } },
   "app.skalzy.ios.energy7d": { kind: "consumable", effect: { energy_seconds: 7 * 24 * 3600 } },
+  "app.skalzy.ios.gems500": { kind: "consumable", effect: { gems: 500 } },
+  "app.skalzy.ios.gems1500": { kind: "consumable", effect: { gems: 1500 } },
+  "app.skalzy.ios.gems4000": { kind: "consumable", effect: { gems: 4000 } },
   "app.skalzy.ios.pro.monthly": { kind: "subscription" },
   "app.skalzy.ios.pro.yearly": { kind: "subscription" },
 };
@@ -92,6 +99,7 @@ const negate = (effect: ProductEffect): ProductEffect => {
   const out: ProductEffect = {};
   if (effect.extra_lives) out.extra_lives = -effect.extra_lives;
   if (effect.energy_seconds) out.energy_seconds = -effect.energy_seconds;
+  if (effect.gems) out.gems = -effect.gems;
   return out;
 };
 
@@ -99,7 +107,7 @@ const negate = (effect: ProductEffect): ProductEffect => {
  * Événement -> écriture au registre.
  * - Packs (consommables) : INITIAL_PURCHASE / NON_RENEWING_PURCHASE / RENEWAL créditent l'effet,
  *   clé = transaction_id (une transaction App Store = un crédit, même si le webhook est rejoué).
- *   CANCELLATION d'un pack = remboursement : effet inverse (vies jamais sous 0), clé « CANCELLATION:<tx> ».
+ *   CANCELLATION d'un pack = remboursement : effet inverse (vies et gemmes jamais sous 0), clé « CANCELLATION:<tx> ».
  * - Abonnements Pro : registre seulement (audit), aucun champ modifié. La source de vérité
  *   du Pro reste RevenueCat (CustomerInfo côté app) ; pro_until est réservé aux jours offerts.
  */

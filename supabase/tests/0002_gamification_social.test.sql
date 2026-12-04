@@ -265,7 +265,7 @@ select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-000000
 set local role authenticated;
 do $$
 begin
-  assert public.spend_gems('hearts_refill') ->> 'status' = 'pro', 'T3 : recharge inutile avec énergie active';
+  assert public.spend_gems('hearts_refill') ->> 'status' = 'pro', 'T3 : recharge inutile avec vies illimitées actives';
   assert public.spend_gems('streak_repair') ->> 'gems' = '0', 'T3 : réparation 400';
   raise notice 'T3 OK : spend_gems (prix, 2 gels max, jamais sous 0, tenues, recharge)';
 end;
@@ -573,10 +573,10 @@ begin
 
   r := public.apply_revenuecat_event('tx-2', alice::text, 'app.skalzy.ios.energy24h', 'NON_RENEWING_PURCHASE',
                                      'PRODUCTION', now(), '{"energy_seconds": 86400}', null);
-  assert (select energy_until from public.profiles where id = alice) = now() + interval '24 hours', 'T7 : énergie 24 h';
+  assert (select energy_until from public.profiles where id = alice) = now() + interval '24 hours', 'T7 : vies illimitées 24 h';
   r := public.apply_revenuecat_event('tx-3', alice::text, 'app.skalzy.ios.energy7d', 'NON_RENEWING_PURCHASE',
                                      'PRODUCTION', now(), '{"energy_seconds": 604800}', null);
-  assert (select energy_until from public.profiles where id = alice) = now() + interval '8 days', 'T7 : énergie cumulée';
+  assert (select energy_until from public.profiles where id = alice) = now() + interval '8 days', 'T7 : vies illimitées cumulées';
 
   r := public.apply_revenuecat_event('CANCELLATION:tx-1', alice::text, 'app.skalzy.ios.hearts5', 'CANCELLATION',
                                      'SANDBOX', now(), '{"extra_lives": -500}', null);
@@ -591,7 +591,7 @@ begin
     'T7 : l''abonnement Pro ne touche pas pro_until';
   assert (select count(*) from public.purchases_ledger where transaction_id like 'tx-%' or transaction_id like 'CANCEL%') = 6,
     'T7 : 6 lignes au registre';
-  raise notice 'T7 OK : achats RevenueCat idempotents, vies et énergie appliquées';
+  raise notice 'T7 OK : achats RevenueCat idempotents, vies et vies illimitées appliquées';
 end;
 $$;
 reset role;

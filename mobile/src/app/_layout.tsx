@@ -43,7 +43,7 @@ export default function RootLayout() {
   const appearance = useSettings((s) => s.appearance);
   const ready = fontsLoaded && hydrated;
   const { fontScale } = useWindowDimensions();
-  // Feuilles de la barre du haut (série, XP et énergie, vies) : moitié d'écran puis plein écran.
+  // Feuilles de la barre du haut (série, XP, vies) : moitié d'écran puis plein écran.
   // Avec de grands textes, elles s'ouvrent directement en grand.
   const sheetOptions: ComponentProps<typeof Stack.Screen>["options"] = {
     presentation: "formSheet",
@@ -117,7 +117,7 @@ export default function RootLayout() {
         <Stack.Screen name="notifications-settings" />
         <Stack.Screen name="shop" options={{ presentation: "modal" }} />
         <Stack.Screen name="sheets/streak" options={sheetOptions} />
-        <Stack.Screen name="sheets/energy" options={sheetOptions} />
+        <Stack.Screen name="sheets/xp" options={sheetOptions} />
         <Stack.Screen name="sheets/lives" options={sheetOptions} />
         <Stack.Screen name="trophies" />
         <Stack.Screen name="stats" />

@@ -8,9 +8,9 @@ import { useColors } from "../theme/useTheme";
 import { StatPill } from "./StatPill";
 
 const openStreak = () => router.push("/sheets/streak");
-const openEnergy = () => router.push("/sheets/energy");
+const openXp = () => router.push("/sheets/xp");
 
-/** Série, XP, gemmes et vies de l'apprenant (∞ pendant l'énergie ou avec Pro). Chaque pastille ouvre son menu. */
+/** Série, XP, gemmes et vies de l'apprenant (∞ avec des vies illimitées ou Pro). Chaque pastille ouvre son menu. */
 export function StatsHeader() {
   const c = useColors();
   const { streak, xp } = useStats();
@@ -29,8 +29,8 @@ export function StatsHeader() {
         value={xp}
         color={c.xp}
         accessibilityLabel={`${xp} points d'expérience`}
-        accessibilityHint="Ouvre le détail des XP et de l'énergie"
-        onPress={openEnergy}
+        accessibilityHint="Ouvre le détail de tes XP, de ton objectif du jour et de ta ligue"
+        onPress={openXp}
       />
       <GemsPill />
       <LivesPill />

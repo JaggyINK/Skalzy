@@ -1,9 +1,9 @@
 // Cycle de vie des notifications et du centre d'alertes.
 //
 // - Reprogramme (plan pur -> annuler + programmer) au démarrage, au retour au premier plan et quand
-//   la progression (leçon, jeu, révision), les droits (achat, Pro), les vies / l'énergie (pack)
+//   la progression (leçon, jeu, révision), les droits (achat, Pro), les vies / les vies illimitées (pack)
 //   ou les réglages changent. Les appels sont regroupés (anti-rebond) et exécutés l'un après l'autre.
-// - Alimente le journal d'alertes : badges, parrainage, vies rechargées, énergie terminée.
+// - Alimente le journal d'alertes : badges, parrainage, vies rechargées, vies illimitées terminées.
 import { AppState } from "react-native";
 
 import { badgeAlerts, referralAlerts, timeAlerts } from "../../lib/alerts";

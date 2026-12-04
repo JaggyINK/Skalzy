@@ -21,13 +21,18 @@ interface PackCheckoutSheetProps {
   onClose: () => void;
 }
 
-function describeGrant(product: Consumable): string {
-  return product.grant.kind === "hearts"
-    ? `${product.grant.amount} vies ajoutées tout de suite à ton stock.`
-    : `Vies illimitées pendant ${product.shortLabel}, dès l'achat (le décompte ne se met pas en pause).`;
+export function describeGrant(product: Pick<Consumable, "grant" | "shortLabel">): string {
+  switch (product.grant.kind) {
+    case "hearts":
+      return `${product.grant.amount} vies ajoutées tout de suite à ton stock.`;
+    case "energy":
+      return `Vies illimitées pendant ${product.shortLabel}, dès l'achat (le décompte ne se met pas en pause).`;
+    case "gems":
+      return `${product.shortLabel} gemmes ajoutées à ton solde, pour habiller Puffy. Monnaie du jeu, sans valeur en argent réel.`;
+  }
 }
 
-/** Feuille de confirmation d'un pack : récapitulatif, renonciation obligatoire, achat. */
+/** Feuille de confirmation d'un pack (vies ou gemmes) : récapitulatif, renonciation obligatoire, achat. */
 export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckoutSheetProps) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -45,7 +50,7 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
     if (result?.ok) onClose();
   };
 
-  const isEnergy = product?.grant.kind === "energy";
+  const isGems = product?.grant.kind === "gems";
 
   return (
     <Modal visible={product !== null} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
@@ -58,8 +63,8 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
         >
           <View style={[styles.grabber, { backgroundColor: c.line }]} />
           <Animated.View entering={FadeIn.delay(80)} style={styles.summary}>
-            <View style={[styles.icon, { backgroundColor: isEnergy ? c.surface : c.errorTint }]}>
-              <Icon name={isEnergy ? "bolt" : "heart"} size={32} />
+            <View style={[styles.icon, { backgroundColor: isGems ? c.tint : c.errorTint }]}>
+              <Icon name={isGems ? "gem" : "heart"} size={32} />
             </View>
             <View style={styles.flex}>
               <Txt variant="heading" accessibilityRole="header">

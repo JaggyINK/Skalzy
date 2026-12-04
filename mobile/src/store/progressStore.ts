@@ -38,6 +38,7 @@ import {
   quizClaims,
   trophyClaims,
 } from "../lib/motivation/claims";
+import { creditGemPackOnce } from "../lib/motivation/gemPacks";
 import { earnGems, gameGems, lessonGems, quizGems, spendGems } from "../lib/motivation/gems";
 import {
   applyQuestEvents,
@@ -94,7 +95,7 @@ export interface ProgressData {
   xpByDay: Record<string, number>;
   streak: Streak;
   hearts: Hearts;
-  /** Fin de l'énergie achetée (vies illimitées), en ms, ou null. */
+  /** Fin des vies illimitées achetées (packs 24 h / 7 jours), en ms, ou null. */
   energyUntil: number | null;
   /** Révisions récompensées du jour (3 max). */
   reviewLog: ReviewLog;
@@ -128,6 +129,8 @@ export interface ProgressData {
    * (compte connecté : gains réclamés par claim_gems, achats par spend_gems).
    */
   gemsMode: GemsMode;
+  /** Achats de packs de gemmes déjà crédités (identifiants de transaction) : jamais deux fois. */
+  creditedGemTransactions: string[];
 }
 
 export { LOCAL_ONLY_PROGRESS_KEYS, type LocalOnlyProgressKey } from "./progressMigrations";
@@ -183,11 +186,13 @@ interface ProgressActions {
   loseHeart: () => void;
   /**
    * Enregistre une réponse : mémorise les exercices ratés et retire une vie
-   * si la règle l'exige (pas en révision, ni pendant l'énergie, ni avec Pro).
+   * si la règle l'exige (pas en révision, ni pendant les vies illimitées, ni avec Pro).
    */
   answerExercise: (input: { exerciseId: string; correct: boolean; mode: SessionMode; isPro: boolean; firstTry?: boolean }) => void;
-  /** Crédite un achat consommable confirmé (pack de vies ou d'énergie). */
+  /** Crédite un achat consommable confirmé (5 vies ou vies illimitées). Les gemmes passent par creditGemPack. */
   grantConsumable: (grant: ConsumableGrant) => void;
+  /** Pack de gemmes acheté : crédité une seule fois par transaction. false si déjà crédité. */
+  creditGemPack: (transactionId: string, amount: number) => boolean;
   /** Fin d'une révision : +1 vie si réussie (3 par jour, plafond 5). */
   completeReview: (input: { correct: number }) => ReviewOutcome & RewardSummary;
   /** Fin d'un entraînement libre : XP et gemmes réduits, pas de vie. */
@@ -428,10 +433,17 @@ export const useProgress = create<ProgressStore>()(
       grantConsumable: (grant) =>
         set((state) => {
           const now = Date.now();
-          return grant.kind === "hearts"
-            ? { hearts: addHearts(state.hearts, grant.amount, now) }
-            : { energyUntil: extendEnergy(state.energyUntil, grant.durationMs, now) };
+          if (grant.kind === "hearts") return { hearts: addHearts(state.hearts, grant.amount, now) };
+          if (grant.kind === "energy") return { energyUntil: extendEnergy(state.energyUntil, grant.durationMs, now) };
+          return {};
         }),
+      creditGemPack: (transactionId, amount) => {
+        const state = get();
+        const next = creditGemPackOnce({ gems: state.gems, creditedTransactions: state.creditedGemTransactions }, transactionId, amount);
+        if (!next) return false;
+        set({ gems: next.gems, creditedGemTransactions: next.creditedTransactions });
+        return true;
+      },
       completeReview: ({ correct }) => {
         const state = get();
         const now = Date.now();
@@ -547,7 +559,7 @@ export const useProgress = create<ProgressStore>()(
       },
       refillHearts: () => set({ hearts: { count: MAX_HEARTS, updatedAt: Date.now() } }),
       syncHearts: () => set((state) => ({ hearts: normalizeHearts(state.hearts, Date.now()) })),
-      // Les achats (vies, énergie) survivent à la réinitialisation de la progression.
+      // Les achats (vies, vies illimitées, transactions de gemmes créditées) survivent à la réinitialisation.
       reset: () =>
         set((state) => {
           const now = Date.now();
@@ -556,6 +568,7 @@ export const useProgress = create<ProgressStore>()(
             ...initialData(),
             hearts: hearts.count > MAX_HEARTS ? hearts : { count: MAX_HEARTS, updatedAt: now },
             energyUntil: state.energyUntil,
+            creditedGemTransactions: state.creditedGemTransactions,
             // Sur un compte, le solde de gemmes est sur le serveur : la réinitialisation n'y touche pas.
             ...(state.gemsMode === "server" ? { gemsMode: "server" as const, gems: state.gems } : {}),
           };

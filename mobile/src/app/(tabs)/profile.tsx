@@ -110,11 +110,11 @@ export default function Profile() {
             lives.mode === "energy" ? { borderColor: c.xp, backgroundColor: c.surface } : { borderColor: c.line },
           ]}
         >
-          <Icon name={lives.mode === "energy" ? "bolt" : "heart"} size={32} />
+          <Icon name={lives.mode === "energy" ? "hourglass" : "heart"} size={32} />
           <View style={styles.flex}>
             <Txt variant="bodyBold">
               {lives.mode === "energy" && lives.energyUntil !== null
-                ? `Énergie active jusqu'à ${formatEnergyEnd(lives.energyUntil)}`
+                ? `Vies illimitées jusqu'à ${formatEnergyEnd(lives.energyUntil)}`
                 : `${lives.count} vie${lives.count > 1 ? "s" : ""}`}
             </Txt>
             <Txt variant="caption" muted>

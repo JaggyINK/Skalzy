@@ -14,11 +14,17 @@ ce qui existe chez Apple : si les produits n'existent pas chez Apple, il ne peut
 | Pro mensuel | `app.skalzy.ios.pro.monthly` | Abonnement auto-renouvelable | 9,99 € |
 | Pro annuel | `app.skalzy.ios.pro.yearly` | Abonnement auto-renouvelable | 59,99 € + essai gratuit 7 jours |
 | 5 vies | `app.skalzy.ios.hearts5` | Consommable | 0,99 € |
-| 15 vies | `app.skalzy.ios.hearts15` | Consommable | 2,49 € |
-| Énergie 24 h | `app.skalzy.ios.energy24h` | Consommable | 1,99 € |
-| Énergie 7 jours | `app.skalzy.ios.energy7d` | Consommable | 4,99 € |
+| Vies illimitées 24 h | `app.skalzy.ios.energy24h` | Consommable | 3,99 € |
+| Vies illimitées 7 jours | `app.skalzy.ios.energy7d` | Consommable | 6,99 € |
+| 500 gemmes | `app.skalzy.ios.gems500` | Consommable | 0,99 € |
+| 1 500 gemmes | `app.skalzy.ios.gems1500` | Consommable | 2,99 € |
+| 4 000 gemmes | `app.skalzy.ios.gems4000` | Consommable | 6,99 € |
 
 Pas d'offre « à vie » (lifetime) : elle n'est pas dans le modèle économique.
+Le pack **15 vies** (`app.skalzy.ios.hearts15`) est **abandonné** (jamais soumis à Apple) : à supprimer dans
+App Store Connect et dans RevenueCat s'il y a été importé.
+Les identifiants `energy24h` et `energy7d` sont historiques et ne peuvent pas être renommés chez Apple ;
+seuls les noms affichés deviennent « Vies illimitées 24 h » et « Vies illimitées 7 jours ».
 
 ---
 
@@ -63,9 +69,13 @@ Ouvre l'app Skalzy dans App Store Connect.
 3. Pour chacun : ajoute une **localisation française** (nom affiché + description courte) et une capture
    d'écran du paywall (demandée pour la review ; tu peux la faire plus tard).
 
-**Packs** : menu **Monetization → In-App Purchases** → **+** → type **Consumable**, 4 fois :
-`app.skalzy.ios.hearts5` (0,99 €), `app.skalzy.ios.hearts15` (2,49 €), `app.skalzy.ios.energy24h` (1,99 €),
-`app.skalzy.ios.energy7d` (4,99 €), chacun avec une localisation française.
+**Packs** : menu **Monetization → In-App Purchases** → **+** → type **Consumable**, 6 au total :
+`app.skalzy.ios.hearts5` (0,99 €), `app.skalzy.ios.energy24h` (3,99 €), `app.skalzy.ios.energy7d` (6,99 €),
+`app.skalzy.ios.gems500` (0,99 €), `app.skalzy.ios.gems1500` (2,99 €), `app.skalzy.ios.gems4000` (6,99 €),
+chacun avec une localisation française et anglaise (textes : `docs/app-store-connect-fiche.md`, section C).
+
+Si les anciens packs existent déjà : supprime `15 vies`, puis pour `energy24h` et `energy7d` change le prix
+(1,99 € → 3,99 € et 4,99 € → 6,99 €), le nom de référence et les localisations.
 
 ## Étape 5 : la clé qui relie Apple à RevenueCat — 5 min
 
@@ -84,10 +94,13 @@ Tu as déjà commencé l'assistant. Réglages à appliquer :
 2. **Offering par défaut** : garde **Monthly** et **Yearly**, **supprime Lifetime**.
 3. **Apps** → ajoute une app **App Store** : Bundle ID `app.skalzy.ios`, puis dans **In-app purchase key
    configuration** : envoie le `.p8`, le Key ID et l'Issuer ID de l'étape 5.
-4. **Products** → **Import** depuis App Store Connect : tu dois voir les 6 produits.
+4. **Products** → **Import** depuis App Store Connect : tu dois voir les 8 produits (2 abonnements, 6 packs).
+   Si `app.skalzy.ios.hearts15` a été importé avant, supprime-le.
 5. Attache `app.skalzy.ios.pro.monthly` et `app.skalzy.ios.pro.yearly` à l'entitlement `pro`, et place-les
    dans l'offering par défaut (packages **Monthly** et **Annual**).
-   Les 4 packs (vies, énergie) **ne sont pas** attachés à l'entitlement : ce sont des consommables.
+   Les 6 packs (vies, vies illimitées, gemmes) **ne sont pas** attachés à l'entitlement : ce sont des consommables.
+   Le webhook Supabase (`revenuecat-webhook`) crédite les vies, les vies illimitées et les gemmes à chaque achat,
+   et les retire en cas de remboursement (migration 0003 requise pour les gemmes).
 6. **API keys** → copie la clé publique iOS (elle commence par `appl_…`) et envoie-la-moi :
    celle-là est **publique**, elle va dans l'app (`EXPO_PUBLIC_REVENUECAT_API_KEY` dans `mobile/.env.local`).
 
@@ -108,8 +121,12 @@ Apple limite le **nom affiché à 30 caractères** et la **description à 45 car
 | `app.skalzy.ios.pro.monthly` | Skalzy Pro – mensuel | Tous les modules et des vies illimitées |
 | `app.skalzy.ios.pro.yearly` | Skalzy Pro – annuel | Tout Skalzy, 7 jours offerts puis 59,99 €/an |
 | `app.skalzy.ios.hearts5` | 5 vies | 5 vies pour continuer ta leçon |
-| `app.skalzy.ios.hearts15` | 15 vies | 15 vies, le pack malin |
-| `app.skalzy.ios.energy24h` | Énergie 24 h | Vies illimitées pendant 24 heures |
-| `app.skalzy.ios.energy7d` | Énergie 7 jours | Vies illimitées pendant 7 jours |
+| `app.skalzy.ios.energy24h` | Vies illimitées 24 h | Aucune vie perdue pendant 24 heures |
+| `app.skalzy.ios.energy7d` | Vies illimitées 7 jours | Aucune vie perdue pendant 7 jours |
+| `app.skalzy.ios.gems500` | 500 gemmes | 500 gemmes pour la boutique de Puffy |
+| `app.skalzy.ios.gems1500` | 1 500 gemmes | 1 500 gemmes pour tenues et gels de série |
+| `app.skalzy.ios.gems4000` | 4 000 gemmes | 4 000 gemmes, le pack le plus généreux |
+
+Textes anglais, remarques pour la vérification et images : `docs/app-store-connect-fiche.md`, section C.
 
 Nom du groupe d'abonnements (localisation) : **Skalzy Pro**.

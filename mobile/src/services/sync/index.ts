@@ -60,7 +60,7 @@ export const syncEngine = createSyncEngine({
     try {
       useProgress.setState((state) => ({
         ...local.progress,
-        // Énergie : lue sur le serveur ; on garde un achat local plus long (achats encore simulés).
+        // Vies illimitées (energy_until) : lues sur le serveur ; on garde un achat local plus long (achats encore simulés).
         energyUntil: maxNullable(state.energyUntil, serverEnergyUntil),
       }));
       useSettings.setState(local.settings);

@@ -9,7 +9,7 @@ lumière de studio en haut à gauche, couleurs franches mais propres, fond trans
 | Rôle | Couleur |
 |---|---|
 | Menthe (Puffy, succès) | `#2ED48A` |
-| Corail (énergie, alerte douce) | `#FF7A59` |
+| Corail (vies illimitées, alerte douce) | `#FF7A59` |
 | Indigo (savoir, réglages) | `#5B5BD6` |
 | Or (récompenses, XP) | `#FFC43D` |
 | Ciel (gemmes, froid) | `#3BA9FF` |

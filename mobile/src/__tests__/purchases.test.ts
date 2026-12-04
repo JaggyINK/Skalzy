@@ -164,10 +164,17 @@ describe("couche RevenueCat", () => {
     const { sdk } = fakeSdk();
     const items = await rcService(sdk).getConsumables();
     expect(sdk.getProducts).toHaveBeenCalledWith(
-      ["app.skalzy.ios.hearts5", "app.skalzy.ios.hearts15", "app.skalzy.ios.energy24h", "app.skalzy.ios.energy7d"],
+      [
+        "app.skalzy.ios.hearts5",
+        "app.skalzy.ios.energy24h",
+        "app.skalzy.ios.energy7d",
+        "app.skalzy.ios.gems500",
+        "app.skalzy.ios.gems1500",
+        "app.skalzy.ios.gems4000",
+      ],
       undefined,
     );
-    expect(items.map((p) => p.priceLabel)).toEqual(["1,09 €", "2,49 €", "1,99 €", "5,49 €"]);
+    expect(items.map((p) => p.priceLabel)).toEqual(["1,09 €", "3,99 €", "5,49 €", "0,99 €", "2,99 €", "6,99 €"]);
   });
 
   it("achat d'abonnement : succès, annulation, attente, réseau", async () => {

@@ -22,7 +22,7 @@ import {
 } from "../lib/gamification";
 import { buildReview, seenExercises } from "../lib/review";
 import { MODULES } from "../lib/content";
-import { CONSUMABLES, createMockPurchases, getConsumable } from "../services/purchases";
+import { CONSUMABLES, createMockPurchases, getConsumable, isGemsPack, isLivesPack } from "../services/purchases";
 import type { Exercise } from "../types/content";
 
 const HOUR = 60 * 60 * 1000;
@@ -89,33 +89,33 @@ describe("vies : packs", () => {
   });
 });
 
-describe("énergie", () => {
+describe("vies illimitées (packs 24 h / 7 jours)", () => {
   it("24 h ou 7 jours à partir de maintenant", () => {
     expect(extendEnergy(null, ENERGY_24H_MS, T0)).toBe(T0 + DAY);
     expect(extendEnergy(T0 - HOUR, ENERGY_7D_MS, T0)).toBe(T0 + 7 * DAY);
   });
 
-  it("racheter pendant l'énergie ajoute la durée à la fin actuelle", () => {
+  it("racheter pendant les vies illimitées ajoute la durée à la fin actuelle", () => {
     const first = extendEnergy(null, ENERGY_24H_MS, T0);
     const second = extendEnergy(first, ENERGY_7D_MS, T0 + 10 * HOUR);
     expect(second).toBe(T0 + DAY + 7 * DAY);
     expect(extendEnergy(second, ENERGY_24H_MS, T0 + 2 * DAY)).toBe(T0 + 9 * DAY);
   });
 
-  it("vies illimitées et erreurs gratuites pendant l'énergie, puis retour au stock", () => {
+  it("vies illimitées et erreurs gratuites pendant les vies illimitées, puis retour au stock", () => {
     const hearts = { count: 0, updatedAt: T0 };
     const energyUntil = T0 + DAY;
     const during = livesStatus({ hearts, energyUntil, isPro: false }, T0 + HOUR);
     expect(during).toMatchObject({ mode: "energy", unlimited: true, blocked: false, energyMsLeft: 23 * HOUR });
     expect(mistakeCostsHeart({ energyUntil, isPro: false }, "lesson", T0 + HOUR)).toBe(false);
     expect(mistakeCostsHeart({ energyUntil, isPro: false }, "lesson", T0 + DAY)).toBe(true);
-    // La recharge a continué pendant l'énergie.
+    // La recharge a continué pendant les vies illimitées.
     expect(livesStatus({ hearts, energyUntil, isPro: false }, T0 + DAY)).toMatchObject({ mode: "hearts", count: 5 });
   });
 });
 
 describe("Skalzy Pro prioritaire", () => {
-  it("Pro l'emporte sur l'énergie et le stock", () => {
+  it("Pro l'emporte sur les vies illimitées achetées et le stock", () => {
     const hearts = { count: 0, updatedAt: T0 };
     const status = livesStatus({ hearts, energyUntil: T0 + DAY, isPro: true }, T0);
     expect(status).toMatchObject({ mode: "pro", unlimited: true, blocked: false, energyUntil: null, energyMsLeft: null });
@@ -217,15 +217,26 @@ describe("révision", () => {
 });
 
 describe("achats consommables (mock)", () => {
-  it("4 produits aux bons identifiants et prix", () => {
-    expect(CONSUMABLES.map((p) => [p.productId, p.priceLabel])).toEqual([
-      ["app.skalzy.ios.hearts5", "0,99 €"],
-      ["app.skalzy.ios.hearts15", "2,49 €"],
-      ["app.skalzy.ios.energy24h", "1,99 €"],
-      ["app.skalzy.ios.energy7d", "4,99 €"],
+  it("6 produits aux bons identifiants et prix par défaut, sans le pack 15 vies", () => {
+    expect(CONSUMABLES.map((p) => [p.productId, p.priceLabel, p.title])).toEqual([
+      ["app.skalzy.ios.hearts5", "0,99 €", "5 vies"],
+      ["app.skalzy.ios.energy24h", "3,99 €", "Vies illimitées 24 h"],
+      ["app.skalzy.ios.energy7d", "6,99 €", "Vies illimitées 7 jours"],
+      ["app.skalzy.ios.gems500", "0,99 €", "500 gemmes"],
+      ["app.skalzy.ios.gems1500", "2,99 €", "1\u00a0500 gemmes"],
+      ["app.skalzy.ios.gems4000", "6,99 €", "4\u00a0000 gemmes"],
     ]);
-    expect(getConsumable("hearts15").grant).toEqual({ kind: "hearts", amount: 15 });
+    expect(CONSUMABLES.some((p) => p.productId.includes("hearts15"))).toBe(false);
+    expect(getConsumable("hearts5").grant).toEqual({ kind: "hearts", amount: 5 });
+    expect(getConsumable("energy24h").grant).toEqual({ kind: "energy", durationMs: DAY });
     expect(getConsumable("energy7d").grant).toEqual({ kind: "energy", durationMs: 7 * DAY });
+    expect(CONSUMABLES.filter(isGemsPack).map((p) => [p.grant, p.highlight])).toEqual([
+      [{ kind: "gems", amount: 500 }, undefined],
+      [{ kind: "gems", amount: 1500 }, "Populaire"],
+      [{ kind: "gems", amount: 4000 }, "Meilleur prix"],
+    ]);
+    // Packs de vies (feuille des vies, « Plus de vies ») et packs de gemmes (garde-robe) séparés.
+    expect(CONSUMABLES.filter(isLivesPack).map((p) => p.id)).toEqual(["hearts5", "energy24h", "energy7d"]);
   });
 
   it("réussit après confirmation, sinon annulé", async () => {
