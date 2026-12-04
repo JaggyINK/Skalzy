@@ -62,31 +62,33 @@ h1{font-weight:900;font-size:${Math.round(104 * k)}px;line-height:1.06;letter-sp
 </body></html>`;
 }
 
-/** En-tête de la page produit (5244 × 2950) : contenu clé centré verticalement (recadrage possible en 3840 × 1646). */
+/**
+ * En-tête de la page produit (5244 × 2950). Sur iPhone, Apple n'affiche que le centre (environ x 1300 à 3950,
+ * y 600 à 1950) : titre et Puffy y sont centrés ; les iPhone, sur les côtés, ne servent qu'en paysage.
+ */
 function header() {
   const phones = [
-    { shot: "02-module.png", left: 2620, top: 760, rot: -8, w: 760 },
-    { shot: "01-home.png", left: 3300, top: 520, rot: 0, w: 860 },
-    { shot: "04-ask.png", left: 4080, top: 760, rot: 8, w: 760 },
+    { shot: "02-module.png", left: 240, top: 640, rot: -9, w: 800 },
+    { shot: "04-ask.png", left: 4200, top: 640, rot: 9, w: 800 },
   ];
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${BASE_CSS}
-body{width:5244px;height:2950px;position:relative;background:radial-gradient(120% 120% at 85% 20%,#FFFFFF 0%,#E3FAEF 35%,#B5EDD0 100%)}
-.text{position:absolute;left:330px;top:50%;transform:translateY(-50%);width:2150px}
-.kicker{font-weight:900;font-size:96px;letter-spacing:10px;text-transform:uppercase;color:#157A4C;margin-bottom:60px}
-h1{font-weight:900;font-size:290px;line-height:1.02;letter-spacing:-6px}
-p.lead{font-weight:700;font-size:112px;line-height:1.35;color:#3D5248;margin-top:80px}
+body{width:5244px;height:2950px;position:relative;background:radial-gradient(70% 90% at 50% 40%,#FFFFFF 0%,#E3FAEF 45%,#A8EBC9 100%)}
+.text{position:absolute;left:1522px;width:2200px;top:620px;text-align:center}
+.kicker{font-weight:900;font-size:84px;letter-spacing:10px;text-transform:uppercase;color:#157A4C;margin-bottom:36px}
+h1{font-weight:900;font-size:220px;line-height:1.04;letter-spacing:-4px}
+p.lead{font-weight:800;font-size:88px;line-height:1.3;color:#3D5248;margin-top:40px}
 .phone{padding:20px;border-radius:120px}
 .phone img.screen{border-radius:100px}
 .island{top:46px;width:210px;height:60px}
 </style></head><body>
-<div class="text"><p class="kicker">Skalzy</p><h1>De zéro à ta première vente</h1><p class="lead">L'e-commerce en 5 minutes par jour, avec Puffy.</p></div>
+<div class="text"><p class="kicker">Skalzy</p><h1>De zéro à ta<br>première vente</h1><p class="lead">L'e-commerce en 5 minutes par jour</p></div>
 ${phones
   .map(
     (p) =>
       `<div class="phone" style="left:${p.left}px;top:${p.top}px;width:${p.w}px;transform:rotate(${p.rot}deg)"><img class="screen" src="${url(`assets/app-store/captures/${p.shot}`)}"><div class="island"></div></div>`,
   )
   .join("")}
-<img class="puffy" style="width:820px;left:2200px;top:1880px" src="${url("assets/mascot/poses/puffy-menthe-fete.png")}">
+<img class="puffy" style="width:520px;left:3330px;top:1380px" src="${url("assets/mascot/poses/puffy-menthe-fete.png")}">
 </body></html>`;
 }
 
