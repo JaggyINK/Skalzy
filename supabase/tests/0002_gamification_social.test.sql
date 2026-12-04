@@ -571,10 +571,10 @@ begin
   assert r ->> 'status' = 'deja_traite', 'T7 : rejeu du webhook sans effet';
   assert (select extra_lives from public.user_stats where user_id = alice) = before_lives + 5, 'T7 : crédité une fois';
 
-  r := public.apply_revenuecat_event('tx-2', alice::text, 'app.skalzy.ios.energy24h', 'NON_RENEWING_PURCHASE',
+  r := public.apply_revenuecat_event('tx-2', alice::text, 'app.skalzy.ios.unlimited24h', 'NON_RENEWING_PURCHASE',
                                      'PRODUCTION', now(), '{"energy_seconds": 86400}', null);
   assert (select energy_until from public.profiles where id = alice) = now() + interval '24 hours', 'T7 : vies illimitées 24 h';
-  r := public.apply_revenuecat_event('tx-3', alice::text, 'app.skalzy.ios.energy7d', 'NON_RENEWING_PURCHASE',
+  r := public.apply_revenuecat_event('tx-3', alice::text, 'app.skalzy.ios.unlimited7d', 'NON_RENEWING_PURCHASE',
                                      'PRODUCTION', now(), '{"energy_seconds": 604800}', null);
   assert (select energy_until from public.profiles where id = alice) = now() + interval '8 days', 'T7 : vies illimitées cumulées';
 

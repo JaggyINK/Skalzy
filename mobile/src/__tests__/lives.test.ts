@@ -220,8 +220,8 @@ describe("achats consommables (mock)", () => {
   it("6 produits aux bons identifiants et prix par défaut, sans le pack 15 vies", () => {
     expect(CONSUMABLES.map((p) => [p.productId, p.priceLabel, p.title])).toEqual([
       ["app.skalzy.ios.hearts5", "0,99 €", "5 vies"],
-      ["app.skalzy.ios.energy24h", "3,99 €", "Vies illimitées 24 h"],
-      ["app.skalzy.ios.energy7d", "6,99 €", "Vies illimitées 7 jours"],
+      ["app.skalzy.ios.unlimited24h", "3,99 €", "Vies illimitées 24 h"],
+      ["app.skalzy.ios.unlimited7d", "6,99 €", "Vies illimitées 7 jours"],
       ["app.skalzy.ios.gems500", "0,99 €", "500 gemmes"],
       ["app.skalzy.ios.gems1500", "2,99 €", "1\u00a0500 gemmes"],
       ["app.skalzy.ios.gems4000", "6,99 €", "4\u00a0000 gemmes"],

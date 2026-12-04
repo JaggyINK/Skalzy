@@ -56,7 +56,7 @@ function fakeSdk(overrides: Partial<RevenueCatSdk> = {}) {
   const sdk: RevenueCatSdk = {
     configure: jest.fn((config) => void calls.push(`configure:${config.appUserID ?? "anonyme"}`)),
     getOfferings: jest.fn(async () => ({ current: offering, all: { default: offering } }) as never),
-    getProducts: jest.fn(async () => [product("app.skalzy.ios.hearts5", 1.09, "1,09 €"), product("app.skalzy.ios.energy7d", 5.49, "5,49 €")]),
+    getProducts: jest.fn(async () => [product("app.skalzy.ios.hearts5", 1.09, "1,09 €"), product("app.skalzy.ios.unlimited7d", 5.49, "5,49 €")]),
     purchasePackage: jest.fn(async () => ({ customerInfo: rcInfo({ productIdentifier: "app.skalzy.ios.pro.yearly" }) }) as never),
     purchaseStoreProduct: jest.fn(async () => ({ transaction: { transactionIdentifier: "tx-1" } }) as never),
     restorePurchases: jest.fn(async () => rcInfo() as never),
@@ -166,8 +166,8 @@ describe("couche RevenueCat", () => {
     expect(sdk.getProducts).toHaveBeenCalledWith(
       [
         "app.skalzy.ios.hearts5",
-        "app.skalzy.ios.energy24h",
-        "app.skalzy.ios.energy7d",
+        "app.skalzy.ios.unlimited24h",
+        "app.skalzy.ios.unlimited7d",
         "app.skalzy.ios.gems500",
         "app.skalzy.ios.gems1500",
         "app.skalzy.ios.gems4000",
@@ -282,12 +282,12 @@ describe("renonciation obligatoire avant achat", () => {
 
   it("mémorise l'acceptation dans le store local", async () => {
     useConsent.setState({ waivers: [] });
-    const blocked = await purchaseWithWaiver(false, "app.skalzy.ios.energy24h", async () => true);
+    const blocked = await purchaseWithWaiver(false, "app.skalzy.ios.unlimited24h", async () => true);
     expect(blocked.blocked).toBe(true);
     expect(useConsent.getState().waivers).toHaveLength(0);
-    await purchaseWithWaiver(true, "app.skalzy.ios.energy24h", async () => true);
+    await purchaseWithWaiver(true, "app.skalzy.ios.unlimited24h", async () => true);
     const [saved] = useConsent.getState().waivers;
-    expect(saved).toMatchObject({ productId: "app.skalzy.ios.energy24h", version: WITHDRAWAL_WAIVER_VERSION });
+    expect(saved).toMatchObject({ productId: "app.skalzy.ios.unlimited24h", version: WITHDRAWAL_WAIVER_VERSION });
     expect(typeof saved.acceptedAt).toBe("number");
   });
 

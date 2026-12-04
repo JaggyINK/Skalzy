@@ -11,7 +11,7 @@
 --   * Gemmes : gagnées en jouant (claim_gems, inchangé) ET achetables via l'App Store
 --     (app.skalzy.ios.gems500 / gems1500 / gems4000). Elles servent aux tenues de Puffy,
 --     au gel de série, à la recharge de vies et à la réparation de série (spend_gems).
---   * Vies illimitées 24 h / 7 jours (identifiants energy24h / energy7d) : inchangées côté
+--   * Vies illimitées 24 h / 7 jours (identifiants Apple unlimited24h / unlimited7d) : inchangées côté
 --     serveur, elles prolongent toujours profiles.energy_until (nom de colonne historique).
 --   * Le pack « 15 vies » (hearts15) est abandonné : il n'a jamais été vendu.
 --

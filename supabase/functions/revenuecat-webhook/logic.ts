@@ -16,8 +16,8 @@ export type ProductDef =
 // comme « produit_inconnu », sans effet.
 export const PRODUCTS: Readonly<Record<string, ProductDef>> = {
   "app.skalzy.ios.hearts5": { kind: "consumable", effect: { extra_lives: 5 } },
-  "app.skalzy.ios.energy24h": { kind: "consumable", effect: { energy_seconds: 24 * 3600 } },
-  "app.skalzy.ios.energy7d": { kind: "consumable", effect: { energy_seconds: 7 * 24 * 3600 } },
+  "app.skalzy.ios.unlimited24h": { kind: "consumable", effect: { energy_seconds: 24 * 3600 } },
+  "app.skalzy.ios.unlimited7d": { kind: "consumable", effect: { energy_seconds: 7 * 24 * 3600 } },
   "app.skalzy.ios.gems500": { kind: "consumable", effect: { gems: 500 } },
   "app.skalzy.ios.gems1500": { kind: "consumable", effect: { gems: 1500 } },
   "app.skalzy.ios.gems4000": { kind: "consumable", effect: { gems: 4000 } },

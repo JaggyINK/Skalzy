@@ -94,7 +94,7 @@ Règles pures dans `src/lib/gamification.ts` (tests : `src/__tests__/lives.test.
 - Révision (`/review`) : 5 exercices déjà vus, ratés en priorité ; 4/5 = +1 vie, 3 par jour, plafond 5, erreurs gratuites.
 - Skalzy Pro prioritaire sur tout le reste.
 - « Plus de vies » : par-dessus la leçon à 0 vie, ou route `/out-of-hearts` quand on veut en commencer une à 0.
-- Produits consommables : `app.skalzy.ios.hearts5`, `.hearts15`, `.energy24h`, `.energy7d` (mock : achat après confirmation, sans débit).
+- Produits consommables : `app.skalzy.ios.hearts5`, `.unlimited24h`, `.unlimited7d` (mock : achat après confirmation, sans débit).
 
 Captures en dev : `EXPO_PUBLIC_DEV_LIVES=empty|energy|pack` force l'état des vies au lancement.
 
@@ -132,7 +132,7 @@ Schéma et réglages du dashboard : `../supabase/migrations/0001_initial.sql` et
 - `configure` avec l'id Supabase si connecté, sinon anonyme ; `logIn` / `logOut` à chaque changement de session.
 - Pro = entitlement **`pro`** actif **ou** `pro_until` (jours offerts par le parrainage) pas encore passé (`src/lib/pro.ts`).
 - Offres : offering par défaut (packages Annual / Monthly), prix localisés du store ; prix codés en dur en repli.
-- Packs : `getProducts` sur `app.skalzy.ios.hearts5`, `.hearts15`, `.energy24h`, `.energy7d`. Crédit local après la
+- Packs : `getProducts` sur `app.skalzy.ios.hearts5`, `.unlimited24h`, `.unlimited7d`. Crédit local après la
   transaction ; TODO : webhook RevenueCat -> table `purchases_ledger` comme source de vérité.
 - Avant chaque achat : case obligatoire de renonciation au droit de rétractation (CGU art. 9, L221-28 13°),
   horodatée en local (`src/store/consentStore.ts`). Liens CGU / Confidentialité / mentions légales : `src/lib/legal.ts`.

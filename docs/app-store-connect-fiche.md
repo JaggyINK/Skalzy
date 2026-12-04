@@ -96,12 +96,12 @@ Images (1024 × 1024) : `assets/app-store/offres/5-vies.png`, `vies-illimitees-2
 | Nom de référence | Identifiant de produit | Prix | FR : nom | FR : description | EN : nom | EN : description |
 |---|---|---|---|---|---|---|
 | `5 vies` | `app.skalzy.ios.hearts5` | 0,99 € | `5 vies` | `5 vies pour continuer ta leçon` | `5 lives` | `5 lives to keep learning` |
-| `Vies illimitées 24 h` | `app.skalzy.ios.energy24h` | **3,99 €** | `Vies illimitées 24 h` | `Aucune vie perdue pendant 24 heures` | `Unlimited lives 24h` | `No lives lost for 24 hours` |
-| `Vies illimitées 7 jours` | `app.skalzy.ios.energy7d` | **6,99 €** | `Vies illimitées 7 jours` | `Aucune vie perdue pendant 7 jours` | `Unlimited lives 7 days` | `No lives lost for 7 days` |
+| `Vies illimitées 24 h` | `app.skalzy.ios.unlimited24h` | **3,99 €** | `Vies illimitées 24 h` | `Aucune vie perdue pendant 24 heures` | `Unlimited lives 24h` | `No lives lost for 24 hours` |
+| `Vies illimitées 7 jours` | `app.skalzy.ios.unlimited7d` | **6,99 €** | `Vies illimitées 7 jours` | `Aucune vie perdue pendant 7 jours` | `Unlimited lives 7 days` | `No lives lost for 7 days` |
 
 Pour les 2 packs de vies illimitées déjà créés : change le **prix** (1,99 € → 3,99 € et 4,99 € → 6,99 €), le
 **nom de référence** et les **localisations FR et EN**. L'identifiant de produit ne change pas (il ne peut pas
-être modifié chez Apple) : `energy24h` et `energy7d` restent des identifiants techniques, jamais affichés.
+être modifié chez Apple) : `unlimited24h` et `unlimited7d` sont des identifiants techniques, jamais affichés.
 
 Remarques pour la vérification :
 

@@ -52,8 +52,8 @@ test("pack de vies : +5, clé = transaction_id", () => {
 });
 
 test("vies illimitées : 24 h et 7 j en secondes, INITIAL_PURCHASE accepté aussi", () => {
-  const p24 = planEvent({ type: "INITIAL_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.energy24h", transaction_id: "t1" });
-  const p7 = planEvent({ type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.energy7d", transaction_id: "t2", environment: "SANDBOX" });
+  const p24 = planEvent({ type: "INITIAL_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.unlimited24h", transaction_id: "t1" });
+  const p7 = planEvent({ type: "NON_RENEWING_PURCHASE", app_user_id: USER, product_id: "app.skalzy.ios.unlimited7d", transaction_id: "t2", environment: "SANDBOX" });
   assert.ok(p24.action === "apply" && p24.write.p_effect.energy_seconds === 86400);
   assert.ok(p7.action === "apply" && p7.write.p_effect.energy_seconds === 604800 && p7.write.p_environment === "SANDBOX");
 });

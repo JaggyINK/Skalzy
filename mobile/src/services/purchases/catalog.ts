@@ -48,7 +48,7 @@ export interface PurchaseResult {
 
 /**
  * Achats consommables : vies (5 vies, vies illimitées 24 h / 7 jours) et packs de gemmes.
- * `energy24h` / `energy7d` : noms internes historiques (identifiants Apple figés) des vies illimitées.
+ * `energy24h` / `energy7d` : noms internes des vies illimitées (identifiants Apple : `unlimited24h` / `unlimited7d`).
  */
 export type ConsumableId = "hearts5" | "energy24h" | "energy7d" | "gems500" | "gems1500" | "gems4000";
 
@@ -139,7 +139,7 @@ export const CONSUMABLES: readonly Consumable[] = [
   },
   {
     id: "energy24h",
-    productId: "app.skalzy.ios.energy24h",
+    productId: "app.skalzy.ios.unlimited24h",
     title: "Vies illimitées 24 h",
     shortLabel: "24 h",
     price: 3.99,
@@ -148,7 +148,7 @@ export const CONSUMABLES: readonly Consumable[] = [
   },
   {
     id: "energy7d",
-    productId: "app.skalzy.ios.energy7d",
+    productId: "app.skalzy.ios.unlimited7d",
     title: "Vies illimitées 7 jours",
     shortLabel: "7 jours",
     price: 6.99,

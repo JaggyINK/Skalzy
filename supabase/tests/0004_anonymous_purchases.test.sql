@@ -144,7 +144,7 @@ declare
 begin
   r := public.apply_revenuecat_transfer('evt-tr-4', array[anon], array[ines::text], 'SANDBOX', null);
   assert (r ->> 'livres')::int = 0, 'T6 : rien en attente au moment du transfert';
-  r := public.apply_revenuecat_event('a4-tx-5', anon, 'app.skalzy.ios.energy24h', 'NON_RENEWING_PURCHASE', 'SANDBOX',
+  r := public.apply_revenuecat_event('a4-tx-5', anon, 'app.skalzy.ios.unlimited24h', 'NON_RENEWING_PURCHASE', 'SANDBOX',
          now(), '{"energy_seconds": 86400}', jsonb_build_object('app_user_id', anon));
   assert r ->> 'status' = 'ok', format('T6 : livré au compte relié : %s', r);
   assert (select energy_until from public.profiles where id = ines) = now() + interval '24 hours', 'T6 : vies illimitées 24 h';
