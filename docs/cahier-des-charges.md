@@ -228,7 +228,7 @@ Nouvelle économie (04/12/2026) : gemmes achetables, vies illimitées 24 h / 7 j
 - [ ] **Toi** : App Store Connect → supprimer « 15 vies » (`app.skalzy.ios.hearts15`)
 - [ ] **Toi** : RevenueCat → importer les 3 produits gemmes (consommables, hors entitlement), supprimer `hearts15` s'il a été importé ; mêmes produits et prix dans le Test Store
 - [ ] **Toi** : Supabase → installer la migration 0003, lancer `supabase/tests/0003_gem_packs_skins.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0003)
-- [ ] Images 1024 × 1024 des 3 packs de gemmes et capture de la boutique pour la vérification Apple
+- [x] Images 1024 × 1024 des offres (vies illimitées 24 h et 7 jours refaites avec des cœurs, 3 packs de gemmes) dans `assets/app-store/offres/` ; reste la capture de la boutique pour la vérification Apple
 
 Achats faits en invité (04/12/2026) : un pack acheté sans compte doit être livré au compte créé ensuite (règle Apple des consommables) :
 - [x] Serveur : migration `0004_anonymous_purchases.sql` (achat d'un id `$RCAnonymousID:…` gardé en attente au registre, livré une seule fois au compte via l'événement `TRANSFER` ou les alias d'un événement ultérieur ; lien appris gardé pour un webhook en retard ; remboursement avant livraison = rien, après = retrait) ; webhook : `TRANSFER` → `apply_revenuecat_transfer` — tests SQL 0001 → 0004 passés sur Postgres 17 (Docker), 20 tests Node des fonctions serveur
