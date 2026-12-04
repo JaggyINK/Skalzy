@@ -272,12 +272,12 @@ Achats d'invité réclamés après un compte neuf (04/12/2026) : `Purchases.logI
 - [ ] Liste d'attente : formulaire Brevo (double opt-in) à brancher dans `site/config.json`
 - [x] Emails de connexion : Brevo (SMTP) + Cloudflare Email Routing (`contact@`, `noreply@skalzy.app`), modèles en français (`supabase/templates/`) — testé
 - [ ] App Store Connect : URL de confidentialité `https://skalzy.app/confidentialite/`, support `https://skalzy.app/support/`, marketing `https://skalzy.app`
-- [ ] Plan de lancement TikTok / Instagram
+- [ ] Plan de lancement TikTok / Instagram / YouTube / Facebook (comptes créés : instagram.com/app.skalzy, page Facebook Skalzy, chaîne YouTube)
 
 ### Phase 7 — Après le lancement
 - [ ] Ligues hebdomadaires
 - [ ] Nouveaux modules
-- [ ] Version anglaise (traduction + adaptation des exemples)
+- [ ] **Version 1.1 : anglais complet** (décidé le 04/12/2026 : lancement en français d'abord) — système de langues (i18n) pour l'interface, 231 leçons traduites **et adaptées** (statuts, fiscalité, devises UK/US à la place de micro-entreprise/SIRET/TVA), documents légaux, fiche App Store, visuels, e-mails, site
 - [ ] Version iPad
 - [ ] Android (si la demande le justifie)
 
