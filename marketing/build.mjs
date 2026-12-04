@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Visuels App Store de Skalzy, composés en HTML puis « photographiés » au pixel près par Chrome (macOS).
-// Sortie : assets/app-store/marketing/ (captures vitrine 1206 × 2622 et en-tête 5244 × 2950).
+// Sortie : assets/app-store/marketing/ (captures vitrine 1206 × 2622, en-tête 5244 × 2950, résultats de recherche 3840 × 2560).
 // Usage : node marketing/build.mjs   (captures brutes lues dans assets/app-store/captures/)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -84,6 +84,33 @@ ${phones
 </body></html>`;
 }
 
+/** Résultats de recherche (3840 × 2560, format 3:2) : titre en haut, 3 iPhone centrés, Puffy. */
+function searchResult() {
+  const phones = [
+    { shot: "02-module.png", left: 640, top: 1180, rot: -7, w: 760 },
+    { shot: "01-home.png", left: 1490, top: 980, rot: 0, w: 860 },
+    { shot: "04-ask.png", left: 2440, top: 1180, rot: 7, w: 760 },
+  ];
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${BASE_CSS}
+body{width:3840px;height:2560px;position:relative;background:radial-gradient(120% 110% at 50% 0%,#FFFFFF 0%,#E3FAEF 40%,#9FE8C3 100%)}
+.text{position:absolute;top:210px;left:0;right:0;text-align:center}
+.kicker{font-weight:900;font-size:84px;letter-spacing:10px;text-transform:uppercase;color:#157A4C;margin-bottom:40px}
+h1{font-weight:900;font-size:230px;line-height:1.02;letter-spacing:-5px}
+.phone{padding:20px;border-radius:120px}
+.phone img.screen{border-radius:100px}
+.island{top:46px;width:210px;height:60px}
+</style></head><body>
+<div class="text"><p class="kicker">L'e-commerce en 5 minutes par jour</p><h1>De zéro à ta première vente</h1></div>
+${phones
+  .map(
+    (p) =>
+      `<div class="phone" style="left:${p.left}px;top:${p.top}px;width:${p.w}px;transform:rotate(${p.rot}deg)"><img class="screen" src="${url(`assets/app-store/captures/${p.shot}`)}"><div class="island"></div></div>`,
+  )
+  .join("")}
+<img class="puffy" style="width:640px;left:3060px;top:1500px" src="${url("assets/mascot/poses/puffy-menthe-fete.png")}">
+</body></html>`;
+}
+
 const SLIDES = [
   { file: "01-premiere-vente", shot: "01-home.png", kicker: "Skalzy", title: "De zéro à ta première vente", theme: "mint", puffy: "assets/mascot/poses/puffy-menthe-fete.png" },
   { file: "02-parcours", shot: "02-module.png", kicker: "26 modules", title: "Un parcours clair, étape par étape", theme: "coral", puffy: "assets/mascot/outfits/puffy-menthe-cap.png", puffySide: "left" },
@@ -114,4 +141,5 @@ function render(html, name, w, h) {
 mkdirSync(out, { recursive: true });
 for (const s of SLIDES) render(slide(s), s.file, 1206, 2622);
 render(header(), "en-tete", 5244, 2950);
-console.log(`[marketing] ${SLIDES.length} captures + en-tête -> assets/app-store/marketing/`);
+render(searchResult(), "resultats-recherche", 3840, 2560);
+console.log(`[marketing] ${SLIDES.length} captures, en-tête et résultats de recherche -> assets/app-store/marketing/`);
