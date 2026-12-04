@@ -24,7 +24,7 @@ import { InfoRow, SheetCard, SheetScaffold, SheetSection } from "./SheetScaffold
 const REGEN_HOURS = HEART_REGEN_MS / 3_600_000;
 
 /** Feuille « Tes vies » : stock, recharge en direct, révision (+1 vie), packs (5 vies, illimitées 24 h / 7 jours) et Skalzy Pro. */
-export function LivesSheet() {
+export function LivesSheet({ packsFirst = false }: { packsFirst?: boolean }) {
   const lives = useLives(60_000);
   const review = useReviewAvailability();
   const plans = usePlans();
@@ -65,7 +65,7 @@ export function LivesSheet() {
 
   let offers: ReactNode;
   if (unlimited?.kind === "pro") offers = <ProActive />;
-  else if (unlimited || full) {
+  else if ((unlimited || full) && !packsFirst) {
     // Vies pleines ou illimitées : la révision d'abord, les packs passent au second plan.
     offers = (
       <>

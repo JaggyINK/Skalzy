@@ -59,8 +59,8 @@ export default function Shop() {
   const lives = useLives();
   const repair = useStreakRepair();
   const { gemPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout();
-  // Lien direct vers une catégorie (`/shop?category=prestige`), sinon celle du skin porté.
-  const params = useLocalSearchParams<{ category?: string }>();
+  // Lien direct vers une catégorie (`/shop?category=prestige`), sinon celle du skin porté ; `/shop?section=gems` : packs de gemmes.
+  const params = useLocalSearchParams<{ category?: string; section?: string }>();
   const linked = OUTFIT_CATEGORIES.find((cat) => cat.id === params.category);
   const [selected, setSelected] = useState<OutfitId>(() => (linked ? outfitsIn(linked.id)[0].id : (equipped ?? OUTFITS[0].id)));
   const [category, setCategory] = useState<OutfitCategoryId>(() => linked?.id ?? getOutfit(equipped ?? OUTFITS[0].id).category);
@@ -258,6 +258,7 @@ export default function Shop() {
           style={styles.gemsSection}
           onLayout={(e) => {
             gemsY.current = e.nativeEvent.layout.y;
+            if (params.section === "gems") scroll.current?.scrollTo({ y: gemsY.current, animated: false });
           }}
         >
           <Txt variant="heading" accessibilityRole="header" style={styles.sectionTitle}>
