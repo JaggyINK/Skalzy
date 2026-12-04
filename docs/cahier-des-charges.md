@@ -205,7 +205,7 @@ Motivation façon Duolingo :
 
 ### Phase 5 — Qualité
 - [x] Menu « Outils de test » (Pro simulé, nouveau départ, vies, gemmes, accès direct aux mini-jeux) — visible en dev et en TestFlight interne seulement
-- [~] **Toi** : compte expo.dev + `eas build` — build simulateur fait et vérifié (2026-12-04) ; restent iPhone puis TestFlight
+- [~] **Toi** : compte expo.dev + `eas build` — build simulateur fait et vérifié ; build TestFlight 0.1.0 (3) envoyé à App Store Connect (2026-12-04) ; restent l’installation sur iPhone et les testeurs
 - [ ] Tests sur simulateurs et vrais iPhone
 - [ ] Accessibilité (VoiceOver, texte dynamique, contraste)
 - [ ] Bêta TestFlight avec 20 à 50 testeurs
