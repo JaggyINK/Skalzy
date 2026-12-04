@@ -34,4 +34,4 @@ node_modules/
 # macOS
 .DS_Store
 /assets/icons/sheets/
-/assets/mascot/outfits/planche-tenues.png
+/assets/mascot/outfits/planche-*.png
