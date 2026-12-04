@@ -24,8 +24,9 @@ L'application Skalzy est éditée par :
 
 **Hébergement des données des comptes (base de données, authentification) :**
 
-- Supabase, Inc. (infrastructure cloud opérée sur Amazon Web Services)
-- Adresse : [À COMPLÉTER : adresse postale de Supabase, Inc., à vérifier sur https://supabase.com/privacy]
+- Supabase Pte. Ltd. (infrastructure cloud opérée sur Amazon Web Services)
+- Adresse : 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513
+- Contact : privacy@supabase.io
 - Site : https://supabase.com
 - Région d'hébergement des données : Union européenne
 
@@ -33,11 +34,6 @@ L'application Skalzy est éditée par :
 
 - Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, République d'Irlande
 - Site : https://www.apple.com/fr/
-
-**Mises à jour de l'application :**
-
-- Expo (650 Industries, Inc.), États-Unis, via le service EAS (Expo Application Services)
-- Site : https://expo.dev
 
 ## 4. Propriété intellectuelle
 

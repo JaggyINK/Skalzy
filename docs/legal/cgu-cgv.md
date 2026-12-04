@@ -8,11 +8,11 @@ Salut 👋 Ces conditions (les « **Conditions** ») encadrent l'utilisation de 
 
 Skalzy est éditée par **Sagar MIR, entrepreneur individuel (EI)** exerçant sous le régime de la micro-entreprise :
 
-- Adresse : [À COMPLÉTER : adresse postale]
-- SIRET : [À COMPLÉTER : numéro SIRET]
 - Email : **app.skalzy@gmail.com**
 
-Dans ces Conditions, « **nous** » désigne l'éditeur et « **tu** » désigne l'utilisateur de l'app. Les mentions complètes figurent dans les [Mentions légales](./mentions-legales.md).
+Les coordonnées complètes de l'éditeur (adresse, immatriculation) figurent dans les [Mentions légales](./mentions-legales.md).
+
+Dans ces Conditions, « **nous** » désigne l'éditeur et « **tu** » désigne l'utilisateur de l'app.
 
 ## 2. Acceptation des Conditions
 
@@ -22,7 +22,7 @@ Les achats se font via l'App Store : ils sont aussi soumis aux conditions géné
 
 ## 3. Le service
 
-Skalzy t'apprend les bases de l'e-commerce et du business en ligne avec des leçons courtes, des exercices, des quiz et des mini-jeux, dans un format ludique (XP, séries, vies, badges, mascotte).
+Skalzy t'apprend les bases de l'e-commerce et du business en ligne avec des leçons courtes, des exercices, des quiz et des mini-jeux, dans un format ludique (XP, séries, vies, badges, mascotte). Avec un compte, tu peux aussi participer aux **ligues hebdomadaires** et ajouter des **amis**. La fonction **« Demande à Puffy »** répond à tes questions à partir du contenu des leçons (voir l'article 12).
 
 Skalzy est un service d'apprentissage. Il ne s'agit pas d'une formation professionnelle certifiante ni d'un accompagnement personnalisé.
 
@@ -33,6 +33,7 @@ Skalzy est un service d'apprentissage. Il ne s'agit pas d'une formation professi
 - **Mode invité** : tu peux commencer sans compte. Ta progression reste alors uniquement sur ton iPhone et peut être perdue si tu désinstalles l'app ou changes d'appareil.
 - **Compte** : tu peux créer un compte avec Sign in with Apple ou avec une adresse email. Tu t'engages à fournir des informations exactes, à garder tes identifiants confidentiels, et à ne créer qu'un seul compte. Tu es responsable de ce qui se passe sur ton compte ; préviens-nous sans tarder en cas d'utilisation non autorisée.
 - **Pseudo** : choisis un pseudo respectueux, qui ne porte pas atteinte aux droits d'autrui (pas d'insulte, de contenu discriminatoire, de nom de marque ou d'usurpation d'identité). Nous pouvons modifier ou retirer un pseudo contraire à ces règles.
+- **Profil public** : avec un compte, ton pseudo, la couleur et la tenue de ta mascotte, ta série et ton XP sont **visibles par les autres utilisateurs** dans les ligues, la recherche d'amis et le fil de tes amis. Ton email et ton code de parrainage ne sont jamais affichés.
 
 ## 5. Accès gratuit et ses limites
 
@@ -41,7 +42,7 @@ Skalzy est téléchargeable et utilisable gratuitement, avec les limites suivant
 - accès à **3 modules au maximum**, choisis par toi parmi les modules disponibles ;
 - **5 vies au maximum** : une erreur dans une leçon coûte une vie ;
 - les vies se rechargent automatiquement, **1 vie toutes les 4 heures** ;
-- une **révision réussie** (session de 5 exercices déjà vus) rend 1 vie, **3 fois par jour au maximum**.
+- une **révision réussie** (au moins 4 bonnes réponses sur 5 exercices déjà vus) rend 1 vie, **3 fois par jour au maximum**.
 
 Quand tu n'as plus de vies, tu peux attendre la recharge, faire une révision, acheter un pack ou passer à Skalzy Pro.
 
@@ -189,6 +190,8 @@ Skalzy aborde des sujets comme le choix d'un statut juridique, la TVA, la fiscal
 - Les exemples, chiffres et calculs (marge, ROAS, CPA, budgets…) sont des **illustrations** : ils ne garantissent **aucun résultat** ni aucun revenu.
 - Les outils, sites et plateformes cités (outils no-code, réseaux sociaux, régies publicitaires, outils d'IA) sont mentionnés à titre d'exemple. Nous n'avons pas de lien avec eux sauf mention contraire, et leur utilisation se fait sous ta responsabilité et selon leurs propres conditions.
 
+**« Demande à Puffy »** : les réponses sont rédigées automatiquement, directement sur ton iPhone, par le modèle d'intelligence artificielle d'Apple (sur les appareils compatibles), à partir des extraits des leçons de Skalzy. Elles peuvent être **incomplètes ou inexactes** : vérifie toujours dans la leçon citée. Sur les autres appareils, Puffy affiche simplement les passages des leçons qui correspondent à ta question. Les mêmes limites que ci-dessus s'appliquent : ce n'est pas un conseil professionnel.
+
 **Avant toute décision importante** (création d'entreprise, choix de statut, obligations de TVA, investissement publicitaire), vérifie les informations auprès des sources officielles (par exemple service-public.fr, impots.gouv.fr, urssaf.fr) ou d'un professionnel.
 
 ## 13. Propriété intellectuelle
@@ -249,9 +252,9 @@ Pour toute réclamation, écris d'abord à **app.skalzy@gmail.com**. Nous te ré
 
 Si ta réclamation écrite n'a pas abouti, tu peux recourir **gratuitement** à un médiateur de la consommation, dans un délai d'un an à compter de ta réclamation écrite (articles L612-1 et suivants du Code de la consommation) :
 
-- Médiateur : [À COMPLÉTER : nom du médiateur de la consommation]
-- Adresse : [À COMPLÉTER : adresse postale du médiateur]
-- Site : [À COMPLÉTER : site internet du médiateur]
+- Médiateur : **CM2C** (Centre de la Médiation de la Consommation de Conciliateurs de Justice)
+- Adresse : 49 rue de Ponthieu, 75008 Paris
+- Site : https://www.cm2c.net (formulaire en ligne : https://www.cm2c.net/declarer-un-litige.php)
 
 ## 19. Droit applicable et litiges
 
