@@ -5,10 +5,52 @@ import { useSettings } from "../store/settingsStore";
 declare const __dirname: string;
 const fs = jest.requireActual("fs") as { readFileSync(path: string): Uint8Array };
 
+type StatusListener = (status: { didJustFinish: boolean }) => void;
+interface FakePlayer {
+  play: jest.Mock;
+  pause: jest.Mock;
+  seekTo: jest.Mock;
+  remove: jest.Mock;
+  playing: boolean;
+  volume: number;
+  finish: () => void;
+}
+
 const mockPlay = jest.fn();
-const mockSeek = jest.fn(() => Promise.resolve());
+const mockSeek = jest.fn((_seconds: number) => Promise.resolve());
 const mockRemove = jest.fn();
-const mockCreate = jest.fn(() => ({ play: mockPlay, seekTo: mockSeek, remove: mockRemove, volume: 1 }));
+const mockUnsubscribe = jest.fn();
+let mockPlayers: FakePlayer[] = [];
+const mockCreate = jest.fn(() => {
+  let listener: StatusListener = () => undefined;
+  const player: FakePlayer = {
+    play: jest.fn(() => {
+      mockPlay();
+      player.playing = true;
+    }),
+    pause: jest.fn(() => {
+      player.playing = false;
+    }),
+    seekTo: mockSeek,
+    remove: mockRemove,
+    playing: false,
+    volume: 1,
+    finish: () => {
+      player.playing = false;
+      listener({ didJustFinish: true });
+    },
+  };
+  Object.assign(player, {
+    addListener: (_event: string, fn: StatusListener) => {
+      listener = fn;
+      return { remove: mockUnsubscribe };
+    },
+  });
+  mockPlayers.push(player);
+  return player;
+});
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const mockMode = jest.fn((_mode: unknown) => Promise.resolve());
 
 jest.mock("expo-audio", () => ({
@@ -27,18 +69,54 @@ describe("sons", () => {
   beforeEach(() => {
     releaseSounds();
     jest.clearAllMocks();
+    mockPlayers = [];
     useSettings.setState({ soundsEnabled: true });
   });
 
-  it("joue un son depuis le début, en respectant le mode silencieux et la musique", () => {
-    playSound("correct");
-    playSound("correct");
-    expect(mockCreate).toHaveBeenCalledTimes(1);
-    expect(mockSeek).toHaveBeenCalledWith(0);
-    expect(mockPlay).toHaveBeenCalledTimes(2);
+  it("joue un son, en respectant le mode silencieux et la musique", () => {
+    playSound("correct", 1_000);
+    expect(mockPlay).toHaveBeenCalledTimes(1);
     expect(mockMode).toHaveBeenCalledWith(
       expect.objectContaining({ playsInSilentMode: false, interruptionMode: "mixWithOthers" }),
     );
+  });
+
+  it("enchaîné vite : une autre voix prend le relais, le son en cours n'est pas coupé", () => {
+    playSound("correct", 1_000);
+    playSound("correct", 1_100);
+    playSound("correct", 1_200);
+    const [a, b, c] = mockPlayers;
+    expect([a.play, b.play, c.play].map((p) => p.mock.calls.length)).toEqual([1, 1, 1]);
+    expect(a.pause).not.toHaveBeenCalled();
+  });
+
+  it("toutes les voix occupées : la plus ancienne repart du début, après le rembobinage", async () => {
+    [1_000, 1_100, 1_200].forEach((t) => playSound("correct", t));
+    playSound("correct", 1_300);
+    const first = mockPlayers[0];
+    expect(first.pause).toHaveBeenCalled();
+    expect(mockSeek).toHaveBeenCalledWith(0);
+    expect(first.play).toHaveBeenCalledTimes(1);
+    await flush();
+    expect(first.play).toHaveBeenCalledTimes(2);
+  });
+
+  it("double déclenchement (moins de 45 ms) : un seul son", () => {
+    playSound("tap", 1_000);
+    playSound("tap", 1_020);
+    expect(mockPlay).toHaveBeenCalledTimes(1);
+  });
+
+  it("une voix qui finit est rembobinée, puis rejoue sans délai", async () => {
+    playSound("chest", 1_000);
+    const [voice] = mockPlayers;
+    voice.finish();
+    await flush();
+    expect(mockSeek).toHaveBeenCalledWith(0);
+    mockSeek.mockClear();
+    playSound("chest", 5_000);
+    expect(voice.play).toHaveBeenCalledTimes(2);
+    expect(mockSeek).not.toHaveBeenCalled();
   });
 
   it("ne joue rien quand les sons sont coupés", () => {
@@ -58,9 +136,11 @@ describe("sons", () => {
 
   it("précharge puis libère tous les lecteurs", () => {
     const release = startSounds();
-    expect(mockCreate).toHaveBeenCalledTimes(SOUND_IDS.length);
+    const voices = mockCreate.mock.calls.length;
+    expect(voices).toBeGreaterThanOrEqual(SOUND_IDS.length);
     release();
-    expect(mockRemove).toHaveBeenCalledTimes(SOUND_IDS.length);
+    expect(mockRemove).toHaveBeenCalledTimes(voices);
+    expect(mockUnsubscribe).toHaveBeenCalledTimes(voices);
   });
 
   it.each(SOUND_IDS)("%s.wav : WAV 16 bits mono 44,1 kHz, < 1 s et < 60 ko", (id) => {

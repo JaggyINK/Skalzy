@@ -27,7 +27,37 @@ const VOLUMES: Record<SoundId, number> = {
   tap: 0.35,
 };
 
-const players = new Map<SoundId, AudioPlayer>();
+/**
+ * Voix par son : enchaîner vite (taps, réponses rapides) ne coupe pas le son précédent et ne le
+ * « saute » pas. Chaque voix est rembobinée dès qu'elle finit, pour repartir sans délai.
+ */
+const VOICES: Record<SoundId, number> = {
+  correct: 3,
+  wrong: 2,
+  lessonComplete: 1,
+  gems: 2,
+  chest: 1,
+  trophy: 1,
+  tap: 3,
+};
+
+/** Même son redemandé dans ce délai (double déclenchement) : ignoré. */
+const MIN_GAP_MS = 45;
+
+interface Voice {
+  player: AudioPlayer;
+  /** Au début du son, prête à jouer tout de suite. */
+  ready: boolean;
+  release: () => void;
+}
+
+interface SoundChannel {
+  voices: Voice[];
+  next: number;
+  lastPlayedAt: number;
+}
+
+const channels = new Map<SoundId, SoundChannel>();
 let audioMode: Promise<void> | null = null;
 
 /**
@@ -44,26 +74,68 @@ function ensureAudioMode(): Promise<void> {
   return audioMode;
 }
 
-function playerFor(id: SoundId): AudioPlayer {
-  let player = players.get(id);
-  if (!player) {
-    player = createAudioPlayer(SOURCES[id]);
-    player.volume = VOLUMES[id];
-    players.set(id, player);
+function createVoice(id: SoundId): Voice {
+  const player = createAudioPlayer(SOURCES[id]);
+  player.volume = VOLUMES[id];
+  const voice: Voice = { player, ready: true, release: () => undefined };
+  const subscription = player.addListener("playbackStatusUpdate", (status) => {
+    if (!status.didJustFinish) return;
+    void player
+      .seekTo(0)
+      .then(() => {
+        voice.ready = true;
+      })
+      .catch(() => undefined);
+  });
+  voice.release = () => subscription.remove();
+  return voice;
+}
+
+function channelFor(id: SoundId): SoundChannel {
+  let channel = channels.get(id);
+  if (!channel) {
+    channel = { voices: Array.from({ length: VOICES[id] }, () => createVoice(id)), next: 0, lastPlayedAt: -Infinity };
+    channels.set(id, channel);
   }
-  return player;
+  return channel;
+}
+
+/** Lance une voix : directement si elle est rembobinée, sinon après le rembobinage (jamais au milieu). */
+function start(voice: Voice): void {
+  if (voice.ready) {
+    voice.ready = false;
+    voice.player.play();
+    return;
+  }
+  voice.player.pause();
+  void voice.player
+    .seekTo(0)
+    .then(() => {
+      voice.ready = false;
+      voice.player.play();
+    })
+    .catch(() => undefined);
 }
 
 export const areSoundsEnabled = () => useSettings.getState().soundsEnabled;
 
 /** Joue un son court (sans effet si les sons sont coupés dans le profil). Ne lève jamais. */
-export function playSound(id: SoundId): void {
+export function playSound(id: SoundId, now: number = Date.now()): void {
   if (!areSoundsEnabled()) return;
   try {
     void ensureAudioMode();
-    const player = playerFor(id);
-    void player.seekTo(0).catch(() => undefined);
-    player.play();
+    const channel = channelFor(id);
+    if (now - channel.lastPlayedAt < MIN_GAP_MS) return;
+    channel.lastPlayedAt = now;
+    // Une voix libre et rembobinée en priorité ; sinon la plus ancienne repart du début.
+    const free = channel.voices.find((v) => v.ready && !v.player.playing);
+    if (free) {
+      start(free);
+      return;
+    }
+    const voice = channel.voices[channel.next];
+    channel.next = (channel.next + 1) % channel.voices.length;
+    start(voice);
   } catch {
     // Un son raté ne doit jamais casser l'interface.
   }
@@ -74,7 +146,7 @@ export function startSounds(): () => void {
   void ensureAudioMode();
   if (areSoundsEnabled()) {
     try {
-      SOUND_IDS.forEach(playerFor);
+      SOUND_IDS.forEach(channelFor);
     } catch {
       // Lecteurs créés à la demande en repli.
     }
@@ -83,12 +155,15 @@ export function startSounds(): () => void {
 }
 
 export function releaseSounds(): void {
-  players.forEach((player) => {
-    try {
-      player.remove();
-    } catch {
-      // déjà libéré
-    }
-  });
-  players.clear();
+  channels.forEach((channel) =>
+    channel.voices.forEach((voice) => {
+      try {
+        voice.release();
+        voice.player.remove();
+      } catch {
+        // déjà libéré
+      }
+    }),
+  );
+  channels.clear();
 }
