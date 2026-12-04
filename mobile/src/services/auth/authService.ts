@@ -15,7 +15,7 @@ export type AuthOutcome =
   | { ok: false; message: string; cancelled?: boolean };
 
 export const NOT_CONFIGURED_MESSAGE =
-  "Les comptes arrivent très bientôt 🛠️ En attendant, ta progression reste sauvegardée sur ce téléphone.";
+  "Les comptes arrivent très bientôt. En attendant, ta progression reste sauvegardée sur ce téléphone.";
 
 /** Adresse de retour des emails : skalzy://auth/callback (exp://…/--/auth/callback dans Expo Go). */
 export const authRedirectUrl = () => Linking.createURL("auth/callback");

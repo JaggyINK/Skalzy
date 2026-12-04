@@ -1,4 +1,4 @@
-// Gemmes 💎 : monnaie virtuelle gagnée en jouant, jamais achetable avec de l'argent (pour l'instant).
+// Gemmes : monnaie virtuelle gagnée en jouant, jamais achetable avec de l'argent (pour l'instant).
 // Règles pures : le solde ne passe jamais sous 0, une dépense impossible ne change rien.
 
 export const GEMS = {

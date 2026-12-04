@@ -1,8 +1,9 @@
 import { StyleSheet, View } from "react-native";
 
 import { Txt } from "../../components/Txt";
-import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
+import { fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Puffy } from "../../components/Puffy";
 
 interface NotificationPreviewProps {
   title: string;
@@ -18,8 +19,8 @@ export function NotificationPreview({ title, body }: NotificationPreviewProps) {
       accessible
       accessibilityLabel={`Exemple de notification : ${title}. ${body}`}
     >
-      <View style={[styles.icon, { backgroundColor: c.primary }]}>
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.iconText}>🐡</Txt>
+      <View style={[styles.icon, { backgroundColor: c.tint }]}>
+        <Puffy size={36} float={false} />
       </View>
       <View style={styles.texts}>
         <View style={styles.meta}>
@@ -50,8 +51,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: space.md,
   },
-  icon: { width: 40, height: 40, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  iconText: { fontSize: 22, lineHeight: 28 },
+  icon: { width: 40, height: 40, borderRadius: 10, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   texts: { flex: 1, gap: 1 },
   meta: { flexDirection: "row", justifyContent: "space-between" },
   app: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 14, letterSpacing: 0.6 },

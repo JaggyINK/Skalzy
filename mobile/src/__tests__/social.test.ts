@@ -295,7 +295,7 @@ describe("amis : cycle de vie d'une demande", () => {
   it("alerte « demande d'ami reçue » : une seule fois par demande", () => {
     const requests = [{ userId: B, pseudo: "Bilal", theme: "corail" as const, outfit: null, streak: 0, streakLastDay: null, xp: 0, weeklyXp: 0, requestedAt: 1_000 }];
     const first = addAlerts({ alerts: [], knownIds: [] }, friendRequestAlerts(requests, 5_000));
-    expect(first.alerts[0]).toMatchObject({ kind: "friendRequest", path: "/friends", title: "Bilal veut être ton ami·e 👋" });
+    expect(first.alerts[0]).toMatchObject({ kind: "friendRequest", path: "/friends", title: "Bilal veut être ton ami·e" });
     expect(addAlerts(first, friendRequestAlerts(requests, 9_000))).toBe(first);
   });
 

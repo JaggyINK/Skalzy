@@ -10,6 +10,7 @@ import { fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Button } from "./Button";
 import { Txt } from "./Txt";
+import { IconText } from "./Icon";
 
 interface ReferralCodeInputProps {
   /** Replié derrière un lien « J'ai un code de parrainage » (déplié si un code arrive d'un lien). */
@@ -44,7 +45,9 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   if (redeemedCode || referredOnServer) {
     return (
       <Animated.View entering={FadeIn} style={[styles.done, { backgroundColor: c.tint, borderColor: c.progress }]}>
-        <Txt variant="bodyBold">{redeemedCode ? `🎉 Code ${redeemedCode} activé` : "🎉 Parrainage activé"}</Txt>
+        <IconText icon="party" iconSize={24} variant="bodyBold">
+          {redeemedCode ? `Code ${redeemedCode} activé` : "Parrainage activé"}
+        </IconText>
         <Txt variant="caption" muted>
           {awaitingServer
             ? `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts. Validation finale dès que tu es connecté à ton compte.`
@@ -57,9 +60,9 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   if (!open) {
     return (
       <Pressable onPress={() => setOpen(true)} accessibilityRole="button" style={styles.link} hitSlop={8}>
-        <Txt variant="bodyBold" color={c.accent} center>
-          🎁 J’ai un code de parrainage
-        </Txt>
+        <IconText icon="gift" iconSize={24} variant="bodyBold" color={c.accent} center>
+          J’ai un code de parrainage
+        </IconText>
       </Pressable>
     );
   }
@@ -83,7 +86,9 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
 
   return (
     <Animated.View entering={FadeInDown} style={[styles.box, { borderColor: c.line, backgroundColor: c.surface }]}>
-      <Txt variant="bodyBold">🎁 J’ai un code de parrainage</Txt>
+      <IconText icon="gift" iconSize={24} variant="bodyBold">
+        J’ai un code de parrainage
+      </IconText>
       <Txt variant="caption" muted>
         Tu gagnes {REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.
       </Txt>

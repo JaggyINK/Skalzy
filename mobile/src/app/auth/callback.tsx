@@ -44,7 +44,7 @@ export default function AuthCallback() {
       <View style={styles.body}>
         <Puffy size={160} pose={error ? "oups" : "reflechit"} />
         <Txt variant="title" center accessibilityRole="header">
-          {error ? "Ce lien ne marche pas 😕" : "Connexion en cours…"}
+          {error ? "Ce lien ne marche pas" : "Connexion en cours…"}
         </Txt>
         {error ? (
           <Txt variant="body" muted center accessibilityLiveRegion="polite">

@@ -32,6 +32,8 @@ import { useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon, IconText, type IconName } from "../../components/Icon";
+import { ModuleArt } from "../../components/ModuleArt";
 
 export default function Profile() {
   const c = useColors();
@@ -80,10 +82,10 @@ export default function Profile() {
       {signedIn ? <AccountCard /> : <SaveProgressBanner />}
 
       <View style={styles.statsGrid}>
-        <Stat icon="⚡" label="XP total" value={String(xp)} />
-        <Stat icon="🔥" label="Série" value={`${streak} j`} />
-        <Stat icon="📚" label="Leçons" value={String(completedCount)} />
-        <Stat icon="🏅" label="Badges" value={String(badges.length)} />
+        <Stat icon="bolt" label="XP total" value={String(xp)} />
+        <Stat icon="flame" label="Série" value={`${streak} j`} />
+        <Stat icon="books" label="Leçons" value={String(completedCount)} />
+        <Stat icon="badge" label="Badges" value={String(badges.length)} />
       </View>
 
       <View style={[styles.box, { borderColor: c.line }]}>
@@ -108,7 +110,7 @@ export default function Profile() {
             lives.mode === "energy" ? { borderColor: c.xp, backgroundColor: c.surface } : { borderColor: c.line },
           ]}
         >
-          <Txt style={styles.proIcon}>{lives.mode === "energy" ? "⚡" : "❤️"}</Txt>
+          <Icon name={lives.mode === "energy" ? "bolt" : "heart"} size={32} />
           <View style={styles.flex}>
             <Txt variant="bodyBold">
               {lives.mode === "energy" && lives.energyUntil !== null
@@ -138,7 +140,7 @@ export default function Profile() {
         accessibilityRole="button"
         style={[styles.proCard, { backgroundColor: isPro ? c.tint : c.inverseBg }]}
       >
-        <Txt style={styles.proIcon}>{isPro ? "⭐" : "🚀"}</Txt>
+        <Icon name={isPro ? "star" : "rocket"} size={32} />
         <View style={styles.flex}>
           <Txt variant="bodyBold" color={isPro ? c.ink : c.inverseInk}>
             {isPro ? (untilText ? `Pro jusqu'au ${untilText}` : "Skalzy Pro actif") : "Passer à Skalzy Pro"}
@@ -162,7 +164,7 @@ export default function Profile() {
         accessibilityRole="button"
         style={[styles.row, { borderColor: c.line }]}
       >
-        <Txt style={styles.proIcon}>🎁</Txt>
+        <Icon name="gift" size={32} />
         <View style={styles.flex}>
           <Txt variant="bodyBold">Parrainer mes amis</Txt>
           <Txt variant="caption" muted>
@@ -193,7 +195,7 @@ export default function Profile() {
               accessible
               accessibilityLabel={`Badge ${m.badge.name}, module ${m.title}`}
             >
-              <Txt style={styles.badgeEmoji}>{m.emoji}</Txt>
+              <ModuleArt module={m} size={44} />
               <Txt variant="caption" center numberOfLines={2} style={styles.badgeName}>
                 {m.badge.name}
               </Txt>
@@ -274,14 +276,14 @@ function LegalRow({ label, onPress, divider = false }: { label: string; onPress:
   );
 }
 
-function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
+function Stat({ icon, label, value }: { icon: IconName; label: string; value: string }) {
   const c = useColors();
   return (
     <View style={styles.statCell}>
       <View style={[styles.stat, { borderColor: c.line }]} accessible accessibilityLabel={`${label} : ${value}`}>
-        <Txt style={styles.statValue}>
-          {icon} {value}
-        </Txt>
+        <IconText icon={icon} iconSize={26} style={styles.statValue}>
+          {value}
+        </IconText>
         <Txt variant="caption" muted>
           {label}
         </Txt>
@@ -301,11 +303,9 @@ const styles = StyleSheet.create({
   levelRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   badge: { width: "31%", borderWidth: 2, borderRadius: radius.md, padding: space.sm, alignItems: "center", gap: 4 },
-  badgeEmoji: { fontSize: 30, lineHeight: 38 },
   badgeName: { fontFamily: fonts.bold },
   reset: { marginTop: space.md },
   proCard: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, padding: space.lg },
-  proIcon: { fontSize: 26, lineHeight: 32 },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
   legalList: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },

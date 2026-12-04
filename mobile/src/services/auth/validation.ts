@@ -10,7 +10,7 @@ export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 export function validateEmail(email: string): string | null {
   const value = normalizeEmail(email);
   if (!value) return "Indique ton email.";
-  if (!EMAIL_RE.test(value)) return "Cet email a l'air incomplet. Vérifie-le 🧐";
+  if (!EMAIL_RE.test(value)) return "Cet email a l'air incomplet. Vérifie-le.";
   return null;
 }
 

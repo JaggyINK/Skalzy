@@ -26,12 +26,12 @@ export function isNetworkError(error: unknown): boolean {
   );
 }
 
-export const OFFLINE_MESSAGE = "Pas de connexion 📡 Vérifie ton réseau et réessaie.";
+export const OFFLINE_MESSAGE = "Pas de connexion. Vérifie ton réseau et réessaie.";
 export const GENERIC_MESSAGE = "Oups, Puffy s'est emmêlé les nageoires. Réessaie dans un instant.";
 
 const AUTH_MESSAGES: Record<string, string> = {
   invalid_credentials: "Email ou mot de passe incorrect.",
-  email_not_confirmed: "Confirme d'abord ton email : clique sur le lien qu'on t'a envoyé 📬",
+  email_not_confirmed: "Confirme d'abord ton email : clique sur le lien qu'on t'a envoyé",
   user_already_exists: "Un compte existe déjà avec cet email. Connecte-toi plutôt !",
   email_exists: "Un compte existe déjà avec cet email. Connecte-toi plutôt !",
   weak_password: "Mot de passe trop faible : 8 caractères minimum, avec au moins une lettre et un chiffre.",

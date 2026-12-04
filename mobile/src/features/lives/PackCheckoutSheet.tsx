@@ -6,11 +6,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
 import type { Consumable, ConsumablePurchaseResult } from "../../services/purchases";
-import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
+import { fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { LegalLinks } from "../legal/LegalLinks";
 import { useWaiverGate } from "../purchases/useWaiverGate";
 import { WaiverCheckbox } from "../purchases/WaiverCheckbox";
+import { Icon } from "../../components/Icon";
 
 interface PackCheckoutSheetProps {
   /** Pack choisi, ou null : feuille fermée. */
@@ -58,7 +59,7 @@ export function PackCheckoutSheet({ product, busy, onBuy, onClose }: PackCheckou
           <View style={[styles.grabber, { backgroundColor: c.line }]} />
           <Animated.View entering={FadeIn.delay(80)} style={styles.summary}>
             <View style={[styles.icon, { backgroundColor: isEnergy ? c.surface : c.errorTint }]}>
-              <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.iconText}>{isEnergy ? "⚡" : "❤️"}</Txt>
+              <Icon name={isEnergy ? "bolt" : "heart"} size={32} />
             </View>
             <View style={styles.flex}>
               <Txt variant="heading" accessibilityRole="header">
@@ -107,7 +108,6 @@ const styles = StyleSheet.create({
   grabber: { alignSelf: "center", width: 40, height: 5, borderRadius: 3, marginBottom: space.xs },
   summary: { flexDirection: "row", alignItems: "center", gap: space.md },
   icon: { width: 52, height: 52, borderRadius: 26, alignItems: "center", justifyContent: "center" },
-  iconText: { fontSize: 28, lineHeight: 34 },
   flex: { flex: 1 },
   price: { fontFamily: fonts.black, fontSize: 20, lineHeight: 26 },
   note: { fontSize: 11, lineHeight: 15 },

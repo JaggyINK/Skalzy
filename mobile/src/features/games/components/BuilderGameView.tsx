@@ -15,6 +15,7 @@ import { ContextCard } from "../../lesson/exercises/ContextCard";
 import { shuffle } from "../../lesson/engine/shuffle";
 import { gradeBuilder } from "../engine/builder";
 import type { GameProps } from "./types";
+import { Icon, IconText } from "../../../components/Icon";
 
 /** Assemble : choisir la bonne pièce pour chaque case, puis correction case par case. */
 export function BuilderGameView({ game, onFinish }: GameProps<BuilderGame>) {
@@ -72,11 +73,15 @@ export function BuilderGameView({ game, onFinish }: GameProps<BuilderGame>) {
                 ]}
               >
                 <View style={styles.slotHead}>
-                  <View style={[styles.slotNum, { backgroundColor: border }]}>
-                    <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.slotNumText} color={isActive || verdict !== undefined ? readableOn(border) : c.muted}>
-                      {verdict === true ? "✓" : verdict === false ? "✗" : i + 1}
-                    </Txt>
-                  </View>
+                  {verdict !== undefined ? (
+                    <Icon name={verdict ? "check" : "cross"} size={24} />
+                  ) : (
+                    <View style={[styles.slotNum, { backgroundColor: border }]}>
+                      <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.slotNumText} color={isActive ? readableOn(border) : c.muted}>
+                        {i + 1}
+                      </Txt>
+                    </View>
+                  )}
                   <Txt variant="label" muted style={styles.flex}>
                     {slot.label}
                   </Txt>
@@ -110,9 +115,15 @@ export function BuilderGameView({ game, onFinish }: GameProps<BuilderGame>) {
 
       {verdicts ? (
         <Animated.View entering={FadeInDown} style={styles.footer}>
-          <Txt variant="heading" center color={correctCount === game.slots.length ? c.accent : c.ink}>
-            {correctCount === game.slots.length ? "Assemblage parfait ! 🧩" : `${correctCount} / ${game.slots.length} pièces justes`}
-          </Txt>
+          {correctCount === game.slots.length ? (
+            <IconText icon="puzzle" iconSize={28} variant="heading" center color={c.accent}>
+              Assemblage parfait !
+            </IconText>
+          ) : (
+            <Txt variant="heading" center>
+              {`${correctCount} / ${game.slots.length} pièces justes`}
+            </Txt>
+          )}
           <Button
             label="Terminer"
             onPress={() =>

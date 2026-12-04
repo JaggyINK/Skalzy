@@ -133,13 +133,13 @@ const SEND_STATUSES: readonly SendRequestStatus[] = [
 ];
 
 export const SEND_REQUEST_TEXT: Record<SendRequestStatus, string> = {
-  envoyee: "Demande envoyée ! Puffy croise les nageoires 🤞",
-  acceptee: "Vous êtes amis ! Il ou elle t'avait déjà demandé 🎉",
+  envoyee: "Demande envoyée ! Puffy croise les nageoires.",
+  acceptee: "Vous êtes amis ! Il ou elle t'avait déjà demandé.",
   deja_amis: "Vous êtes déjà amis.",
   deja_demandee: "Ta demande est déjà partie. Patience !",
   bloque: "Impossible d'ajouter ce profil.",
   introuvable: "Ce profil n'existe plus.",
-  soi_meme: "C'est toi 😄 Partage plutôt ton code ami !",
+  soi_meme: "C'est toi. Partage plutôt ton code ami !",
   trop_de_demandes: "Tu as trop de demandes en attente. Annule-en quelques-unes d'abord.",
 };
 
@@ -169,7 +169,7 @@ export function friendRequestAlerts(incoming: readonly FriendRequest[], now: num
   return incoming.map((r) => ({
     id: `friend-request-${r.userId}-${r.requestedAt}`,
     kind: "friendRequest" as const,
-    title: `${r.pseudo} veut être ton ami·e 👋`,
+    title: `${r.pseudo} veut être ton ami·e`,
     body: "Accepte sa demande pour comparer vos séries et vos XP de la semaine.",
     at: r.requestedAt || now,
     path: "/friends",

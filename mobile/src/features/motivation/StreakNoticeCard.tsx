@@ -17,6 +17,7 @@ import { useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { IconText } from "../../components/Icon";
 
 /** Hook partagé (accueil, boutique) : réparation de série possible, prix, temps restant et action. */
 export function useStreakRepair() {
@@ -63,9 +64,9 @@ export const StreakNoticeCard = memo(function StreakNoticeCard({ style }: { styl
           <View style={styles.row}>
             <Puffy size={84} pose="bravo" />
             <View style={styles.flex}>
-              <Txt variant="label" color={c.accent}>
-                🧊 {n > 1 ? `${n} gels utilisés` : "Gel utilisé"}
-              </Txt>
+              <IconText icon="ice-cube" iconSize={20} gap={4} variant="label" color={c.accent}>
+                {n > 1 ? `${n} gels utilisés` : "Gel utilisé"}
+              </IconText>
               <Txt variant="heading">Ta série de {streak} jours est sauvée !</Txt>
               <Txt variant="caption" muted>
                 {n > 1 ? `Tu as manqué ${n} jours` : "Tu as manqué une journée"} : {n > 1 ? "tes gels ont" : "ton gel a"} pris le
@@ -92,9 +93,9 @@ export const StreakNoticeCard = memo(function StreakNoticeCard({ style }: { styl
         <View style={styles.row}>
           <Puffy size={84} pose="degonfle" />
           <View style={styles.flex}>
-            <Txt variant="label" color={c.heart}>
-              💔 Série perdue
-            </Txt>
+            <IconText icon="heart-broken" iconSize={20} gap={4} variant="label" color={c.heart}>
+              Série perdue
+            </IconText>
             <Txt variant="heading">
               {notice.count} jour{notice.count > 1 ? "s" : ""} de série envolé{notice.count > 1 ? "s" : ""}
             </Txt>
@@ -109,7 +110,9 @@ export const StreakNoticeCard = memo(function StreakNoticeCard({ style }: { styl
           {repair.available ? (
             <>
               <Button
-                label={repair.cost === 0 ? "Réparer (Pro)" : `Réparer · ${formatGems(repair.cost)} 💎`}
+                label={repair.cost === 0 ? "Réparer (Pro)" : `Réparer · ${formatGems(repair.cost)}`}
+                icon={repair.cost === 0 ? undefined : "gem"}
+                accessibilityLabel={repair.cost === 0 ? "Réparer (Pro)" : `Réparer pour ${formatGems(repair.cost)} gemmes`}
                 onPress={() => void repair.repair()}
                 style={styles.flex}
               />

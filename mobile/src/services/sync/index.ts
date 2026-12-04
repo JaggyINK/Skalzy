@@ -20,7 +20,7 @@ import { pendingClaimGems } from "./queue";
 
 /** Message montré une fois quand un compte prend le relais des gemmes de l'invité (anti-triche : pas d'import). */
 export const GEMS_RESET_NOTICE =
-  "Tes gemmes repartent de zéro, mais ta progression est sauvegardée 🐡 Tes prochaines gemmes sont gardées sur ton compte.";
+  "Tes gemmes repartent de zéro, mais ta progression est sauvegardée. Tes prochaines gemmes sont gardées sur ton compte.";
 
 /** Pendant l'application d'une fusion, les changements de store ne relancent pas de synchro. */
 let applying = false;

@@ -13,21 +13,22 @@ import { useAccount } from "../../store/accountStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { TextField } from "./TextField";
+import { IconText, type IconName } from "../../components/Icon";
 
 const PROVIDER_LABEL: Record<string, string> = { apple: "Apple", email: "Email" };
 
-function useSyncLabel(): string {
+function useSyncLabel(): { icon: IconName; text: string } {
   const now = useNow(30_000);
   const status = useAccount((s) => s.syncStatus);
   const lastSyncAt = useAccount((s) => s.lastSyncAt);
   const pending = useAccount((s) => s.queue.length);
-  if (status === "syncing") return "🔄 Sauvegarde en cours…";
-  if (status === "offline") return "📡 Hors ligne : ta progression sera envoyée au retour du réseau";
-  if (status === "error") return "⚠️ Sauvegarde impossible pour l'instant. On réessaie bientôt.";
-  if (pending > 0) return "⏳ Sauvegarde en attente";
-  if (lastSyncAt === null) return "☁️ Progression liée à ton compte";
+  if (status === "syncing") return { icon: "refresh", text: "Sauvegarde en cours…" };
+  if (status === "offline") return { icon: "offline", text: "Hors ligne : ta progression sera envoyée au retour du réseau" };
+  if (status === "error") return { icon: "warning", text: "Sauvegarde impossible pour l'instant. On réessaie bientôt." };
+  if (pending > 0) return { icon: "hourglass", text: "Sauvegarde en attente" };
+  if (lastSyncAt === null) return { icon: "cloud", text: "Progression liée à ton compte" };
   const ago = now - lastSyncAt;
-  return ago < 60_000 ? "✅ Sauvegardé à l'instant" : `✅ Sauvegardé il y a ${formatDuration(ago)}`;
+  return { icon: "check", text: ago < 60_000 ? "Sauvegardé à l'instant" : `Sauvegardé il y a ${formatDuration(ago)}` };
 }
 
 /** Compte connecté : pseudo modifiable, email, état de la sauvegarde, message éventuel du serveur. */
@@ -76,9 +77,9 @@ export function AccountCard() {
           </View>
         ) : null}
       </View>
-      <Txt variant="caption" muted accessibilityLiveRegion="polite">
-        {syncLabel}
-      </Txt>
+      <IconText icon={syncLabel.icon} iconSize={18} variant="caption" muted accessibilityLiveRegion="polite">
+        {syncLabel.text}
+      </IconText>
       {notice ? (
         <Animated.View entering={FadeIn} style={[styles.notice, { backgroundColor: c.errorTint }]}>
           <Txt variant="caption" color={c.errorDark} style={styles.flex}>

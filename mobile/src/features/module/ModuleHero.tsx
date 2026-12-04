@@ -9,6 +9,7 @@ import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import type { Module } from "../../types/content";
 import { withAlpha } from "./pathGeometry";
+import { Icon, IconText } from "../../components/Icon";
 
 interface ModuleHeroProps {
   module: Module;
@@ -68,9 +69,9 @@ export const ModuleHero = memo(function ModuleHero({ module, completion, doneCou
           style={styles.objHead}
           hitSlop={8}
         >
-          <Txt variant="heading" style={styles.flex}>
-            🎯 Tu sauras…
-          </Txt>
+          <IconText icon="target" iconSize={24} variant="heading" containerStyle={styles.flex}>
+            Tu sauras…
+          </IconText>
           {hidden > 0 && (
             <View style={[styles.chip, { backgroundColor: c.tint }]}>
               <Txt variant="caption" color={c.accent} style={styles.chipText} maxFontSizeMultiplier={FONT_SCALE.compact}>
@@ -86,11 +87,7 @@ export const ModuleHero = memo(function ModuleHero({ module, completion, doneCou
             entering={reduceMotion || i < OBJECTIVES_PREVIEW ? undefined : FadeInDown.delay((i - OBJECTIVES_PREVIEW) * 40)}
             style={styles.objective}
           >
-            <View style={[styles.check, { backgroundColor: c.tint }]}>
-              <Txt color={c.accent} style={styles.checkText} maxFontSizeMultiplier={1}>
-                ✓
-              </Txt>
-            </View>
+            <Icon name="check" size={20} style={styles.check} />
             <Txt variant="caption" style={styles.flex}>
               {objective}
             </Txt>
@@ -122,7 +119,6 @@ const styles = StyleSheet.create({
   chip: { borderRadius: radius.pill, paddingHorizontal: space.sm + 2, paddingVertical: 3 },
   chipText: { fontFamily: fonts.extrabold },
   objective: { flexDirection: "row", gap: space.sm, alignItems: "flex-start" },
-  check: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", marginTop: -1 },
-  checkText: { fontFamily: fonts.black, fontSize: 12, lineHeight: 15 },
+  check: { marginTop: 0 },
   flex: { flex: 1 },
 });

@@ -1,9 +1,10 @@
 import * as Haptics from "expo-haptics";
 import { useCallback } from "react";
-import { type StyleProp, StyleSheet, type ViewStyle } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 
 import { fonts, HIT, radius } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon, type IconName } from "./Icon";
 import { Pressable3D } from "./Pressable3D";
 import { Txt } from "./Txt";
 
@@ -11,10 +12,12 @@ export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 interface ButtonProps {
   label: string;
+  /** Icône 3D affichée avant le libellé. */
+  icon?: IconName;
   onPress: () => void;
   variant?: ButtonVariant;
   disabled?: boolean;
-  /** Libellé VoiceOver si le texte visible contient des emoji ou des flèches. */
+  /** Libellé VoiceOver si le texte visible contient des flèches. */
   accessibilityLabel?: string;
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
@@ -24,6 +27,7 @@ interface ButtonProps {
 
 export function Button({
   label,
+  icon,
   onPress,
   variant = "primary",
   disabled,
@@ -71,14 +75,19 @@ export function Button({
       style={style}
       faceStyle={styles.face}
     >
-      <Txt style={styles.label} color={palette.text} numberOfLines={2} center maxFontSizeMultiplier={1.5}>
-        {label}
-      </Txt>
+      <View style={styles.row}>
+        {icon && <Icon name={icon} size={22} style={disabled ? styles.dim : undefined} />}
+        <Txt style={styles.label} color={palette.text} numberOfLines={2} center maxFontSizeMultiplier={1.5}>
+          {label}
+        </Txt>
+      </View>
     </Pressable3D>
   );
 }
 
 const styles = StyleSheet.create({
   face: { minHeight: HIT + 6, paddingHorizontal: 20, paddingVertical: 12, alignItems: "center", justifyContent: "center" },
-  label: { fontFamily: fonts.extrabold, fontSize: 16, letterSpacing: 1, textTransform: "uppercase" },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: "100%" },
+  dim: { opacity: 0.45 },
+  label: { flexShrink: 1, fontFamily: fonts.extrabold, fontSize: 16, letterSpacing: 1, textTransform: "uppercase" },
 });

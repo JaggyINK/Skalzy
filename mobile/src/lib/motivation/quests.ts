@@ -1,5 +1,6 @@
 // Quêtes du jour : 3 quêtes tirées chaque jour de façon déterministe (graine = date), progression,
 // récompense en gemmes à la complétion et coffre bonus quand les 3 sont faites. Règles pures.
+import type { IconName } from "../../icons/icons.generated";
 
 export type QuestKind = "lessons" | "xp" | "perfectGame" | "perfectLesson" | "combo" | "review" | "correct";
 
@@ -7,22 +8,22 @@ export interface QuestDef {
   id: string;
   kind: QuestKind;
   title: string;
-  icon: string;
+  icon: IconName;
   target: number;
   reward: number;
 }
 
 /** Réserve de quêtes : on n'en tire jamais deux du même type le même jour. */
 export const QUEST_POOL: readonly QuestDef[] = [
-  { id: "lessons-2", kind: "lessons", title: "Termine 2 leçons", icon: "📚", target: 2, reward: 10 },
-  { id: "lessons-3", kind: "lessons", title: "Termine 3 leçons", icon: "📚", target: 3, reward: 15 },
-  { id: "xp-30", kind: "xp", title: "Gagne 30 XP", icon: "⚡", target: 30, reward: 10 },
-  { id: "xp-50", kind: "xp", title: "Gagne 50 XP", icon: "⚡", target: 50, reward: 15 },
-  { id: "perfect-game", kind: "perfectGame", title: "Fais un mini-jeu sans erreur", icon: "🎮", target: 1, reward: 15 },
-  { id: "perfect-lesson", kind: "perfectLesson", title: "Termine une leçon sans faute", icon: "✨", target: 1, reward: 15 },
-  { id: "combo-10", kind: "combo", title: "Réussis 10 exercices d'affilée", icon: "🎯", target: 10, reward: 20 },
-  { id: "review-1", kind: "review", title: "Fais une révision ou un entraînement", icon: "🔁", target: 1, reward: 10 },
-  { id: "correct-15", kind: "correct", title: "Donne 15 bonnes réponses", icon: "✅", target: 15, reward: 10 },
+  { id: "lessons-2", kind: "lessons", title: "Termine 2 leçons", icon: "books", target: 2, reward: 10 },
+  { id: "lessons-3", kind: "lessons", title: "Termine 3 leçons", icon: "books", target: 3, reward: 15 },
+  { id: "xp-30", kind: "xp", title: "Gagne 30 XP", icon: "bolt", target: 30, reward: 10 },
+  { id: "xp-50", kind: "xp", title: "Gagne 50 XP", icon: "bolt", target: 50, reward: 15 },
+  { id: "perfect-game", kind: "perfectGame", title: "Fais un mini-jeu sans erreur", icon: "controller", target: 1, reward: 15 },
+  { id: "perfect-lesson", kind: "perfectLesson", title: "Termine une leçon sans faute", icon: "sparkles", target: 1, reward: 15 },
+  { id: "combo-10", kind: "combo", title: "Réussis 10 exercices d'affilée", icon: "target", target: 10, reward: 20 },
+  { id: "review-1", kind: "review", title: "Fais une révision ou un entraînement", icon: "refresh", target: 1, reward: 10 },
+  { id: "correct-15", kind: "correct", title: "Donne 15 bonnes réponses", icon: "check", target: 15, reward: 10 },
 ];
 
 export const QUESTS_PER_DAY = 3;

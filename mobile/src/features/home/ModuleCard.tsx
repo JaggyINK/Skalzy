@@ -8,6 +8,7 @@ import { Txt } from "../../components/Txt";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import type { Module } from "../../types/content";
+import { Icon } from "../../components/Icon";
 
 interface ModuleCardProps {
   module: Module;
@@ -40,7 +41,7 @@ export const ModuleCard = memo(function ModuleCard({ module, completion, locked,
         <ModuleArt module={module} size={84} dimmed={locked} />
         {(locked || hasBadge) && (
           <View style={[styles.badge, { backgroundColor: locked ? c.surface : c.xp, borderColor: c.bg }]}>
-            <Txt style={styles.badgeIcon}>{locked ? "🔒" : "🏅"}</Txt>
+            <Icon name={locked ? "lock" : "badge"} size={22} />
           </View>
         )}
       </View>
@@ -74,7 +75,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  badgeIcon: { fontSize: 14, lineHeight: 18 },
   order: { fontSize: 11 },
   title: { flexGrow: 1, fontSize: 15, lineHeight: 20 },
   progressRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },

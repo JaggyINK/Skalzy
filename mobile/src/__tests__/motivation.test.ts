@@ -83,7 +83,7 @@ describe("gemmes", () => {
     expect(spendGems(-5, 0)).toEqual({ ok: true, balance: 0 });
   });
 
-  it("boutique : gel 200 💎 (2 max), recharge 350 💎 hors Pro, tenue achetée une fois", () => {
+  it("boutique : gel 200 gemmes (2 max), recharge 350 gemmes hors Pro, tenue achetée une fois", () => {
     expect(buyFreeze(FREEZE_COST, 0)).toEqual({ ok: true, gems: 0, freezes: 1 });
     expect(buyFreeze(1000, MAX_FREEZES)).toEqual({ ok: false, reason: "max" });
     expect(buyFreeze(FREEZE_COST - 1, 0)).toEqual({ ok: false, reason: "insufficient" });
@@ -110,7 +110,7 @@ describe("quêtes du jour", () => {
     expect(new Set(ids).size).toBeGreaterThan(1);
   });
 
-  it("récompenses entre 10 et 20 💎", () => {
+  it("récompenses entre 10 et 20 gemmes", () => {
     for (const q of QUEST_POOL) {
       expect(q.reward).toBeGreaterThanOrEqual(10);
       expect(q.reward).toBeLessThanOrEqual(20);

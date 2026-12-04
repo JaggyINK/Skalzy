@@ -10,15 +10,22 @@ import { MatchExercise } from "./MatchExercise";
 import { OrderExercise } from "./OrderExercise";
 import { TrueFalseExercise } from "./TrueFalseExercise";
 import { EXERCISE_TITLES, type ExerciseProps } from "./types";
+import { IconText } from "../../../components/Icon";
 
 /** Aiguille vers le composant de l'exercice selon son type. */
 export function ExerciseView({ exercise, onChange, result, retry }: ExerciseProps<Exercise> & { retry: boolean }) {
   const c = useColors();
   return (
     <View style={styles.root}>
-      <Txt variant="label" color={retry ? c.error : c.accent}>
-        {retry ? "On réessaie ↺" : EXERCISE_TITLES[exercise.type]}
-      </Txt>
+      {retry ? (
+        <IconText icon="refresh" iconSize={20} variant="label" color={c.error}>
+          On réessaie
+        </IconText>
+      ) : (
+        <Txt variant="label" color={c.accent}>
+          {EXERCISE_TITLES[exercise.type]}
+        </Txt>
+      )}
       {(() => {
         switch (exercise.type) {
           case "mcq":

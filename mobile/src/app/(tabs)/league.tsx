@@ -31,6 +31,7 @@ import { SOCIAL_ERROR_TEXT } from "../../services/social";
 import { useSocial } from "../../store/socialStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { IconText, type IconName } from "../../components/Icon";
 
 /** Ligue hebdomadaire : badge, compte à rebours jusqu'à lundi 00:00 (Paris), classement du groupe et zones. */
 export default function League() {
@@ -69,8 +70,8 @@ export default function League() {
         notice={
           error && league
             ? error === "offline"
-              ? `📡 Hors ligne : classement d'il y a ${formatDuration(Math.max(60_000, now - (fetchedAt ?? now)))}`
-              : SOCIAL_ERROR_TEXT[error]
+              ? { icon: "offline", text: `Hors ligne : classement d'il y a ${formatDuration(Math.max(60_000, now - (fetchedAt ?? now)))}` }
+              : { icon: "warning", text: SOCIAL_ERROR_TEXT[error] }
             : null
         }
         emptyText={error && !league ? SOCIAL_ERROR_TEXT[error] : null}
@@ -78,6 +79,12 @@ export default function League() {
       {showResult && result && <LeagueResultOverlay result={result} onClose={() => markResultSeen(result.weekStart)} />}
     </View>
   );
+}
+
+/** Bandeau sous l'en-tête (hors ligne, erreur). */
+interface LeagueNotice {
+  icon: IconName;
+  text: string;
 }
 
 interface LeagueListProps {
@@ -88,7 +95,7 @@ interface LeagueListProps {
   bottomInset: number;
   loading: boolean;
   onRefresh: () => void;
-  notice: string | null;
+  notice: LeagueNotice | null;
   emptyText: string | null;
 }
 
@@ -138,7 +145,7 @@ function LeagueList({ league, endsAt, now, topInset, bottomInset, loading, onRef
   );
 }
 
-const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }: { league: LeagueView | null; endsAt: number; now: number; notice: string | null }) {
+const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }: { league: LeagueView | null; endsAt: number; now: number; notice: LeagueNotice | null }) {
   const c = useColors();
   const tier = league?.tier ?? 1;
   const info = tierInfo(tier);
@@ -165,9 +172,9 @@ const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }:
             accessible
             accessibilityLabel={`La semaine se termine dans ${spokenCountdown(left)}, lundi à minuit, heure de Paris`}
           >
-            <Txt variant="caption" style={styles.bold}>
-              ⏳ Fin dans {formatCountdown(left)}
-            </Txt>
+            <IconText icon="hourglass" iconSize={16} gap={4} variant="caption" style={styles.bold}>
+              Fin dans {formatCountdown(left)}
+            </IconText>
           </View>
         </View>
       </Animated.View>
@@ -200,9 +207,9 @@ const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }:
       )}
       {notice && (
         <View style={[styles.notice, { backgroundColor: c.surface }]}>
-          <Txt variant="caption" muted>
-            {notice}
-          </Txt>
+          <IconText icon={notice.icon} iconSize={20} variant="caption" muted>
+            {notice.text}
+          </IconText>
         </View>
       )}
     </View>
@@ -287,7 +294,7 @@ function GuestLeague({ configured, topInset }: { configured: boolean; topInset: 
         Rejoins les ligues
       </Txt>
       <Txt variant="body" muted center>
-        Chaque semaine, affronte 30 apprenants avec tes XP. Le top 7 monte d’une ligue, de Bronze jusqu’à Diamant 💎
+        Chaque semaine, affronte 30 apprenants avec tes XP. Le top 7 monte d’une ligue, de Bronze jusqu’à Diamant.
       </Txt>
       {configured ? (
         <>
@@ -298,7 +305,7 @@ function GuestLeague({ configured, topInset }: { configured: boolean; topInset: 
         </>
       ) : (
         <Txt variant="bodyBold" center>
-          Les ligues arrivent très bientôt 🛠️
+          Les ligues arrivent très bientôt.
         </Txt>
       )}
     </View>

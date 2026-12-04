@@ -32,6 +32,7 @@ import { useIsTestPro, useTestModulesUnlocked } from "../../store/entitlementsSt
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { IconText } from "../../components/Icon";
 
 const GAME_COUNT = MODULES.reduce((n, m) => n + gamesOf(m).length, 0);
 
@@ -68,13 +69,13 @@ function TestTools() {
       <ScreenNav title="Outils de test" />
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <View style={[styles.banner, { backgroundColor: c.surface, borderColor: c.line }]}>
-          <Txt variant="caption" muted>
-            🧪 Réservé aux tests : visible en développement ou avec EXPO_PUBLIC_TEST_TOOLS=1 (TestFlight interne), jamais en
+          <IconText icon="tools" iconSize={22} variant="caption" muted>
+            Réservé aux tests : visible en développement ou avec EXPO_PUBLIC_TEST_TOOLS=1 (TestFlight interne), jamais en
             production. Les achats et les changements ici sont simulés, sur cet appareil.
-          </Txt>
+          </IconText>
         </View>
 
-        <Section title="Skalzy Pro" status={testPro ? "Pro (test) actif ⭐" : "Pro (test) inactif"}>
+        <Section title="Skalzy Pro" status={testPro ? "Pro (test) actif" : "Pro (test) inactif"}>
           <Button
             label={testPro ? "Désactiver Skalzy Pro" : "Activer Skalzy Pro"}
             variant={testPro ? "secondary" : "primary"}
@@ -118,7 +119,7 @@ function TestTools() {
 
         <Section
           title="Gemmes"
-          status={`${gems} 💎 · ${serverGems ? "gérées par le serveur" : "locales"}`}
+          status={`${gems} gemmes · ${serverGems ? "gérées par le serveur" : "locales"}`}
           caption={serverGems ? "Compte connecté en mode serveur : impossible d'ajouter des gemmes depuis l'app." : undefined}
         >
           <Button

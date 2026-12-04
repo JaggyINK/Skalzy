@@ -9,6 +9,7 @@ import { TROPHIES } from "../../lib/motivation/trophies";
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon, type IconName } from "../../components/Icon";
 
 const TOTAL_TIERS = TROPHIES.reduce((n, t) => n + t.tiers.length, 0);
 
@@ -20,15 +21,15 @@ export function ProfileMotivationRows() {
   const gems = useProgress((s) => s.gems);
   const freezes = useProgress((s) => s.streakFreezes);
 
-  const rows = [
-    { icon: "🏆", title: "Trophées", detail: `${tiers} / ${TOTAL_TIERS} paliers débloqués`, path: "/trophies" as const },
+  const rows: { icon: IconName; title: string; detail: string; path: "/trophies" | "/stats" | "/shop" }[] = [
+    { icon: "trophy", title: "Trophées", detail: `${tiers} / ${TOTAL_TIERS} paliers débloqués`, path: "/trophies" },
     {
-      icon: "📊",
+      icon: "chart",
       title: "Statistiques",
       detail: accuracy === null ? "XP de la semaine, calendrier, précision" : `Précision ${accuracy} % · XP, calendrier`,
-      path: "/stats" as const,
+      path: "/stats",
     },
-    { icon: "💎", title: "Boutique", detail: `${formatGems(gems)} gemmes · ${freezes}/${MAX_FREEZES} gels · tenues de Puffy`, path: "/shop" as const },
+    { icon: "shop-bag", title: "Boutique", detail: `${formatGems(gems)} gemmes · ${freezes}/${MAX_FREEZES} gels · tenues de Puffy`, path: "/shop" },
   ];
 
   return (
@@ -45,7 +46,7 @@ export function ProfileMotivationRows() {
             pressed && { backgroundColor: c.surface },
           ]}
         >
-          <Txt style={styles.icon}>{row.icon}</Txt>
+          <Icon name={row.icon} size={32} />
           <View style={styles.flex}>
             <Txt variant="bodyBold">{row.title}</Txt>
             <Txt variant="caption" muted numberOfLines={1}>
@@ -64,6 +65,5 @@ export function ProfileMotivationRows() {
 const styles = StyleSheet.create({
   list: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, minHeight: 64 },
-  icon: { fontSize: 24, lineHeight: 30 },
   flex: { flex: 1 },
 });

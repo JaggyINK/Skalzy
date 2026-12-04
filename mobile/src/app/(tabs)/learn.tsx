@@ -25,6 +25,7 @@ import { useProgress } from "../../store/progressStore";
 import type { ParcoursId } from "../../types/content";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { IconText } from "../../components/Icon";
 
 export default function Learn() {
   const c = useColors();
@@ -106,11 +107,11 @@ export default function Learn() {
               accessibilityLabel={`${slots} module${slots > 1 ? "s" : ""} gratuit${slots > 1 ? "s" : ""} restant${slots > 1 ? "s" : ""}. Passer à Skalzy Pro`}
               style={[styles.freeBanner, { backgroundColor: c.surface, borderColor: c.line }]}
             >
-              <Txt variant="caption" style={styles.flex}>
+              <IconText icon={slots > 0 ? "gift" : "lock"} iconSize={22} variant="caption" containerStyle={styles.flex}>
                 {slots > 0
-                  ? `🎁 ${slots} module${slots > 1 ? "s" : ""} gratuit${slots > 1 ? "s" : ""} au choix restant${slots > 1 ? "s" : ""}`
-                  : "🔒 Tes 3 modules gratuits sont choisis"}
-              </Txt>
+                  ? `${slots} module${slots > 1 ? "s" : ""} gratuit${slots > 1 ? "s" : ""} au choix restant${slots > 1 ? "s" : ""}`
+                  : "Tes 3 modules gratuits sont choisis"}
+              </IconText>
               <Txt variant="label" color={c.accent}>
                 Passer Pro ›
               </Txt>

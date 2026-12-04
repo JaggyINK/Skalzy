@@ -9,10 +9,11 @@ import { Puffy } from "../components/Puffy";
 import { Txt } from "../components/Txt";
 import { openAppPath } from "../features/notifications/openAppPath";
 import { useNow } from "../hooks/useNow";
-import { ALERT_ICONS, type AppAlert, formatRelative } from "../lib/alerts";
+import { ALERT_ICONS, type AppAlert, formatRelative, withoutEmoji } from "../lib/alerts";
 import { useAlerts } from "../store/alertsStore";
-import { FONT_SCALE, radius, space } from "../theme/tokens";
+import { radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon } from "../components/Icon";
 
 /** Centre d'alertes : événements récents (badges, parrainage, vies, énergie). Tout est marqué lu à l'ouverture. */
 export default function Alerts() {
@@ -72,12 +73,14 @@ export default function Alerts() {
 function AlertRow({ alert, unread, now, onPress }: { alert: AppAlert; unread: boolean; now: number; onPress: () => void }) {
   const c = useColors();
   const when = formatRelative(alert.at, now);
+  const title = withoutEmoji(alert.title);
+  const body = withoutEmoji(alert.body);
   return (
     <Pressable
       onPress={onPress}
       disabled={!alert.path}
       accessibilityRole={alert.path ? "button" : "text"}
-      accessibilityLabel={`${unread ? "Nouveau. " : ""}${alert.title}. ${alert.body}. ${when}`}
+      accessibilityLabel={`${unread ? "Nouveau. " : ""}${title}. ${body}. ${when}`}
       style={({ pressed }) => [
         styles.row,
         { borderColor: unread ? c.primary : c.line, backgroundColor: unread ? c.tint : c.bg },
@@ -85,14 +88,14 @@ function AlertRow({ alert, unread, now, onPress }: { alert: AppAlert; unread: bo
       ]}
     >
       <View style={[styles.iconWrap, { backgroundColor: c.surface }]}>
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.icon}>{ALERT_ICONS[alert.kind]}</Txt>
+        <Icon name={ALERT_ICONS[alert.kind]} size={32} />
       </View>
       <View style={styles.texts}>
         <Txt variant="bodyBold" numberOfLines={2}>
-          {alert.title}
+          {title}
         </Txt>
         <Txt variant="caption" muted>
-          {alert.body}
+          {body}
         </Txt>
         <Txt variant="caption" color={c.accent}>
           {when}
@@ -113,7 +116,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.md },
   pressed: { opacity: 0.85 },
   iconWrap: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  icon: { fontSize: 24, lineHeight: 30 },
   texts: { flex: 1, gap: 2 },
   dot: { width: 10, height: 10, borderRadius: 5 },
 });

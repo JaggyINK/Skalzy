@@ -12,6 +12,7 @@ import { SHADOW } from "../theme/themes";
 import { radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Txt } from "./Txt";
+import { Icon, type IconName } from "./Icon";
 
 export type ToastTone = "success" | "info" | "error";
 
@@ -41,7 +42,7 @@ export function showToast(message: string, tone: ToastTone = "success"): void {
 }
 
 const VISIBLE_MS = 2800;
-const ICONS: Record<ToastTone, string> = { success: "✅", info: "ℹ️", error: "⚠️" };
+const ICONS: Record<ToastTone, IconName> = { success: "check", info: "lightbulb", error: "warning" };
 
 export function ToastHost() {
   const current = useToast((s) => s.current);
@@ -79,7 +80,7 @@ function ToastView({ item }: { item: ToastItem }) {
           accessibilityHint="Touche pour fermer"
           style={[styles.card, { backgroundColor: c.inverseBg, borderColor: accent }]}
         >
-          <Txt style={styles.icon}>{ICONS[item.tone]}</Txt>
+          <Icon name={ICONS[item.tone]} size={26} />
           <Txt variant="bodyBold" color={c.inverseInk} style={styles.flex}>
             {item.message}
           </Txt>
@@ -104,6 +105,5 @@ const styles = StyleSheet.create({
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
   },
-  icon: { fontSize: 20, lineHeight: 26 },
   flex: { flex: 1 },
 });

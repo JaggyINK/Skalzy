@@ -7,6 +7,7 @@ import { useNotifications } from "../../store/notificationsStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { useNotificationPermission } from "./useNotificationPermission";
+import { Icon } from "../../components/Icon";
 
 /** Profil : accès aux réglages des notifications et, si iOS les a coupées, lien direct vers les Réglages. */
 export function NotificationsProfileRows() {
@@ -32,7 +33,7 @@ export function NotificationsProfileRows() {
         accessibilityLabel={`Notifications. ${caption}`}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: c.surface }]}
       >
-        <Txt style={styles.icon}>🔔</Txt>
+        <Icon name="bell" size={32} />
         <View style={styles.flex}>
           <Txt variant="bodyBold">Notifications</Txt>
           <Txt variant="caption" muted>
@@ -49,7 +50,7 @@ export function NotificationsProfileRows() {
           accessibilityRole="link"
           style={({ pressed }) => [styles.row, { borderTopColor: c.line, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: c.surface }]}
         >
-          <Txt style={styles.icon}>⚙️</Txt>
+          <Icon name="gear" size={32} />
           <Txt variant="body" style={styles.flex}>
             Ouvrir les Réglages iOS
           </Txt>
@@ -65,6 +66,5 @@ export function NotificationsProfileRows() {
 const styles = StyleSheet.create({
   list: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, minHeight: 64 },
-  icon: { fontSize: 24, lineHeight: 30 },
   flex: { flex: 1, paddingVertical: space.sm },
 });

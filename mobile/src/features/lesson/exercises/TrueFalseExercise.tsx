@@ -8,10 +8,11 @@ import { radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { TrueFalseExercise as TrueFalseType } from "../../../types/content";
 import type { ExerciseProps } from "./types";
+import { Icon } from "../../../components/Icon";
 
 const OPTIONS = [
-  { value: true, label: "Vrai", icon: "👍" },
-  { value: false, label: "Faux", icon: "👎" },
+  { value: true, label: "Vrai", icon: "check" },
+  { value: false, label: "Faux", icon: "cross" },
 ] as const;
 
 export function TrueFalseExercise({ exercise, onChange, result }: ExerciseProps<TrueFalseType>) {
@@ -44,7 +45,7 @@ export function TrueFalseExercise({ exercise, onChange, result }: ExerciseProps<
               onChange({ kind: "boolean", value: option.value });
             }}
           >
-            <Txt style={styles.icon}>{option.icon}</Txt>
+            <Icon name={option.icon} size={40} />
             <Txt variant="bodyBold">{option.label}</Txt>
           </ChoiceTile>
         ))}
@@ -58,5 +59,4 @@ const styles = StyleSheet.create({
   statement: { borderRadius: radius.lg, borderWidth: 2, padding: space.xl },
   row: { flexDirection: "row", gap: space.md },
   flex: { flex: 1 },
-  icon: { fontSize: 32, lineHeight: 40 },
 });

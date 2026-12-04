@@ -4,7 +4,7 @@
 //   jours-là). S'il n'y a pas assez de gels pour couvrir TOUS les jours manqués, la série est perdue et les
 //   gels sont gardés (ils n'auraient servi à rien).
 // - Réparation : dans les 48 h qui suivent la perte d'une série d'au moins 3 jours, on peut la réparer
-//   (400 💎, gratuit avec Pro). Les jours manqués comptent alors comme protégés.
+//   (400 gemmes, gratuit avec Pro). Les jours manqués comptent alors comme protégés.
 import type { Streak } from "../gamification";
 import { addDays, dayKey, dayRange, daysBetween, startOfDay } from "./days";
 

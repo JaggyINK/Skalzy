@@ -102,7 +102,7 @@ export interface ProgressData {
   missedExercises: Record<string, MissedExercise>;
 
   // --- Motivation (v4, locales pour l'instant : voir README « Synchro des données de motivation ») ---
-  /** Gemmes 💎 (jamais négatives). */
+  /** Gemmes (jamais négatives). */
   gems: number;
   /** Gels de série en stock (2 au plus). */
   streakFreezes: number;
@@ -195,7 +195,7 @@ interface ProgressActions {
   /** Jours manqués : consomme les gels ou constate la perte de la série (idempotent). */
   checkStreak: () => StreakEvent | null;
   dismissStreakNotice: () => void;
-  /** Répare la série perdue (400 💎, gratuit avec Pro). */
+  /** Répare la série perdue (400 gemmes, gratuit avec Pro). */
   repairStreak: (isPro: boolean) => ShopAction;
   buyFreeze: () => ShopAction;
   buyHeartsRefill: (isPro: boolean) => ShopAction;

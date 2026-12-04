@@ -63,15 +63,15 @@ function TrainingComplete({ params }: { params: Params }) {
       title={passed ? "Bien entraîné !" : "Ça rentre !"}
       subtitle={
         passed
-          ? "Tes points faibles deviennent des points forts 💪"
+          ? "Tes points faibles deviennent des points forts."
           : "Les exercices ratés reviendront bientôt : c'est comme ça qu'on retient."
       }
       pose={passed ? "bravo" : "reflechit"}
       confetti={passed}
       stats={[
-        { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "🎯", color: c.accent },
-        { label: "XP", value: xp, prefix: "+", icon: "⚡", color: c.xp },
-        { label: "Gemmes", value: gems, prefix: "+", icon: "💎", color: c.gem },
+        { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "target", color: c.accent },
+        { label: "XP", value: xp, prefix: "+", icon: "bolt", color: c.xp },
+        { label: "Gemmes", value: gems, prefix: "+", icon: "gem", color: c.gem },
       ]}
       actions={
         <>
@@ -104,7 +104,7 @@ function ReviewComplete({ params }: { params: Params }) {
 
   const title = rewarded ? "+1 vie !" : passed ? "Révision réussie !" : "Presque !";
   const subtitle = rewarded
-    ? "Bien joué, Puffy reprend des forces ❤️"
+    ? "Bien joué, Puffy reprend des forces."
     : passed
       ? review.left === 0
         ? "Tu as déjà gagné tes 3 vies de révision aujourd'hui."
@@ -112,8 +112,8 @@ function ReviewComplete({ params }: { params: Params }) {
       : `Il faut ${REVIEW_PASS_CORRECT} bonnes réponses sur ${total} pour gagner une vie. Retente !`;
 
   const stats: CelebrationStat[] = [
-    { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "🎯", color: c.accent },
-    { label: "Vies", value: lives.count, icon: "❤️", color: c.heart },
+    { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "target", color: c.accent },
+    { label: "Vies", value: lives.count, icon: "heart", color: c.heart },
   ];
 
   return (
@@ -158,18 +158,18 @@ function LessonResult({ params }: { params: Params }) {
   const title = isQuiz ? (passed ? "Quiz réussi !" : "Presque !") : mistakes === 0 ? "Sans faute !" : "Leçon terminée !";
   const subtitle = isQuiz
     ? passed
-      ? `Tu décroches le badge « ${module?.badge.name ?? ""} » 🏅`
+      ? `Tu décroches le badge « ${module?.badge.name ?? ""} ».`
       : `${score} % du premier coup. Il en faut 70 % pour le badge : retente quand tu veux !`
     : mistakes === 0
-      ? "Bonus de 5 XP et 5 💎 pour la perfection ✨"
+      ? "Bonus de 5 XP et 5 gemmes pour la perfection."
       : "Chaque erreur t'a appris un truc. Continue comme ça !";
 
   const stats: CelebrationStat[] = [
-    { label: "XP gagnés", value: xp, prefix: "+", icon: "⚡", color: c.xp },
-    { label: "Gemmes", value: gems, prefix: "+", icon: "💎", color: c.gem },
+    { label: "XP gagnés", value: xp, prefix: "+", icon: "bolt", color: c.xp },
+    { label: "Gemmes", value: gems, prefix: "+", icon: "gem", color: c.gem },
     isQuiz
-      ? { label: "Score", value: score, suffix: " %", icon: "🎯", color: c.accent }
-      : { label: "Série", value: streak, suffix: " j", icon: "🔥", color: c.streak },
+      ? { label: "Score", value: score, suffix: " %", icon: "target", color: c.accent }
+      : { label: "Série", value: streak, suffix: " j", icon: "flame", color: c.streak },
   ];
 
   const retryQuiz = () =>

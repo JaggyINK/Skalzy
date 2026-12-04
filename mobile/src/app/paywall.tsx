@@ -22,16 +22,17 @@ import { useEntitlements, useIsPro } from "../store/entitlementsStore";
 import { readableOn } from "../theme/contrast";
 import { FONT_SCALE, fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon, type IconName } from "../components/Icon";
 
 const REASONS: Record<string, string> = {
   modules: `Tu as choisi tes ${FREE_MODULE_LIMIT} modules gratuits. Passe Pro pour continuer.`,
   hearts: "Plus de vies ? Avec Pro, elles sont illimitées, et tous les modules sont ouverts.",
 };
 
-const BENEFITS = [
-  { icon: "📚", title: "Les 26 modules", text: "Tout le programme, de l'idée à la première vente." },
-  { icon: "🎮", title: "Tous les mini-jeux", text: "Simulateurs, chrono, tri express…" },
-  { icon: "❤️", title: "Vies illimitées", text: "Apprends à ton rythme, sans attendre." },
+const BENEFITS: readonly { icon: IconName; title: string; text: string }[] = [
+  { icon: "books", title: "Les 26 modules", text: "Tout le programme, de l'idée à la première vente." },
+  { icon: "controller", title: "Tous les mini-jeux", text: "Simulateurs, chrono, tri express…" },
+  { icon: "heart", title: "Vies illimitées", text: "Apprends à ton rythme, sans attendre." },
 ];
 
 /** Paywall Skalzy Pro : annuel mis en avant (essai 7 jours), mensuel, restauration. */
@@ -67,7 +68,7 @@ export default function Paywall() {
     }
     if (outcome.message) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-      Alert.alert(outcome.pending ? "Achat en attente" : outcome.preview ? "Achat simulé 🧪" : "Achat non abouti", outcome.message);
+      Alert.alert(outcome.pending ? "Achat en attente" : outcome.preview ? "Achat simulé" : "Achat non abouti", outcome.message);
     }
   };
 
@@ -77,7 +78,7 @@ export default function Paywall() {
     const { active, message } = await restore();
     setBusy(false);
     if (message) Alert.alert("Restauration impossible", message);
-    else Alert.alert(active ? "Achats restaurés" : "Aucun achat trouvé", active ? "Skalzy Pro est actif 🎉" : "Aucun abonnement actif sur ce compte Apple.");
+    else Alert.alert(active ? "Achats restaurés" : "Aucun achat trouvé", active ? "Skalzy Pro est actif !" : "Aucun abonnement actif sur ce compte Apple.");
   };
 
   if (success || isPro) {
@@ -85,7 +86,7 @@ export default function Paywall() {
       <View style={[styles.root, styles.center, { backgroundColor: c.bg, paddingBottom: insets.bottom + space.lg }]}>
         <Puffy size={200} pose="fete" reactKey={1} />
         <Txt variant="display" center color={c.accent}>
-          {success ? "Bienvenue dans Pro !" : "Tu es déjà Pro 💪"}
+          {success ? "Bienvenue dans Pro !" : "Tu es déjà Pro !"}
         </Txt>
         <Txt variant="body" muted center>
           Tous les modules, tous les mini-jeux et des vies illimitées.
@@ -123,7 +124,7 @@ export default function Paywall() {
           {BENEFITS.map((b, i) => (
             <Animated.View key={b.title} entering={FadeInDown.delay(80 + i * 70)} style={styles.benefit}>
               <View style={[styles.benefitIcon, { backgroundColor: c.tint }]}>
-                <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.benefitEmoji}>{b.icon}</Txt>
+                <Icon name={b.icon} size={32} />
               </View>
               <View style={styles.flex}>
                 <Txt variant="bodyBold">{b.title}</Txt>
@@ -214,7 +215,6 @@ const styles = StyleSheet.create({
   benefits: { gap: space.sm },
   benefit: { flexDirection: "row", alignItems: "center", gap: space.md },
   benefitIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  benefitEmoji: { fontSize: 24, lineHeight: 30 },
   flex: { flex: 1 },
   plans: { gap: space.lg },
   plan: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md, minHeight: 68 },

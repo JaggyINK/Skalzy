@@ -19,8 +19,9 @@ import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, fonts, HIT } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { playSound } from "../../services/sounds";
+import { Icon } from "../../components/Icon";
 
-/** Gemmes 💎 de l'en-tête : « +N » qui s'envole et petit rebond à chaque gain ; un appui ouvre la boutique. */
+/** Gemmes de l'en-tête : « +N » qui s'envole et petit rebond à chaque gain ; un appui ouvre la boutique. */
 export const GemsPill = memo(function GemsPill() {
   const c = useColors();
   const gems = useProgress((s) => s.gems);
@@ -66,7 +67,7 @@ export const GemsPill = memo(function GemsPill() {
       style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
     >
       <Animated.View style={iconStyle}>
-        <Txt style={styles.icon} maxFontSizeMultiplier={FONT_SCALE.compact}>💎</Txt>
+        <Icon name="gem" size={24} />
       </Animated.View>
       <Txt style={styles.value} color={c.gem} maxFontSizeMultiplier={FONT_SCALE.compact}>
         {formatGems(gems)}
@@ -87,7 +88,6 @@ export const GemsPill = memo(function GemsPill() {
 const styles = StyleSheet.create({
   pill: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: HIT, paddingHorizontal: 6 },
   pressed: { opacity: 0.6 },
-  icon: { fontSize: 19, lineHeight: 26 },
   value: { fontFamily: fonts.black, fontSize: 17, lineHeight: 22 },
   gain: { position: "absolute", top: 0, right: -4 },
   gainBubble: { borderRadius: 10, paddingHorizontal: 6, paddingVertical: 1 },

@@ -28,10 +28,11 @@ import { purchaseWithGems, type ShopOutcome } from "../services/gems";
 import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon, IconText, type IconName } from "../components/Icon";
 
 /** Confirme un achat en gemmes, puis l'exécute (haptique et message d'erreur en français). */
 function confirmPurchase(title: string, cost: number, run: () => Promise<ShopOutcome>, onDone?: () => void, onCancel?: () => void) {
-  Alert.alert(title, `Ça te coûtera ${formatGems(cost)} 💎.`, [
+  Alert.alert(title, `Ça te coûtera ${formatGems(cost)} gemmes.`, [
     { text: "Annuler", style: "cancel", onPress: onCancel },
     {
       text: "Acheter",
@@ -78,7 +79,7 @@ export default function Shop() {
       }
       setPreview(outfit.id);
       confirmPurchase(
-        `${outfit.emoji} ${outfit.name}`,
+        outfit.name,
         outfit.cost,
         () => purchaseWithGems({ kind: "outfit", id: outfit.id }),
         () => {
@@ -98,7 +99,10 @@ export default function Shop() {
         <View style={[styles.hero, { backgroundColor: c.tint }]}>
           <Puffy size={150} outfit={shown} reactKey={bounce} pose={shown ? "bravo" : "base"} accessibilityLabel="Puffy" />
           <View style={styles.balance} accessible accessibilityLabel={`Tu as ${gems} gemmes`}>
-            <AnimatedNumber value={gems} prefix="💎 " style={styles.balanceValue} color={c.gem} durationMs={500} />
+            <View style={styles.balanceRow}>
+              <Icon name="gem" size={34} />
+              <AnimatedNumber value={gems} style={styles.balanceValue} color={c.gem} durationMs={500} />
+            </View>
             <Txt variant="caption" muted>
               Gagnées en jouant : leçons, mini-jeux, quêtes, trophées
             </Txt>
@@ -111,17 +115,18 @@ export default function Shop() {
 
         {repair.available && (
           <ShopRow
-            icon="🔧"
+            icon="tools"
             title={`Réparer ta série de ${repair.count} jours`}
             subtitle={`Encore ${formatDuration(repair.msLeft ?? 0)} pour la sauver`}
-            price={repair.cost === 0 ? "Gratuit" : `${formatGems(repair.cost)} 💎`}
+            price={repair.cost === 0 ? "Gratuit" : formatGems(repair.cost)}
+            gems={repair.cost > 0}
             affordable={gems >= repair.cost}
             onPress={() => {
               if (repair.cost === 0) {
                 void repair.repair().then((ok) => ok && celebrate());
                 return;
               }
-              Alert.alert("Réparer ta série ?", `Ça te coûtera ${formatGems(repair.cost)} 💎.`, [
+              Alert.alert("Réparer ta série ?", `Ça te coûtera ${formatGems(repair.cost)} gemmes.`, [
                 { text: "Annuler", style: "cancel" },
                 { text: "Réparer", onPress: () => void repair.repair().then((ok) => ok && celebrate()) },
               ]);
@@ -130,23 +135,25 @@ export default function Shop() {
         )}
 
         <ShopRow
-          icon="🧊"
+          icon="ice-cube"
           title="Gel de série"
           subtitle={`Protège ta série si tu rates une journée · ${freezes}/${MAX_FREEZES} en stock`}
-          price={freezes >= MAX_FREEZES ? "Stock plein" : `${formatGems(FREEZE_COST)} 💎`}
+          price={freezes >= MAX_FREEZES ? "Stock plein" : formatGems(FREEZE_COST)}
+          gems={freezes < MAX_FREEZES}
           affordable={gems >= FREEZE_COST && freezes < MAX_FREEZES}
           disabled={freezes >= MAX_FREEZES}
-          onPress={() => confirmPurchase("🧊 Gel de série", FREEZE_COST, () => purchaseWithGems({ kind: "freeze" }), celebrate)}
+          onPress={() => confirmPurchase("Gel de série", FREEZE_COST, () => purchaseWithGems({ kind: "freeze" }), celebrate)}
         />
 
         {!isPro && (
           <ShopRow
-            icon="❤️"
+            icon="heart"
             title={`Recharge de vies (+${HEARTS_REFILL_AMOUNT})`}
             subtitle={lives.unlimited ? "Ton énergie est active : garde-la pour plus tard" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
-            price={`${formatGems(HEARTS_REFILL_COST)} 💎`}
+            price={formatGems(HEARTS_REFILL_COST)}
+            gems
             affordable={gems >= HEARTS_REFILL_COST}
-            onPress={() => confirmPurchase(`❤️ +${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
+            onPress={() => confirmPurchase(`+${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
           />
         )}
 
@@ -169,7 +176,7 @@ export default function Shop() {
                   accessibilityLabel={`${outfit.name}. ${has ? (worn ? "Portée, touche pour l'enlever" : "Touche pour la porter") : `${outfit.cost} gemmes`}`}
                   faceStyle={styles.outfit}
                 >
-                  <Txt style={styles.outfitEmoji}>{outfit.emoji}</Txt>
+                  <Icon name={outfit.icon} size={52} style={styles.outfitIcon} />
                   <Txt variant="bodyBold" center numberOfLines={1}>
                     {outfit.name}
                   </Txt>
@@ -177,9 +184,15 @@ export default function Shop() {
                     {outfit.description}
                   </Txt>
                   <View style={[styles.tag, { backgroundColor: has ? (worn ? c.primary : c.surface) : c.tint }]}>
-                    <Txt style={styles.tagText} color={has ? (worn ? c.onPrimary : c.ink) : gems >= outfit.cost ? c.gem : c.muted}>
-                      {has ? (worn ? "Portée ✓" : "Porter") : `${formatGems(outfit.cost)} 💎`}
-                    </Txt>
+                    {has ? (
+                      <Txt style={styles.tagText} color={worn ? c.onPrimary : c.ink}>
+                        {worn ? "Portée" : "Porter"}
+                      </Txt>
+                    ) : (
+                      <IconText icon="gem" iconSize={16} gap={3} trailing style={styles.tagText} color={gems >= outfit.cost ? c.gem : c.muted}>
+                        {formatGems(outfit.cost)}
+                      </IconText>
+                    )}
                   </View>
                 </Pressable3D>
               </Animated.View>
@@ -200,14 +213,17 @@ function ShopRow({
   title,
   subtitle,
   price,
+  gems = false,
   affordable,
   disabled = false,
   onPress,
 }: {
-  icon: string;
+  icon: IconName;
   title: string;
   subtitle: string;
   price: string;
+  /** Prix en gemmes : icône de gemme après le montant. */
+  gems?: boolean;
   affordable: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -219,11 +235,11 @@ function ShopRow({
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
-      accessibilityLabel={`${title}. ${subtitle}. ${price}`}
+      accessibilityLabel={`${title}. ${subtitle}. ${price}${gems ? " gemmes" : ""}`}
       style={({ pressed }) => [styles.row, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
     >
       <View style={[styles.rowIcon, { backgroundColor: c.surface }]}>
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.rowEmoji}>{icon}</Txt>
+        <Icon name={icon} size={34} />
       </View>
       <View style={styles.flex}>
         <Txt variant="bodyBold">{title}</Txt>
@@ -231,10 +247,16 @@ function ShopRow({
           {subtitle}
         </Txt>
       </View>
-      <View style={[styles.price, { backgroundColor: disabled ? c.surface : affordable ? c.gem : c.surface }]}>
-        <Txt style={styles.priceText} color={disabled ? c.muted : affordable ? c.onColor : c.muted}>
-          {price}
-        </Txt>
+      <View style={[styles.price, { backgroundColor: disabled || !affordable ? c.surface : c.bg, borderColor: disabled || !affordable ? c.surface : c.gem }]}>
+        {gems ? (
+          <IconText icon="gem" iconSize={18} gap={3} trailing maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.priceText} color={disabled || !affordable ? c.muted : c.gem}>
+            {price}
+          </IconText>
+        ) : (
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.priceText} color={disabled ? c.muted : affordable ? c.gem : c.muted}>
+            {price}
+          </Txt>
+        )}
       </View>
     </Pressable>
   );
@@ -245,16 +267,16 @@ const styles = StyleSheet.create({
   scroll: { paddingHorizontal: space.lg, gap: space.md, paddingTop: space.sm },
   hero: { borderRadius: radius.lg, padding: space.lg, alignItems: "center", gap: space.sm },
   balance: { alignItems: "center", gap: 2 },
+  balanceRow: { flexDirection: "row", alignItems: "center", gap: space.xs },
   balanceValue: { fontFamily: fonts.black, fontSize: 30, lineHeight: 36 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.md, minHeight: 72 },
   rowIcon: { width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center" },
-  rowEmoji: { fontSize: 26, lineHeight: 32 },
-  price: { borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 6 },
+  price: { borderRadius: radius.pill, borderWidth: 2, paddingHorizontal: space.md, paddingVertical: 4 },
   priceText: { fontFamily: fonts.black, fontSize: 14, lineHeight: 19 },
   grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
   cell: { width: "50%", padding: 6 },
   outfit: { alignItems: "center", padding: space.md, gap: 4, minHeight: 168 },
-  outfitEmoji: { fontSize: 40, lineHeight: 50 },
+  outfitIcon: { marginBottom: 2 },
   outfitDesc: { minHeight: 38 },
   tag: { marginTop: 4, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
   tagText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },

@@ -32,6 +32,7 @@ import {
 import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon, IconText } from "../../components/Icon";
 
 export default function ModuleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -172,7 +173,9 @@ export default function ModuleScreen() {
 
         {access === "paywall" && (
           <Animated.View entering={FadeInDown.delay(150)} style={[styles.notice, { backgroundColor: c.tint, borderColor: c.primary }]}>
-            <Txt variant="heading">🔒 Module réservé à Skalzy Pro</Txt>
+            <IconText icon="lock" iconSize={24} variant="heading">
+              Module réservé à Skalzy Pro
+            </IconText>
             <Txt variant="caption" muted>
               Tu as déjà choisi tes {FREE_MODULE_LIMIT} modules gratuits. Passe Pro pour tout débloquer, mini-jeux compris.
             </Txt>
@@ -181,10 +184,10 @@ export default function ModuleScreen() {
         )}
         {access === "free_slot" && (
           <View style={[styles.notice, { backgroundColor: c.surface, borderColor: c.line }]}>
-            <Txt variant="caption" muted>
-              🎁 Démarrer ce module utilise 1 de tes {FREE_MODULE_LIMIT} modules gratuits ({FREE_MODULE_LIMIT - startedModules.length}{" "}
+            <IconText icon="gift" iconSize={22} gap={space.sm} variant="caption" muted>
+              Démarrer ce module utilise 1 de tes {FREE_MODULE_LIMIT} modules gratuits ({FREE_MODULE_LIMIT - startedModules.length}{" "}
               restant{FREE_MODULE_LIMIT - startedModules.length > 1 ? "s" : ""}).
-            </Txt>
+            </IconText>
           </View>
         )}
 
@@ -207,16 +210,17 @@ export default function ModuleScreen() {
             const props =
               node.kind === "lesson"
                 ? {
-                    icon: status === "completed" ? "✓" : String(node.index + 1),
+                    icon: status === "completed" ? ("check" as const) : undefined,
+                    label: String(node.index + 1),
                     title: node.lesson.title,
                   }
                 : node.kind === "game"
                   ? {
-                      icon: GAME_META[node.game.type].emoji,
+                      icon: GAME_META[node.game.type].icon,
                       title: node.game.title,
                       subtitle: `${GAME_META[node.game.type].label} · +${node.game.xp} XP`,
                     }
-                  : { icon: "🏆", title: "Quiz final", subtitle: `${module.finalQuiz.exercises.length} questions` };
+                  : { icon: "trophy" as const, title: "Quiz final", subtitle: `${module.finalQuiz.exercises.length} questions` };
             const divider =
               node.kind === "lesson" && node.index % LESSONS_PER_STEP === 0
                 ? sectionLabel(node.index, module.lessons.length)
@@ -252,7 +256,7 @@ export default function ModuleScreen() {
         </View>
 
         <View style={[styles.badge, { backgroundColor: quizDone ? c.tint : c.surface, borderColor: c.line }]}>
-          <Txt style={[styles.badgeIcon, { opacity: quizDone ? 1 : 0.35 }]}>🏅</Txt>
+          <Icon name="badge" size={44} style={{ opacity: quizDone ? 1 : 0.35 }} />
           <View style={styles.flex}>
             <Txt variant="label" muted>
               {quizDone ? "Badge obtenu" : "Badge à gagner"}
@@ -304,5 +308,4 @@ const styles = StyleSheet.create({
   rule: { flex: 1, height: 2, borderRadius: 1, opacity: 0.7 },
   dividerPill: { borderWidth: 2, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: space.xs },
   badge: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, borderWidth: 2, padding: space.lg },
-  badgeIcon: { fontSize: 40, lineHeight: 48 },
 });

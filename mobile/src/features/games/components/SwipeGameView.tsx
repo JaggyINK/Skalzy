@@ -23,6 +23,7 @@ import type { SwipeCard, SwipeGame } from "../../../types/content";
 import { gradeSwipe, type Side, swipeDecision } from "../engine/swipe";
 import type { GameProps } from "./types";
 import { playSound } from "../../../services/sounds";
+import { IconText } from "../../../components/Icon";
 
 /** Tri express : glisser chaque carte à gauche ou à droite (boutons pour VoiceOver). */
 export function SwipeGameView({ game, onFinish }: GameProps<SwipeGame>) {
@@ -84,9 +85,9 @@ export function SwipeGameView({ game, onFinish }: GameProps<SwipeGame>) {
             ]}
             accessibilityLiveRegion="polite"
           >
-            <Txt variant="title" color={feedback.ok ? c.accent : c.errorDark}>
+            <IconText icon={feedback.ok ? "check" : "cross"} iconSize={28} variant="title" color={feedback.ok ? c.accent : c.errorDark}>
               {feedback.ok ? "Bien vu !" : "Raté !"}
-            </Txt>
+            </IconText>
             <Txt variant="bodyBold">{feedback.card.text}</Txt>
             <Txt variant="label" color={feedback.ok ? c.accent : c.errorDark}>
               → {feedback.card.side === "left" ? game.leftLabel : game.rightLabel}

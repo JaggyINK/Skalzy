@@ -15,6 +15,7 @@ import { Txt } from "../components/Txt";
 import { DAILY_MINUTES, GOALS, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { IconText } from "../components/Icon";
 
 // Les notifications ne sont plus demandées ici : Puffy les propose après la 1re leçon.
 const STEPS = ["welcome", "goal", "pace", "theme"] as const;
@@ -83,11 +84,14 @@ export default function Onboarding() {
                 {GOALS.map((g) => (
                   <ChoiceTile
                     key={g.id}
-                    label={`${g.emoji}  ${g.label}`}
                     accessibilityLabel={g.label}
                     state={goal === g.id ? "selected" : "idle"}
                     onPress={() => setGoal(g.id)}
-                  />
+                  >
+                    <IconText icon={g.icon} iconSize={28} gap={space.md} maxFontSizeMultiplier={1.6}>
+                      {g.label}
+                    </IconText>
+                  </ChoiceTile>
                 ))}
               </View>
             </>

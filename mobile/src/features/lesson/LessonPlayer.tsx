@@ -17,6 +17,8 @@ import { OutOfHearts } from "./components/OutOfHearts";
 import type { ExerciseResponse } from "./engine/grading";
 import { ExerciseView } from "./exercises/ExerciseView";
 import { type LessonSource, useLessonSession } from "./useLessonSession";
+import { IconText } from "../../components/Icon";
+import { ModuleArt } from "../../components/ModuleArt";
 
 /** Lecteur de leçon, de quiz et de révision : mêmes composants d'exercices. */
 export function LessonPlayer({ source }: { source: LessonSource }) {
@@ -89,9 +91,12 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
             <View style={styles.cardWrap}>
               {isFirstCard && source.module && (
                 <View style={styles.lessonTitle}>
-                  <Txt variant="label" color={c.accent}>
-                    {source.module.emoji} {source.module.title}
-                  </Txt>
+                  <View style={styles.moduleRow}>
+                    <ModuleArt module={source.module} size={28} />
+                    <Txt variant="label" color={c.accent} style={styles.flexShrink}>
+                      {source.module.title}
+                    </Txt>
+                  </View>
                   <Txt variant="title" accessibilityRole="header">
                     {source.title}
                   </Txt>
@@ -103,9 +108,9 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
             <View style={styles.cardWrap}>
               {(isReview || isTraining) && state.index === 0 && (
                 <View style={[styles.reviewBanner, { backgroundColor: c.tint }]}>
-                  <Txt variant="label" color={c.accent}>
-                    {isTraining ? "🏋️ Entraînement" : "🔁 Révision"}
-                  </Txt>
+                  <IconText icon={isTraining ? "dumbbell" : "refresh"} iconSize={22} variant="label" color={c.accent}>
+                    {isTraining ? "Entraînement" : "Révision"}
+                  </IconText>
                   <Txt variant="caption" muted>
                     {isTraining
                       ? "Les exercices que tu rates souvent reviennent en premier. Ici, une erreur ne coûte rien."
@@ -152,6 +157,8 @@ const styles = StyleSheet.create({
   scroll: { padding: space.xl, paddingTop: space.lg },
   cardWrap: { gap: space.lg },
   lessonTitle: { gap: 4 },
+  moduleRow: { flexDirection: "row", alignItems: "center", gap: space.sm },
+  flexShrink: { flexShrink: 1 },
   reviewBanner: { borderRadius: radius.md, padding: space.md, gap: 2 },
   footer: { paddingHorizontal: space.xl, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth },
 });

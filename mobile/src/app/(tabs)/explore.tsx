@@ -88,7 +88,7 @@ export default function Explore() {
             Hmm, rien sur « {deferred.trim()} »
           </Txt>
           <Txt variant="body" muted center>
-            Essaie un autre mot : « pub », « fournisseur », « prix »… Puffy cherche encore 🤔
+            Essaie un autre mot : « pub », « fournisseur », « prix »… Puffy cherche encore.
           </Txt>
         </Animated.View>
       ) : (

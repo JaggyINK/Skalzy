@@ -1,5 +1,6 @@
 // Boutique à gemmes : gel de série, recharge de vies, tenues de Puffy. Règles pures.
 import { spendGems } from "./gems";
+import type { IconName } from "../../icons/icons.generated";
 
 export const FREEZE_COST = 200;
 export const MAX_FREEZES = 2;
@@ -11,16 +12,16 @@ export type OutfitId = "cap" | "glasses" | "scarf" | "crown";
 export interface Outfit {
   id: OutfitId;
   name: string;
-  emoji: string;
+  icon: IconName;
   cost: number;
   description: string;
 }
 
 export const OUTFITS: readonly Outfit[] = [
-  { id: "glasses", name: "Lunettes de star", emoji: "🕶️", cost: 250, description: "Pour les journées où tout brille." },
-  { id: "cap", name: "Casquette", emoji: "🧢", cost: 300, description: "Le look du fondateur en mode terrain." },
-  { id: "scarf", name: "Écharpe", emoji: "🧣", cost: 350, description: "Bien au chaud pour les longues séries." },
-  { id: "crown", name: "Couronne", emoji: "👑", cost: 800, description: "Réservée aux rois et reines du e-commerce." },
+  { id: "glasses", name: "Lunettes de star", icon: "sunglasses", cost: 250, description: "Pour les journées où tout brille." },
+  { id: "cap", name: "Casquette", icon: "cap", cost: 300, description: "Le look du fondateur en mode terrain." },
+  { id: "scarf", name: "Écharpe", icon: "scarf", cost: 350, description: "Bien au chaud pour les longues séries." },
+  { id: "crown", name: "Couronne", icon: "crown", cost: 800, description: "Réservée aux rois et reines du e-commerce." },
 ];
 
 export const isOutfitId = (value: unknown): value is OutfitId => OUTFITS.some((o) => o.id === value);
@@ -34,7 +35,7 @@ export type ShopRefusal = "insufficient" | "max" | "pro" | "owned" | "unknown" |
 
 export type ShopResult<T> = ({ ok: true } & T) | { ok: false; reason: ShopRefusal };
 
-/** Gel de série : 200 💎, 2 en stock au maximum. */
+/** Gel de série : 200 gemmes, 2 en stock au maximum. */
 export function buyFreeze(gems: number, freezes: number): ShopResult<{ gems: number; freezes: number }> {
   if (freezes >= MAX_FREEZES) return { ok: false, reason: "max" };
   const spent = spendGems(gems, FREEZE_COST);
@@ -42,7 +43,7 @@ export function buyFreeze(gems: number, freezes: number): ShopResult<{ gems: num
   return { ok: true, gems: spent.balance, freezes: freezes + 1 };
 }
 
-/** Recharge de vies (+5) : 350 💎, version gratuite seulement (inutile avec Pro). */
+/** Recharge de vies (+5) : 350 gemmes, version gratuite seulement (inutile avec Pro). */
 export function buyHeartsRefill(gems: number, isPro: boolean): ShopResult<{ gems: number; hearts: number }> {
   if (isPro) return { ok: false, reason: "pro" };
   const spent = spendGems(gems, HEARTS_REFILL_COST);
@@ -65,6 +66,6 @@ export const SHOP_REFUSAL_TEXT: Record<ShopRefusal, string> = {
   pro: "Avec Skalzy Pro, tes vies sont déjà illimitées.",
   owned: "Puffy a déjà cette tenue.",
   unknown: "Cet article n'existe pas.",
-  offline: "Pas de connexion 📡 La boutique a besoin du réseau quand tu es connecté à ton compte. Rien n'a été débité.",
+  offline: "Pas de connexion. La boutique a besoin du réseau quand tu es connecté à ton compte. Rien n'a été débité.",
   server: "La boutique ne répond pas pour l'instant. Rien n'a été débité, réessaie dans un moment.",
 };

@@ -40,10 +40,12 @@ yarn-error.*
 /ios
 /android
 
-# Généré par scripts/sync-content.mjs (source : ../content et ../assets/mascot)
+# Généré par scripts/sync-content.mjs (source : ../content, ../assets/mascot et ../assets/icons)
 src/content/
 src/mascot/poses.generated.ts
 assets/mascot/poses/
+src/icons/icons.generated.ts
+assets/icons/
 
 # Projet natif généré (CNG)
 ios/

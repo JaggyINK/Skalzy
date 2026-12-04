@@ -1,8 +1,9 @@
 // Centre d'alertes : journal local d'événements de l'app (logique pure, synchronisable plus tard).
 import { type Hearts, heartsFullAt, normalizeHearts } from "./gamification";
 import type { StreakEvent } from "./motivation/streakGuard";
-import { getTrophy, type NewTrophy, TIER_MEDALS, TIER_NAMES } from "./motivation/trophies";
+import { getTrophy, type NewTrophy, TIER_NAMES } from "./motivation/trophies";
 import { DAY_MS, HOUR_MS, MINUTE_MS } from "./notifications/types";
+import type { IconName } from "../icons/icons.generated";
 
 export type AlertKind =
   | "badge"
@@ -30,19 +31,31 @@ export interface AppAlert {
   path?: string;
 }
 
-export const ALERT_ICONS: Record<AlertKind, string> = {
-  badge: "🏅",
-  referral: "🎁",
-  proDays: "⭐",
-  heartsRefilled: "❤️",
-  energyEnded: "⚡",
-  trophy: "🏆",
-  streakFrozen: "🧊",
-  streakLost: "💔",
-  leaguePromoted: "🚀",
-  leagueRelegated: "🛟",
-  friendRequest: "👋",
+export const ALERT_ICONS: Record<AlertKind, IconName> = {
+  badge: "badge",
+  referral: "gift",
+  proDays: "star",
+  heartsRefilled: "heart",
+  energyEnded: "bolt",
+  trophy: "trophy",
+  streakFrozen: "ice-cube",
+  streakLost: "heart-broken",
+  leaguePromoted: "rocket",
+  leagueRelegated: "lifebuoy",
+  friendRequest: "handshake",
 };
+
+/**
+ * Retire les emojis d'un texte (alertes enregistrées par une version précédente de l'app,
+ * qui en mettait dans les titres) : l'interface n'affiche que les icônes maison.
+ */
+export function withoutEmoji(text: string): string {
+  return text
+    .replace(/(\d)\s*\u{1F48E}/gu, "$1 gemmes")
+    .replace(/\s*\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu, "")
+    .replace(/\uFE0F/g, "")
+    .trim();
+}
 
 export const MAX_ALERTS = 50;
 const MAX_KNOWN_IDS = 200;
@@ -133,7 +146,7 @@ export function badgeAlerts(
         {
           id: `badge-${id}`,
           kind: "badge" as const,
-          title: `Badge « ${badge.name} » gagné 🏅`,
+          title: `Badge « ${badge.name} » gagné`,
           body: `Quiz du module « ${badge.moduleTitle} » réussi. Bien joué !`,
           at: Date.parse(record.passedAt),
           path: `/module/${id}`,
@@ -155,7 +168,7 @@ export function referralAlerts(previous: ReferralSnapshot, next: ReferralSnapsho
     out.push({
       id: `referral-${next.creditedReferrals}`,
       kind: "referral",
-      title: gained > 1 ? `${gained} filleuls inscrits 🎉` : "Un filleul s'est inscrit 🎉",
+      title: gained > 1 ? `${gained} filleuls inscrits` : "Un filleul s'est inscrit",
       body: `+${gained} jour${gained > 1 ? "s" : ""} de Skalzy Pro pour toi. Merci de faire grandir la bande !`,
       at: now,
       path: "/referral",
@@ -165,7 +178,7 @@ export function referralAlerts(previous: ReferralSnapshot, next: ReferralSnapsho
     out.push({
       id: `redeem-${next.redeemedCode}`,
       kind: "proDays",
-      title: "Jours Pro offerts ⭐",
+      title: "Jours Pro offerts",
       body: "Ton code de parrainage est validé : profite de Skalzy Pro !",
       at: now,
       path: "/profile",
@@ -183,8 +196,8 @@ export function trophyAlerts(fresh: readonly NewTrophy[], now: number): Omit<App
       {
         id: `trophy-${t.id}-${t.tierIndex}`,
         kind: "trophy" as const,
-        title: `Trophée ${TIER_NAMES[t.tierIndex] ?? ""} : ${def.title} ${TIER_MEDALS[t.tierIndex] ?? ""}`.trim(),
-        body: `${def.describe(def.tiers[t.tierIndex] ?? 0)}. +${t.gems} 💎 pour toi !`,
+        title: `Trophée ${TIER_NAMES[t.tierIndex] ?? ""} : ${def.title}`,
+        body: `${def.describe(def.tiers[t.tierIndex] ?? 0)}. +${t.gems} gemmes pour toi !`,
         at: now,
         path: "/trophies",
       },
@@ -201,7 +214,7 @@ export function streakAlerts(event: StreakEvent | null, now: number): Omit<AppAl
       {
         id: `freeze-${event.days.join(",")}`,
         kind: "streakFrozen",
-        title: n > 1 ? `${n} gels de série utilisés 🧊` : "Gel de série utilisé 🧊",
+        title: n > 1 ? `${n} gels de série utilisés` : "Gel de série utilisé",
         body: `Ta série est sauvée. ${event.freezesLeft > 0 ? `Il te reste ${event.freezesLeft} gel${event.freezesLeft > 1 ? "s" : ""}.` : "Pense à en racheter un dans la boutique."}`,
         at: now,
         path: "/learn",

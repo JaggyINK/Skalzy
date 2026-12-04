@@ -152,7 +152,7 @@ export const SPEND_REFUSAL: Record<Exclude<SpendStatus, "ok">, ShopRefusal> = {
 
 /** Coffre : montant à afficher (celui renvoyé par claim_gems) et petite explication si rien n'est crédité. */
 export function chestOutcome(response: ClaimResponse | null, optimistic: number): { amount: number; note: string | null } {
-  if (!response) return { amount: optimistic, note: "Ils arrivent dès que tu retrouves du réseau 📡" };
+  if (!response) return { amount: optimistic, note: "Ils arrivent dès que tu retrouves du réseau." };
   switch (response.status) {
     case "ok":
       return { amount: response.amount, note: null };

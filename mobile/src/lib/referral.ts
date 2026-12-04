@@ -19,7 +19,7 @@ export function referralLink(code: string): string {
 }
 
 export function shareMessage(code: string): string {
-  return `J'apprends à lancer mon business en ligne avec Skalzy, 5 minutes par jour 🐡 Rejoins-moi sur Skalzy avec mon code ${code} : tu gagnes ${REFEREE_BONUS_DAYS} jours de Pro offerts ! ${referralLink(code)}`;
+  return `J'apprends à lancer mon business en ligne avec Skalzy, 5 minutes par jour. Rejoins-moi sur Skalzy avec mon code ${code} : tu gagnes ${REFEREE_BONUS_DAYS} jours de Pro offerts ! ${referralLink(code)}`;
 }
 
 /** Met un code saisi au propre : majuscules, sans espaces ni tirets. */
@@ -55,12 +55,12 @@ export const REFERRAL_WINDOW_DAYS = 7;
 
 export const REDEEM_ERROR_TEXT: Record<RedeemError, string> = {
   malformed: "Ce code n'a pas le bon format (6 caractères).",
-  own_code: "C'est ton propre code 😉 Partage-le plutôt à tes amis !",
+  own_code: "C'est ton propre code. Partage-le plutôt à tes amis !",
   already_redeemed: "Tu as déjà utilisé un code de parrainage.",
   unknown_code: "Ce code n'existe pas. Vérifie l'orthographe.",
-  too_late: `Trop tard pour ce compte ⏳ Un code se saisit dans les ${REFERRAL_WINDOW_DAYS} jours après l'inscription. Tu peux toujours inviter tes amis avec le tien !`,
-  crossed: "Vous ne pouvez pas vous parrainer l'un l'autre 🔁 Cette personne a déjà utilisé ton code.",
-  network: "Pas de connexion 📡 Vérifie ton réseau et réessaie.",
+  too_late: `Trop tard pour ce compte. Un code se saisit dans les ${REFERRAL_WINDOW_DAYS} jours après l'inscription. Tu peux toujours inviter tes amis avec le tien !`,
+  crossed: "Vous ne pouvez pas vous parrainer l'un l'autre. Cette personne a déjà utilisé ton code.",
+  network: "Pas de connexion. Vérifie ton réseau et réessaie.",
   server: "Oups, Puffy n'a pas pu vérifier ce code. Réessaie dans un instant.",
 };
 

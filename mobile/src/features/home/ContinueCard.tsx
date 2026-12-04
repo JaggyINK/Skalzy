@@ -9,6 +9,7 @@ import type { PuffyPose } from "../../mascot/getPuffy";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import type { Module } from "../../types/content";
+import { IconText } from "../../components/Icon";
 
 interface ContinueCardProps {
   module: Module;
@@ -35,15 +36,15 @@ export function ContinueCard({ module, lessonsDone, nextLessonTitle, puffyPose, 
             {module.title}
           </Txt>
           <Txt variant="caption" muted numberOfLines={1}>
-            {nextLessonTitle ? `Ensuite : ${nextLessonTitle}` : "Toutes les leçons sont faites 🎉"}
+            {nextLessonTitle ? `Ensuite : ${nextLessonTitle}` : "Toutes les leçons sont faites !"}
           </Txt>
         </View>
         <ModuleArt module={module} size={56} />
       </View>
       <View style={styles.goal}>
-        <Txt variant="caption" muted>
-          🎯 Objectif du jour
-        </Txt>
+        <IconText icon="target" iconSize={18} gap={4} variant="caption" muted>
+          Objectif du jour
+        </IconText>
         <ProgressBar
           value={xpToday / dailyGoal}
           height={10}

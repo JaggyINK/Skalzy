@@ -6,6 +6,7 @@ import { playSound } from "../../services/sounds";
 import { APPEARANCES, useSettings } from "../../store/settingsStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon } from "../../components/Icon";
 
 /** Profil : apparence (Automatique / Clair / Sombre) et sons. */
 export function PreferencesRows() {
@@ -19,9 +20,7 @@ export function PreferencesRows() {
     <View style={[styles.list, { borderColor: c.line }]}>
       <View style={styles.block}>
         <View style={styles.titleRow}>
-          <Txt style={styles.icon} importantForAccessibility="no" accessibilityElementsHidden>
-            🌓
-          </Txt>
+          <Icon name="moon" size={32} />
           <View style={styles.flex}>
             <Txt variant="bodyBold">Apparence</Txt>
             <Txt variant="caption" muted>
@@ -32,9 +31,7 @@ export function PreferencesRows() {
         <SegmentedControl options={APPEARANCES} value={appearance} onChange={setAppearance} accessibilityLabel="Apparence" />
       </View>
       <View style={[styles.row, { borderTopColor: c.line }]}>
-        <Txt style={styles.icon} importantForAccessibility="no" accessibilityElementsHidden>
-          {soundsEnabled ? "🔊" : "🔇"}
-        </Txt>
+        <Icon name={soundsEnabled ? "sound-on" : "sound-off"} size={32} />
         <View style={styles.flex}>
           <Txt variant="bodyBold">Sons</Txt>
           <Txt variant="caption" muted>
@@ -69,6 +66,5 @@ const styles = StyleSheet.create({
     minHeight: 64,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
-  icon: { fontSize: 24, lineHeight: 30 },
   flex: { flex: 1, paddingVertical: space.sm },
 });

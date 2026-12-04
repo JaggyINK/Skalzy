@@ -26,7 +26,7 @@ const failed = (message: string): ToolResult => ({ ok: false, message });
 
 export function setTestPro(on: boolean): ToolResult {
   useEntitlements.getState().setTestPro(on);
-  return done(on ? "Skalzy Pro (test) activé ⭐" : "Skalzy Pro (test) désactivé");
+  return done(on ? "Skalzy Pro (test) activé" : "Skalzy Pro (test) désactivé");
 }
 
 // --- Nouveau départ -----------------------------------------------------------------------------
@@ -34,25 +34,25 @@ export function setTestPro(on: boolean): ToolResult {
 export async function freshStart(options: { resetRemote: boolean }): Promise<ToolResult> {
   const outcome = await startFresh(options);
   if (!outcome.ok) return failed(outcome.message);
-  return done(outcome.signedOut ? "Tout est effacé, compte déconnecté. Bienvenue 🐡" : "Tout est effacé. Bienvenue 🐡");
+  return done(outcome.signedOut ? "Tout est effacé, compte déconnecté. Bienvenue !" : "Tout est effacé. Bienvenue !");
 }
 
 // --- Vies ---------------------------------------------------------------------------------------
 
 export function emptyLives(): ToolResult {
   useProgress.setState({ hearts: { count: 0, updatedAt: Date.now() }, energyUntil: null });
-  return done("0 vie, énergie coupée 💔");
+  return done("0 vie, énergie coupée");
 }
 
 export function refillLives(): ToolResult {
   useProgress.setState({ hearts: { count: MAX_HEARTS, updatedAt: Date.now() } });
-  return done(`${MAX_HEARTS} vies, recharge terminée ❤️`);
+  return done(`${MAX_HEARTS} vies, recharge terminée`);
 }
 
 export function activateEnergy24h(): ToolResult {
   const now = Date.now();
   useProgress.setState((s) => ({ energyUntil: extendEnergy(s.energyUntil, ENERGY_24H_MS, now) }));
-  return done("Énergie 24 h activée ⚡");
+  return done("Énergie 24 h activée");
 }
 
 // --- Gemmes -------------------------------------------------------------------------------------
@@ -67,21 +67,21 @@ export function addGems(amount = 500): ToolResult {
     return failed("Impossible : sur ce compte, les gemmes sont gérées par le serveur. Déconnecte-toi pour tester en local.");
   }
   useProgress.getState().applyWallet({ gems: useProgress.getState().gems + amount });
-  return done(`+${amount} 💎 ajoutées`);
+  return done(`+${amount} gemmes ajoutées`);
 }
 
 // --- Modules ------------------------------------------------------------------------------------
 
 export function unlockAllModules(): ToolResult {
   useEntitlements.getState().setTestModulesUnlocked(true);
-  return done("Tous les modules sont ouverts 🔓");
+  return done("Tous les modules sont ouverts");
 }
 
 /** Limite gratuite rétablie : seuls les 3 premiers modules démarrés restent ouverts. */
 export function restoreModuleLimit(): ToolResult {
   useEntitlements.getState().setTestModulesUnlocked(false);
   useProgress.setState((s) => ({ startedModules: s.startedModules.slice(0, FREE_MODULE_LIMIT) }));
-  return done(`Limite remise à ${FREE_MODULE_LIMIT} modules gratuits 🔒`);
+  return done(`Limite remise à ${FREE_MODULE_LIMIT} modules gratuits`);
 }
 
 // --- Série --------------------------------------------------------------------------------------
@@ -96,7 +96,7 @@ export function setStreak(days: number): ToolResult {
     activeDays: [...new Set([...s.activeDays, ...dayRange(addDays(today, -(days - 1)), today)])].sort(),
     learning: { ...s.learning, bestStreak: Math.max(s.learning.bestStreak, days) },
   }));
-  return done(`Série réglée à ${days} jours 🔥`);
+  return done(`Série réglée à ${days} jours`);
 }
 
 /**
@@ -116,8 +116,8 @@ export function simulateMissedDay(): ToolResult {
     activeDays: s.activeDays.filter((d) => d !== yesterday && d !== today),
   }));
   const event = useProgress.getState().checkStreak();
-  if (event?.kind === "frozen") return done(`Journée manquée : un gel a sauvé la série 🧊 (${event.freezesLeft} restant)`);
-  if (event?.kind === "lost") return done(`Journée manquée : série de ${event.count} jours perdue 💨`);
+  if (event?.kind === "frozen") return done(`Journée manquée : un gel a sauvé la série (${event.freezesLeft} restant)`);
+  if (event?.kind === "lost") return done(`Journée manquée : série de ${event.count} jours perdue`);
   return failed("La série n'a pas changé.");
 }
 
@@ -148,7 +148,7 @@ export async function sendTestNotifications(): Promise<ToolResult> {
       const { title, body } = renderMessage(kind, 0, ctx);
       await presentNow({ id: `test-${kind}-${stamp}`, kind, title, body, url: toDeepLink(KIND_PATH[kind]) });
     }
-    return done(`${NOTIFICATION_KINDS.length} notifications envoyées 🔔`);
+    return done(`${NOTIFICATION_KINDS.length} notifications envoyées`);
   } catch {
     return failed("Notifications indisponibles sur cet appareil.");
   }

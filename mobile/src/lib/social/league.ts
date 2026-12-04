@@ -2,16 +2,17 @@
 // Règles pures. Semaine du lundi 00:00 au lundi suivant 00:00, heure de Paris (comme le serveur).
 import { isOutfitId, type OutfitId } from "../motivation/shop";
 import { isThemeId, type ThemeId } from "../../theme/themes";
+import type { IconName } from "../../icons/icons.generated";
 
 export const LEAGUE_TIERS = [
-  { tier: 1, name: "Bronze", emoji: "🐚" },
-  { tier: 2, name: "Argent", emoji: "🐟" },
-  { tier: 3, name: "Or", emoji: "⭐" },
-  { tier: 4, name: "Saphir", emoji: "💧" },
-  { tier: 5, name: "Rubis", emoji: "🔥" },
-  { tier: 6, name: "Émeraude", emoji: "🍀" },
-  { tier: 7, name: "Diamant", emoji: "💎" },
-] as const;
+  { tier: 1, name: "Bronze", icon: "league-1-bronze" },
+  { tier: 2, name: "Argent", icon: "league-2-silver" },
+  { tier: 3, name: "Or", icon: "league-3-gold" },
+  { tier: 4, name: "Saphir", icon: "league-4-sapphire" },
+  { tier: 5, name: "Rubis", icon: "league-5-ruby" },
+  { tier: 6, name: "Émeraude", icon: "league-6-emerald" },
+  { tier: 7, name: "Diamant", icon: "league-7-diamond" },
+] as const satisfies readonly { tier: number; name: string; icon: IconName }[];
 
 export type LeagueTier = (typeof LEAGUE_TIERS)[number]["tier"];
 export const MAX_TIER = 7;
@@ -222,13 +223,13 @@ export function resultMessage(result: LeagueResult): { title: string; body: stri
   switch (result.outcome) {
     case "promu":
       return {
-        title: `Promu en ligue ${result.newTierName} ! 🎉`,
+        title: `Promu en ligue ${result.newTierName} !`,
         body: `${rankLabel(result.rank)} avec ${result.xp} XP la semaine dernière. Puffy est fier de toi !`,
       };
     case "relegue":
       return {
         title: `Retour en ligue ${result.newTierName}`,
-        body: `${rankLabel(result.rank)} avec ${result.xp} XP. Une petite leçon par jour et tu remontes vite 💪`,
+        body: `${rankLabel(result.rank)} avec ${result.xp} XP. Une petite leçon par jour et tu remontes vite.`,
       };
     case "maintenu":
       return {

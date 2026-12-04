@@ -1,5 +1,6 @@
 // Trophées à paliers (bronze, argent, or ; diamant pour la série de 100 jours). Règles pures :
 // un palier n'est débloqué qu'une fois, même si l'évaluation est relancée.
+import type { IconName } from "../../icons/icons.generated";
 
 export type TrophyMetric = "streak" | "xp" | "modules" | "perfectGames" | "perfectLessons" | "reviews" | "referrals";
 
@@ -9,7 +10,7 @@ export interface TrophyDef {
   id: string;
   metric: TrophyMetric;
   title: string;
-  icon: string;
+  icon: IconName;
   /** Seuils croissants, un par palier. */
   tiers: readonly number[];
   /** « 7 jours de série », « 1 000 XP »... */
@@ -17,7 +18,7 @@ export interface TrophyDef {
 }
 
 export const TIER_NAMES = ["Bronze", "Argent", "Or", "Diamant"] as const;
-export const TIER_MEDALS = ["🥉", "🥈", "🥇", "💠"] as const;
+export const TIER_MEDALS: readonly IconName[] = ["medal-bronze", "medal-silver", "medal-gold", "star"];
 /** Couleurs des paliers (bronze, argent, or, diamant). */
 export { TIER_COLORS } from "../../theme/themes";
 /** Gemmes gagnées par palier débloqué. */
@@ -26,13 +27,13 @@ export const TIER_GEMS = [10, 25, 50, 100] as const;
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("fr-FR")} ${n > 1 ? many : one}`;
 
 export const TROPHIES: readonly TrophyDef[] = [
-  { id: "streak", metric: "streak", title: "Flamme tenace", icon: "🔥", tiers: [3, 7, 30, 100], describe: (n) => `Série de ${plural(n, "jour")}` },
-  { id: "xp", metric: "xp", title: "Machine à XP", icon: "⚡", tiers: [100, 1000, 5000], describe: (n) => `${n.toLocaleString("fr-FR")} XP au total` },
-  { id: "modules", metric: "modules", title: "Bâtisseur", icon: "🏗️", tiers: [1, 5, 26], describe: (n) => (n >= 26 ? "Les 26 modules terminés" : plural(n, "module terminé", "modules terminés")) },
-  { id: "perfect-games", metric: "perfectGames", title: "Joueur parfait", icon: "🎮", tiers: [1, 5, 20], describe: (n) => plural(n, "mini-jeu parfait", "mini-jeux parfaits") },
-  { id: "perfect-lessons", metric: "perfectLessons", title: "Sans faute", icon: "✨", tiers: [5, 25, 100], describe: (n) => plural(n, "leçon sans faute", "leçons sans faute") },
-  { id: "reviews", metric: "reviews", title: "Mémoire d'éléphant", icon: "🐘", tiers: [1, 10, 50], describe: (n) => plural(n, "révision", "révisions") },
-  { id: "referrals", metric: "referrals", title: "Ambassadeur", icon: "🤝", tiers: [1, 3, 10], describe: (n) => plural(n, "filleul inscrit", "filleuls inscrits") },
+  { id: "streak", metric: "streak", title: "Flamme tenace", icon: "flame", tiers: [3, 7, 30, 100], describe: (n) => `Série de ${plural(n, "jour")}` },
+  { id: "xp", metric: "xp", title: "Machine à XP", icon: "bolt", tiers: [100, 1000, 5000], describe: (n) => `${n.toLocaleString("fr-FR")} XP au total` },
+  { id: "modules", metric: "modules", title: "Bâtisseur", icon: "blocks", tiers: [1, 5, 26], describe: (n) => (n >= 26 ? "Les 26 modules terminés" : plural(n, "module terminé", "modules terminés")) },
+  { id: "perfect-games", metric: "perfectGames", title: "Joueur parfait", icon: "controller", tiers: [1, 5, 20], describe: (n) => plural(n, "mini-jeu parfait", "mini-jeux parfaits") },
+  { id: "perfect-lessons", metric: "perfectLessons", title: "Sans faute", icon: "sparkles", tiers: [5, 25, 100], describe: (n) => plural(n, "leçon sans faute", "leçons sans faute") },
+  { id: "reviews", metric: "reviews", title: "Mémoire d'éléphant", icon: "elephant", tiers: [1, 10, 50], describe: (n) => plural(n, "révision", "révisions") },
+  { id: "referrals", metric: "referrals", title: "Ambassadeur", icon: "handshake", tiers: [1, 3, 10], describe: (n) => plural(n, "filleul inscrit", "filleuls inscrits") },
 ];
 
 export interface TrophyUnlock {

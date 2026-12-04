@@ -7,6 +7,7 @@ import { useAccount } from "../../store/accountStore";
 import { useSocial } from "../../store/socialStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon } from "../../components/Icon";
 
 /** Entrée « Amis » du profil, avec le nombre de demandes reçues. */
 export function FriendsProfileRow() {
@@ -29,7 +30,7 @@ export function FriendsProfileRow() {
       accessibilityLabel={`Amis. ${detail}`}
       style={({ pressed }) => [styles.row, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
     >
-      <Txt style={styles.icon}>👯</Txt>
+      <Icon name="handshake" size={32} />
       <View style={styles.flex}>
         <Txt variant="bodyBold">Amis</Txt>
         <Txt variant="caption" muted numberOfLines={1}>
@@ -52,7 +53,6 @@ export function FriendsProfileRow() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
-  icon: { fontSize: 26, lineHeight: 32 },
   flex: { flex: 1 },
   badge: { minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   badgeText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },

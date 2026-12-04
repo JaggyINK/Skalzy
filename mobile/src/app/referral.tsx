@@ -20,6 +20,7 @@ import { useAccount } from "../store/accountStore";
 import { useEntitlements, useMyReferralCode } from "../store/entitlementsStore";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { IconText } from "../components/Icon";
 
 /** Parrainage : code personnel, partage, filleuls = jours Pro offerts. */
 export default function Referral() {
@@ -109,7 +110,9 @@ export default function Referral() {
           </View>
           {activeGift && !proPurchased && (
             <View style={[styles.until, { backgroundColor: c.tint }]}>
-              <Txt variant="bodyBold">⭐ Pro jusqu’au {until}</Txt>
+              <IconText icon="star" iconSize={22} variant="bodyBold">
+                Pro jusqu’au {until}
+              </IconText>
             </View>
           )}
           {proPurchased && (

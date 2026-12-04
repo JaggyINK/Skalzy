@@ -11,6 +11,7 @@ import { TEST_TOOLS_ENABLED } from "../../lib/testTools";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import type { Game } from "../../types/content";
+import { Icon } from "../../components/Icon";
 
 interface GameItem {
   moduleId: string;
@@ -20,7 +21,7 @@ interface GameItem {
 /** Tous les mini-jeux, groupés par module (calculé une fois : le contenu est figé dans le bundle). */
 const SECTIONS = MODULES.map((m) => ({
   key: m.id,
-  title: `${m.emoji} ${m.title}`,
+  title: m.title,
   data: gamesOf(m).map((game): GameItem => ({ moduleId: m.id, game })),
 })).filter((s) => s.data.length > 0);
 
@@ -72,7 +73,7 @@ const GameRow = memo(function GameRow({ item, onOpen }: { item: GameItem; onOpen
       accessibilityLabel={`${meta.label} : ${item.game.title}`}
       style={({ pressed }) => [styles.row, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
     >
-      <Txt style={styles.emoji}>{meta.emoji}</Txt>
+      <Icon name={meta.icon} size={30} />
       <View style={styles.flex}>
         <Txt variant="bodyBold" numberOfLines={2}>
           {item.game.title}
@@ -93,6 +94,5 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: space.lg, gap: space.sm },
   header: { paddingTop: space.lg, paddingBottom: space.xs },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.md, padding: space.md, minHeight: 56 },
-  emoji: { fontSize: 24, lineHeight: 30 },
   flex: { flex: 1 },
 });

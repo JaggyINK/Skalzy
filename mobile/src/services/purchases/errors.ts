@@ -17,11 +17,11 @@ const CODES = {
 
 export const PURCHASE_MESSAGES = {
   pending:
-    "Ton achat est en attente de validation (par exemple « Demander l'achat »). Dès qu'Apple le confirme, il s'active tout seul ⏳",
-  network: "Pas de connexion 📡 Vérifie ton réseau et réessaie.",
+    "Ton achat est en attente de validation (par exemple « Demander l'achat »). Dès qu'Apple le confirme, il s'active tout seul.",
+  network: "Pas de connexion. Vérifie ton réseau et réessaie.",
   notAllowed: "Les achats sont désactivés sur cet iPhone (Réglages → Temps d'écran → Achats).",
   storeProblem: "L'App Store ne répond pas pour le moment. Réessaie dans un instant.",
-  alreadyPurchased: "Tu as déjà cet abonnement 🙌 Utilise « Restaurer mes achats » pour le récupérer.",
+  alreadyPurchased: "Tu as déjà cet abonnement. Utilise « Restaurer mes achats » pour le récupérer.",
   alreadyInProgress: "Un achat est déjà en cours, patiente une seconde.",
   testStoreFailure: "Achat de test refusé (échec simulé par le Test Store RevenueCat).",
   unavailable: "Cette offre n'est pas disponible pour le moment. Réessaie un peu plus tard.",
@@ -30,7 +30,7 @@ export const PURCHASE_MESSAGES = {
   previewNoEntitlement: "Dans Expo Go, les achats sont simulés : utilise “Outils de test → Activer Pro”",
   notActivated:
     "Paiement reçu, mais Skalzy Pro n'est pas encore activé. Réessaie « Restaurer mes achats » dans un instant.",
-  generic: "Oups, l'achat n'a pas abouti 😕 Réessaie, ou écris-nous à app.skalzy@gmail.com.",
+  generic: "Oups, l'achat n'a pas abouti. Réessaie, ou écris-nous à app.skalzy@gmail.com.",
   restoreGeneric: "Impossible de restaurer tes achats pour le moment. Réessaie dans un instant.",
 } as const;
 

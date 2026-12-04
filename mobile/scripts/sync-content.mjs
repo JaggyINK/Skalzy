@@ -10,6 +10,9 @@
 // - assets/modules/<module-id>.png                    ->  mobile/assets/modules/ (512²)
 //   + génère mobile/src/content/images.ts
 //
+// - assets/icons/<nom>.png                            ->  mobile/assets/icons/ (128², 256² pour les tenues et les ligues)
+//   + génère mobile/src/icons/icons.generated.ts (map nom -> require + type IconName)
+//
 // Usage : npm run sync-content (lancé automatiquement en postinstall, prestart et preios).
 // Les dossiers sources (content/, assets/) sont en lecture seule.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -31,10 +34,10 @@ const MASCOT_SIZE = 512;
  * Copie une image de la mascotte en la ramenant à 512² (les sources font 1024²) :
  * sips sur macOS, sinon simple copie.
  */
-function copyImage(src, dest) {
+function copyImage(src, dest, size = MASCOT_SIZE) {
   if (process.platform === "darwin") {
     try {
-      execFileSync("sips", ["-Z", String(MASCOT_SIZE), src, "--out", dest], { stdio: "ignore" });
+      execFileSync("sips", ["-Z", String(size), src, "--out", dest], { stdio: "ignore" });
       return;
     } catch {
       console.warn(`[sync-content] sips indisponible pour ${src} : copie sans redimensionnement.`);
@@ -138,7 +141,7 @@ function syncMascot() {
   console.log(`[sync-content] mascotte : 4 thèmes, ${found.length} poses.`);
 }
 
-/** Illustrations 3D des modules : assets/modules/<module-id>.png (repli : emoji du module). */
+/** Illustrations 3D des modules : assets/modules/<module-id>.png (repli : icône générique). */
 function syncModuleImages() {
   const srcDir = join(repoRoot, "assets/modules");
   const outDir = join(mobileRoot, "assets/modules");
@@ -152,7 +155,7 @@ function syncModuleImages() {
 
   const lines = [
     HEADER,
-    "/** Illustrations disponibles, par id de module. Absent = repli sur l'emoji. */",
+    "/** Illustrations disponibles, par id de module. Absent = repli sur une icône. */",
     "export const MODULE_IMAGES: Partial<Record<string, number>> = {",
     ...found.map((f) => `  "${f.replace(/\.png$/, "")}": require("../../assets/modules/${f}"),`),
     "};",
@@ -162,6 +165,44 @@ function syncModuleImages() {
   console.log(`[sync-content] illustrations de modules : ${found.length}.`);
 }
 
+/** Taille des icônes : affichées à 40 pt au plus (@3x ≈ 120 px). */
+const ICON_SIZE = 128;
+/** Tenues posées sur Puffy et écussons de ligue : affichés jusqu'à ~110 pt, on garde la source 256². */
+const isLargeIcon = (name) => ["sunglasses", "cap", "scarf", "crown"].includes(name) || name.startsWith("league-");
+
+/** Icônes 3D maison : assets/icons/<nom>.png (hors sheets/). */
+function syncIcons() {
+  const srcDir = join(repoRoot, "assets/icons");
+  const outDir = join(mobileRoot, "assets/icons");
+  resetDir(outDir);
+  const found = existsSync(srcDir)
+    ? readdirSync(srcDir)
+        .filter((f) => /^[a-z0-9-]+\.png$/.test(f))
+        .sort()
+    : [];
+  if (found.length === 0) throw new Error("[sync-content] aucune icône dans assets/icons/");
+  for (const file of found) {
+    const name = file.replace(/\.png$/, "");
+    copyImage(join(srcDir, file), join(outDir, file), isLargeIcon(name) ? 256 : ICON_SIZE);
+  }
+
+  const names = found.map((f) => f.replace(/\.png$/, ""));
+  const lines = [
+    HEADER,
+    "/** Icônes 3D de l'app (remplacent les emojis), par nom de fichier. */",
+    "export const ICONS = {",
+    ...names.map((n) => `  "${n}": require("../../assets/icons/${n}.png") as number,`),
+    "} as const;",
+    "",
+    "export type IconName = keyof typeof ICONS;",
+    "",
+  ];
+  mkdirSync(join(mobileRoot, "src/icons"), { recursive: true });
+  writeFileSync(join(mobileRoot, "src/icons/icons.generated.ts"), lines.join("\n"));
+  console.log(`[sync-content] icônes : ${names.length}.`);
+}
+
 syncContent();
 syncMascot();
 syncModuleImages();
+syncIcons();

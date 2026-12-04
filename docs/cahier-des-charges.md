@@ -118,6 +118,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 - [x] Palettes : les 4 sont gardées, au choix de l'utilisateur
 - [x] Icône d'app : Puffy diplômé qui sort d'un sac « S » corail (`assets/icon/skalzy-icon-1024.png`) — e-commerce + apprentissage + marque
 - [x] 24 poses de Puffy (6 poses × 4 couleurs) : bravo, oups, fête, réfléchit, gonflé, dégonflé (`assets/mascot/poses/`)
+- [x] 64 icônes 3D maison (`assets/icons/`) à la place des emojis Apple : composant `<Icon>`, zéro emoji dans l'interface, garde-fou `no-emoji.test.ts` (04/12/2026)
 - [ ] Design system : couleurs, typographie, composants
 
 ### Phase 3 — App iOS (MVP)

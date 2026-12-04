@@ -31,6 +31,7 @@ import { LegalLinks } from "../legal/LegalLinks";
 import { useConsumables, usePlans } from "../purchases/useCatalog";
 import { PackCheckoutSheet } from "./PackCheckoutSheet";
 import { useBuyConsumable, useLives, useReviewAvailability } from "./useLives";
+import { Icon, IconText } from "../../components/Icon";
 
 /** Captures en dev : ouvre directement la feuille d'achat d'un pack (ex. « hearts5 »). */
 const DEV_CHECKOUT = __DEV__ ? process.env.EXPO_PUBLIC_DEV_CHECKOUT : undefined;
@@ -93,9 +94,9 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(200).springify().damping(16)} style={styles.section}>
-        <Txt variant="label" muted>
-          ⚡ Énergie · vies illimitées
-        </Txt>
+        <IconText icon="bolt" iconSize={20} variant="label" muted>
+          Énergie · vies illimitées
+        </IconText>
         <View style={styles.tiles}>
           {energyPacks.map((p) => (
             <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
@@ -104,9 +105,9 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(260).springify().damping(16)} style={styles.section}>
-        <Txt variant="label" muted>
-          ❤️ Packs de vies
-        </Txt>
+        <IconText icon="heart" iconSize={20} variant="label" muted>
+          Packs de vies
+        </IconText>
         <View style={styles.tiles}>
           {heartPacks.map((p) => (
             <PackTile key={p.id} product={p} pending={pending} onSelect={openCheckout} />
@@ -173,9 +174,9 @@ const Countdown = memo(function Countdown({ ms }: { ms: number }) {
       accessible
       accessibilityLabel={`Prochaine vie dans ${formatDuration(ms)}`}
     >
-      <Txt variant="caption" color={c.heart}>
-        ❤️ +1 vie dans
-      </Txt>
+      <IconText icon="heart" iconSize={18} gap={4} variant="caption" color={c.heart}>
+        +1 vie dans
+      </IconText>
       <Txt style={styles.countdownValue} color={c.heart}>
         {formatCountdown(ms)}
       </Txt>
@@ -222,7 +223,7 @@ function ProCard({ onPress, trialPlan }: { onPress: () => void; trialPlan: Plan 
             RECOMMANDÉ
           </Txt>
         </View>
-        <Txt style={styles.proStar}>⭐</Txt>
+        <Icon name="star" size={34} />
       </View>
       <Txt variant="display" color={c.inverseInk}>
         Skalzy <Txt variant="display" color={c.inverseAccent}>Pro</Txt>
@@ -279,7 +280,7 @@ const PackTile = memo(function PackTile({ product, pending, onSelect }: PackTile
             </Txt>
           </View>
         )}
-        <Txt style={styles.tileIcon}>{isEnergy ? "⚡" : "❤️"}</Txt>
+        <Icon name={isEnergy ? "bolt" : "heart"} size={34} />
         <Txt style={styles.tileValue} color={accent}>
           {product.shortLabel}
         </Txt>
@@ -312,7 +313,7 @@ function Recovered({ unlimited, count, onResume, label }: { unlimited: boolean; 
           {"C'est reparti !"}
         </Txt>
         <Txt variant="body" muted center>
-          {unlimited ? "Tes vies sont illimitées ⚡" : `Tu as ${count} vie${count > 1 ? "s" : ""} ❤️`}
+          {unlimited ? "Tes vies sont illimitées." : `Tu as ${count} vie${count > 1 ? "s" : ""}.`}
         </Txt>
       </View>
       <Button label={label} onPress={onResume} />
@@ -330,7 +331,6 @@ const styles = StyleSheet.create({
   proTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: space.xs },
   proBadge: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
   proBadgeText: { fontFamily: fonts.black, fontSize: 11, letterSpacing: 0.8 },
-  proStar: { fontSize: 28, lineHeight: 34 },
   proCta: { marginTop: space.md, borderRadius: radius.md, minHeight: 48, alignItems: "center", justifyContent: "center" },
   proCtaText: { fontFamily: fonts.extrabold, fontSize: 16, letterSpacing: 1, textTransform: "uppercase" },
   section: { gap: space.sm },
@@ -338,7 +338,6 @@ const styles = StyleSheet.create({
   tileCell: { flex: 1, paddingHorizontal: 6, paddingTop: 8 },
   tile: { alignItems: "center", paddingVertical: space.md, paddingHorizontal: space.sm, gap: 2 },
   dimmed: { opacity: 0.5 },
-  tileIcon: { fontSize: 26, lineHeight: 32 },
   tileValue: { fontFamily: fonts.black, fontSize: 24, lineHeight: 30 },
   price: { marginTop: space.sm, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4 },
   priceText: { fontFamily: fonts.black, fontSize: 15, lineHeight: 20 },

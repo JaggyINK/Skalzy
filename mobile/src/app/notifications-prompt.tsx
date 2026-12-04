@@ -63,7 +63,7 @@ export default function NotificationsPrompt() {
         </Animated.View>
         <Animated.View entering={FadeInDown.delay(150).duration(350)} style={styles.preview}>
           <NotificationPreview
-            title={`Ta série de ${days} jour${days > 1 ? "s" : ""} tremble 🔥`}
+            title={`Ta série de ${days} jour${days > 1 ? "s" : ""} tremble`}
             body="Une leçon avant minuit et elle est sauvée. Je compte sur toi !"
           />
           <Txt variant="caption" muted center>

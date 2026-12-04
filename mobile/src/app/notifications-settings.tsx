@@ -20,6 +20,7 @@ import { refreshPermission } from "../services/notifications/session";
 import { useNotifications } from "../store/notificationsStore";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon } from "../components/Icon";
 
 /** Réglages des notifications : autorisation iOS, un interrupteur par type, heure du rappel. */
 export default function NotificationsSettings() {
@@ -81,7 +82,7 @@ export default function NotificationsSettings() {
             return (
               <View key={kind}>
                 <View style={[styles.row, i > 0 && { borderTopColor: c.line, borderTopWidth: StyleSheet.hairlineWidth }]}>
-                  <Txt style={styles.icon}>{meta.icon}</Txt>
+                  <Icon name={meta.icon} size={30} />
                   <View style={styles.flex}>
                     <Txt variant="bodyBold">{meta.label}</Txt>
                     <Txt variant="caption" muted>
@@ -154,7 +155,6 @@ const styles = StyleSheet.create({
   list: { borderWidth: 2, borderRadius: radius.lg, overflow: "hidden" },
   dimmed: { opacity: 0.6 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md, minHeight: 64 },
-  icon: { fontSize: 24, lineHeight: 30, width: 30, textAlign: "center" },
   flex: { flex: 1 },
   timeRow: { flexDirection: "row", alignItems: "center", paddingLeft: space.lg + 30 + space.md, paddingRight: space.sm, minHeight: 56 },
   stepper: { flexDirection: "row", alignItems: "center" },

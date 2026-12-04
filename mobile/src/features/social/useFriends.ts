@@ -79,7 +79,7 @@ export function useFriends() {
           useSocial.setState((s) => ({ feed: [...s.feed, { ...r, isMe: false, lastActiveAt: null, lastXpDay: null }] }));
         },
         () => socialApi.respondFriendRequest(r.userId, true),
-        `${r.pseudo} fait maintenant partie de tes amis 🎉`,
+        `${r.pseudo} fait maintenant partie de tes amis`,
       ),
     [act],
   );

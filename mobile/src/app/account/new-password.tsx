@@ -34,7 +34,7 @@ export default function NewPassword() {
 
   if (done) {
     return (
-      <AuthScaffold root title="Mot de passe changé ✅" subtitle="C'est noté. Tu peux reprendre tes leçons." pose="fete" puffySize={160}>
+      <AuthScaffold root title="Mot de passe changé" subtitle="C'est noté. Tu peux reprendre tes leçons." pose="fete" puffySize={160}>
         <Button label="Continuer" onPress={close} />
       </AuthScaffold>
     );

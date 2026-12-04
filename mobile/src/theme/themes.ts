@@ -33,9 +33,9 @@ export interface Palette {
   xpDark: string;
   /** Texte posé sur `xp`. */
   onXp: string;
-  /** Gemmes 💎. */
+  /** Gemmes. */
   gem: string;
-  /** Gel de série 🧊. */
+  /** Gel de série. */
   freeze: string;
   /** Texte blanc sur les pastilles saturées (erreur, gemmes, série, gel). */
   onColor: string;

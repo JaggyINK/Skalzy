@@ -5,10 +5,10 @@ import { sendMagicLink } from "../../services/auth/authService";
 export default function MagicLink() {
   return (
     <EmailLinkScreen
-      title="Connexion par lien magique ✨"
+      title="Connexion par lien magique"
       subtitle="Pas de mot de passe à retenir : on t'envoie un lien, tu cliques, c'est fait."
       submitLabel="Envoyer le lien"
-      sentTitle="Lien envoyé ! 📬"
+      sentTitle="Lien envoyé !"
       sentSubtitle={(email) => `Clique sur le lien reçu à ${email} pour te connecter.`}
       send={sendMagicLink}
     />

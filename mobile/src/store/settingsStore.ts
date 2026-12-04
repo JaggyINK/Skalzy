@@ -11,14 +11,15 @@ import { useEntitlements } from "./entitlementsStore";
 import { useNotifications } from "./notificationsStore";
 import { useProgress } from "./progressStore";
 import { useSocial } from "./socialStore";
+import type { IconName } from "../icons/icons.generated";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
 
-export const GOALS: readonly { id: GoalId; emoji: string; label: string }[] = [
-  { id: "lancer", emoji: "🚀", label: "Lancer mon premier business" },
-  { id: "side", emoji: "💸", label: "Un revenu en plus à côté" },
-  { id: "scaler", emoji: "📈", label: "Faire grandir ma boutique" },
-  { id: "curieux", emoji: "🤓", label: "Juste comprendre le e-commerce" },
+export const GOALS: readonly { id: GoalId; icon: IconName; label: string }[] = [
+  { id: "lancer", icon: "rocket", label: "Lancer mon premier business" },
+  { id: "side", icon: "gem", label: "Un revenu en plus à côté" },
+  { id: "scaler", icon: "chart", label: "Faire grandir ma boutique" },
+  { id: "curieux", icon: "lightbulb", label: "Juste comprendre le e-commerce" },
 ];
 
 /** Apparence : « auto » suit le réglage d'iOS. */

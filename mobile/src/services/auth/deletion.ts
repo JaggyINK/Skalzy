@@ -37,7 +37,7 @@ export type DeletionOutcome =
 
 export const DELETION_ERROR_TEXT: Record<Exclude<DeletionOutcome, { ok: true }>["reason"], string> = {
   cancelled: "",
-  offline: "Pas de connexion 📡 Ton compte n'a pas été supprimé. Réessaie avec du réseau.",
+  offline: "Pas de connexion. Ton compte n'a pas été supprimé. Réessaie avec du réseau.",
   session: "Ta session a expiré. Reconnecte-toi, puis recommence la suppression.",
   server: "La suppression n'a pas abouti. Réessaie dans un instant, ou écris-nous si ça continue.",
 };

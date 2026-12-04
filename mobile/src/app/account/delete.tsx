@@ -12,6 +12,7 @@ import { deleteAccount } from "../../services/auth/session";
 import { useAccount } from "../../store/accountStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon } from "../../components/Icon";
 
 const LOST = [
   "Ton profil, ton pseudo et ton code ami",
@@ -66,7 +67,7 @@ export default function DeleteAccount() {
 
   const confirm = () =>
     Alert.alert(
-      "C'est définitif 😢",
+      "C'est définitif",
       "Puffy ne pourra rien récupérer. Un abonnement Skalzy Pro éventuel se résilie à part, dans Réglages › Apple ID › Abonnements.",
       [
         { text: "Garder mon compte", style: "cancel" },
@@ -87,9 +88,7 @@ export default function DeleteAccount() {
       <View style={[styles.box, { borderColor: c.line, backgroundColor: c.surface }]} accessible accessibilityLabel={`Sera effacé : ${LOST.join(", ")}.`}>
         {LOST.map((line) => (
           <View key={line} style={styles.line}>
-            <Txt variant="body" color={c.error}>
-              ✕
-            </Txt>
+            <Icon name="cross" size={22} style={styles.cross} />
             <Txt variant="body" style={styles.flex}>
               {line}
             </Txt>
@@ -119,5 +118,6 @@ export default function DeleteAccount() {
 const styles = StyleSheet.create({
   box: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
   line: { flexDirection: "row", gap: space.sm, alignItems: "flex-start" },
+  cross: { marginTop: 1 },
   flex: { flex: 1 },
 });

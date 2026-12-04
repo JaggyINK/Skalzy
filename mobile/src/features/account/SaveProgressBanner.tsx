@@ -40,7 +40,7 @@ export function SaveProgressBanner({ dismissible = false, style }: SaveProgressB
       >
         <Puffy size={52} pose="bravo" float={false} />
         <View style={styles.texts}>
-          <Txt variant="bodyBold">💾 Sauvegarde ta progression</Txt>
+          <Txt variant="bodyBold">Sauvegarde ta progression</Txt>
           <Txt variant="caption" muted>
             Crée ton compte gratuit : tes XP et ta série te suivent sur tous tes appareils.
           </Txt>

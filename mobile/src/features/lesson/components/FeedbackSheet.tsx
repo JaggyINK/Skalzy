@@ -10,6 +10,7 @@ import { radius, space } from "../../../theme/tokens";
 import { SHADOW } from "../../../theme/themes";
 import { useColors } from "../../../theme/useTheme";
 import type { GradeResult } from "../engine/grading";
+import { Icon } from "../../../components/Icon";
 
 const PRAISES = ["Bien joué !", "Excellent !", "Parfait !", "Bravo !", "Tu gères !"];
 
@@ -44,6 +45,7 @@ export function FeedbackSheet({ result, explanation, seed, onContinue }: Feedbac
         <Txt variant="title" color={titleColor} style={styles.flex} accessibilityRole="header">
           {title}
         </Txt>
+        <Icon name={ok ? "check" : "cross"} size={36} />
       </View>
       {!ok && (
         <View style={styles.solution}>

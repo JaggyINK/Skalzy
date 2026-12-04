@@ -14,6 +14,7 @@ import { SHADOW } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
 import { formatEnergyEnd } from "./format";
 import { useLives } from "./useLives";
+import { Icon, IconText, type IconName } from "../../components/Icon";
 
 const BUBBLE_MS = 3500;
 
@@ -63,10 +64,10 @@ export const LivesPill = memo(function LivesPill() {
         style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
       >
         <View>
-          <Txt style={styles.icon} maxFontSizeMultiplier={FONT_SCALE.compact}>❤️</Txt>
+          <Icon name="heart" size={24} />
           {lives.mode === "energy" && (
             <View style={[styles.energyBadge, { backgroundColor: c.xp, borderColor: c.bg }]}>
-              <Txt style={styles.energyBadgeText} maxFontSizeMultiplier={FONT_SCALE.badge}>⚡</Txt>
+              <Icon name="bolt" size={12} />
             </View>
           )}
         </View>
@@ -88,19 +89,24 @@ function LivesBubble() {
   const isPro = useIsPro();
   const lives = livesStatus({ hearts, energyUntil, isPro }, now);
 
+  let icon: IconName;
   let title: string;
   let detail: string;
   if (lives.mode === "pro") {
-    title = "⭐ Skalzy Pro";
+    icon = "star";
+    title = "Skalzy Pro";
     detail = "Vies illimitées";
   } else if (lives.mode === "energy") {
-    title = `⚡ Énergie : encore ${formatDuration(lives.energyMsLeft ?? 0)}`;
+    icon = "bolt";
+    title = `Énergie : encore ${formatDuration(lives.energyMsLeft ?? 0)}`;
     detail = `Illimitées jusqu'à ${formatEnergyEnd(lives.energyUntil ?? now)}`;
   } else if (lives.nextHeartMs !== null) {
-    title = `❤️ ${lives.count} / ${MAX_HEARTS}`;
+    icon = "heart";
+    title = `${lives.count} / ${MAX_HEARTS}`;
     detail = `+1 vie dans ${formatDuration(lives.nextHeartMs)}`;
   } else {
-    title = `❤️ ${lives.count} vie${lives.count > 1 ? "s" : ""}`;
+    icon = "heart";
+    title = `${lives.count} vie${lives.count > 1 ? "s" : ""}`;
     detail = lives.count > MAX_HEARTS ? `Recharge en pause au-dessus de ${MAX_HEARTS}` : "Tes vies sont au max";
   }
 
@@ -112,9 +118,9 @@ function LivesBubble() {
       accessibilityLiveRegion="polite"
     >
       <View style={[styles.arrow, { backgroundColor: c.inverseBg }]} />
-      <Txt style={styles.bubbleTitle} color={c.inverseInk}>
+      <IconText icon={icon} iconSize={18} style={styles.bubbleTitle} color={c.inverseInk}>
         {title}
-      </Txt>
+      </IconText>
       <Txt variant="caption" color={c.inverseMuted}>
         {detail}
       </Txt>
@@ -126,7 +132,6 @@ const styles = StyleSheet.create({
   wrap: { zIndex: 20 },
   pill: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: HIT, paddingHorizontal: 6 },
   pressed: { opacity: 0.6 },
-  icon: { fontSize: 20, lineHeight: 26 },
   energyBadge: {
     position: "absolute",
     right: -6,
@@ -138,7 +143,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  energyBadgeText: { fontSize: 9, lineHeight: 12 },
   value: { fontFamily: fonts.black, fontSize: 17, lineHeight: 22 },
   // Le glyphe ∞ de Nunito est petit : police système, plus grande.
   infinity: { fontFamily: undefined, fontWeight: "900", fontSize: 24, lineHeight: 26 },

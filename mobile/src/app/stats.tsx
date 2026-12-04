@@ -11,6 +11,7 @@ import { type CalendarCell, type DayXp, formatStudyTime } from "../lib/motivatio
 import { readableOn } from "../theme/contrast";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon, IconText, type IconName } from "../components/Icon";
 
 const CHART_HEIGHT = 120;
 const WEEK_HEADER = ["L", "M", "M", "J", "V", "S", "D"];
@@ -29,10 +30,10 @@ export default function Stats() {
       <ScreenNav title="Statistiques" />
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <View style={styles.tiles}>
-          <Tile icon="🎯" label="Précision" value={o.accuracy === null ? "–" : `${o.accuracy} %`} hint="bonnes réponses du 1er coup" />
-          <Tile icon="⏱️" label="Temps d'étude" value={formatStudyTime(o.studyMs)} hint="estimé" />
-          <Tile icon="🏗️" label="Modules" value={`${o.modulesDone}/${MODULE_TOTAL}`} hint="terminés (quiz réussi)" />
-          <Tile icon="🔥" label="Meilleure série" value={`${o.bestStreak} j`} hint="ton record" />
+          <Tile icon="target" label="Précision" value={o.accuracy === null ? "–" : `${o.accuracy} %`} hint="bonnes réponses du 1er coup" />
+          <Tile icon="stopwatch" label="Temps d'étude" value={formatStudyTime(o.studyMs)} hint="estimé" />
+          <Tile icon="blocks" label="Modules" value={`${o.modulesDone}/${MODULE_TOTAL}`} hint="terminés (quiz réussi)" />
+          <Tile icon="flame" label="Meilleure série" value={`${o.bestStreak} j`} hint="ton record" />
         </View>
 
         <View style={[styles.box, { borderColor: c.line }]}>
@@ -40,9 +41,9 @@ export default function Stats() {
             <Txt variant="heading" accessibilityRole="header">
               XP des 7 derniers jours
             </Txt>
-            <Txt variant="label" color={c.xp}>
-              ⚡ {o.weekTotal}
-            </Txt>
+            <IconText icon="bolt" iconSize={20} gap={4} variant="label" color={c.xp}>
+              {o.weekTotal}
+            </IconText>
           </View>
           <View style={styles.chart} accessibilityRole="image" accessibilityLabel={o.week.map((d) => `${d.label} ${d.xp} XP`).join(", ")}>
             {o.week.map((day, i) => (
@@ -130,22 +131,26 @@ const DayCell = memo(function DayCell({ cell }: { cell: CalendarCell }) {
           cell.status === "today" && { borderWidth: 2, borderColor: c.streak },
         ]}
       >
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.dayText} color={text}>
-          {cell.status === "protected" ? "🧊" : cell.date}
-        </Txt>
+        {cell.status === "protected" ? (
+          <Icon name="ice-cube" size={24} />
+        ) : (
+          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.dayText} color={text}>
+            {cell.date}
+          </Txt>
+        )}
       </View>
     </View>
   );
 });
 
-function Tile({ icon, label, value, hint }: { icon: string; label: string; value: string; hint: string }) {
+function Tile({ icon, label, value, hint }: { icon: IconName; label: string; value: string; hint: string }) {
   const c = useColors();
   return (
     <View style={styles.tileCell}>
       <View style={[styles.tile, { borderColor: c.line }]} accessible accessibilityLabel={`${label} : ${value}, ${hint}`}>
-        <Txt style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>
-          {icon} {value}
-        </Txt>
+        <IconText icon={icon} iconSize={26} style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>
+          {value}
+        </IconText>
         <Txt variant="bodyBold">{label}</Txt>
         <Txt variant="caption" muted numberOfLines={1}>
           {hint}

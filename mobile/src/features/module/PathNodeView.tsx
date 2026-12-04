@@ -19,9 +19,13 @@ import { SHINE } from "../../theme/themes";
 import { FONT_SCALE, fonts } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { NODE_BLOCK_WIDTH, withAlpha } from "./pathGeometry";
+import { Icon, type IconName } from "../../components/Icon";
 
 interface PathNodeViewProps {
-  icon: string;
+  /** Icône 3D du nœud (coche, mini-jeu, trophée)… */
+  icon?: IconName;
+  /** … ou numéro de la leçon. */
+  label?: string;
   title: string;
   subtitle?: string;
   kind: "lesson" | "game" | "quiz";
@@ -49,6 +53,7 @@ const CURRENT_BONUS = 10;
  */
 export const PathNodeView = memo(function PathNodeView({
   icon,
+  label,
   title,
   subtitle,
   kind,
@@ -98,18 +103,22 @@ export const PathNodeView = memo(function PathNodeView({
           faceStyle={[styles.node, { width: size, height: size }]}
         >
           {!locked && <View pointerEvents="none" style={[styles.shine, { borderRadius: size, width: size * 0.42, left: size * 0.18 }]} />}
-          <Txt
-            maxFontSizeMultiplier={FONT_SCALE.badge}
-            style={[styles.icon, isQuiz && styles.quizIcon, { color: iconColor, opacity: locked ? 0.45 : 1 }]}
-          >
-            {icon}
-          </Txt>
+          {icon ? (
+            <Icon name={icon} size={Math.round(size * (isQuiz ? 0.6 : 0.56))} style={locked ? styles.locked : undefined} />
+          ) : (
+            <Txt
+              maxFontSizeMultiplier={FONT_SCALE.badge}
+              style={[styles.icon, { color: iconColor, opacity: locked ? 0.45 : 1 }]}
+            >
+              {label}
+            </Txt>
+          )}
         </Pressable3D>
-        {isGame && <Corner glyph="🎮" color={locked ? c.surface : c.bg} border={locked ? c.line : c.xpDark} side="left" />}
+        {isGame && <Corner icon="controller" color={locked ? c.surface : c.bg} border={locked ? c.line : c.xpDark} side="left" />}
         {locked ? (
-          <Corner glyph="🔒" color={c.bg} border={c.line} side="right" />
+          <Corner icon="lock" color={c.bg} border={c.line} side="right" />
         ) : (
-          done && kind !== "lesson" && <Corner glyph="✓" color={c.progress} border={c.progressDark} side="right" ink={c.onProgress} />
+          done && kind !== "lesson" && <Corner icon="check" color={c.bg} border={c.progressDark} side="right" />
         )}
         {current && (
           <View
@@ -133,7 +142,7 @@ export const PathNodeView = memo(function PathNodeView({
 });
 
 /** Petite pastille posée en coin du nœud (cadenas, manette, coche). */
-function Corner({ glyph, color, border, side, ink }: { glyph: string; color: string; border: string; side: "left" | "right"; ink?: string }) {
+function Corner({ icon, color, border, side }: { icon: IconName; color: string; border: string; side: "left" | "right" }) {
   return (
     <View
       pointerEvents="none"
@@ -141,9 +150,7 @@ function Corner({ glyph, color, border, side, ink }: { glyph: string; color: str
       accessibilityElementsHidden
       style={[styles.corner, { backgroundColor: color, borderColor: border }, side === "left" ? { left: -6 } : { right: -6 }]}
     >
-      <Txt maxFontSizeMultiplier={1} style={[styles.cornerGlyph, ink ? { color: ink } : null]}>
-        {glyph}
-      </Txt>
+      <Icon name={icon} size={20} />
     </View>
   );
 }
@@ -216,21 +223,20 @@ const styles = StyleSheet.create({
   wrap: { alignItems: "center", width: NODE_BLOCK_WIDTH, gap: 6 },
   node: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
   icon: { fontFamily: fonts.black, fontSize: 28, lineHeight: 36 },
-  quizIcon: { fontSize: 38, lineHeight: 46 },
+  locked: { opacity: 0.45 },
   shine: { position: "absolute", top: 8, height: 7, backgroundColor: SHINE },
   halo: { position: "absolute", top: -14, left: -14 },
   ring: { position: "absolute", borderWidth: 3 },
   corner: {
     position: "absolute",
     top: -4,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
   },
-  cornerGlyph: { fontFamily: fonts.black, fontSize: 12, lineHeight: 15 },
   puffy: { position: "absolute" },
   title: { maxWidth: NODE_BLOCK_WIDTH, marginTop: 2 },
   titleActive: { fontFamily: fonts.bold },

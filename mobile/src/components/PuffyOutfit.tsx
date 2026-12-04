@@ -1,9 +1,9 @@
 import { memo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { getOutfit, type OutfitId } from "../lib/motivation/shop";
 import type { PuffyPose } from "../mascot/getPuffy";
-import { GLYPH_SHADOW } from "../theme/themes";
+import { Icon } from "./Icon";
 
 /**
  * Repères de chaque pose, en fraction de la taille de l'image : centre des yeux, haut du corps
@@ -52,24 +52,21 @@ function placement(outfit: OutfitId, a: PoseAnchors): Placement {
   }
 }
 
-/** Tenue de Puffy : un emoji positionné sur la pose (aucune image en plus, rendu net à toute taille). */
+/** Tenue de Puffy : l'icône 3D de la tenue, positionnée sur la pose. */
 export const PuffyOutfit = memo(function PuffyOutfit({ outfit, pose, size }: { outfit: OutfitId; pose: PuffyPose; size: number }) {
   const p = placement(outfit, ANCHORS[pose] ?? BASE);
-  const fontSize = Math.max(8, size * p.scale);
-  const box = fontSize * 1.4;
+  // Les icônes ont une marge transparente : un peu plus grandes que l'ancien glyphe pour le même rendu.
+  const box = Math.max(12, size * p.scale * 1.3);
   return (
     <View
       pointerEvents="none"
       style={[styles.box, { width: box, height: box, left: size * p.x - box / 2, top: size * p.y - box / 2, transform: [{ rotate: p.rotate }] }]}
     >
-      <Text allowFontScaling={false} style={[styles.glyph, { fontSize, lineHeight: box }]}>
-        {getOutfit(outfit).emoji}
-      </Text>
+      <Icon name={getOutfit(outfit).icon} size={box} />
     </View>
   );
 });
 
 const styles = StyleSheet.create({
   box: { position: "absolute", alignItems: "center", justifyContent: "center" },
-  glyph: { textAlign: "center", textShadowColor: GLYPH_SHADOW, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
 });

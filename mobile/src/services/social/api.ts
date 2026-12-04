@@ -26,8 +26,8 @@ export type SocialError = "offline" | "unavailable" | "signed_out" | "server";
 export type SocialResult<T> = { ok: true; data: T } | { ok: false; error: SocialError };
 
 export const SOCIAL_ERROR_TEXT: Record<SocialError, string> = {
-  offline: "Pas de connexion 📡 Réessaie quand tu as du réseau.",
-  unavailable: "Les ligues et les amis arrivent très bientôt 🛠️",
+  offline: "Pas de connexion. Réessaie quand tu as du réseau.",
+  unavailable: "Les ligues et les amis arrivent très bientôt.",
   signed_out: "Crée ton compte (gratuit) pour retrouver tes amis et les ligues.",
   server: "Oups, Puffy s'est emmêlé les nageoires. Réessaie dans un instant.",
 };

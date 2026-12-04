@@ -8,6 +8,7 @@ import { canBuildReview } from "../../lib/review";
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon } from "../../components/Icon";
 
 /** Entraînement libre depuis l'accueil : exercices ratés ou anciens (répétition espacée). */
 export const TrainCard = memo(function TrainCard() {
@@ -20,7 +21,7 @@ export const TrainCard = memo(function TrainCard() {
   return (
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.line }]}>
       <View style={styles.row}>
-        <Txt style={styles.icon}>🏋️</Txt>
+        <Icon name="dumbbell" size={40} />
         <View style={styles.flex}>
           <Txt variant="bodyBold">Entraînement libre</Txt>
           <Txt variant="caption" muted>
@@ -46,6 +47,5 @@ export const TrainCard = memo(function TrainCard() {
 const styles = StyleSheet.create({
   card: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.md },
   row: { flexDirection: "row", alignItems: "center", gap: space.md },
-  icon: { fontSize: 32, lineHeight: 40 },
   flex: { flex: 1 },
 });

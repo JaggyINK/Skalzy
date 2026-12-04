@@ -1,4 +1,5 @@
 import type { Game, Module } from "../../../types/content";
+import type { IconName } from "../../../icons/icons.generated";
 
 /** Jeux d'un module, triés par position ; tolère l'absence de `games`. */
 export function gamesOf(module: Module): Game[] {
@@ -9,10 +10,10 @@ export function gamesOf(module: Module): Game[] {
     .sort((a, b) => a.afterLesson - b.afterLesson);
 }
 
-export const GAME_META: Record<Game["type"], { emoji: string; label: string }> = {
-  swipe: { emoji: "👆", label: "Tri express" },
-  simulator: { emoji: "🎛️", label: "Simulateur" },
-  spot_error: { emoji: "🔎", label: "Trouve l'erreur" },
-  speed_round: { emoji: "⏱️", label: "Chrono" },
-  builder: { emoji: "🧩", label: "Assemble" },
+export const GAME_META: Record<Game["type"], { icon: IconName; label: string }> = {
+  swipe: { icon: "swipe", label: "Tri express" },
+  simulator: { icon: "sliders", label: "Simulateur" },
+  spot_error: { icon: "search", label: "Trouve l'erreur" },
+  speed_round: { icon: "stopwatch", label: "Chrono" },
+  builder: { icon: "puzzle", label: "Assemble" },
 };

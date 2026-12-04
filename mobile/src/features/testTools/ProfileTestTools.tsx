@@ -9,6 +9,7 @@ import { useIsTestPro, useTestModulesUnlocked } from "../../store/entitlementsSt
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { appVersionLabel } from "./actions";
+import { Icon } from "../../components/Icon";
 
 const LONG_PRESS_MS = 2_000;
 const VERSION = appVersionLabel();
@@ -34,7 +35,7 @@ export function TestToolsProfileSection() {
         accessibilityHint="Ouvre le menu de test"
         style={({ pressed }) => [styles.row, { borderColor: c.line, borderStyle: "dashed" }, pressed && { backgroundColor: c.surface }]}
       >
-        <Txt style={styles.icon}>🧪</Txt>
+        <Icon name="tools" size={32} />
         <View style={styles.flex}>
           <Txt variant="bodyBold">Outils de test</Txt>
           <Txt variant="caption" muted>
@@ -92,7 +93,6 @@ export function TestProBadge() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },
-  icon: { fontSize: 26, lineHeight: 32 },
   flex: { flex: 1 },
   version: { alignSelf: "center", paddingVertical: space.sm, paddingHorizontal: space.lg },
   badge: { alignSelf: "flex-start", borderRadius: radius.pill, paddingHorizontal: space.sm, paddingVertical: 3, marginTop: 2 },

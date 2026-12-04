@@ -14,13 +14,15 @@ import type { MockBlock, MockKind, SpotErrorGame } from "../../../types/content"
 import { ContextCard } from "../../lesson/exercises/ContextCard";
 import { type BlockVerdict, gradeSpotError, type SpotErrorResult } from "../engine/spotError";
 import type { GameProps } from "./types";
+import { Icon, IconText, type IconName } from "../../../components/Icon";
+import { SymbolView } from "expo-symbols";
 
-const MOCK_CHROME: Record<MockKind, { icon: string; label: string }> = {
-  product_page: { icon: "🛍️", label: "boutique.fr" },
-  landing: { icon: "🌐", label: "ma-landing.fr" },
-  ad: { icon: "📣", label: "Sponsorisé" },
-  email: { icon: "✉️", label: "Boîte de réception" },
-  post: { icon: "📱", label: "Publication" },
+const MOCK_CHROME: Record<MockKind, { icon: IconName; label: string }> = {
+  product_page: { icon: "shop-bag", label: "boutique.fr" },
+  landing: { icon: "rocket", label: "ma-landing.fr" },
+  ad: { icon: "megaphone", label: "Sponsorisé" },
+  email: { icon: "mail", label: "Boîte de réception" },
+  post: { icon: "thumbs-up", label: "Publication" },
 };
 
 /** Trouve l'erreur : toucher les blocs fautifs d'une maquette, puis révélation. */
@@ -62,15 +64,15 @@ export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) 
       <ContextCard text={game.context} />
       <Txt variant="caption" muted center>
         {result
-          ? "Voici le verdict 👇"
+          ? "Voici le verdict :"
           : `Touche ${n > 1 ? `les ${n} éléments fautifs` : "l'élément fautif"} (${selected.size} sélectionné${selected.size > 1 ? "s" : ""})`}
       </Txt>
 
       <View style={[styles.mock, { borderColor: c.line, backgroundColor: MOCK_PAGE.bg }]}>
         <View style={[styles.chrome, { backgroundColor: c.surface, borderBottomColor: c.line }]}>
-          <Txt variant="caption" muted numberOfLines={1}>
-            {chrome.icon} {chrome.label}
-          </Txt>
+          <IconText icon={chrome.icon} iconSize={18} variant="caption" muted numberOfLines={1}>
+            {chrome.label}
+          </IconText>
         </View>
         <View style={styles.blocks}>
           {game.blocks.map((block) => (
@@ -87,9 +89,9 @@ export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) 
 
       {result ? (
         <Animated.View entering={FadeInDown.springify().damping(15)} style={styles.reveal}>
-          <Txt variant="heading" color={result.perfect ? c.accent : c.errorDark}>
-            {result.perfect ? "Œil de lynx ! 🦅" : `${result.found} / ${result.total} trouvée${result.found > 1 ? "s" : ""}`}
-          </Txt>
+          <IconText icon={result.perfect ? "search" : "target"} iconSize={26} variant="heading" color={result.perfect ? c.accent : c.errorDark}>
+            {result.perfect ? "Œil de lynx !" : `${result.found} / ${result.total} trouvée${result.found > 1 ? "s" : ""}`}
+          </IconText>
           {game.errors.map((error) => {
             const block = game.blocks.find((b) => b.id === error.blockId);
             const found = result.verdicts[error.blockId] === "found";
@@ -98,10 +100,10 @@ export function SpotErrorGameView({ game, onFinish }: GameProps<SpotErrorGame>) 
                 key={error.blockId}
                 style={[styles.why, { backgroundColor: found ? c.tint : c.errorTint, borderColor: found ? c.progress : c.error }]}
               >
-                <Txt variant="label" color={found ? c.accent : c.errorDark}>
-                  {found ? "✓ Trouvée" : "✗ Manquée"} · {block?.text.slice(0, 40)}
+                <IconText icon={found ? "check" : "cross"} iconSize={20} variant="label" color={found ? c.accent : c.errorDark}>
+                  {found ? "Trouvée" : "Manquée"} · {block?.text.slice(0, 40)}
                   {block && block.text.length > 40 ? "…" : ""}
-                </Txt>
+                </IconText>
                 <Markdown variant="caption">{error.why}</Markdown>
               </View>
             );
@@ -155,12 +157,16 @@ function BlockView({ block, selected, verdict, onPress }: BlockViewProps) {
       {verdict && verdict !== "neutral" && (
         <Animated.View
           entering={ZoomIn.springify()}
-          style={[styles.verdict, { backgroundColor: ring }]}
+          style={[styles.verdict, verdict === "missed" && { backgroundColor: ring }]}
           importantForAccessibility="no-hide-descendants"
         >
-          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.verdictText} color={readableOn(ring)}>
-            {verdict === "found" ? "✓" : verdict === "missed" ? "!" : "✗"}
-          </Txt>
+          {verdict === "missed" ? (
+            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.verdictText} color={readableOn(ring)}>
+              !
+            </Txt>
+          ) : (
+            <Icon name={verdict === "found" ? "check" : "cross"} size={28} />
+          )}
         </Animated.View>
       )}
     </Pressable>
@@ -186,7 +192,7 @@ function BlockContent({ block, strike }: { block: MockBlock; strike: boolean }) 
     case "image":
       return (
         <View style={styles.image}>
-          <Txt style={styles.imageIcon}>🖼️</Txt>
+          <SymbolView name="photo" tintColor={MOCK_PAGE.imageText} size={30} type="monochrome" />
           <Txt variant="caption" center color={MOCK_PAGE.imageText} style={[styles.imageText, deco]}>
             {block.text}
           </Txt>
@@ -265,7 +271,6 @@ const styles = StyleSheet.create({
     padding: space.md,
     gap: 4,
   },
-  imageIcon: { fontSize: 28, lineHeight: 34 },
   imageText: { fontStyle: "italic" },
   mockTitle: { fontFamily: fonts.extrabold, fontSize: 20, lineHeight: 25 },
   mockSubtitle: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 21 },
@@ -280,9 +285,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -8,
     right: -8,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },

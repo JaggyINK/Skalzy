@@ -3,12 +3,14 @@ import { StyleSheet } from "react-native";
 
 import { Button } from "../components/Button";
 import { ChoiceTile } from "../components/ChoiceTile";
+import { Icon, IconText, isIconName } from "../components/Icon";
 import { IconButton } from "../components/IconButton";
 import { ProgressBar } from "../components/ProgressBar";
 import { SegmentedControl } from "../components/SegmentedControl";
 import { StatPill } from "../components/StatPill";
 import { Txt } from "../components/Txt";
 import { moveItem } from "../features/lesson/engine/shuffle";
+import { withoutEmoji } from "../lib/alerts";
 import { useSettings } from "../store/settingsStore";
 import { DARK_THEMES, THEMES } from "../theme/themes";
 import { FONT_SCALE, HIT } from "../theme/tokens";
@@ -53,13 +55,13 @@ beforeEach(() => {
 describe("Button", () => {
   it("est un bouton nommé, avec une cible d'au moins 44 pt", async () => {
     const onPress = jest.fn();
-    await render(<Button label="👍 Vrai" accessibilityLabel="Vrai" accessibilityHint="Répond vrai" onPress={onPress} />);
+    await render(<Button label="Vrai" icon="check" accessibilityHint="Répond vrai" onPress={onPress} />);
     const button = screen.getByRole("button", { name: "Vrai" });
     expect(button.props.accessibilityHint).toBe("Répond vrai");
     await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
     // Hauteur de la face du bouton : premier ancêtre du libellé qui fixe une hauteur minimale.
-    let node = screen.getByText("👍 Vrai").parent;
+    let node = screen.getByText("Vrai").parent;
     while (node && flat(node.props.style).minHeight === undefined) node = node.parent;
     expect(flat(node?.props.style).minHeight).toBeGreaterThanOrEqual(HIT);
   });
@@ -140,7 +142,7 @@ describe("SegmentedControl", () => {
 
 describe("StatPill, ProgressBar, Txt", () => {
   it("StatPill est lu en une seule phrase et reste compact en très grand texte", async () => {
-    await render(<StatPill icon="🔥" value={4} color="#FF9F1C" accessibilityLabel="Série : 4 jours" />);
+    await render(<StatPill icon="flame" value={4} color="#FF9F1C" accessibilityLabel="Série : 4 jours" />);
     expect(screen.getByLabelText("Série : 4 jours")).toBeTruthy();
     expect(screen.getByText("4").props.maxFontSizeMultiplier).toBe(FONT_SCALE.compact);
   });
@@ -180,5 +182,33 @@ describe("apparence et réordonnancement", () => {
     expect(moveItem(items, 0, -1)).toEqual(["a", "b", "c"]);
     expect(moveItem(items, 5, 0)).toEqual(["a", "b", "c"]);
     expect(items).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("Icon (icônes 3D maison)", () => {
+  it("est décorative par défaut : masquée pour VoiceOver", async () => {
+    await render(<Icon name="flame" />);
+    expect(screen.queryByRole("image")).toBeNull();
+  });
+
+  it("devient une image nommée avec un libellé, taille 20 par défaut", async () => {
+    await render(<Icon name="gem" accessibilityLabel="Gemmes" />);
+    const image = screen.getByLabelText("Gemmes");
+    expect(image.props.accessibilityRole).toBe("image");
+    expect(flat(image.props.style)).toMatchObject({ width: 20, height: 20 });
+  });
+
+  it("IconText garde le texte lisible et l'icône silencieuse", async () => {
+    await render(<IconText icon="lightbulb" variant="label">À savoir</IconText>);
+    expect(screen.getByText("À savoir")).toBeTruthy();
+    expect(screen.queryByRole("image")).toBeNull();
+  });
+
+  it("isIconName et withoutEmoji", () => {
+    expect(isIconName("league-7-diamond")).toBe(true);
+    expect(isIconName("🔥")).toBe(false);
+    expect(withoutEmoji("Gel de série utilisé 🧊")).toBe("Gel de série utilisé");
+    expect(withoutEmoji("Attention ⚠️ ici")).toBe("Attention ici");
+    expect(withoutEmoji("1 révision. +10 💎 pour toi !")).toBe("1 révision. +10 gemmes pour toi !");
   });
 });

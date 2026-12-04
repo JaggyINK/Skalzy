@@ -13,6 +13,7 @@ import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { SHADOW } from "../../theme/themes";
 import { useColors } from "../../theme/useTheme";
 import { playSound } from "../../services/sounds";
+import { Icon, IconText } from "../../components/Icon";
 
 const VISIBLE_MS = 4000;
 
@@ -71,12 +72,12 @@ function Banner({ batch }: { batch: NewTrophy[] }) {
           style={[styles.card, { backgroundColor: c.bg, borderColor: tierColor }]}
         >
           <View style={[styles.medal, { backgroundColor: tierColor }]}>
-            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.icon}>{def.icon}</Txt>
+            <Icon name={def.icon} size={32} />
           </View>
           <View style={styles.flex}>
-            <Txt variant="label" color={tierColor}>
-              {TIER_MEDALS[best.tierIndex]} Trophée {TIER_NAMES[best.tierIndex]}
-            </Txt>
+            <IconText icon={TIER_MEDALS[best.tierIndex] ?? "trophy"} iconSize={18} gap={4} variant="label" color={tierColor}>
+              Trophée {TIER_NAMES[best.tierIndex]}
+            </IconText>
             <Txt variant="bodyBold" numberOfLines={1}>
               {def.title}
             </Txt>
@@ -85,10 +86,10 @@ function Banner({ batch }: { batch: NewTrophy[] }) {
               {others > 0 ? ` · et ${others} autre${others > 1 ? "s" : ""}` : ""}
             </Txt>
           </View>
-          <View style={[styles.gems, { backgroundColor: c.gem }]}>
-            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.gemsText} color={c.onColor}>
-              +{gems} 💎
-            </Txt>
+          <View style={[styles.gems, { backgroundColor: c.surface, borderColor: c.gem }]}>
+            <IconText icon="gem" iconSize={16} gap={3} trailing maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.gemsText} color={c.gem}>
+              +{gems}
+            </IconText>
           </View>
         </Pressable>
       </Animated.View>
@@ -111,8 +112,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 8 },
   },
   medal: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  icon: { fontSize: 26, lineHeight: 32 },
-  gems: { borderRadius: radius.pill, paddingHorizontal: space.sm, paddingVertical: 4 },
+  gems: { borderRadius: radius.pill, borderWidth: 2, paddingHorizontal: space.sm, paddingVertical: 3 },
   gemsText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },
   flex: { flex: 1 },
 });

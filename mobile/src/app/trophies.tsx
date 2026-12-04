@@ -11,6 +11,7 @@ import { TIER_COLORS, TIER_GEMS, TIER_MEDALS, TIER_NAMES, TROPHIES, type TrophyV
 import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { Icon, IconText } from "../components/Icon";
 
 /** Trophées à paliers : palier atteint, avancement vers le suivant, gemmes à gagner. */
 export default function Trophies() {
@@ -27,7 +28,7 @@ export default function Trophies() {
       <ScreenNav title="Trophées" />
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <View style={[styles.summary, { backgroundColor: c.tint }]} accessible accessibilityLabel={`${reached} paliers débloqués sur ${totalTiers}`}>
-          <Txt style={styles.summaryIcon}>🏆</Txt>
+          <Icon name="trophy" size={48} />
           <View style={styles.flex}>
             <Txt variant="title">
               {reached} / {totalTiers}
@@ -60,10 +61,10 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
   return (
     <View style={[styles.card, { borderColor: tier > 0 ? medalColor : c.line }]} accessible accessibilityLabel={label}>
       <View style={[styles.medal, { backgroundColor: tier > 0 ? medalColor : c.surface }]}>
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={[styles.medalIcon, tier === 0 && styles.locked]}>{def.icon}</Txt>
+        <Icon name={def.icon} size={38} style={tier === 0 ? styles.locked : undefined} />
         {tier > 0 && (
           <View style={[styles.medalBadge, { backgroundColor: c.bg, borderColor: medalColor }]}>
-            <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.medalBadgeText}>{TIER_MEDALS[tierIndex]}</Txt>
+            <Icon name={TIER_MEDALS[tierIndex] ?? "star"} size={18} />
           </View>
         )}
       </View>
@@ -77,7 +78,7 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
           </Txt>
         </View>
         <Txt variant="caption" muted numberOfLines={1}>
-          {next !== null ? `Prochain : ${def.describe(next)}` : `${def.describe(def.tiers[def.tiers.length - 1])} ✓`}
+          {next !== null ? `Prochain : ${def.describe(next)}` : def.describe(def.tiers[def.tiers.length - 1])}
         </Txt>
         <View style={styles.progressRow}>
           <ProgressBar value={ratio} height={10} color={next === null ? medalColor : c.xp} style={styles.flex} />
@@ -93,9 +94,9 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
             />
           ))}
           {nextGems !== null && (
-            <Txt variant="caption" color={c.gem} style={styles.nextGems}>
-              +{nextGems} 💎
-            </Txt>
+            <IconText icon="gem" iconSize={16} gap={3} trailing variant="caption" color={c.gem} style={styles.gemsText} containerStyle={styles.nextGems}>
+              +{nextGems}
+            </IconText>
           )}
         </View>
       </View>
@@ -107,10 +108,8 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.md },
   summary: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, padding: space.lg },
-  summaryIcon: { fontSize: 40, lineHeight: 48 },
   card: { flexDirection: "row", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.md, alignItems: "center" },
   medal: { width: 60, height: 60, borderRadius: 30, alignItems: "center", justifyContent: "center" },
-  medalIcon: { fontSize: 30, lineHeight: 38 },
   locked: { opacity: 0.35 },
   medalBadge: {
     position: "absolute",
@@ -123,12 +122,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  medalBadgeText: { fontSize: 13, lineHeight: 17 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.sm },
   progressRow: { flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: 6 },
   count: { minWidth: 64, textAlign: "right", fontFamily: fonts.bold },
   tiers: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 6 },
   tierDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 2 },
-  nextGems: { marginLeft: "auto", fontFamily: fonts.extrabold },
+  nextGems: { marginLeft: "auto" },
+  gemsText: { fontFamily: fonts.extrabold },
   flex: { flex: 1 },
 });

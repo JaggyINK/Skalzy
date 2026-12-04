@@ -22,6 +22,7 @@ import { shuffle } from "../../lesson/engine/shuffle";
 import { answerSpeed, comboMultiplier, initialSpeedState, type SpeedState } from "../engine/speedRound";
 import type { GameProps } from "./types";
 import { playSound } from "../../../services/sounds";
+import { IconText } from "../../../components/Icon";
 
 /** Vert « Vrai » fixe : il doit se distinguer du rouge « Faux » quel que soit le thème. */
 
@@ -95,13 +96,13 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
   return (
     <View style={styles.root}>
       <View style={styles.topRow}>
-        <Txt style={[styles.time, { color: urgent ? c.error : c.ink }]} accessibilityLabel={`${secondsLeft} secondes restantes`}>
-          ⏱️ {secondsLeft}s
-        </Txt>
+        <IconText icon="stopwatch" iconSize={24} gap={4} style={[styles.time, { color: urgent ? c.error : c.ink }]} accessibilityLabel={`${secondsLeft} secondes restantes`}>
+          {secondsLeft}s
+        </IconText>
         <Animated.View style={[styles.combo, { backgroundColor: state.combo >= 3 ? c.streak : c.surface }, comboStyle]}>
-          <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.comboText} color={state.combo >= 3 ? readableOn(c.streak) : c.muted}>
-            🔥 ×{multiplier}
-          </Txt>
+          <IconText icon="flame" iconSize={18} gap={3} maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.comboText} color={state.combo >= 3 ? readableOn(c.streak) : c.muted}>
+            ×{multiplier}
+          </IconText>
         </Animated.View>
         <Txt style={styles.score} accessibilityLabel={`${state.score} points`}>
           {state.score} pts
@@ -131,15 +132,13 @@ export function SpeedRoundGameView({ game, onFinish }: GameProps<SpeedRoundGame>
 
       <View style={styles.buttons}>
         <Button
-          label="👎 Faux"
-          accessibilityLabel="Faux"
+          label="Faux"
           onPress={() => answer(false)}
           colorsOverride={{ face: c.error, edge: c.errorDark, text: c.onError }}
           style={styles.flex}
         />
         <Button
-          label="👍 Vrai"
-          accessibilityLabel="Vrai"
+          label="Vrai"
           onPress={() => answer(true)}
           colorsOverride={{ face: c.success, edge: c.successDark, text: c.onColor }}
           style={styles.flex}

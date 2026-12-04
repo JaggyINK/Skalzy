@@ -28,6 +28,7 @@ import { space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { Game } from "../../../types/content";
 import { playSound } from "../../../services/sounds";
+import { IconText } from "../../../components/Icon";
 
 const DEMO_MODULE = "demo";
 
@@ -89,9 +90,9 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
         pose={pct >= 50 ? "fete" : "bravo"}
         confetti={pct >= 50}
         stats={[
-          { label: "XP gagnés", value: game.xp, prefix: "+", icon: "⚡", color: c.xp },
-          { label: "Gemmes", value: phase.rewards.gems, prefix: "+", icon: "💎", color: c.gem },
-          { label: "Score", value: pct, suffix: " %", icon: "🎯", color: c.accent },
+          { label: "XP gagnés", value: game.xp, prefix: "+", icon: "bolt", color: c.xp },
+          { label: "Gemmes", value: phase.rewards.gems, prefix: "+", icon: "gem", color: c.gem },
+          { label: "Score", value: pct, suffix: " %", icon: "target", color: c.accent },
         ]}
         actions={
           <>
@@ -118,9 +119,9 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
     <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <View style={styles.header}>
         <IconButton symbol="xmark" onPress={quit} accessibilityLabel="Quitter le mini-jeu" />
-        <Txt variant="label" color={c.accent} style={styles.headerTitle} numberOfLines={1}>
-          {meta.emoji} {meta.label}
-        </Txt>
+        <IconText icon={meta.icon} iconSize={22} variant="label" color={c.accent} numberOfLines={1} center containerStyle={styles.headerTitle}>
+          {meta.label}
+        </IconText>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -135,9 +136,9 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
               <Markdown variant="body" center>
                 {game.intro}
               </Markdown>
-              <Txt variant="label" color={c.xp}>
-                ⚡ +{game.xp} XP
-              </Txt>
+              <IconText icon="bolt" iconSize={20} gap={4} variant="label" color={c.xp}>
+                +{game.xp} XP
+              </IconText>
             </Animated.View>
           </View>
           <Button label={game.type === "speed_round" ? "Lancer le chrono" : "Jouer"} onPress={() => setPhase({ kind: "playing" })} />
@@ -173,7 +174,7 @@ function GameBody({ game, onFinish }: { game: Game; onFinish: (o: GameOutcome) =
 const styles = StyleSheet.create({
   root: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.sm },
-  headerTitle: { flex: 1, textAlign: "center" },
+  headerTitle: { flex: 1 },
   headerSpacer: { width: 44 },
   intro: { flex: 1, paddingHorizontal: space.xl, justifyContent: "space-between" },
   introBody: { flex: 1, alignItems: "center", justifyContent: "center", gap: space.lg },

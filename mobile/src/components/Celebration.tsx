@@ -12,13 +12,14 @@ import { TrophyCelebration } from "../features/motivation/TrophyCelebration";
 import { Confetti } from "./Confetti";
 import { Puffy } from "./Puffy";
 import { Txt } from "./Txt";
+import { Icon, type IconName } from "./Icon";
 
 export interface CelebrationStat {
   label: string;
   value: number;
   prefix?: string;
   suffix?: string;
-  icon: string;
+  icon: IconName;
   color: string;
 }
 
@@ -64,14 +65,19 @@ export function Celebration({ title, subtitle, pose, confetti, stats, actions, c
                 </Txt>
               </View>
               <View style={[styles.statBody, { backgroundColor: c.bg }]}>
-                <AnimatedNumber
-                  value={stat.value}
-                  prefix={`${stat.icon} ${stat.prefix ?? ""}`}
-                  suffix={stat.suffix}
-                  delayMs={450 + i * 150}
-                  style={styles.statValue}
-                  color={stat.color}
-                />
+                <View style={styles.statRow}>
+                  <Icon name={stat.icon} size={24} />
+                  <AnimatedNumber
+                    value={stat.value}
+                    prefix={stat.prefix}
+                    suffix={stat.suffix}
+                    delayMs={450 + i * 150}
+                    style={styles.statValue}
+                    color={stat.color}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                  />
+                </View>
               </View>
             </View>
           ))}
@@ -94,6 +100,7 @@ const styles = StyleSheet.create({
   stat: { flex: 1, borderWidth: 2, borderRadius: radius.md, overflow: "hidden" },
   statHead: { paddingVertical: 4, paddingHorizontal: 4, alignItems: "center" },
   statBody: { paddingVertical: space.md, alignItems: "center" },
-  statValue: { fontFamily: fonts.black, fontSize: 20, lineHeight: 26 },
+  statRow: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%", paddingHorizontal: 4 },
+  statValue: { flexShrink: 1, fontFamily: fonts.black, fontSize: 20, lineHeight: 26 },
   actions: { gap: space.sm },
 });

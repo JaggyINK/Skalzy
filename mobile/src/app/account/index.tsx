@@ -32,7 +32,7 @@ export default function AccountHub() {
   // Anti-triche : les gemmes gagnées en invité ne sont pas importées dans le compte. On le dit avant.
   const gemsNote = gems > 0 ? " Tes gemmes repartent de zéro, mais ta progression est sauvegardée." : "";
   const subtitle = hasProgress
-    ? `Tes ${xp} XP et ${lessons} leçon${lessons > 1 ? "s" : ""} seront ajoutés à ton compte. Rien ne se perd, promis 🐡${gemsNote}`
+    ? `Tes ${xp} XP et ${lessons} leçon${lessons > 1 ? "s" : ""} seront ajoutés à ton compte. Rien ne se perd, promis.${gemsNote}`
     : `Retrouve tes XP, ta série et tes badges sur tous tes appareils.${gemsNote}`;
 
   return (

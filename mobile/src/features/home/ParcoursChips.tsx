@@ -44,7 +44,7 @@ export const ParcoursChips = memo(function ParcoursChips({ parcours, selected, o
             ]}
           >
             <Txt style={styles.label} color={active ? c.onPrimary : c.ink}>
-              {p.emoji} {p.title}
+              {p.title}
             </Txt>
           </Pressable>
         );

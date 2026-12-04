@@ -66,7 +66,7 @@ export default function EmailAuth() {
   if (sentTo) {
     return (
       <AuthScaffold
-        title="Vérifie ta boîte mail 📬"
+        title="Vérifie ta boîte mail"
         subtitle={`On t'a envoyé un lien de confirmation à ${sentTo}. Ouvre-le sur cet iPhone pour activer ton compte.`}
         pose="fete"
         puffySize={160}
@@ -154,7 +154,7 @@ export default function EmailAuth() {
           onPress={() => router.push({ pathname: "/account/forgot-password", params: { email } })}
         />
       )}
-      <Button label="Plutôt un lien magique ✨" variant="ghost" onPress={() => router.replace("/account/magic-link")} />
+      <Button label="Plutôt un lien magique" variant="ghost" onPress={() => router.replace("/account/magic-link")} />
     </AuthScaffold>
   );
 }

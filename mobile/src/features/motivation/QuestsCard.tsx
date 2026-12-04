@@ -26,6 +26,7 @@ import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { playSound } from "../../services/sounds";
+import { Icon, IconText } from "../../components/Icon";
 
 /** Carte « Quêtes du jour » de l'accueil : 3 quêtes, progression, récompenses et coffre bonus. */
 export const QuestsCard = memo(function QuestsCard() {
@@ -43,9 +44,9 @@ export const QuestsCard = memo(function QuestsCard() {
         <Txt variant="heading" accessibilityRole="header">
           Quêtes du jour
         </Txt>
-        <Txt variant="caption" muted accessibilityLabel={`Nouvelles quêtes dans ${formatDuration(resetIn)}`}>
-          ⏳ {formatDuration(resetIn)}
-        </Txt>
+        <IconText icon="hourglass" iconSize={18} gap={4} variant="caption" muted accessibilityLabel={`Nouvelles quêtes dans ${formatDuration(resetIn)}`}>
+          {formatDuration(resetIn)}
+        </IconText>
       </View>
       {views.map((quest) => (
         <QuestRow key={quest.id} quest={quest} />
@@ -64,7 +65,7 @@ const QuestRow = memo(function QuestRow({ quest }: { quest: QuestView }) {
       accessibilityLabel={`${quest.title} : ${quest.progress} sur ${quest.target}. Récompense ${quest.reward} gemmes${quest.done ? ", terminée" : ""}`}
     >
       <View style={[styles.questIcon, { backgroundColor: quest.done ? c.tint : c.surface }]}>
-        <Txt maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.questEmoji}>{quest.done ? "✅" : quest.icon}</Txt>
+        <Icon name={quest.done ? "check" : quest.icon} size={28} />
       </View>
       <View style={styles.flex}>
         <Txt variant="bodyBold" numberOfLines={2} style={quest.done && { color: c.muted }}>
@@ -78,9 +79,9 @@ const QuestRow = memo(function QuestRow({ quest }: { quest: QuestView }) {
         </View>
       </View>
       <View style={[styles.reward, { backgroundColor: quest.done ? c.surface : c.tint }]}>
-        <Txt style={styles.rewardText} color={quest.done ? c.muted : c.gem}>
-          +{quest.reward} 💎
-        </Txt>
+        <IconText icon="gem" iconSize={16} gap={3} trailing maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.rewardText} color={quest.done ? c.muted : c.gem}>
+          +{quest.reward}
+        </IconText>
       </View>
     </View>
   );
@@ -143,7 +144,7 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
         ? "Puffy compte tes gemmes…"
         : won !== null
           ? won.amount > 0
-            ? `+${won.amount} 💎 dans ta poche !${won.note ? ` ${won.note}` : ""}`
+            ? `+${won.amount} gemmes dans ta poche !${won.note ? ` ${won.note}` : ""}`
             : (won.note ?? "Coffre ouvert. Reviens demain !")
           : "Coffre ouvert. Reviens demain !"
       : `Termine les ${total} quêtes pour ouvrir le coffre (${doneCount}/${total})`;
@@ -162,7 +163,7 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
       ]}
     >
       <Animated.View style={chestStyle}>
-        <Txt style={[styles.chestEmoji, !ready && !opened && styles.dim]}>{opened ? "🎉" : "🎁"}</Txt>
+        <Icon name={opened ? "party" : "chest"} size={40} style={!ready && !opened ? styles.dim : undefined} />
       </Animated.View>
       <View style={styles.flex}>
         <Txt variant="bodyBold" color={ready ? c.gem : undefined}>
@@ -195,13 +196,11 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   row: { flexDirection: "row", alignItems: "center", gap: space.md },
   questIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  questEmoji: { fontSize: 20, lineHeight: 26 },
   progressRow: { flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: 4 },
   count: { minWidth: 38, textAlign: "right" },
   reward: { borderRadius: radius.pill, paddingHorizontal: space.sm, paddingVertical: 4 },
   rewardText: { fontFamily: fonts.black, fontSize: 13, lineHeight: 17 },
   chest: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.md, padding: space.md, overflow: "visible" },
-  chestEmoji: { fontSize: 32, lineHeight: 40 },
   dim: { opacity: 0.45 },
   pressed: { opacity: 0.75 },
   flex: { flex: 1 },

@@ -23,6 +23,7 @@ import { SOCIAL_ERROR_TEXT } from "../services/social";
 import { useMyReferralCode } from "../store/entitlementsStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { IconText, type IconName } from "../components/Icon";
 
 type Tab = "friends" | "requests" | "add";
 
@@ -57,7 +58,7 @@ export default function Friends() {
             <Button label="Créer mon compte" onPress={() => router.push("/account")} />
           ) : (
             <Txt variant="bodyBold" center>
-              Les amis arrivent très bientôt 🛠️
+              Les amis arrivent très bientôt.
             </Txt>
           )}
         </View>
@@ -194,7 +195,10 @@ function FriendsList({
             profile={f}
             rank={i + 1}
             isMe={f.isMe}
-            detail={`🔥 ${liveStreak(f, today, yesterday)} j · ⚡ ${f.weeklyXp} XP cette semaine`}
+            detail={[
+              { icon: "flame", text: `${liveStreak(f, today, yesterday)} j` },
+              { icon: "bolt", text: `${f.weeklyXp} XP cette semaine` },
+            ]}
             accessibilityDetail={`série de ${liveStreak(f, today, yesterday)} jours, ${f.weeklyXp} XP cette semaine`}
             onMenu={f.isMe ? undefined : () => openFriendMenu(f, { onRemove, onBlock })}
           />
@@ -239,7 +243,7 @@ function RequestsList({
       )}
       {incoming.map((r) => (
         <Animated.View key={`in-${r.userId}`} layout={LinearTransition} exiting={FadeOut.duration(150)}>
-          <PersonRow profile={r} detail={`⚡ ${r.xp} XP au total`} onMenu={() => openFriendMenu(r, { onBlock })}>
+          <PersonRow profile={r} detail={[{ icon: "bolt", text: `${r.xp} XP au total` }]} onMenu={() => openFriendMenu(r, { onBlock })}>
             <View style={styles.actions}>
               <Button label="Accepter" onPress={() => onAccept(r)} style={styles.small} accessibilityLabel={`Accepter la demande de ${r.pseudo}`} />
               <Button
@@ -277,7 +281,7 @@ function RequestsList({
 }
 
 const FRIENDSHIP_LABEL: Record<Exclude<SearchResult["friendship"], null>, string> = {
-  ami: "Ami ✓",
+  ami: "Ami",
   demande_envoyee: "Demandé",
   demande_recue: "Accepter",
 };
@@ -330,7 +334,11 @@ function AddFriends({ onSend, onBlock }: { onSend: (p: SearchResult) => Promise<
         <Animated.View key={p.userId} entering={FadeIn.duration(200)} layout={LinearTransition}>
           <PersonRow
             profile={p}
-            detail={`⚡ ${p.xp} XP · 🔥 ${p.streak} j`}
+            detail={[
+              { icon: "bolt", text: `${p.xp} XP` },
+              { icon: "flame", text: `${p.streak} j` },
+            ]}
+            accessibilityDetail={`${p.xp} XP, série de ${p.streak} jours`}
             onMenu={() =>
               openFriendMenu(p, {
                 onBlock: (x) => {
@@ -363,6 +371,13 @@ function AddFriends({ onSend, onBlock }: { onSend: (p: SearchResult) => Promise<
   );
 }
 
+interface DetailPart {
+  icon: IconName;
+  text: string;
+}
+
+const detailText = (detail: string | readonly DetailPart[]) => (typeof detail === "string" ? detail : detail.map((p) => p.text).join(", "));
+
 const PersonRow = memo(function PersonRow({
   profile,
   detail,
@@ -373,7 +388,8 @@ const PersonRow = memo(function PersonRow({
   children,
 }: {
   profile: PublicProfile;
-  detail: string;
+  /** Texte simple, ou segments « icône + texte » (XP, série). */
+  detail: string | readonly DetailPart[];
   accessibilityDetail?: string;
   rank?: number;
   isMe?: boolean;
@@ -388,7 +404,7 @@ const PersonRow = memo(function PersonRow({
         disabled={!onMenu}
         style={styles.person}
         accessible
-        accessibilityLabel={`${rank ? `${rank}e, ` : ""}${isMe ? "toi" : profile.pseudo}, ${accessibilityDetail ?? detail}`}
+        accessibilityLabel={`${rank ? `${rank}e, ` : ""}${isMe ? "toi" : profile.pseudo}, ${accessibilityDetail ?? detailText(detail)}`}
         accessibilityActions={onMenu ? [{ name: "activate", label: "Options" }] : undefined}
         onAccessibilityAction={onMenu}
       >
@@ -402,9 +418,19 @@ const PersonRow = memo(function PersonRow({
           <Txt variant="bodyBold" numberOfLines={1}>
             {isMe ? "Toi" : profile.pseudo}
           </Txt>
-          <Txt variant="caption" muted numberOfLines={1}>
-            {detail}
-          </Txt>
+          {typeof detail === "string" ? (
+            <Txt variant="caption" muted numberOfLines={1}>
+              {detail}
+            </Txt>
+          ) : (
+            <View style={styles.detailRow}>
+              {detail.map((part) => (
+                <IconText key={part.text} icon={part.icon} iconSize={16} gap={3} variant="caption" muted numberOfLines={1}>
+                  {part.text}
+                </IconText>
+              ))}
+            </View>
+          )}
         </View>
       </Pressable>
       {children}
@@ -415,6 +441,7 @@ const PersonRow = memo(function PersonRow({
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  detailRow: { flexDirection: "row", alignItems: "center", gap: space.sm, overflow: "hidden" },
   scroll: { paddingHorizontal: space.lg, gap: space.md, paddingTop: space.sm },
   codeCard: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.md },
   code: { fontFamily: fonts.black, fontSize: 28, lineHeight: 34, letterSpacing: 4 },

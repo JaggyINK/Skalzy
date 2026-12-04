@@ -5,12 +5,13 @@ import { Txt } from "../../../components/Txt";
 import { radius, space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { Card } from "../../../types/content";
+import { IconText, type IconName } from "../../../components/Icon";
 
-const META: Record<Card["type"], { icon: string; label: string }> = {
-  concept: { icon: "💡", label: "À savoir" },
-  example: { icon: "🧪", label: "Exemple" },
-  tip: { icon: "✨", label: "Astuce" },
-  warning: { icon: "⚠️", label: "Attention" },
+const META: Record<Card["type"], { icon: IconName; label: string }> = {
+  concept: { icon: "lightbulb", label: "À savoir" },
+  example: { icon: "flask", label: "Exemple" },
+  tip: { icon: "sparkles", label: "Astuce" },
+  warning: { icon: "warning", label: "Attention" },
 };
 
 /** Carte d'explication affichée avant les exercices. */
@@ -26,9 +27,9 @@ export function LessonCard({ card }: { card: Card }) {
 
   return (
     <View style={[styles.card, { backgroundColor: tone.bg, borderColor: tone.border }]}>
-      <Txt variant="label" color={tone.label}>
-        {meta.icon} {meta.label}
-      </Txt>
+      <IconText icon={meta.icon} iconSize={22} variant="label" color={tone.label}>
+        {meta.label}
+      </IconText>
       {!!card.title && (
         <Txt variant="title" accessibilityRole="header">
           {card.title}

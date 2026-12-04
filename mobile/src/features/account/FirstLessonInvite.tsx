@@ -9,6 +9,7 @@ import { useAccount } from "../../store/accountStore";
 import { useProgress } from "../../store/progressStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { Icon } from "../../components/Icon";
 
 /**
  * Invitation douce, une seule fois, à la fin de la 1re leçon d'un invité :
@@ -37,7 +38,7 @@ export function FirstLessonInvite() {
         accessibilityLabel="Première leçon dans la poche ! Crée ton compte pour sauvegarder ta progression"
         style={({ pressed }) => [styles.card, { backgroundColor: c.tint, borderColor: c.primary }, pressed && styles.pressed]}
       >
-        <Txt style={styles.icon}>💾</Txt>
+        <Icon name="cloud" size={36} />
         <View style={styles.texts}>
           <Txt variant="bodyBold">Première leçon dans la poche !</Txt>
           <Txt variant="caption" muted>
@@ -55,7 +56,6 @@ export function FirstLessonInvite() {
 const styles = StyleSheet.create({
   wrap: { alignSelf: "stretch" },
   card: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.md },
-  icon: { fontSize: 26, lineHeight: 32 },
   texts: { flex: 1, gap: 2 },
   pressed: { opacity: 0.85 },
 });

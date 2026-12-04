@@ -5,15 +5,15 @@ import { StyleSheet, View } from "react-native";
 import { MODULE_IMAGES } from "../content/images";
 import { useColors } from "../theme/useTheme";
 import type { Module } from "../types/content";
-import { Txt } from "./Txt";
+import { Icon } from "./Icon";
 
 interface ModuleArtProps {
-  module: Pick<Module, "id" | "emoji">;
+  module: Pick<Module, "id">;
   size: number;
   dimmed?: boolean;
 }
 
-/** Illustration 3D du module, ou son emoji sur un disque teinté si l'image n'existe pas encore. */
+/** Illustration 3D du module, ou une icône de livres sur un disque teinté si l'image n'existe pas encore. */
 export const ModuleArt = memo(function ModuleArt({ module, size, dimmed }: ModuleArtProps) {
   const c = useColors();
   const source = MODULE_IMAGES[module.id];
@@ -30,7 +30,7 @@ export const ModuleArt = memo(function ModuleArt({ module, size, dimmed }: Modul
   }
   return (
     <View style={[styles.disc, { width: size, height: size, borderRadius: size / 2, backgroundColor: c.tint }]}>
-      <Txt style={{ fontSize: size * 0.48, lineHeight: size * 0.6, opacity: dimmed ? 0.45 : 1 }}>{module.emoji}</Txt>
+      <Icon name="books" size={size * 0.56} style={{ opacity: dimmed ? 0.45 : 1 }} />
     </View>
   );
 });

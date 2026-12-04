@@ -10,7 +10,9 @@ SIZE=256
 
 slice() { # planche, ligne, colonne, nom
   tmp="$(mktemp -t icon).png"
-  sips --cropOffset $(( $2 * CELL )) $(( $3 * CELL )) -c $CELL $CELL "sheets/$1.png" --out "$tmp" >/dev/null
+  # sips ignore un décalage horizontal nul (il recadre alors au centre) : 1 px pour la 1re colonne.
+  x=$(( $3 * CELL )); [ "$x" -eq 0 ] && x=1
+  sips --cropOffset $(( $2 * CELL )) "$x" -c $CELL $CELL "sheets/$1.png" --out "$tmp" >/dev/null
   sips -Z $SIZE "$tmp" --out "$4.png" >/dev/null
   rm -f "$tmp"
 }

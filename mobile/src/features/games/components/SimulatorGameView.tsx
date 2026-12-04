@@ -14,6 +14,7 @@ import type { SimulatorGame } from "../../../types/content";
 import { ContextCard } from "../../lesson/exercises/ContextCard";
 import { compileSimulator, defaultValues, gaugeRatio, isInTarget, resultRange, type Values } from "../engine/simulator";
 import type { GameProps } from "./types";
+import { Icon, IconText } from "../../../components/Icon";
 
 function decimalsFor(value: number): number {
   const abs = Math.abs(value);
@@ -102,9 +103,9 @@ export function SimulatorGameView({ game, onFinish }: GameProps<SimulatorGame>) 
           </View>
           <Animated.View style={[styles.marker, { backgroundColor: c.ink, borderColor: c.bg }, markerStyle]} />
         </View>
-        <Txt variant="caption" muted>
-          🎯 Objectif : entre {formatValue(game.target.min, game.resultUnit)} et {formatValue(game.target.max, game.resultUnit)}
-        </Txt>
+        <IconText icon="target" iconSize={18} gap={4} variant="caption" muted>
+          Objectif : entre {formatValue(game.target.min, game.resultUnit)} et {formatValue(game.target.max, game.resultUnit)}
+        </IconText>
       </View>
 
       {game.variables.map((variable) => (
@@ -132,15 +133,18 @@ export function SimulatorGameView({ game, onFinish }: GameProps<SimulatorGame>) 
 
       {reached ? (
         <Animated.View entering={FadeInDown.springify().damping(15)} style={[styles.success, { backgroundColor: c.tint, borderColor: c.progress }]}>
-          <Txt variant="heading" color={c.accent}>
-            Objectif atteint ! 🎉
-          </Txt>
+          <IconText icon="party" iconSize={26} variant="heading" color={c.accent}>
+            Objectif atteint !
+          </IconText>
           <Markdown variant="caption">{game.successText}</Markdown>
           <Button label="Terminer" onPress={finish} />
         </Animated.View>
       ) : hintShown ? (
         <Animated.View entering={FadeIn} style={[styles.hint, { backgroundColor: c.surface }]}>
-          <Markdown variant="caption">{`💡 ${game.hint}`}</Markdown>
+          <Icon name="lightbulb" size={24} />
+          <View style={styles.flex}>
+            <Markdown variant="caption">{game.hint}</Markdown>
+          </View>
         </Animated.View>
       ) : (
         moves >= 4 && <Button label="Un indice ?" variant="secondary" onPress={() => setHintShown(true)} />
@@ -162,5 +166,5 @@ const styles = StyleSheet.create({
   variableValue: { fontFamily: fonts.black, fontSize: 18 },
   flex: { flex: 1 },
   success: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
-  hint: { borderRadius: radius.md, padding: space.md },
+  hint: { flexDirection: "row", alignItems: "flex-start", gap: space.sm, borderRadius: radius.md, padding: space.md },
 });
