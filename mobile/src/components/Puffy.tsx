@@ -13,11 +13,10 @@ import Animated, {
 
 import { useReduceMotion } from "../hooks/useReduceMotion";
 import type { OutfitId } from "../lib/motivation/shop";
-import { getPuffy, type PuffyPose } from "../mascot/getPuffy";
+import { getPuffyDressed, type PuffyPose } from "../mascot/getPuffy";
 import { useProgress } from "../store/progressStore";
 import type { ThemeId } from "../theme/themes";
 import { useTheme } from "../theme/useTheme";
-import { PuffyOutfit } from "./PuffyOutfit";
 
 interface PuffyProps {
   size?: number;
@@ -84,12 +83,11 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
       importantForAccessibility={accessibilityLabel ? "yes" : "no-hide-descendants"}
     >
       <Image
-        source={getPuffy(theme ?? current.id, pose)}
+        source={getPuffyDressed(theme ?? current.id, pose, worn)}
         style={{ width: size, height: size }}
         contentFit="contain"
         transition={150}
       />
-      {worn && <PuffyOutfit outfit={worn} pose={pose} size={size} />}
     </Animated.View>
   );
 }

@@ -2,9 +2,8 @@ import { Image } from "expo-image";
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { PuffyOutfit } from "../../components/PuffyOutfit";
 import type { OutfitId } from "../../lib/motivation/shop";
-import { getPuffy } from "../../mascot/getPuffy";
+import { getPuffyDressed } from "../../mascot/getPuffy";
 import { getTheme, type ThemeId } from "../../theme/themes";
 import { useColorSchemeSetting } from "../../theme/useTheme";
 
@@ -20,8 +19,7 @@ export const PuffyAvatar = memo(function PuffyAvatar({ theme, outfit, size = 40 
       importantForAccessibility="no-hide-descendants"
     >
       <View style={{ width: inner, height: inner }}>
-        <Image source={getPuffy(theme)} style={{ width: inner, height: inner }} contentFit="contain" />
-        {outfit && <PuffyOutfit outfit={outfit} pose="base" size={inner} />}
+        <Image source={getPuffyDressed(theme, "base", outfit)} style={{ width: inner, height: inner }} contentFit="contain" />
       </View>
     </View>
   );

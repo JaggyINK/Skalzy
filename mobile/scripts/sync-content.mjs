@@ -25,6 +25,7 @@ const repoRoot = join(mobileRoot, "..");
 
 const THEMES = ["menthe", "indigo", "corail", "lime"];
 const POSES = ["bravo", "oups", "fete", "reflechit", "gonfle", "degonfle"];
+const OUTFITS = ["glasses", "cap", "scarf", "crown"];
 
 const HEADER = "// Fichier généré par scripts/sync-content.mjs : ne pas modifier à la main.\n";
 
@@ -128,9 +129,21 @@ function syncMascot() {
     }
   }
 
+  // Puffy portant une tenue (assets/mascot/outfits/puffy-<theme>-<tenue>.png), indexé `<theme>-outfit-<tenue>`.
+  const srcOutfits = join(srcDir, "outfits");
+  for (const theme of THEMES) {
+    for (const outfit of OUTFITS) {
+      const name = `puffy-${theme}-${outfit}.png`;
+      if (existsSync(join(srcOutfits, name))) {
+        copyImage(join(srcOutfits, name), join(outPoses, name));
+        found.push({ theme, pose: `outfit-${outfit}`, name });
+      }
+    }
+  }
+
   const lines = [
     HEADER,
-    "/** Poses disponibles, indexées par `<theme>-<pose>`. */",
+    "/** Poses disponibles, indexées par `<theme>-<pose>` (tenues : `<theme>-outfit-<tenue>`). */",
     "export const POSE_IMAGES: Partial<Record<string, number>> = {",
     ...found.map(({ theme, pose, name }) => `  "${theme}-${pose}": require("../../assets/mascot/poses/${name}"),`),
     "};",

@@ -25,6 +25,22 @@ export function getPuffy(theme: ThemeId, pose: PuffyPose = "base"): PuffyImage {
   return BASE[theme];
 }
 
+/** Poses joyeuses où Puffy garde sa tenue (dessinée portée, pose de face). */
+const OUTFIT_POSES: ReadonlySet<PuffyPose> = new Set(["base", "bravo", "fete"]);
+
+/**
+ * Image de Puffy portant une tenue, pour les poses joyeuses. Pour les autres poses
+ * (oups, réfléchit, gonfle, dégonfle), ou si l'image manque, renvoie la pose sans tenue :
+ * jamais d'accessoire collé par-dessus.
+ */
+export function getPuffyDressed(theme: ThemeId, pose: PuffyPose, outfit: string | null | undefined): PuffyImage {
+  if (outfit && OUTFIT_POSES.has(pose)) {
+    const dressed = POSE_IMAGES[`${theme}-outfit-${outfit}`];
+    if (dressed) return dressed;
+  }
+  return getPuffy(theme, pose);
+}
+
 export function hasPose(theme: ThemeId, pose: PuffyPose): boolean {
   return pose === "base" || POSE_IMAGES[`${theme}-${pose}`] !== undefined;
 }
