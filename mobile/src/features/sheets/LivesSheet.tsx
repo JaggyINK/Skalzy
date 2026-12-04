@@ -105,11 +105,12 @@ function HeartsHero() {
   const hearts = useProgress((s) => s.hearts);
   const lives = useLives(1000);
   const unlimited = unlimitedState(lives);
-  const { slots, extra } = heartSlots(lives.count);
+  // Vies illimitées (Pro ou énergie) : cœurs pleins et « ∞ », jamais un compteur « 4 / 5 » trompeur.
+  const { slots, extra } = unlimited ? { slots: heartSlots(MAX_HEARTS).slots, extra: 0 } : heartSlots(lives.count);
   const timers = heartsTimers(hearts, now);
   const full = lives.count >= MAX_HEARTS;
 
-  const rowLabel = `${lives.count} vie${lives.count > 1 ? "s" : ""} sur ${MAX_HEARTS}`;
+  const rowLabel = unlimited ? "Vies illimitées" : `${lives.count} vie${lives.count > 1 ? "s" : ""} sur ${MAX_HEARTS}`;
 
   return (
     <Animated.View entering={FadeInDown.duration(300)} style={[styles.hero, { backgroundColor: c.errorTint }]}>
@@ -126,7 +127,7 @@ function HeartsHero() {
         )}
       </View>
       <Txt variant="title" center color={c.ink} maxFontSizeMultiplier={FONT_SCALE.title}>
-        {lives.count} / {MAX_HEARTS}
+        {unlimited ? "∞" : `${lives.count} / ${MAX_HEARTS}`}
       </Txt>
 
       {unlimited ? (
