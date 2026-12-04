@@ -221,6 +221,7 @@ Motivation façon Duolingo :
 - [ ] Publier les documents légaux en ligne (page web) : l'App Store exige une URL de politique de confidentialité
 - [ ] **Toi** : créer la micro-entreprise (SIRET) avant de vendre, puis compléter adresse + SIRET dans les documents légaux
 - [ ] Fiche App Store : titre, sous-titre, mots-clés, description, captures, vidéo
+- [ ] Build App Store avec le profil `production` (`EXPO_PUBLIC_TEST_TOOLS=0`) : vérifier sur l'iPhone que « Outils de test » n'apparaît **pas** dans le Profil (les builds `testflight` le gardent volontairement)
 - [ ] Soumission à la review Apple
 - [ ] Landing page skalzy.com
 - [ ] Plan de lancement TikTok / Instagram
