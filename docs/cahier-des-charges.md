@@ -1,6 +1,6 @@
 # Skalzy — Cahier des charges (v0.3)
 
-_Dernière mise à jour : 03/12/2026. Légende : [x] fait et vérifié · [~] en cours · [ ] à faire._
+_Dernière mise à jour : 04/12/2026. Légende : [x] fait et vérifié · [~] en cours · [ ] à faire._
 
 > Application **iOS** d'apprentissage de l'e-commerce, au format Mimo / Duolingo :
 > leçons courtes, exercices interactifs, gamification.
@@ -179,6 +179,7 @@ Motivation façon Duolingo :
 - [x] Écran stats : XP des 7 jours, calendrier de série, précision, temps, modules terminés — vague 1 : 36 tests (194 au total)
 - [x] Gemmes, gels, trophées, tenues et quêtes synchronisés avec Supabase (mode local conservé en invité)
 - [x] Sons (désactivables) et mode sombre
+- [x] Parcours de module vivant : tracé en pointillés (Bézier), fond aquatique (bulles, parallaxe), Puffy sur le nœud en cours, étapes, en-tête éditorial (captures `docs/screenshots/v10/`)
 - [ ] Widgets iOS (série du jour)
 
 ### Phase 4 — Backend & monétisation
