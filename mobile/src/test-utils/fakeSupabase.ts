@@ -21,7 +21,7 @@ const KEYS: Record<string, string[]> = {
   daily_quests: ["user_id", "day"],
 };
 
-const PROFILE_WRITABLE = new Set(["pseudo", "theme", "goal", "daily_minutes"]);
+const PROFILE_WRITABLE = new Set(["theme", "goal", "daily_minutes"]);
 const ms = (v: unknown) => Date.parse(String(v));
 const earliest = (a: unknown, b: unknown) => (ms(a) <= ms(b) ? a : b);
 

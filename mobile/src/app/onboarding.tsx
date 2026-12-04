@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInRight } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -13,13 +13,15 @@ import { Puffy } from "../components/Puffy";
 import { ThemePicker } from "../components/ThemePicker";
 import { Txt } from "../components/Txt";
 import { LevelPicker } from "../features/level/LevelPicker";
+import { PseudoField, pseudoAccepted, usePseudoCheck } from "../features/account/PseudoField";
 import { AccountStep } from "../features/onboarding/AccountStep";
 import { ProStep } from "../features/onboarding/ProStep";
 import { usePlans } from "../features/purchases/useCatalog";
 import { nextStep, type OnboardingContext, type OnboardingStep, previousStep, resolveStep, stepProgress } from "../features/onboarding/steps";
 import { useReduceMotion } from "../hooks/useReduceMotion";
+import { normalizePseudo } from "../services/auth/validation";
 import { isSupabaseConfigured } from "../services/supabase/config";
-import { useIsSignedIn } from "../store/accountStore";
+import { useAccount, useIsSignedIn } from "../store/accountStore";
 import { useIsPro } from "../store/entitlementsStore";
 import { DAILY_MINUTES, GOALS, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
@@ -43,7 +45,8 @@ export default function Onboarding() {
   const isPro = useIsPro();
   // Déjà Pro en arrivant : pas d'offre. Un achat pendant l'étape Pro ne la fait pas disparaître (écran « Tu es Pro »).
   const [proAtStart] = useState(isPro);
-  const ctx: OnboardingContext = { signedIn, accountsAvailable: isSupabaseConfigured, proAtStart };
+  const hasPseudo = useAccount((s) => Boolean(s.profile?.pseudo));
+  const ctx: OnboardingContext = { signedIn, accountsAvailable: isSupabaseConfigured, hasPseudo, proAtStart };
   const [current, setCurrent] = useState<OnboardingStep>("welcome");
   // Connexion réussie sur « Crée ton compte » (Apple, ou feuille e-mail refermée) : l'étape disparaît
   // et l'écran affiche directement la suivante.
@@ -56,6 +59,10 @@ export default function Onboarding() {
   const dailyMinutes = useSettings((s) => s.dailyMinutes);
   const setDailyMinutes = useSettings((s) => s.setDailyMinutes);
   const completeOnboarding = useSettings((s) => s.completeOnboarding);
+  const savedPseudo = useSettings((s) => s.pseudo);
+  const setPseudo = useSettings((s) => s.setPseudo);
+  const [pseudoInput, setPseudoInput] = useState(savedPseudo ?? "");
+  const pseudoStatus = usePseudoCheck(pseudoInput);
 
   const finish = () => {
     completeOnboarding();
@@ -64,13 +71,21 @@ export default function Onboarding() {
 
   const following = nextStep(step, ctx);
   const previous = previousStep(step, ctx);
-  const next = () => (following ? setCurrent(following) : finish());
+  const next = () => {
+    if (step === "pseudo") setPseudo(normalizePseudo(pseudoInput));
+    if (following) setCurrent(following);
+    else finish();
+  };
   const back = () => previous && setCurrent(previous);
 
-  const canContinue = (step !== "goal" || goal !== null) && (step !== "level" || level !== null);
+  const canContinue =
+    (step !== "goal" || goal !== null) && (step !== "level" || level !== null) && (step !== "pseudo" || pseudoAccepted(pseudoStatus));
 
   return (
-    <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom + space.md }]}>
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom + space.md }]}
+    >
       <View style={styles.topBar}>
         {previous ? (
           <IconButton symbol="chevron.left" onPress={back} accessibilityLabel="Retour" />
@@ -82,7 +97,12 @@ export default function Onboarding() {
       </View>
 
       {/* Étape Pro : indicateur de défilement visible, pour que les conditions de l'abonnement (règle App Store 3.1.2) se voient. */}
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={step === "pro"} persistentScrollbar={step === "pro"}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={step === "pro"}
+        persistentScrollbar={step === "pro"}
+      >
         <Animated.View key={step} entering={reduceMotion ? undefined : FadeInRight.duration(250)} style={styles.stepBody}>
           {step === "welcome" && (
             <View style={styles.welcome}>
@@ -158,6 +178,18 @@ export default function Onboarding() {
             </>
           )}
 
+          {step === "pseudo" && (
+            <>
+              <Header title="Choisis ton pseudo" subtitle="C'est ton nom dans les ligues et pour tes amis. Il est unique !" />
+              <PseudoField
+                value={pseudoInput}
+                onChangeText={setPseudoInput}
+                status={pseudoStatus}
+                onSubmitEditing={() => pseudoAccepted(pseudoStatus) && next()}
+              />
+            </>
+          )}
+
           {step === "account" && <AccountStep />}
 
           {step === "pro" && <ProStep />}
@@ -167,7 +199,7 @@ export default function Onboarding() {
       <View style={styles.footer}>
         <Footer step={step} isLast={following === null} isPro={isPro} canContinue={canContinue} onNext={next} />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

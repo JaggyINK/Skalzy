@@ -43,6 +43,11 @@ interface SettingsData {
   dailyMinutes: DailyMinutes;
   appearance: Appearance;
   soundsEnabled: boolean;
+  /**
+   * Pseudo choisi à la fin de l'accueil. Unique sur le serveur : il est donné au compte dès sa création
+   * (features/account/usePseudoClaim). null = pas encore choisi.
+   */
+  pseudo: string | null;
 }
 
 interface SettingsActions {
@@ -52,6 +57,7 @@ interface SettingsActions {
   setDailyMinutes: (minutes: DailyMinutes) => void;
   setAppearance: (appearance: Appearance) => void;
   setSoundsEnabled: (enabled: boolean) => void;
+  setPseudo: (pseudo: string | null) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
 }
@@ -64,6 +70,7 @@ const initial: SettingsData = {
   dailyMinutes: 10,
   appearance: "auto",
   soundsEnabled: true,
+  pseudo: null,
 };
 
 /** v2 : ajout du niveau (`level`). */
@@ -88,6 +95,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       setDailyMinutes: (dailyMinutes) => set({ dailyMinutes }),
       setAppearance: (appearance) => set({ appearance }),
       setSoundsEnabled: (soundsEnabled) => set({ soundsEnabled }),
+      setPseudo: (pseudo) => set({ pseudo }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
     }),
@@ -97,7 +105,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
       storage: createJSONStorage(() => AsyncStorage),
       migrate: migrateSettings,
       // Les champs ajoutés après coup (apparence, sons) prennent leur valeur par défaut à la relecture.
-      partialize: ({ onboarded, themeId, goal, level, dailyMinutes, appearance, soundsEnabled }) => ({
+      partialize: ({ onboarded, themeId, goal, level, dailyMinutes, appearance, soundsEnabled, pseudo }) => ({
         onboarded,
         themeId,
         goal,
@@ -105,6 +113,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
         dailyMinutes,
         appearance,
         soundsEnabled,
+        pseudo,
       }),
     },
   ),

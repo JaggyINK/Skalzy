@@ -99,7 +99,6 @@ export async function pushPlan(client: SupabaseClient, userId: string, plan: Pus
 export async function updateProfile(client: SupabaseClient, userId: string, patch: ProfileUpdate): Promise<void> {
   // Liste blanche : même si un appelant passe un objet plus large, rien d'autre ne part.
   const safe: ProfileUpdate = {};
-  if (patch.pseudo !== undefined) safe.pseudo = patch.pseudo;
   if (patch.theme !== undefined) safe.theme = patch.theme;
   if (patch.goal !== undefined) safe.goal = patch.goal;
   if (patch.daily_minutes !== undefined) safe.daily_minutes = patch.daily_minutes;

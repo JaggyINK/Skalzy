@@ -7,11 +7,14 @@ import { Button } from "../../components/Button";
 import { Txt } from "../../components/Txt";
 import { LegalConsentNote } from "../../features/legal/LegalLinks";
 import { AuthScaffold } from "../../features/account/AuthScaffold";
+import { PseudoField, usePseudoCheck } from "../../features/account/PseudoField";
 import { TextField, type TextFieldHandle } from "../../features/account/TextField";
 import { useAuthAction } from "../../features/account/useAuthAction";
 import { useCloseAccount } from "../../features/account/useCloseAccount";
 import { signInWithEmail, signUpWithEmail } from "../../services/auth/authService";
-import { normalizeEmail, PASSWORD_MIN_LENGTH, validateEmail, validatePassword, validatePseudo } from "../../services/auth/validation";
+import { PSEUDO_TAKEN_TEXT } from "../../services/auth/pseudo";
+import { normalizeEmail, normalizePseudo, PASSWORD_MIN_LENGTH, validateEmail, validatePassword, validatePseudo } from "../../services/auth/validation";
+import { useSettings } from "../../store/settingsStore";
 import { fonts, HIT, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 
@@ -28,7 +31,9 @@ export default function EmailAuth() {
   const params = useLocalSearchParams<{ mode?: Mode }>();
   const close = useCloseAccount();
   const [mode, setMode] = useState<Mode>(params.mode === "signin" ? "signin" : "signup");
-  const [pseudo, setPseudo] = useState("");
+  // Pseudo choisi pendant l'accueil, repris ici (modifiable).
+  const [pseudo, setPseudo] = useState(() => useSettings.getState().pseudo ?? "");
+  const pseudoStatus = usePseudoCheck(pseudo);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -47,7 +52,7 @@ export default function EmailAuth() {
 
   const submit = async () => {
     const nextErrors: FieldErrors = {
-      pseudo: mode === "signup" ? validatePseudo(pseudo) : null,
+      pseudo: mode === "signup" ? (validatePseudo(pseudo, true) ?? (pseudoStatus === "taken" ? PSEUDO_TAKEN_TEXT : null)) : null,
       email: validateEmail(email),
       password: validatePassword(password, mode),
     };
@@ -56,6 +61,8 @@ export default function EmailAuth() {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       return;
     }
+    // Gardé en local aussi : s'il est pris entre-temps, le compte est créé sans, et l'app le redemande.
+    if (mode === "signup") useSettings.getState().setPseudo(normalizePseudo(pseudo));
     const outcome = await run(() =>
       mode === "signup" ? signUpWithEmail({ email, password, pseudo }) : signInWithEmail({ email, password }),
     );
@@ -93,21 +100,15 @@ export default function EmailAuth() {
     >
       <ModeSwitch mode={mode} onChange={switchMode} />
       {signup && (
-        <TextField
-          label="Pseudo (facultatif)"
+        <PseudoField
           value={pseudo}
           onChangeText={(t) => {
             setPseudo(t);
             if (errors.pseudo) setErrors((e) => ({ ...e, pseudo: null }));
           }}
+          status={pseudoStatus}
           error={errors.pseudo}
-          placeholder="Ex : Léa la boss"
-          autoCapitalize="words"
-          textContentType="nickname"
-          maxLength={40}
-          returnKeyType="next"
           onSubmitEditing={() => emailRef.current?.focus()}
-          submitBehavior="submit"
         />
       )}
       <TextField

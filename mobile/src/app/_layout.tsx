@@ -19,6 +19,7 @@ import { ToastHost } from "../components/Toast";
 import { TrophyCelebration } from "../features/motivation/TrophyCelebration";
 import { useNotificationTaps } from "../features/notifications/useNotificationTaps";
 import { startAuthSession } from "../services/auth/session";
+import { startPseudoSession } from "../services/auth/pseudoSession";
 import { startMotivationSession } from "../services/motivation/session";
 import { startNotificationsSession } from "../services/notifications/session";
 import { startPurchasesSession } from "../services/purchases/session";
@@ -69,6 +70,8 @@ export default function RootLayout() {
 
   // Session Supabase, liens magiques et synchro : une fois les stores relus (la fusion en a besoin).
   useEffect(() => (hydrated ? startAuthSession() : undefined), [hydrated]);
+  // Pseudo unique choisi à l'accueil : donné au compte dès sa création ou sa connexion.
+  useEffect(() => (hydrated ? startPseudoSession() : undefined), [hydrated]);
   // RevenueCat : identité (id Supabase ou anonyme) et droits Pro, une fois le compte relu.
   useEffect(() => (hydrated ? startPurchasesSession() : undefined), [hydrated]);
   // Notifications locales (planification) et centre d'alertes.

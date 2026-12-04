@@ -28,6 +28,7 @@ import {
   zoneBoundaries,
 } from "../../lib/social/league";
 import { SOCIAL_ERROR_TEXT } from "../../services/social";
+import { useAccount } from "../../store/accountStore";
 import { useSocial } from "../../store/socialStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
@@ -152,6 +153,7 @@ const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }:
   const left = Math.max(0, endsAt - now);
   const me = league?.members.find((m) => m.isMe) ?? null;
   const gap = league ? promotionGap(league.members, league.promotionCount) : null;
+  const missingPseudo = useAccount((s) => s.profile !== null && !s.profile.pseudo);
 
   return (
     <View style={styles.header}>
@@ -186,6 +188,16 @@ const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }:
           </View>
         ))}
       </View>
+
+      {missingPseudo && (
+        <View style={[styles.meCard, { backgroundColor: c.surface, borderColor: c.line, gap: space.sm }]}>
+          <Txt variant="bodyBold">Choisis ton pseudo</Txt>
+          <Txt variant="caption" muted>
+            {"Pour l'instant, les autres te voient comme « Anonyme ». Ton pseudo est unique : réserve-le vite !"}
+          </Txt>
+          <Button label="Choisir mon pseudo" onPress={() => router.navigate("/profile")} />
+        </View>
+      )}
 
       {me && league && (
         <View style={[styles.meCard, { backgroundColor: c.tint, borderColor: c.primary }]} accessible>

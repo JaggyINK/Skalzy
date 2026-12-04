@@ -1,7 +1,8 @@
 // Validation des champs des écrans de compte. Messages en français, au ton de l'app.
 
 export const PASSWORD_MIN_LENGTH = 8;
-export const PSEUDO_MAX_LENGTH = 30;
+export const PSEUDO_MIN_LENGTH = 3;
+export const PSEUDO_MAX_LENGTH = 20;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -29,10 +30,14 @@ export function validatePasswordConfirmation(password: string, confirmation: str
 
 export const normalizePseudo = (pseudo: string) => pseudo.trim().replace(/\s+/g, " ");
 
-/** Pseudo facultatif à l'inscription (null = OK), obligatoire dans le profil (`required`). */
+/**
+ * Pseudo : unique, visible dans les ligues et la recherche d'amis. Mêmes règles que le serveur
+ * (pseudo_is_valid, migration 0006). Facultatif à l'inscription par email (null = OK), obligatoire ailleurs (`required`).
+ */
 export function validatePseudo(pseudo: string, required = false): string | null {
   const value = normalizePseudo(pseudo);
   if (!value) return required ? "Choisis un pseudo." : null;
+  if (value.length < PSEUDO_MIN_LENGTH) return `${PSEUDO_MIN_LENGTH} caractères minimum.`;
   if (value.length > PSEUDO_MAX_LENGTH) return `${PSEUDO_MAX_LENGTH} caractères maximum.`;
   if (!/^[\p{L}\p{N} _.\-']+$/u.test(value)) return "Lettres, chiffres, espaces, - _ . ' seulement.";
   return null;

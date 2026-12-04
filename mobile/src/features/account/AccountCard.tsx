@@ -8,11 +8,14 @@ import { IconButton } from "../../components/IconButton";
 import { Txt } from "../../components/Txt";
 import { useNow } from "../../hooks/useNow";
 import { formatDuration } from "../../lib/gamification";
-import { normalizePseudo, PSEUDO_MAX_LENGTH, validatePseudo } from "../../services/auth/validation";
+import { claimPseudo, PSEUDO_TAKEN_TEXT } from "../../services/auth/pseudo";
+import { OFFLINE_MESSAGE, GENERIC_MESSAGE } from "../../services/supabase/errors";
+import { normalizePseudo, validatePseudo } from "../../services/auth/validation";
+import { useSettings } from "../../store/settingsStore";
 import { useAccount } from "../../store/accountStore";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
-import { TextField } from "./TextField";
+import { PseudoField, usePseudoCheck } from "./PseudoField";
 import { IconText, type IconName } from "../../components/Icon";
 
 const PROVIDER_LABEL: Record<string, string> = { apple: "Apple", email: "Email" };
@@ -40,7 +43,8 @@ export function AccountCard() {
   const notice = useAccount((s) => s.notice);
   const setNotice = useAccount((s) => s.setNotice);
   const syncLabel = useSyncLabel();
-  const [editing, setEditing] = useState(false);
+  // Pas encore de pseudo (unique, obligatoire pour les ligues) : l'éditeur est ouvert d'office.
+  const [editing, setEditing] = useState(pseudo === null);
 
   return (
     <Animated.View layout={LinearTransition} style={[styles.card, { borderColor: c.line }]}>
@@ -53,7 +57,7 @@ export function AccountCard() {
               Pseudo
             </Txt>
             <Txt variant="heading" numberOfLines={1}>
-              {pseudo ?? "Pas encore de pseudo"}
+              {pseudo ?? "Choisis ton pseudo"}
             </Txt>
           </View>
           <IconButton symbol="pencil" onPress={() => setEditing(true)} accessibilityLabel="Modifier le pseudo" color={c.accent} />
@@ -94,49 +98,56 @@ export function AccountCard() {
 
 function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void }) {
   const setPseudoLocally = useAccount((s) => s.setPseudoLocally);
-  const enqueue = useAccount((s) => s.enqueue);
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const status = usePseudoCheck(value);
 
-  const save = () => {
+  const fail = (message: string) => {
+    setError(message);
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+  };
+
+  // Pseudo unique : enregistré tout de suite sur le serveur (pas de file hors ligne, sinon un doublon passerait).
+  const save = async () => {
     const invalid = validatePseudo(value, true);
-    if (invalid) {
-      setError(invalid);
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      return;
-    }
+    if (invalid) return fail(invalid);
     const pseudo = normalizePseudo(value);
-    // Affiché tout de suite ; envoyé au serveur par la file (même hors ligne).
+    if (pseudo === initial) return onDone();
+    setSaving(true);
+    const result = await claimPseudo(pseudo);
+    setSaving(false);
+    if (result === "taken") return fail(PSEUDO_TAKEN_TEXT);
+    if (result === "offline") return fail(OFFLINE_MESSAGE);
+    if (result !== "ok") return fail(GENERIC_MESSAGE);
     setPseudoLocally(pseudo);
-    enqueue({ type: "profile", patch: { pseudo } });
+    useSettings.getState().setPseudo(pseudo);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     onDone();
   };
 
   return (
     <Animated.View entering={FadeInDown.duration(200)} style={styles.editor}>
-      <TextField
-        label="Ton pseudo"
+      <PseudoField
         value={value}
         onChangeText={(t) => {
           setValue(t);
           setError(null);
         }}
+        status={normalizePseudo(value) === initial ? "available" : status}
         error={error}
-        maxLength={PSEUDO_MAX_LENGTH + 5}
-        autoCapitalize="words"
-        textContentType="nickname"
-        returnKeyType="done"
-        onSubmitEditing={save}
-        autoFocus
+        onSubmitEditing={() => void save()}
+        autoFocus={initial !== ""}
       />
       <View style={styles.editorActions}>
-        <Pressable onPress={onDone} accessibilityRole="button" style={styles.cancel} hitSlop={8}>
-          <Txt variant="bodyBold" muted>
-            Annuler
-          </Txt>
-        </Pressable>
-        <Button label="Enregistrer" onPress={save} style={styles.save} />
+        {initial ? (
+          <Pressable onPress={onDone} accessibilityRole="button" style={styles.cancel} hitSlop={8}>
+            <Txt variant="bodyBold" muted>
+              Annuler
+            </Txt>
+          </Pressable>
+        ) : null}
+        <Button label={saving ? "Enregistrement…" : "Enregistrer"} onPress={() => void save()} disabled={saving || status === "taken"} style={styles.save} />
       </View>
     </Animated.View>
   );

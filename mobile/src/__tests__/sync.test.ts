@@ -250,11 +250,11 @@ describe("synchro : fusion de la progression invitée dans le compte", () => {
     expect(mergeStreak({ count: 0, lastDay: null }, { count: 4, lastDay: "2026-12-03" })).toEqual({ count: 4, lastDay: "2026-12-03" });
   });
 
-  it("profil : seuls pseudo, thème, objectif et minutes sont écrits (liste blanche)", async () => {
+  it("profil : seuls thème, objectif et minutes sont écrits (liste blanche ; le pseudo passe par set_my_pseudo)", async () => {
     const fake = createFakeSupabase(USER);
-    await updateProfile(fake.client, USER, { pseudo: "Léa", pro_until: "2099-01-01" } as never);
-    expect(fake.writes.at(-1)?.payload).toEqual({ pseudo: "Léa" });
-    expect(fake.tables.profiles[0]).toMatchObject({ pseudo: "Léa", pro_until: null });
+    await updateProfile(fake.client, USER, { pseudo: "Léa", theme: "lime", pro_until: "2099-01-01" } as never);
+    expect(fake.writes.at(-1)?.payload).toEqual({ theme: "lime" });
+    expect(fake.tables.profiles[0]).toMatchObject({ pseudo: null, theme: "lime", pro_until: null });
   });
 });
 
@@ -329,7 +329,7 @@ describe("synchro : moteur et file d'attente hors ligne", () => {
     const { state, engine } = engineHarness(fake, local(guestProgress()));
     fake.setOffline(true);
     engine.request();
-    engine.request({ type: "profile", patch: { pseudo: "Léa" } });
+    engine.request({ type: "profile", patch: { goal: "side" } });
     expect(await engine.flush()).toBe("offline");
     expect(state.status).toBe("offline");
     expect(state.queue.map((op) => op.type)).toEqual(["sync", "profile"]);
@@ -337,7 +337,7 @@ describe("synchro : moteur et file d'attente hors ligne", () => {
     fake.setOffline(false);
     expect(await engine.flush()).toBe("done");
     expect(state.queue).toEqual([]);
-    expect(fake.tables.profiles[0].pseudo).toBe("Léa");
+    expect(fake.tables.profiles[0].goal).toBe("side");
     expect(fake.tables.lesson_completions).toHaveLength(2);
   });
 
@@ -361,13 +361,13 @@ describe("synchro : moteur et file d'attente hors ligne", () => {
     expect(fake.rpcCalls).toEqual([]);
   });
 
-  it("file : synchro unique, pseudos regroupés, réinitialisation avant la synchro", () => {
+  it("file : synchro unique, profils regroupés, réinitialisation avant la synchro", () => {
     let q: QueueOp[] = [];
     q = enqueue(q, { type: "sync" });
     q = enqueue(q, { type: "sync" });
-    q = enqueue(q, { type: "profile", patch: { pseudo: "A" } });
-    q = enqueue(q, { type: "profile", patch: { pseudo: "B", theme: "lime" } });
-    expect(q).toEqual([{ type: "sync" }, { type: "profile", patch: { pseudo: "B", theme: "lime" } }]);
+    q = enqueue(q, { type: "profile", patch: { goal: "lancer" } });
+    q = enqueue(q, { type: "profile", patch: { goal: "side", theme: "lime" } });
+    expect(q).toEqual([{ type: "sync" }, { type: "profile", patch: { goal: "side", theme: "lime" } }]);
     q = enqueue(q, { type: "resetRemote" });
     expect(q.map((op) => op.type)).toEqual(["profile", "resetRemote", "sync"]);
     q = enqueue(q, { type: "redeem", code: "K7PQ2M" });

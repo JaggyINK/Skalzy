@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,7 +16,7 @@ import { usePlans } from "../features/purchases/useCatalog";
 import { useWaiverGate } from "../features/purchases/useWaiverGate";
 import { WaiverCheckbox } from "../features/purchases/WaiverCheckbox";
 import { FREE_MODULE_LIMIT } from "../lib/freemium";
-import { subscriptionDisclosure } from "../lib/legal";
+import { MANAGE_SUBSCRIPTIONS_URL, subscriptionDisclosure } from "../lib/legal";
 import type { PlanId } from "../services/purchases";
 import { useEntitlements, useIsPro } from "../store/entitlementsStore";
 import { readableOn } from "../theme/contrast";
@@ -92,6 +92,16 @@ export default function Paywall() {
           Tous les modules, tous les mini-jeux et des vies illimitées.
         </Txt>
         <Button label="C'est parti" onPress={() => router.back()} style={styles.fullWidth} />
+        {/* Passer du mensuel à l'annuel (ou l'inverse) : Apple gère le changement dans le même groupe d'abonnements. */}
+        {!success && (
+          <Button
+            label="Changer de formule"
+            variant="secondary"
+            onPress={() => void Linking.openURL(MANAGE_SUBSCRIPTIONS_URL)}
+            accessibilityHint="Ouvre tes abonnements Apple pour passer au mensuel ou à l'annuel"
+            style={styles.fullWidth}
+          />
+        )}
         {success && <Confetti />}
       </View>
     );

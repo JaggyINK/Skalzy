@@ -1,7 +1,7 @@
 // Étapes du questionnaire d'accueil (app/onboarding.tsx). Logique pure, testée dans onboarding-steps.test.ts.
 // Les notifications ne sont pas demandées ici : Puffy les propose après la 1re leçon.
 
-export const ALL_ONBOARDING_STEPS = ["welcome", "goal", "level", "pace", "theme", "account", "pro"] as const;
+export const ALL_ONBOARDING_STEPS = ["welcome", "goal", "level", "pace", "theme", "pseudo", "account", "pro"] as const;
 export type OnboardingStep = (typeof ALL_ONBOARDING_STEPS)[number];
 
 export interface OnboardingContext {
@@ -9,6 +9,8 @@ export interface OnboardingContext {
   signedIn: boolean;
   /** Comptes disponibles dans ce build (Supabase configuré) ; sinon l'étape compte n'a pas de sens. */
   accountsAvailable: boolean;
+  /** Le compte connecté a déjà un pseudo : pas besoin d'en choisir un. */
+  hasPseudo: boolean;
   /** Déjà Pro en arrivant dans l'onboarding (parrainage, restauration…) : pas d'offre Pro. */
   proAtStart: boolean;
 }
@@ -16,6 +18,8 @@ export interface OnboardingContext {
 /** Étapes visibles, dans l'ordre. */
 export function onboardingSteps(ctx: OnboardingContext): OnboardingStep[] {
   return ALL_ONBOARDING_STEPS.filter((step) => {
+    // Pseudo unique (ligues, amis) : choisi avant le compte, qui le reçoit à sa création.
+    if (step === "pseudo") return ctx.accountsAvailable && !ctx.hasPseudo;
     if (step === "account") return ctx.accountsAvailable && !ctx.signedIn;
     if (step === "pro") return !ctx.proAtStart;
     return true;

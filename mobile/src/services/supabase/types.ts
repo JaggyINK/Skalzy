@@ -18,7 +18,8 @@ export interface ProfileRow {
 }
 
 /** Colonnes de `profiles` que le client a le droit d'écrire. */
-export type ProfileUpdate = Partial<Pick<ProfileRow, "pseudo" | "theme" | "goal" | "daily_minutes">>;
+/** Le pseudo n'en fait pas partie : il est unique et passe par la RPC set_my_pseudo (services/auth/pseudo.ts). */
+export type ProfileUpdate = Partial<Pick<ProfileRow, "theme" | "goal" | "daily_minutes">>;
 
 export interface UserStatsRow {
   user_id: string;

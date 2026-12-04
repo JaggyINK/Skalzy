@@ -4,7 +4,6 @@ import * as AppleAuthentication from "expo-apple-authentication";
 import * as Crypto from "expo-crypto";
 import * as Linking from "expo-linking";
 
-import { useAccount } from "../../store/accountStore";
 import { supabase } from "../supabase/client";
 import { authErrorMessage, GENERIC_MESSAGE } from "../supabase/errors";
 import { type AuthRedirect, parseAuthRedirect } from "./redirect";
@@ -46,7 +45,7 @@ export async function signInWithApple(): Promise<AuthOutcome> {
   let credential: AppleAuthentication.AppleAuthenticationCredential;
   try {
     credential = await AppleAuthentication.signInAsync({
-      requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
+      requestedScopes: [AppleAuthentication.AppleAuthenticationScope.EMAIL],
       nonce: hashedNonce,
     });
   } catch (error) {
@@ -62,10 +61,9 @@ export async function signInWithApple(): Promise<AuthOutcome> {
   });
   if (error) return fail(error);
 
-  // Apple ne donne le prénom qu'à la toute 1re connexion : il devient le pseudo du nouveau compte.
-  const givenName = credential.fullName?.givenName ? normalizePseudo(credential.fullName.givenName).slice(0, 30) : "";
-  if (givenName && data.user) useAccount.getState().enqueue({ type: "profile", patch: { pseudo: givenName } });
-  return { ok: true };
+  // Le pseudo (unique) n'est plus pris du prénom Apple : celui choisi à l'accueil est donné au compte
+  // par features/account/usePseudoClaim, sinon l'app en demande un.
+  return data.user ? { ok: true } : { ok: false, message: "La connexion avec Apple n'a pas abouti. Réessaie." };
 }
 
 // ---------------------------------------------------------------------------

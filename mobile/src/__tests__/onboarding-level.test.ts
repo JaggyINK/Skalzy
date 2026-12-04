@@ -13,15 +13,15 @@ import { migrateSettings, SETTINGS_VERSION, useSettings } from "../store/setting
 
 jest.mock("@react-native-async-storage/async-storage", () => jest.requireActual("@react-native-async-storage/async-storage/jest/async-storage-mock"));
 
-const GUEST: OnboardingContext = { signedIn: false, accountsAvailable: true, proAtStart: false };
+const GUEST: OnboardingContext = { signedIn: false, accountsAvailable: true, hasPseudo: false, proAtStart: false };
 
 describe("étapes de l'onboarding", () => {
-  it("invité : welcome → goal → level → pace → theme → account → pro", () => {
-    expect(onboardingSteps(GUEST)).toEqual(["welcome", "goal", "level", "pace", "theme", "account", "pro"]);
+  it("invité : welcome → goal → level → pace → theme → pseudo → account → pro", () => {
+    expect(onboardingSteps(GUEST)).toEqual(["welcome", "goal", "level", "pace", "theme", "pseudo", "account", "pro"]);
   });
 
   it("déjà connecté : l'étape compte est sautée", () => {
-    const ctx = { ...GUEST, signedIn: true };
+    const ctx = { ...GUEST, signedIn: true, hasPseudo: true };
     expect(onboardingSteps(ctx)).toEqual(["welcome", "goal", "level", "pace", "theme", "pro"]);
     expect(nextStep("theme", ctx)).toBe("pro");
     expect(previousStep("pro", ctx)).toBe("theme");
@@ -36,12 +36,13 @@ describe("étapes de l'onboarding", () => {
 
   it("sans Supabase configuré, pas d'étape compte ; déjà Pro, pas d'offre", () => {
     expect(onboardingSteps({ ...GUEST, accountsAvailable: false })).not.toContain("account");
+    expect(onboardingSteps({ ...GUEST, accountsAvailable: false })).not.toContain("pseudo");
     const pro = { ...GUEST, proAtStart: true };
-    expect(onboardingSteps(pro)).toEqual(["welcome", "goal", "level", "pace", "theme", "account"]);
+    expect(onboardingSteps(pro)).toEqual(["welcome", "goal", "level", "pace", "theme", "pseudo", "account"]);
     expect(nextStep("account", pro)).toBeNull();
     // Connecté et Pro : la dernière étape est le thème, comme avant.
-    expect(nextStep("theme", { ...pro, signedIn: true })).toBeNull();
-    expect(resolveStep("account", { ...pro, signedIn: true })).toBe("theme");
+    expect(nextStep("theme", { ...pro, signedIn: true, hasPseudo: true })).toBeNull();
+    expect(resolveStep("account", { ...pro, signedIn: true, hasPseudo: true })).toBe("theme");
   });
 
   it("navigation et barre de progression", () => {
@@ -52,7 +53,7 @@ describe("étapes de l'onboarding", () => {
     expect(nextStep("pro", GUEST)).toBeNull();
     expect(stepProgress("welcome", GUEST)).toBe(0);
     expect(stepProgress("pro", GUEST)).toBe(1);
-    expect(stepProgress("level", GUEST)).toBeCloseTo(2 / 6);
+    expect(stepProgress("level", GUEST)).toBeCloseTo(2 / 7);
   });
 });
 

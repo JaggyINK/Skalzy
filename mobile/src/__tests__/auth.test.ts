@@ -19,11 +19,12 @@ describe("comptes : validation des champs", () => {
     expect(validatePasswordConfirmation("a", "b")).not.toBeNull();
   });
 
-  it("pseudo : facultatif à l'inscription, 30 caractères max", () => {
+  it("pseudo : facultatif à l'inscription, de 3 à 20 caractères", () => {
     expect(validatePseudo("")).toBeNull();
     expect(validatePseudo("", true)).not.toBeNull();
     expect(validatePseudo("Léa la boss")).toBeNull();
-    expect(validatePseudo("x".repeat(31))).toMatch(/30/);
+    expect(validatePseudo("Lé")).toMatch(/3/);
+    expect(validatePseudo("x".repeat(21))).toMatch(/20/);
     expect(validatePseudo("<script>")).not.toBeNull();
   });
 });
