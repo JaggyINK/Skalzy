@@ -1,6 +1,6 @@
 # Conditions générales d'utilisation et de vente de Skalzy
 
-_Date d'entrée en vigueur : [À COMPLÉTER : date d'entrée en vigueur]_
+_Date d'entrée en vigueur : 4 décembre 2026_
 
 Salut ! Ces conditions (les « **Conditions** ») encadrent l'utilisation de l'application iOS **Skalzy** et les achats que tu peux y faire. Elles forment un contrat entre toi et l'éditeur. On a essayé de les rendre lisibles ; prends quelques minutes pour les parcourir.
 

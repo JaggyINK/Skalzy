@@ -1,6 +1,6 @@
 # Politique de confidentialité de Skalzy
 
-_Date d'entrée en vigueur : [À COMPLÉTER : date d'entrée en vigueur]_
+_Date d'entrée en vigueur : 4 décembre 2026_
 
 Bienvenue sur Skalzy ! Ici, on t'explique simplement quelles données on utilise, pourquoi, combien de temps on les garde, et comment tu gardes la main dessus. Cette politique s'applique à l'application iOS Skalzy et au site skalzy.app. Elle respecte le Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et la loi n° 78-17 du 6 janvier 1978 « Informatique et Libertés ».
 
@@ -16,8 +16,7 @@ En bref :
 
 Le responsable du traitement est **Sagar MIR, entrepreneur individuel (EI)** :
 
-- Adresse : [À COMPLÉTER : adresse postale]
-- SIRET : [À COMPLÉTER : numéro SIRET]
+- Adresse et immatriculation : voir les [Mentions légales](./mentions-legales.md)
 - Contact pour tout ce qui concerne tes données : **app.skalzy@gmail.com**
 
 Skalzy est un petit projet : il n'y a pas de délégué à la protection des données (DPO) désigné, ce n'est pas obligatoire dans notre cas. Écris simplement à l'adresse ci-dessus.

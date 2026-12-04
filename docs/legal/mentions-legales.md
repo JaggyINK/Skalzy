@@ -1,6 +1,6 @@
 # Mentions légales
 
-_Dernière mise à jour : [À COMPLÉTER : date d'entrée en vigueur]_
+_Dernière mise à jour : 4 décembre 2026_
 
 Conformément à l'article 6-III et à l'article 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), voici les informations sur l'éditeur de l'application **Skalzy**.
 
@@ -9,10 +9,9 @@ Conformément à l'article 6-III et à l'article 19 de la loi n° 2004-575 du 21
 L'application Skalzy est éditée par :
 
 - **Sagar MIR, entrepreneur individuel (EI)**, exerçant sous le régime de la micro-entreprise
-- Adresse : [À COMPLÉTER : adresse postale de l'entreprise (ou adresse de domiciliation)]
-- SIRET : [À COMPLÉTER : numéro SIRET]
-- Immatriculation : Registre national des entreprises (RNE) [À COMPLÉTER : préciser la mention d'immatriculation si nécessaire]
-- TVA : [À COMPLÉTER : « TVA non applicable, art. 293 B du CGI » en franchise en base, ou numéro de TVA intracommunautaire]
+- Adresse : 22 rue Eugène Varlin, 94800 Villejuif, France
+- Immatriculation : micro-entreprise en cours d'immatriculation au Registre national des entreprises (RNE) ; le numéro SIRET sera indiqué ici dès son attribution
+- TVA : TVA non applicable, article 293 B du Code général des impôts
 - Email : **app.skalzy@gmail.com**
 - Téléphone : +33 6 21 87 78 87 (WhatsApp uniquement)
 

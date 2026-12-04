@@ -49,8 +49,8 @@ describe("documents légaux dans l'app", () => {
 
   it("repère les champs encore à compléter", () => {
     expect(placeholdersIn("a [À COMPLÉTER : SIRET] b")).toEqual(["[À COMPLÉTER : SIRET]"]);
-    // Rappel, pas un échec : la liste doit être vide avant la soumission à Apple.
-    expect(Array.isArray(placeholdersIn(LEGAL_DOCS.legalNotice))).toBe(true);
+    // Les documents sont publiés (app et skalzy.app) : aucun champ à compléter ne doit rester.
+    for (const source of Object.values(LEGAL_DOCS)) expect(placeholdersIn(source)).toEqual([]);
   });
 });
 

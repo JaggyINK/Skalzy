@@ -1,6 +1,6 @@
 # Documents légaux de Skalzy
 
-- À compléter avant publication (chercher `[À COMPLÉTER`) : adresse postale, SIRET et immatriculation, régime de TVA, téléphone, date d'entrée en vigueur.
+- Plus aucun champ « À COMPLÉTER ». À mettre à jour : le **numéro SIRET** dans les mentions légales dès l'immatriculation de la micro-entreprise (remplacer la ligne « en cours d'immatriculation »), et la date en haut des documents à chaque modification importante.
 - Médiateur de la consommation : **CM2C** (49 rue de Ponthieu, 75008 Paris, https://www.cm2c.net), indiqué dans les CGU (art. 18). **Adhérer avant la publication** (inscription professionnel sur cm2c.net, 48 € pour 3 ans jusqu'à 10 personnes, tarif relevé en décembre 2026) ; sinon, remplacer par le médiateur choisi. Confirmer avec CM2C qu'il prend les ventes de contenus numériques dans une app.
 - Hébergeur : Supabase Pte. Ltd. (Singapour), d'après ses conditions d'utilisation (décembre 2026). À revérifier si le contrat change.
 - Envoi des emails de connexion : **Brevo** (France, UE), déclaré dans la politique de confidentialité (article 4). À brancher dans Supabase (SMTP personnalisé) avant la publication ; sinon, retirer la ligne.
