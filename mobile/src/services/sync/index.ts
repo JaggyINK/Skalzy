@@ -22,6 +22,13 @@ import { pendingClaimGems } from "./queue";
 export const GEMS_RESET_NOTICE =
   "Tes gemmes repartent de zéro, mais ta progression est sauvegardée. Tes prochaines gemmes sont gardées sur ton compte.";
 
+/**
+ * Relectures du solde serveur après le passage d'un invité à un compte : les achats faits en invité
+ * (packs de gemmes, de vies) sont livrés au compte par le webhook RevenueCat après la connexion
+ * (migration 0004), quelques secondes plus tard.
+ */
+export const LOGIN_RESYNC_DELAYS_MS = [5_000, 20_000] as const;
+
 /** Pendant l'application d'une fusion, les changements de store ne relancent pas de synchro. */
 let applying = false;
 
@@ -112,6 +119,7 @@ export const syncEngine = createSyncEngine({
         applying = false;
       }
       if (merged.switched && hadGuestWallet) useAccount.getState().setNotice(GEMS_RESET_NOTICE);
+      if (merged.switched) for (const delay of LOGIN_RESYNC_DELAYS_MS) setTimeout(() => syncEngine.request(), delay);
     },
     getBase: () => useAccount.getState().motivationBase,
     setBase: (base) => useAccount.getState().setMotivationBase(base),

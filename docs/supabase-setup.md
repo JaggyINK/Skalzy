@@ -12,6 +12,10 @@ Fichiers concernés :
 | `supabase/tests/_auth_stub.sql` | Uniquement pour les tests sur un ordinateur. **Ne jamais l'exécuter sur Supabase.** |
 | `supabase/migrations/0002_gamification_social.sql` | Gemmes et boutique côté serveur, ligues, amis, achats. Voir [Migration 0002](#migration-0002--gemmes-ligues-amis-achats). |
 | `supabase/tests/0002_gamification_social.test.sql` | Vérifie la migration 0002. |
+| `supabase/migrations/0003_gem_packs_skins.sql` | Packs de gemmes achetables, 12 nouvelles tenues. Voir [Migration 0003](#migration-0003--packs-de-gemmes-et-nouvelles-tenues). |
+| `supabase/tests/0003_gem_packs_skins.test.sql` | Vérifie la migration 0003. |
+| `supabase/migrations/0004_anonymous_purchases.sql` | Achats faits en invité livrés au compte créé ensuite. Voir [Migration 0004](#migration-0004--achats-faits-en-invité). |
+| `supabase/tests/0004_anonymous_purchases.test.sql` | Vérifie la migration 0004. |
 | `supabase/functions/revenuecat-webhook/`, `supabase/functions/delete-account/` | Petites fonctions serveur (Edge Functions) : achats RevenueCat, suppression de compte avec révocation Apple. |
 
 > Les noms de menus ci-dessous sont ceux du dashboard Supabase fin 2026. Si un libellé a un peu changé,
@@ -417,9 +421,12 @@ le refresh token chiffré côté serveur. Plus de code à maintenir, et un jeton
 ```bash
 docker run -d --rm --name skalzy-pg -e POSTGRES_PASSWORD=test postgres:17
 cd supabase
+# 0001 → 0004, puis 0002 → 0004 rejouées (vérifie qu'elles sont rejouables), puis les tests.
 for f in tests/_auth_stub.sql migrations/0001_initial.sql migrations/0002_gamification_social.sql \
-         migrations/0003_gem_packs_skins.sql migrations/0002_gamification_social.sql migrations/0003_gem_packs_skins.sql \
-         tests/0001_initial.test.sql tests/0002_gamification_social.test.sql tests/0003_gem_packs_skins.test.sql; do
+         migrations/0003_gem_packs_skins.sql migrations/0004_anonymous_purchases.sql \
+         migrations/0002_gamification_social.sql migrations/0003_gem_packs_skins.sql migrations/0004_anonymous_purchases.sql \
+         tests/0001_initial.test.sql tests/0002_gamification_social.test.sql tests/0003_gem_packs_skins.test.sql \
+         tests/0004_anonymous_purchases.test.sql; do
   docker exec -i skalzy-pg psql -U postgres -v ON_ERROR_STOP=1 -q < "$f" || break
 done
 docker stop skalzy-pg
@@ -427,7 +434,7 @@ cd .. && node --test supabase/functions/_tests/edge-logic.test.ts   # règles de
 ```
 
 Dernières lignes attendues : `NOTICE:  TOUS LES TESTS 0002 SONT PASSÉS`, `NOTICE:  TOUS LES TESTS 0003 SONT PASSÉS`,
-puis `ℹ fail 0`.
+`NOTICE:  TOUS LES TESTS 0004 SONT PASSÉS`, puis `ℹ fail 0`.
 
 ---
 
@@ -450,8 +457,45 @@ Ce qu'elle change :
    ! cd ~/Documents/Projets/elearning && supabase functions deploy revenuecat-webhook --no-verify-jwt
    ```
 
-Rejouable sans danger. ⚠️ Si tu relances un jour la 0002, relance la 0003 juste après : la 0002 remettrait
+Rejouable sans danger. ⚠️ Si tu relances un jour la 0002, relance la 0003 puis la 0004 juste après : la 0002 remettrait
 l'ancienne version de `apply_revenuecat_event`, qui ignore les gemmes.
+
+---
+
+## Migration 0004 : achats faits en invité
+
+Compte environ 5 minutes. **Ordre d'installation : 0001 → 0002 → 0003 → 0004** (la 0004 a besoin des trois autres).
+
+Le problème réglé : un invité (sans compte) achète un pack. RevenueCat le connaît sous un identifiant
+`$RCAnonymousID:…`, qui n'est pas un compte Supabase : le webhook gardait l'achat au registre sans le livrer. Quand
+l'invité crée ensuite un compte ou se connecte, l'app repart du solde du serveur (anti-triche) : il perdait des gemmes
+payées. Apple exige qu'un achat consommable soit livré.
+
+Ce qu'elle change :
+- un achat d'un identifiant anonyme est gardé **en attente** dans `purchases_ledger` (`user_id` et `applied_at` vides,
+  identifiants RevenueCat dans la nouvelle colonne `rc_ids`) ;
+- quand l'app se connecte, elle appelle `Purchases.logIn(<id Supabase>)`. RevenueCat relie alors l'identifiant anonyme
+  au compte : événement **`TRANSFER`** (nouvelle RPC `apply_revenuecat_transfer`) ou alias dans un événement suivant.
+  Les achats en attente sont alors livrés **une seule fois** au compte (gemmes, vies, vies illimitées) ;
+- le lien appris est gardé dans la nouvelle table `revenuecat_aliases` (serveur seulement) : un webhook d'achat qui
+  arrive en retard, après la connexion, est livré directement au bon compte ;
+- remboursement : retiré du compte s'il avait été livré, sinon l'achat est simplement annulé.
+
+L'app relit le solde du serveur 5 s et 20 s après la connexion pour afficher les gemmes livrées.
+
+1. **SQL Editor** → **+ New query** → colle tout `supabase/migrations/0004_anonymous_purchases.sql` → **Run**.
+   Résultat attendu : **« Success. No rows returned »**. Renomme le snippet « 0004 achats invité ».
+2. **Vérifier :** colle `supabase/tests/0004_anonymous_purchases.test.sql` → **Run** → « Success. No rows returned ».
+3. Redéploie le webhook (il sait maintenant traiter `TRANSFER`) :
+   ```
+   ! cd ~/Documents/Projets/elearning && supabase functions deploy revenuecat-webhook --no-verify-jwt
+   ```
+4. RevenueCat → **Integrations** → **Webhooks** → `Supabase` : **Events** doit rester sur **tous** (`TRANSFER` compris).
+5. Test sandbox (TestFlight) : achète un pack de gemmes **sans compte**, puis crée un compte. Dans **Table Editor** →
+   `purchases_ledger`, la ligne de l'achat passe de `user_id` vide à ton id avec `applied_at` rempli ; les gemmes
+   apparaissent dans l'app en moins de 20 secondes.
+
+Rejouable sans danger. ⚠️ Si tu relances la 0002 ou la 0003, relance la 0004 juste après.
 
 ---
 
@@ -525,4 +569,4 @@ Jamais l'email ni le code de parrainage. Bloquer retire l'amitié et rend les de
 | Fonction | Appel | Rôle |
 |---|---|---|
 | `delete-account` | `supabase.functions.invoke("delete-account", { body: { authorization_code } })` | Supprime le compte ; révoque Apple si code fourni (voir plus haut). Repli : RPC `delete_my_account()`. |
-| `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies, vies illimitées et gemmes (gemmes : migration 0003). L'app relit ensuite `user_stats.extra_lives`, `user_stats.gems` et `profiles.energy_until`. |
+| `revenuecat-webhook` | appelée par RevenueCat uniquement | Inscrit les achats et crédite vies, vies illimitées et gemmes (gemmes : migration 0003 ; achats faits en invité livrés au compte via `TRANSFER` ou alias : migration 0004). L'app relit ensuite `user_stats.extra_lives`, `user_stats.gems` et `profiles.energy_until`. |

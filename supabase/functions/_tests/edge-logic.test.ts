@@ -4,7 +4,7 @@
 // Le dossier commence par « _ » : la CLI Supabase ne le déploie pas.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isAuthorized, pickUserId, planEvent, safeEqual } from "../revenuecat-webhook/logic.ts";
+import { isAuthorized, pickUserId, planEvent, planTransfer, safeEqual } from "../revenuecat-webhook/logic.ts";
 import {
   clientSecretParts,
   createAppleClientSecret,
@@ -159,6 +159,61 @@ test("produit inconnu : gardé au registre sans effet", () => {
 test("id Supabase retrouvé parmi les alias (achat fait en invité puis connecté)", () => {
   assert.equal(pickUserId({ app_user_id: "$RCAnonymousID:abc", aliases: ["$RCAnonymousID:abc", USER] }), USER);
   assert.equal(pickUserId({ app_user_id: "$RCAnonymousID:abc" }), "$RCAnonymousID:abc");
+});
+
+const ANON = "$RCAnonymousID:8b1f0c2d4e";
+
+test("achat d'un invité : écrit au registre avec l'id anonyme (le serveur le garde en attente)", () => {
+  const plan = planEvent({
+    id: "evt-anon", type: "NON_RENEWING_PURCHASE", app_user_id: ANON, original_app_user_id: ANON, aliases: [ANON],
+    product_id: "app.skalzy.ios.gems1500", transaction_id: "tx-anon", environment: "PRODUCTION",
+  });
+  assert.ok(plan.action === "apply");
+  if (plan.action !== "apply") return;
+  assert.equal(plan.write.p_app_user_id, ANON, "pas de compte : id anonyme transmis tel quel");
+  assert.equal(plan.write.p_ledger_key, "tx-anon", "clé = transaction : livraison unique plus tard");
+  assert.deepEqual(plan.write.p_effect, { gems: 1500 });
+});
+
+test("connexion rapide puis webhook en retard : l'alias Supabase fait livrer directement au compte", () => {
+  const plan = planEvent({
+    type: "NON_RENEWING_PURCHASE", app_user_id: ANON, original_app_user_id: ANON, aliases: [ANON, USER],
+    product_id: "app.skalzy.ios.hearts5", transaction_id: "tx-late",
+  });
+  assert.ok(plan.action === "apply" && plan.write.p_app_user_id === USER && plan.write.p_ledger_key === "tx-late");
+});
+
+test("TRANSFER invité -> compte : RPC de transfert, ids nettoyés, clé = id de l'événement", () => {
+  const plan = planEvent({
+    id: "evt-tr", type: "TRANSFER", transferred_from: [ANON, ANON, ""], transferred_to: [USER], environment: "PRODUCTION",
+  });
+  assert.equal(plan.action, "transfer");
+  if (plan.action !== "transfer") return;
+  assert.deepEqual(plan.write, { p_event_key: "evt-tr", p_from: [ANON], p_to: [USER], p_environment: "PRODUCTION" });
+  // Rejoué : même clé (le serveur ne trouve plus rien en attente, aucun double crédit).
+  const replay = planTransfer({ id: "evt-tr", type: "TRANSFER", transferred_from: [ANON], transferred_to: [USER] });
+  assert.ok(replay.action === "transfer" && replay.write.p_event_key === "evt-tr" && replay.write.p_environment === "SANDBOX");
+  const noId = planTransfer({ type: "TRANSFER", transferred_from: [ANON], transferred_to: [USER] });
+  assert.ok(noId.action === "transfer" && noId.write.p_event_key === `${ANON}>${USER}`, "sans id : clé stable");
+});
+
+test("TRANSFER sans compte Supabase ou incomplet : ignoré (200)", () => {
+  assert.deepEqual(planEvent({ type: "TRANSFER", transferred_from: [ANON], transferred_to: ["$RCAnonymousID:autre"] }),
+    { action: "ignore", reason: "transfert_sans_compte" });
+  assert.deepEqual(planEvent({ type: "TRANSFER", transferred_from: [], transferred_to: [USER] }),
+    { action: "ignore", reason: "transfert_vide" });
+  assert.deepEqual(planEvent({ type: "TRANSFER" }), { action: "ignore", reason: "transfert_vide" });
+});
+
+test("remboursement après transfert : retrait sur le compte (id Supabase parmi les alias)", () => {
+  const plan = planEvent({
+    type: "CANCELLATION", app_user_id: ANON, aliases: [ANON, USER], product_id: "app.skalzy.ios.gems500", transaction_id: "tx-anon",
+  });
+  assert.ok(plan.action === "apply");
+  if (plan.action !== "apply") return;
+  assert.equal(plan.write.p_app_user_id, USER);
+  assert.equal(plan.write.p_ledger_key, "CANCELLATION:tx-anon");
+  assert.equal(plan.write.p_effect.gems, -500);
 });
 
 // ---------------------------------------------------------------------------

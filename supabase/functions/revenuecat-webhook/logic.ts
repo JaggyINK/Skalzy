@@ -1,6 +1,7 @@
 // Règles pures du webhook RevenueCat (aucune dépendance Deno ni réseau) :
 // vérification du header d'autorisation et traduction d'un événement en écriture
-// pour apply_revenuecat_event (migrations 0002 et 0003). Testé avec Node (supabase/functions/_tests).
+// pour apply_revenuecat_event (migrations 0002 à 0004) ou apply_revenuecat_transfer (migration 0004).
+// Testé avec Node (supabase/functions/_tests).
 
 // extra_lives : vies ajoutées au stock · energy_seconds : durée de vies illimitées
 // (colonne historique profiles.energy_until) · gems : gemmes créditées (migration 0003).
@@ -50,6 +51,9 @@ export type RevenueCatEvent = {
   environment?: string;
   cancel_reason?: string;
   expiration_reason?: string;
+  // TRANSFER : achats déplacés d'un identifiant à un autre (invité -> compte, par exemple).
+  transferred_from?: string[];
+  transferred_to?: string[];
 };
 
 /** Arguments de la RPC apply_revenuecat_event. */
@@ -63,7 +67,18 @@ export type LedgerWrite = {
   p_effect: Record<string, unknown>;
 };
 
-export type Plan = { action: "ignore"; reason: string } | { action: "apply"; write: LedgerWrite };
+/** Arguments de la RPC apply_revenuecat_transfer (migration 0004). */
+export type TransferWrite = {
+  p_event_key: string;
+  p_from: string[];
+  p_to: string[];
+  p_environment: "PRODUCTION" | "SANDBOX";
+};
+
+export type Plan =
+  | { action: "ignore"; reason: string }
+  | { action: "apply"; write: LedgerWrite }
+  | { action: "transfer"; write: TransferWrite };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -103,6 +118,31 @@ const negate = (effect: ProductEffect): ProductEffect => {
   return out;
 };
 
+const idList = (value: unknown): string[] =>
+  Array.isArray(value) ? [...new Set(value.filter((v): v is string => typeof v === "string" && v.length > 0))] : [];
+
+/**
+ * TRANSFER -> livraison des achats en attente (migration 0004). Un invité achète sous un id
+ * « $RCAnonymousID:… » : l'achat reste en attente au registre. Quand RevenueCat transfère cet id
+ * vers un compte Supabase (transferred_to), le serveur livre ces achats une seule fois.
+ * Sans compte Supabase dans transferred_to, rien à faire.
+ */
+export function planTransfer(event: RevenueCatEvent): Plan {
+  const from = idList(event.transferred_from);
+  const to = idList(event.transferred_to);
+  if (from.length === 0 || to.length === 0) return { action: "ignore", reason: "transfert_vide" };
+  if (!to.some((id) => UUID.test(id))) return { action: "ignore", reason: "transfert_sans_compte" };
+  return {
+    action: "transfer",
+    write: {
+      p_event_key: event.id || `${from.join(",")}>${to.join(",")}`,
+      p_from: from,
+      p_to: to,
+      p_environment: event.environment === "PRODUCTION" ? "PRODUCTION" : "SANDBOX",
+    },
+  };
+}
+
 /**
  * Événement -> écriture au registre.
  * - Packs (consommables) : INITIAL_PURCHASE / NON_RENEWING_PURCHASE / RENEWAL créditent l'effet,
@@ -110,10 +150,14 @@ const negate = (effect: ProductEffect): ProductEffect => {
  *   CANCELLATION d'un pack = remboursement : effet inverse (vies et gemmes jamais sous 0), clé « CANCELLATION:<tx> ».
  * - Abonnements Pro : registre seulement (audit), aucun champ modifié. La source de vérité
  *   du Pro reste RevenueCat (CustomerInfo côté app) ; pro_until est réservé aux jours offerts.
+ * - Achat d'un invité (id anonyme, aucun UUID dans les alias) : même écriture ; le serveur le garde
+ *   en attente et le livre au compte relié plus tard (TRANSFER ou alias, migration 0004).
+ * - TRANSFER : voir planTransfer.
  */
 export function planEvent(event: RevenueCatEvent | null | undefined): Plan {
   if (!event || typeof event !== "object") return { action: "ignore", reason: "evenement_absent" };
   const type = event.type ?? "";
+  if (type === "TRANSFER") return planTransfer(event);
   if (!(HANDLED_EVENTS as readonly string[]).includes(type)) {
     return { action: "ignore", reason: `type_non_gere:${type || "?"}` };
   }

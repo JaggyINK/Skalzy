@@ -99,7 +99,7 @@ Respect des règles iOS : Human Interface Guidelines, taille de texte dynamique,
 | Vérificateurs | Exactitude, cohérence, ton (107 corrections au total) | ✅ terminé (reste les points `toVerify`) |
 | Designer UX/UI | Mascotte, palettes, illustrations, écrans | ✅ identité faite · icône d'app à faire |
 | Développeur iOS | App Expo | ✅ fonctionnalités complètes (ligues et amis compris) |
-| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002, 0003 + fonctions serveur à installer |
+| Développeur backend | Supabase, comptes, synchro | ✅ 0001 installée · 0002, 0003, 0004 + fonctions serveur à installer |
 | Marketing & ASO | Fiche App Store, captures, lancement | ⬜ |
 
 ## 8. Feuille de route complète
@@ -228,6 +228,12 @@ Nouvelle économie (04/12/2026) : gemmes achetables, vies illimitées 24 h / 7 j
 - [ ] **Toi** : RevenueCat → importer les 3 produits gemmes (consommables, hors entitlement), supprimer `hearts15` s'il a été importé ; mêmes produits et prix dans le Test Store
 - [ ] **Toi** : Supabase → installer la migration 0003, lancer `supabase/tests/0003_gem_packs_skins.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0003)
 - [ ] Images 1024 × 1024 des 3 packs de gemmes et capture de la boutique pour la vérification Apple
+
+Achats faits en invité (04/12/2026) : un pack acheté sans compte doit être livré au compte créé ensuite (règle Apple des consommables) :
+- [x] Serveur : migration `0004_anonymous_purchases.sql` (achat d'un id `$RCAnonymousID:…` gardé en attente au registre, livré une seule fois au compte via l'événement `TRANSFER` ou les alias d'un événement ultérieur ; lien appris gardé pour un webhook en retard ; remboursement avant livraison = rien, après = retrait) ; webhook : `TRANSFER` → `apply_revenuecat_transfer` — tests SQL 0001 → 0004 passés sur Postgres 17 (Docker), 20 tests Node des fonctions serveur
+- [x] App : relecture du solde serveur 5 s et 20 s après le passage invité → compte — tsc, 378 tests
+- [ ] **Toi** : Supabase → installer la migration 0004 (après la 0003), lancer `supabase/tests/0004_anonymous_purchases.test.sql`, redéployer `revenuecat-webhook` (`docs/supabase-setup.md` › Migration 0004)
+- [ ] **Toi** : RevenueCat → webhook avec **tous** les événements (dont `TRANSFER`) ; vérifier en sandbox : achat en invité, création de compte, gemmes reçues
 - [x] Écran d'abonnement (paywall) + essai gratuit — interface faite, achats simulés
 - [ ] Notifications de rappel de série
 - [ ] Analytics

@@ -1,4 +1,5 @@
-// Edge Function : webhook RevenueCat -> purchases_ledger + vies, vies illimitées et gemmes.
+// Edge Function : webhook RevenueCat -> purchases_ledger + vies, vies illimitées et gemmes
+// (achats faits en invité livrés au compte relié ensuite : migration 0004).
 // Déploiement : supabase functions deploy revenuecat-webhook --no-verify-jwt
 // (RevenueCat n'envoie pas de jeton Supabase : on vérifie notre propre secret.)
 // Secrets : REVENUECAT_WEBHOOK_SECRET (+ SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY, fournis par Supabase).
@@ -23,20 +24,20 @@ Deno.serve(async (req) => {
   }
 
   const plan = planEvent(body?.event);
-  // Événement ignoré (TEST, TRANSFER, BILLING_ISSUE…) : 200 pour que RevenueCat ne réessaie pas.
+  // Événement ignoré (TEST, BILLING_ISSUE, transfert sans compte…) : 200 pour que RevenueCat ne réessaie pas.
   if (plan.action === "ignore") return json(200, { status: "ignore", reason: plan.reason });
 
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Une seule transaction SQL : insertion idempotente au registre puis effet (migrations 0002 et 0003).
-  const { data, error } = await supabase.rpc("apply_revenuecat_event", {
-    ...plan.write,
-    p_raw: body?.event ?? null,
-  });
+  // Une seule transaction SQL, idempotente :
+  // - achat / remboursement : registre puis effet ; achat d'un invité gardé en attente (migrations 0002 à 0004) ;
+  // - TRANSFER : livraison unique des achats en attente de l'invité au compte (migration 0004).
+  const rpc = plan.action === "transfer" ? "apply_revenuecat_transfer" : "apply_revenuecat_event";
+  const { data, error } = await supabase.rpc(rpc, { ...plan.write, p_raw: body?.event ?? null });
   if (error) {
-    console.error("apply_revenuecat_event", error.message);
+    console.error(rpc, error.message);
     // 500 : RevenueCat réessaiera plus tard ; la clé unique empêche tout double crédit.
     return json(500, { error: "écriture impossible" });
   }
