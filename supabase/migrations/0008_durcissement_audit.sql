@@ -1125,6 +1125,8 @@ begin
                   coalesce((select max(d.day)::timestamptz from public.daily_xp d where d.user_id = u.id), u.created_at))
          < now() - interval '3 years';
   get diagnostics inactive = row_count;
+  -- Signalements de plus d'un an (politique de confidentialité).
+  delete from public.reports r where r.created_at < now() - interval '1 year';
   return jsonb_build_object('non_confirmes', unconfirmed, 'inactifs', inactive);
 end;
 $$;

@@ -37,7 +37,8 @@ Tu peux commencer sans compte. Dans ce cas, ta progression, tes réglages (thèm
 | **Progression** : leçons terminées, modules commencés, quiz et badges, mini-jeux, XP, série de jours, XP par jour, vies, révisions, exercices ratés | Sauvegarder ta progression, la synchroniser entre tes appareils, te proposer des révisions | Exécution du contrat |
 | **Profil public, ligues et amis** : pseudo, couleur et tenue de ta mascotte, série, XP total et XP de la semaine, groupe de ligue et classement, demandes et liste d'amis | Faire fonctionner les ligues hebdomadaires et les amis. Ces informations sont **visibles par les autres utilisateurs** (classement de ta ligue, recherche par pseudo, fil de tes amis) | Exécution du contrat |
 | **Parrainage** : ton code de parrainage, ton lien de parrainage, qui t'a parrainé, qui tu as parrainé, date, jours de Pro crédités | Faire fonctionner le parrainage et créditer les jours de Pro offerts | Exécution du contrat |
-| **Contrôle anti-abus du parrainage** : date de création du compte, historique des codes utilisés | Empêcher la triche (propre code, parrainage croisé, comptes multiples) | Intérêt légitime (protéger le programme et les autres utilisateurs) |
+| **Contrôle anti-abus du parrainage** : date de création du compte, historique des codes utilisés, **empreinte non réversible** (SHA-256) de ton email confirmé ou de ton identifiant Apple | Empêcher la triche (propre code, parrainage croisé, comptes multiples, compte supprimé puis recréé pour réutiliser un code) | Intérêt légitime (protéger le programme et les autres utilisateurs) |
+| **Signalements et blocages** : qui signale, le joueur signalé, le motif, le pseudo au moment du signalement, la date ; la liste des joueurs que tu as bloqués | Modérer les pseudos et protéger les joueurs (harcèlement, usurpation) | Intérêt légitime (sécurité des utilisateurs) et obligations liées aux contenus publiés par les utilisateurs |
 | **Achats** : identifiant de compte, produit acheté, identifiant de transaction Apple, date, type d'événement (achat, renouvellement, essai, annulation, remboursement), statut de l'abonnement, fin de la période Pro ou des vies illimitées, gemmes créditées | Activer Skalzy Pro, créditer les packs de vies, de vies illimitées et de gemmes, restaurer tes achats | Exécution du contrat |
 | **Pièces liées aux ventes** (registre des transactions, sans données bancaires) | Tenir notre comptabilité | Obligation légale (comptable et fiscale) |
 | **Données techniques** : adresse IP, type d'appareil, version d'iOS et de l'app, journaux techniques de nos prestataires | Faire fonctionner et sécuriser le service, corriger les bugs, livrer les mises à jour | Intérêt légitime (sécurité et bon fonctionnement) |
@@ -68,9 +69,11 @@ Aucune décision produisant des effets juridiques te concernant n'est prise de f
 
 | Données | Durée |
 |---|---|
-| Compte, profil, progression, préférences | Tant que ton compte existe. Supprimées dès que tu supprimes ton compte. Si ton compte reste inactif pendant **3 ans**, on te prévient par email puis on le supprime. |
+| Compte, profil, progression, préférences | Tant que ton compte existe. Supprimées dès que tu supprimes ton compte. Un compte sans aucune connexion ni activité pendant **3 ans** est supprimé automatiquement. Une inscription par email **jamais confirmée** est supprimée après **7 jours**. |
+| Signalements | 1 an après le signalement, puis suppression automatique. Supprimés aussi avec le compte de la personne qui signale ou du joueur signalé. |
+| Empreinte anti-abus du parrainage | Conservée tant que le programme de parrainage existe, même après la suppression du compte, sans aucune autre donnée (elle ne permet pas de retrouver ton email). |
 | Parrainage | Tant que ton compte existe. Si ton parrain ou ton filleul supprime son compte, le lien avec lui est effacé. |
-| Registre des achats | Lors de la suppression du compte, le lien avec ton compte est retiré. Les informations de transaction (sans nom, email ni données bancaires) sont conservées le temps de nos obligations comptables et fiscales, **jusqu'à 10 ans** (article L123-22 du Code de commerce). |
+| Registre des achats | Lors de la suppression du compte, le lien avec ton compte, les identifiants RevenueCat et la copie brute de l'événement d'achat sont effacés. Les informations de transaction (produit, date, identifiant de transaction Apple, sans nom, email ni données bancaires) sont conservées le temps de nos obligations comptables et fiscales, **jusqu'à 10 ans** (article L123-22 du Code de commerce). |
 | Journaux techniques | Durée courte fixée par nos hébergeurs (quelques jours à quelques semaines), sauf incident de sécurité nécessitant une conservation plus longue. |
 | Liste d'attente | Jusqu'à l'email de lancement, puis suppression au plus tard 6 mois après. Désinscription en un clic à tout moment. |
 | Échanges par email | 3 ans après notre dernier échange. |
@@ -88,7 +91,8 @@ Elles sont traitées, pour notre compte, par des prestataires techniques (sous-t
 |---|---|---|
 | **Supabase Pte. Ltd.** (Singapour) | Hébergement de la base de données, authentification, fonctions serveur | Données hébergées dans l'Union européenne |
 | **Brevo (Sendinblue SAS)** (France) | Envoi des emails de connexion (confirmation, lien magique, mot de passe oublié) et de l'email de lancement à la liste d'attente | Union européenne |
-| **Cloudflare, Inc.** | Hébergement du site skalzy.app (pages, protection contre les attaques), journaux techniques de courte durée | États-Unis (réseau mondial) |
+| **Cloudflare, Inc.** | Hébergement du site skalzy.app (pages, protection contre les attaques), relais des emails envoyés aux adresses @skalzy.app, journaux techniques de courte durée | États-Unis (réseau mondial) |
+| **Google (Gmail)** | Réception et lecture des emails que tu nous envoies (support, exercice de tes droits) | États-Unis |
 | **RevenueCat, Inc.** | Gestion des abonnements et des achats intégrés (vérification des reçus Apple, statut Pro) | États-Unis |
 
 **Apple** (Apple Distribution International Ltd.) intervient en tant que **responsable de traitement indépendant** : c'est Apple qui distribue l'app, encaisse les paiements, gère les essais gratuits, les renouvellements, les remboursements et Sign in with Apple. Apple traite ces données selon sa propre politique de confidentialité (https://www.apple.com/fr/legal/privacy/). **Nous ne recevons jamais tes données bancaires.**
@@ -97,7 +101,7 @@ Nous pouvons aussi communiquer des données si la loi nous y oblige (par exemple
 
 ## 5. Transferts hors de l'Union européenne
 
-Certains prestataires sont situés hors de l'Union européenne : RevenueCat et Cloudflare aux États-Unis, et Supabase Pte. Ltd. à Singapour (tes données sont hébergées dans l'Union européenne, mais la société peut y accéder pour assurer le service). Ces transferts sont encadrés par :
+Certains prestataires sont situés hors de l'Union européenne : RevenueCat, Cloudflare et Google aux États-Unis, et Supabase Pte. Ltd. à Singapour (tes données sont hébergées dans l'Union européenne, mais la société peut y accéder pour assurer le service). Ces transferts sont encadrés par :
 
 - la décision d'adéquation de la Commission européenne relative au **Data Privacy Framework UE–États-Unis**, lorsque le prestataire y est certifié ;
 - à défaut, les **clauses contractuelles types** adoptées par la Commission européenne (décision 2021/914), intégrées aux contrats de traitement des données (DPA) de ces prestataires, complétées si nécessaire par des mesures de sécurité supplémentaires (chiffrement en transit et au repos).
