@@ -8,7 +8,7 @@
 // Sécurité : l'UUID vient du JWT vérifié (jamais du corps de la requête) ; seules les transactions
 // que RevenueCat rattache à ce compte sont livrables ; la RPC revérifie tout (service_role uniquement).
 //
-// Réponses : 200 {"delivered": n} · 401 sans JWT valide · 503 clé RevenueCat absente ·
+// Réponses : 200 {"delivered": n} · 401 sans JWT valide · 429 trop d'appels · 503 clé RevenueCat absente ·
 //            502 RevenueCat injoignable · 500 erreur base.
 // Déploiement : supabase functions deploy claim-purchases (JWT vérifié par Supabase, par défaut).
 // Secrets : REVENUECAT_SECRET_API_KEY (+ SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY fournis).
@@ -38,6 +38,16 @@ Deno.serve(async (req) => {
   const secretKey = Deno.env.get("REVENUECAT_SECRET_API_KEY");
   if (!secretKey) return json(503, { error: "REVENUECAT_SECRET_API_KEY manquant" });
 
+  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  // 0. Limite d'appels (migration 0008) : chaque appel interroge RevenueCat avec la clé secrète ;
+  //    un compte qui boucle ne doit pas épuiser le quota du projet.
+  const { data: allowed, error: limitError } = await admin.rpc("claim_purchases_allowed", { p_user: userId });
+  if (limitError) console.error("claim_purchases_allowed", limitError.message);
+  else if (allowed === false) return json(429, { error: "trop d'appels, réessaie plus tard" });
+
   // 1. Achats que RevenueCat rattache à ce compte (id anonyme relié par logIn compris).
   let body: unknown;
   try {
@@ -57,10 +67,6 @@ Deno.serve(async (req) => {
 
   const { rcIds, transactions } = extractPurchases(body);
   if (transactions.length === 0) return json(200, { delivered: 0 });
-
-  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 
   // 2. Croisement avec les achats en attente du registre.
   const { data: rows, error: readError } = await admin

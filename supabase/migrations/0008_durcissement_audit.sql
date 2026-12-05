@@ -1140,6 +1140,36 @@ end;
 $$;
 
 -- -----------------------------------------------------------------------------
+-- 9 bis. Limite d'appels de l'Edge Function claim-purchases (6 par heure et par compte)
+-- -----------------------------------------------------------------------------
+create table if not exists public.claim_attempts (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+create index if not exists claim_attempts_user_idx on public.claim_attempts (user_id, at desc);
+alter table public.claim_attempts enable row level security;
+revoke all on public.claim_attempts from anon, authenticated;
+
+-- true : appel autorisé (et compté) ; false : limite atteinte. Réservée à service_role (Edge Function).
+create or replace function public.claim_purchases_allowed(p_user uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.claim_attempts a where a.at < now() - interval '1 day';
+  if (select count(*) from public.claim_attempts a where a.user_id = p_user and a.at > now() - interval '1 hour') >= 6 then
+    return false;
+  end if;
+  insert into public.claim_attempts (user_id) values (p_user);
+  return true;
+end;
+$$;
+revoke all on function public.claim_purchases_allowed(uuid) from public, anon, authenticated;
+grant execute on function public.claim_purchases_allowed(uuid) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- 10. Fonctions utilitaires : plus exécutables sans compte
 -- -----------------------------------------------------------------------------
 do $$
