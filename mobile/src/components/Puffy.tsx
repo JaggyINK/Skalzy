@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useEffect } from "react";
-import { type StyleProp, type ViewStyle } from "react-native";
+import { type StyleProp, View, type ViewStyle } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
@@ -16,8 +16,9 @@ import { useReduceMotion } from "../hooks/useReduceMotion";
 import type { OutfitId } from "../lib/motivation/shop";
 import { getOutfitImage, getPuffy, POSE_MOTION_TARGET, poseMotion, type PuffyPose } from "../mascot/getPuffy";
 import { useProgress } from "../store/progressStore";
-import type { ThemeId } from "../theme/themes";
+import { getTheme, type ThemeId } from "../theme/themes";
 import { useTheme } from "../theme/useTheme";
+import { AquariumBubbles } from "./AquariumBubbles";
 
 interface PuffyProps {
   size?: number;
@@ -32,7 +33,12 @@ interface PuffyProps {
   accessibilityLabel?: string;
   /** Skin porté : par défaut celui choisi dans la garde-robe ; null = aucun. */
   outfit?: OutfitId | null;
+  /** Bulles d'aquarium autour de Puffy (par défaut : grand Puffy qui flotte). */
+  bubbles?: boolean;
 }
+
+/** En dessous, Puffy est une icône (listes, en-têtes) : pas de bulles. */
+const BUBBLES_MIN_SIZE = 110;
 
 /**
  * Puffy le poisson-globe, à la couleur du thème : flotte, respire et rebondit quand il réagit.
@@ -40,7 +46,7 @@ interface PuffyProps {
  * oups secoue, réfléchit s'incline, gonfle grossit, dégonfle rétrécit. « Réduire les animations » :
  * rien ne bouge (seule la taille finale de gonfle / dégonfle est appliquée, sans mouvement).
  */
-export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit }: PuffyProps) {
+export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit, bubbles }: PuffyProps) {
   const current = useTheme();
   const equipped = useProgress((s) => s.equippedOutfit);
   const worn = outfit === undefined ? equipped : outfit;
@@ -141,9 +147,12 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
     ],
   }));
 
-  return (
+  const showBubbles = (bubbles ?? (float && size >= BUBBLES_MIN_SIZE)) && !reduceMotion;
+  const bubbleColors = getTheme(themeId, current.scheme).colors;
+
+  const body = (
     <Animated.View
-      style={[{ width: size, height: size }, anim, style]}
+      style={[{ width: size, height: size }, anim, showBubbles ? null : style]}
       accessible={!!accessibilityLabel}
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
@@ -158,5 +167,13 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
         transition={dressed ? 0 : 150}
       />
     </Animated.View>
+  );
+  if (!showBubbles) return body;
+  // Bulles dans un calque fixe : elles montent dans « l'eau », sans suivre le flottement de Puffy.
+  return (
+    <View style={[{ width: size, height: size }, style]}>
+      <AquariumBubbles size={size} stroke={bubbleColors.primary} fill={bubbleColors.tint} />
+      {body}
+    </View>
   );
 }
