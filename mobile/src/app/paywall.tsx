@@ -182,11 +182,12 @@ export default function Paywall() {
                       {p.trialDays ? `${p.trialDays} jours gratuits, puis ${p.priceLabel}` : `Sans engagement`}
                     </Txt>
                   </View>
+                  {/* Règle App Store 3.1.2 : le montant facturé domine, l'équivalent mensuel reste secondaire. */}
                   <View style={styles.priceCol}>
-                    <Txt style={styles.price}>{p.monthlyEquivalentLabel ?? p.priceLabel}</Txt>
+                    <Txt style={styles.price}>{p.priceLabel}</Txt>
                     {p.monthlyEquivalentLabel && (
                       <Txt variant="caption" muted>
-                        {p.priceLabel}
+                        soit {p.monthlyEquivalentLabel}
                       </Txt>
                     )}
                   </View>
