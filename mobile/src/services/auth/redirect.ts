@@ -1,15 +1,13 @@
 // Lecture des liens de retour de Supabase (lien magique, confirmation d'email, mot de passe oublié).
-// Exemples :
-//   skalzy://auth/callback#access_token=…&refresh_token=…&type=magiclink   (flux implicite)
-//   skalzy://auth/callback?code=…                                          (flux PKCE)
-//   skalzy://auth/callback?token_hash=…&type=recovery                      (modèle d'email personnalisé)
+// Seul le flux PKCE est accepté : skalzy://auth/callback?code=… (le code ne s'échange qu'avec le
+// code_verifier gardé sur l'appareil qui a fait la demande). Les jetons dans l'adresse (flux implicite)
+// et les token_hash sont refusés : n'importe qui pourrait fabriquer un tel lien vers son propre compte.
 //   skalzy://auth/callback#error=access_denied&error_code=otp_expired&error_description=…
 
-export type AuthRedirect =
-  | { kind: "tokens"; accessToken: string; refreshToken: string; type: string | null }
-  | { kind: "code"; code: string; type: string | null }
-  | { kind: "token_hash"; tokenHash: string; type: string }
-  | { kind: "error"; code: string | null; description: string | null };
+export type AuthRedirect = { kind: "code"; code: string; type: string | null } | { kind: "error"; code: string | null; description: string | null };
+
+/** Lien d'auth reçu sous une forme non acceptée (jetons ou token_hash dans l'adresse). */
+export const REFUSED_LINK_CODE = "lien_refuse";
 
 function parseParams(part: string): Record<string, string> {
   const params: Record<string, string> = {};
@@ -23,25 +21,25 @@ function parseParams(part: string): Record<string, string> {
   return params;
 }
 
+/** Chemin de retour attendu (skalzy://auth/callback, ou exp://…/--/auth/callback en développement). */
+const CALLBACK_PATH = /^[a-z][a-z0-9+.-]*:\/\/(?:[^/?#]*\/--\/)?auth\/callback\/?(?:[?#]|$)/i;
+
 /** null si l'URL n'est pas un retour d'authentification. */
 export function parseAuthRedirect(url: string): AuthRedirect | null {
+  if (!CALLBACK_PATH.test(url)) return null;
   const hashIndex = url.indexOf("#");
   const beforeHash = hashIndex === -1 ? url : url.slice(0, hashIndex);
   const hash = hashIndex === -1 ? "" : url.slice(hashIndex + 1);
   const queryIndex = beforeHash.indexOf("?");
   const query = queryIndex === -1 ? "" : beforeHash.slice(queryIndex + 1);
-  // Le fragment l'emporte (c'est là que Supabase met les jetons et les erreurs).
+  // Le fragment l'emporte (c'est là que Supabase met les erreurs).
   const params = { ...parseParams(query), ...parseParams(hash) };
 
   if (params.error || params.error_code) {
     return { kind: "error", code: params.error_code || params.error || null, description: params.error_description || null };
   }
-  if (params.access_token && params.refresh_token) {
-    return { kind: "tokens", accessToken: params.access_token, refreshToken: params.refresh_token, type: params.type || null };
-  }
+  if (params.access_token || params.token_hash) return { kind: "error", code: REFUSED_LINK_CODE, description: null };
   if (params.code) return { kind: "code", code: params.code, type: params.type || null };
-  if (params.token_hash && params.type) return { kind: "token_hash", tokenHash: params.token_hash, type: params.type };
   return null;
 }
 
-export const isRecoveryRedirect = (redirect: AuthRedirect) => redirect.kind !== "error" && redirect.type === "recovery";

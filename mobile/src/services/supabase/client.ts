@@ -22,6 +22,9 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
         persistSession: true,
         // Pas d'URL à lire sur iOS : les liens magiques sont traités par services/auth/redirect.ts.
         detectSessionInUrl: false,
+        // PKCE : un lien de connexion ne s'ouvre que sur l'appareil qui l'a demandé (le code_verifier
+        // reste dans le trousseau). Un lien fabriqué par un tiers ne peut plus connecter à son compte.
+        flowType: "pkce",
       },
     })
   : null;

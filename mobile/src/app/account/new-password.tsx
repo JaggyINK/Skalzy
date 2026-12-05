@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { Redirect } from "expo-router";
 import { useState } from "react";
 
 import { Button } from "../../components/Button";
@@ -6,7 +7,7 @@ import { AuthScaffold } from "../../features/account/AuthScaffold";
 import { TextField } from "../../features/account/TextField";
 import { useAuthAction } from "../../features/account/useAuthAction";
 import { useCloseAccount } from "../../features/account/useCloseAccount";
-import { updatePassword } from "../../services/auth/authService";
+import { isRecoveryPending, updatePassword } from "../../services/auth/authService";
 import { PASSWORD_MIN_LENGTH, validatePassword, validatePasswordConfirmation } from "../../services/auth/validation";
 
 /** Après le lien « mot de passe oublié » : choisir un nouveau mot de passe. */
@@ -17,6 +18,8 @@ export default function NewPassword() {
   const [errors, setErrors] = useState<{ password?: string | null; confirmation?: string | null }>({});
   const [done, setDone] = useState(false);
   const { busy, error, run } = useAuthAction();
+  // Ouvert sans lien « mot de passe oublié » valide (lien direct) : retour à l'accueil du compte.
+  const [allowed] = useState(() => isRecoveryPending());
 
   const submit = async () => {
     const next = {
@@ -31,6 +34,8 @@ export default function NewPassword() {
     const outcome = await run(() => updatePassword(password));
     if (outcome?.ok) setDone(true);
   };
+
+  if (!allowed && !done) return <Redirect href="/account" />;
 
   if (done) {
     return (

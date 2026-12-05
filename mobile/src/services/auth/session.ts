@@ -1,10 +1,10 @@
 // Cycle de vie de la session : démarrage, événements Supabase, liens reçus, déconnexion, suppression.
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
-import { router } from "expo-router";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Linking from "expo-linking";
 
 import { useAccount } from "../../store/accountStore";
+import { useAlerts } from "../../store/alertsStore";
 import { useEntitlements } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
 import { useSettings } from "../../store/settingsStore";
@@ -12,7 +12,7 @@ import { useSocial } from "../../store/socialStore";
 import { removeStoredSession, supabase } from "../supabase/client";
 import { isNetworkError } from "../supabase/errors";
 import { startSyncTriggers, syncEngine } from "../sync";
-import { handleAuthUrl } from "./authService";
+import { handleAuthUrl, markRecoveryPending } from "./authService";
 import { type AppleCodeResult, type DeletionDeps, type DeletionOutcome, runAccountDeletion, toInvokeResult } from "./deletion";
 
 /**
@@ -26,6 +26,9 @@ export function clearLocalAccountData({ resetOnboarding }: { resetOnboarding: bo
   // Les gemmes du compte restent sur le serveur : l'appareil repart en mode invité, à zéro.
   useProgress.getState().applyWallet({ gemsMode: "local", gems: 0 });
   useSocial.getState().clear();
+  // Pseudo et alertes (demandes d'ami, résultats de ligue) du compte précédent : jamais montrés au suivant.
+  useSettings.getState().setPseudo(null);
+  useAlerts.getState().clear();
   if (resetOnboarding) useSettings.getState().resetOnboarding();
 }
 
@@ -42,8 +45,9 @@ function onSignedIn(session: Session) {
 
 async function onAuthEvent(event: AuthChangeEvent, session: Session | null) {
   if (event === "PASSWORD_RECOVERY") {
+    // L'écran « nouveau mot de passe » est ouvert par la route auth/callback (redirectType du code).
+    markRecoveryPending();
     if (session) onSignedIn(session);
-    router.push("/account/new-password");
     return;
   }
   if (session) {

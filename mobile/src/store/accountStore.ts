@@ -100,7 +100,8 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
           state.userId === id
             ? { email, provider: provider ?? state.provider }
             : // Autre compte : la base et la file de l'ancien ne s'appliquent pas.
-              { ...initialAccount, userId: id, email, provider, queue: state.queue.filter((op) => op.type === "redeem") },
+              // Code de parrainage saisi en invité : appliqué au compte créé ; jamais celui d'un autre compte.
+              { ...initialAccount, userId: id, email, provider, queue: state.userId === null ? state.queue.filter((op) => op.type === "redeem") : [] },
         ),
       clearAccount: () => set({ ...initialAccount, syncStatus: "idle", notice: null }),
       setProfile: (profile) => set({ profile }),

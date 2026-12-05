@@ -40,6 +40,10 @@ const AUTH_MESSAGES: Record<string, string> = {
   over_email_send_rate_limit: "Trop d'emails envoyés. Attends quelques minutes avant de réessayer.",
   over_request_rate_limit: "Trop de tentatives. Souffle un coup et réessaie dans une minute.",
   otp_expired: "Ce lien a expiré. Demande-en un nouveau.",
+  // Lien ouvert sur un autre appareil que celui qui l'a demandé (PKCE), ou lien d'un format refusé.
+  pkce_code_verifier_not_found: "Ouvre ce lien sur l'iPhone où tu l'as demandé, ou redemande-en un depuis l'app.",
+  bad_code_verifier: "Ouvre ce lien sur l'iPhone où tu l'as demandé, ou redemande-en un depuis l'app.",
+  lien_refuse: "Ce lien n'est pas valable. Redemande un lien depuis l'app.",
   flow_state_expired: "Ce lien a expiré. Demande-en un nouveau.",
   signup_disabled: "Les inscriptions sont fermées pour le moment.",
   user_not_found: "Aucun compte avec cet email.",

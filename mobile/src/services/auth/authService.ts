@@ -122,10 +122,24 @@ export async function sendPasswordReset(email: string): Promise<AuthOutcome> {
   }
 }
 
+/**
+ * Lien « mot de passe oublié » ouvert sur cet appareil (événement PASSWORD_RECOVERY) : seul cas où l'écran
+ * « nouveau mot de passe » s'affiche. Sans lui, un lien skalzy://account/new-password permettrait d'ajouter
+ * un mot de passe à un compte Apple ou lien magique sur un iPhone laissé déverrouillé.
+ */
+let recoveryPendingUntil = 0;
+const RECOVERY_WINDOW_MS = 15 * 60 * 1000;
+export const markRecoveryPending = (now = Date.now()) => {
+  recoveryPendingUntil = now + RECOVERY_WINDOW_MS;
+};
+export const isRecoveryPending = (now = Date.now()) => now < recoveryPendingUntil;
+
 export async function updatePassword(password: string): Promise<AuthOutcome> {
   if (!supabase) return notConfigured;
+  if (!isRecoveryPending()) return { ok: false, message: "Ce lien a expiré. Redemande un lien « mot de passe oublié »." };
   try {
     const { error } = await supabase.auth.updateUser({ password });
+    if (!error) recoveryPendingUntil = 0;
     return error ? fail(error) : { ok: true };
   } catch (error) {
     return fail(error);
@@ -148,6 +162,11 @@ export async function handleAuthUrl(url: string): Promise<AuthOutcome | null> {
   if (!pending) {
     pending = openSessionFromRedirect(redirect);
     handledUrls.set(url, pending);
+    // Échec (hors ligne…) : le même lien pourra être retenté ; réussite : gardé le temps du double appel.
+    void pending.then((outcome) => {
+      if (!outcome.ok) handledUrls.delete(url);
+      else setTimeout(() => handledUrls.delete(url), 60_000);
+    });
   }
   return pending;
 }
@@ -158,18 +177,14 @@ async function openSessionFromRedirect(redirect: AuthRedirect): Promise<AuthOutc
     switch (redirect.kind) {
       case "error":
         return fail({ code: redirect.code ?? undefined, message: redirect.description ?? GENERIC_MESSAGE });
-      case "tokens": {
-        const { error } = await supabase.auth.setSession({ access_token: redirect.accessToken, refresh_token: redirect.refreshToken });
-        return error ? fail(error) : { ok: true, recovery: redirect.type === "recovery" };
-      }
       case "code": {
-        const { error } = await supabase.auth.exchangeCodeForSession(redirect.code);
-        return error ? fail(error) : { ok: true, recovery: redirect.type === "recovery" };
-      }
-      case "token_hash": {
-        const type = redirect.type as "magiclink" | "recovery" | "signup" | "email" | "invite" | "email_change";
-        const { error } = await supabase.auth.verifyOtp({ token_hash: redirect.tokenHash, type });
-        return error ? fail(error) : { ok: true, recovery: redirect.type === "recovery" };
+        // redirectType vient du code_verifier gardé sur l'appareil (« recovery » si la demande était un mot de passe oublié).
+        const { data, error } = await supabase.auth.exchangeCodeForSession(redirect.code);
+        if (error) return fail(error);
+        // Présent à l'exécution (auth-js ≥ 2.6x) mais absent du type public.
+        const recovery = (data as { redirectType?: string | null }).redirectType === "recovery";
+        if (recovery) markRecoveryPending();
+        return { ok: true, recovery };
       }
     }
   } catch (error) {

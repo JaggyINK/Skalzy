@@ -1,4 +1,4 @@
-import { isRecoveryRedirect, parseAuthRedirect } from "../services/auth/redirect";
+import { parseAuthRedirect, REFUSED_LINK_CODE } from "../services/auth/redirect";
 import { validateEmail, validatePassword, validatePasswordConfirmation, validatePseudo } from "../services/auth/validation";
 import { authErrorMessage, isNetworkError, OFFLINE_MESSAGE } from "../services/supabase/errors";
 import { base64ToUtf8, utf8ToBase64 } from "../services/supabase/base64";
@@ -30,29 +30,28 @@ describe("comptes : validation des champs", () => {
 });
 
 describe("comptes : liens de retour skalzy://auth/callback", () => {
-  it("lien magique (flux implicite, jetons dans le fragment)", () => {
-    expect(parseAuthRedirect("skalzy://auth/callback#access_token=AT&refresh_token=RT&expires_in=3600&type=magiclink")).toEqual({
-      kind: "tokens",
-      accessToken: "AT",
-      refreshToken: "RT",
-      type: "magiclink",
-    });
-  });
-
-  it("mot de passe oublié -> écran nouveau mot de passe", () => {
-    const r = parseAuthRedirect("skalzy://auth/callback#access_token=AT&refresh_token=RT&type=recovery");
-    expect(r && isRecoveryRedirect(r)).toBe(true);
-  });
-
-  it("flux PKCE, token_hash, erreurs, et liens qui ne sont pas de l'auth", () => {
+  it("flux PKCE : le code est lu, l'appareil qui a fait la demande l'échange", () => {
     expect(parseAuthRedirect("skalzy://auth/callback?code=abc")).toEqual({ kind: "code", code: "abc", type: null });
-    expect(parseAuthRedirect("skalzy://auth/callback?token_hash=h&type=signup")).toEqual({ kind: "token_hash", tokenHash: "h", type: "signup" });
+    expect(parseAuthRedirect("exp://192.168.1.2:8081/--/auth/callback?code=abc")).toEqual({ kind: "code", code: "abc", type: null });
     expect(parseAuthRedirect("skalzy://auth/callback#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid")).toEqual({
       kind: "error",
       code: "otp_expired",
       description: "Email link is invalid",
     });
+  });
+
+  it("liens fabriqués refusés : jetons dans l'adresse, token_hash (connexion forcée au compte d'un tiers)", () => {
+    const refused = { kind: "error", code: REFUSED_LINK_CODE, description: null };
+    expect(parseAuthRedirect("skalzy://auth/callback#access_token=AT&refresh_token=RT&type=magiclink")).toEqual(refused);
+    expect(parseAuthRedirect("skalzy://auth/callback?token_hash=h&type=magiclink")).toEqual(refused);
+    expect(authErrorMessage({ code: REFUSED_LINK_CODE })).toMatch(/pas valable/);
+    expect(authErrorMessage({ name: "AuthPKCECodeVerifierMissingError", code: "pkce_code_verifier_not_found" })).toMatch(/iPhone/);
+  });
+
+  it("seul le chemin auth/callback est un retour d'authentification", () => {
     expect(parseAuthRedirect("skalzy://r/K7PQ2M")).toBeNull();
+    expect(parseAuthRedirect("skalzy://r/K7PQ2M?code=abc")).toBeNull();
+    expect(parseAuthRedirect("skalzy://lesson/x#access_token=AT&refresh_token=RT")).toBeNull();
   });
 });
 
