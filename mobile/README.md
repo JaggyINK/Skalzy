@@ -341,8 +341,7 @@ avec `EXPO_PUBLIC_DEV_ROUTE=/league` ou `/friends`. Captures : `../docs/screensh
 Expo Go ne suffit plus (sons, Sign in with Apple, achats) : on fabrique **ta propre app de développement** avec
 EAS, le service de build d'Expo, dans le cloud. Pas besoin de Xcode.
 
-> Tape chaque commande dans le terminal de Claude Code **avec le `!` devant** (exemple : `! eas login`) : elle
-> s'exécute chez toi et je vois le résultat. Toutes se lancent depuis le dossier `mobile/`.
+> Tape chaque commande dans ton Terminal. Toutes se lancent depuis le dossier `mobile/`.
 
 ### 1. Une seule fois : préparer
 1. Installe l'outil EAS : `! npm i -g eas-cli`

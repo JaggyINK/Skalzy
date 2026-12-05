@@ -281,7 +281,7 @@ La dernière ligne doit afficher `NOTICE:  TOUS LES TESTS SONT PASSÉS`.
 ## Migration 0002 : gemmes, ligues, amis, achats
 
 Compte environ 45 minutes. Il faut que la migration 0001 soit déjà installée (c'est le cas).
-Tu auras besoin du dashboard Supabase, du Terminal (via les commandes `!` dans Claude Code),
+Tu auras besoin du dashboard Supabase, du Terminal,
 de ton compte Apple Developer et du dashboard RevenueCat.
 
 ### Étape A : installer la migration (SQL Editor)
@@ -325,7 +325,7 @@ Apple exige qu'à la suppression d'un compte créé avec Sign in with Apple, Ska
 
 ### Étape D : installer la CLI Supabase et relier le projet
 
-Dans Claude Code, tape ces lignes une par une (le `!` exécute la commande dans ton Terminal) :
+Dans ton Terminal, tape ces lignes une par une :
 
 ```
 ! brew install supabase/tap/supabase
