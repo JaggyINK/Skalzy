@@ -83,8 +83,8 @@ function Cell({ item, onBought, onNeedGems }: { item: AquariumItem; onBought: ()
           {item.name}
         </Txt>
         {has ? (
-          <Txt variant="caption" color={c.accent} center>
-            Dans l&apos;aquarium
+          <Txt variant="caption" color={c.accent} center numberOfLines={1}>
+            Ajouté ✓
           </Txt>
         ) : (
           <IconText icon="gem" iconSize={16} gap={3} trailing maxFontSizeMultiplier={FONT_SCALE.badge} style={styles.price} color={affordable ? c.gem : c.muted}>

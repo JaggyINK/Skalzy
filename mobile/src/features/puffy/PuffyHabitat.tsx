@@ -120,7 +120,8 @@ export function CompanionActions({ companion: p }: { companion: ReturnType<typeo
     <>
       <View style={styles.actions}>
         <Button
-          label={p.fedToday ? "Déjà nourri" : p.freeMeal ? "Nourrir (offert)" : `Nourrir · ${FEED_COST}`}
+          // Libellés courts : sur deux lignes, les deux boutons n'auraient plus la même hauteur.
+          label={p.fedToday ? "Nourri" : p.freeMeal ? "Nourrir" : `Nourrir · ${FEED_COST}`}
           icon={p.fedToday ? "check" : p.freeMeal ? "star" : "gem"}
           variant={p.fedToday ? "secondary" : "primary"}
           disabled={p.fedToday || p.feeding}
