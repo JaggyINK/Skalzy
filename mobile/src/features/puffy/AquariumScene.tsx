@@ -50,38 +50,76 @@ const Placed = memo(function Placed({ item, box }: { item: AquariumItem; box: { 
   );
 });
 
-/** Poisson : traverse lentement le bac, se retourne au bord, ondule un peu. Immobile avec « Réduire les animations ». */
+/**
+ * Poisson : apparaît au hasard par un bord, à une hauteur au hasard, traverse le bac en ondulant (parfois avec
+ * un demi-tour), disparaît, puis revient plus tard. Visible sans bouger avec « Réduire les animations ».
+ */
 function Swimmer({ item, style, span }: { item: AquariumItem; style: { left: number; top: number; width: number; height: number }; span: number }) {
   const reduceMotion = useReduceMotion();
   const x = useSharedValue(0);
+  const y = useSharedValue(0);
   const bob = useSharedValue(0);
-  const distance = Math.max(0, span * 0.35);
-  const duration = 7000 + (item.cost % 7) * 900;
+  const opacity = useSharedValue(reduceMotion ? 1 : 0);
+  const dir = useSharedValue(1);
 
   useEffect(() => {
     if (reduceMotion) {
       x.value = 0;
-      bob.value = 0;
+      y.value = 0;
+      opacity.value = 1;
       return;
     }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let alive = true;
     const ease = Easing.inOut(Easing.sin);
-    x.value = withRepeat(withSequence(withTiming(distance, { duration, easing: ease }), withTiming(-distance, { duration: duration * 2, easing: ease }), withTiming(0, { duration, easing: ease })), -1);
-    bob.value = withRepeat(withSequence(withTiming(-4, { duration: 1300, easing: ease }), withTiming(4, { duration: 1300, easing: ease })), -1, true);
-    return () => {
-      cancelAnimation(x);
-      cancelAnimation(bob);
+    // Positions relatives à la place de base du poisson (style.left / style.top).
+    const edge = span / 2 + style.width;
+    const trip = () => {
+      if (!alive) return;
+      const fromLeft = Math.random() < 0.5;
+      const start = (fromLeft ? -edge : edge) - (style.left + style.width / 2 - span / 2);
+      const end = (fromLeft ? edge : -edge) - (style.left + style.width / 2 - span / 2);
+      const turnBack = Math.random() < 0.3;
+      const duration = 6000 + Math.random() * 6000;
+      x.value = start;
+      y.value = (Math.random() - 0.5) * style.height * 2;
+      dir.value = fromLeft ? 1 : -1;
+      opacity.value = withTiming(1, { duration: 700 });
+      if (turnBack) {
+        // Avance jusqu'au milieu, se retourne, repart d'où il vient.
+        const middle = start + (end - start) * (0.35 + Math.random() * 0.3);
+        x.value = withTiming(middle, { duration: duration * 0.5, easing: ease });
+        timer = setTimeout(() => {
+          if (!alive) return;
+          dir.value = -dir.value;
+          x.value = withTiming(start, { duration: duration * 0.5, easing: ease });
+          timer = setTimeout(rest, duration * 0.5);
+        }, duration * 0.5 + 250);
+      } else {
+        x.value = withTiming(end, { duration, easing: ease });
+        timer = setTimeout(rest, duration);
+      }
     };
-  }, [reduceMotion, distance, duration, x, bob]);
+    const rest = () => {
+      if (!alive) return;
+      opacity.value = withTiming(0, { duration: 500 });
+      // Absent quelques secondes : l'aquarium ne paraît jamais « en boucle ».
+      timer = setTimeout(trip, 2000 + Math.random() * 9000);
+    };
+    bob.value = withRepeat(withSequence(withTiming(-4, { duration: 1300, easing: ease }), withTiming(4, { duration: 1300, easing: ease })), -1, true);
+    timer = setTimeout(trip, Math.random() * 4000);
+    return () => {
+      alive = false;
+      if (timer) clearTimeout(timer);
+      [x, y, bob, opacity].forEach((v) => cancelAnimation(v));
+    };
+  }, [reduceMotion, span, style.left, style.width, style.height, x, y, bob, opacity, dir]);
 
-  // Regarde dans le sens de la nage : l'image est dessinée vers la droite.
-  const prev = useSharedValue(0);
-  const dir = useSharedValue(1);
-  const anim = useAnimatedStyle(() => {
-    if (x.value > prev.value + 0.01) dir.value = 1;
-    else if (x.value < prev.value - 0.01) dir.value = -1;
-    prev.value = x.value;
-    return { transform: [{ translateX: x.value }, { translateY: bob.value }, { scaleX: dir.value }] };
-  });
+  // L'image regarde vers la droite : retournée quand le poisson nage vers la gauche.
+  const anim = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ translateX: x.value }, { translateY: y.value + bob.value }, { scaleX: dir.value }],
+  }));
 
   return (
     <Animated.View pointerEvents="none" style={[style, anim]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

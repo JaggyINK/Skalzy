@@ -20,7 +20,7 @@ import { useColors } from "../theme/useTheme";
 export default function AquariumScreen() {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const p = usePuffyCompanion();
+  const p = usePuffyCompanion({ inTank: true });
   const owned = usePuffy((s) => s.aquarium.length);
 
   return (

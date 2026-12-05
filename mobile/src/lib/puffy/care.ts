@@ -116,5 +116,5 @@ export function surpriseAnswered(care: PuffyCare, correct: boolean): PuffyCare {
 export function moodLine(hunger: Hunger, petsToday: number): string {
   if (hunger === "starving") return "Puffy est affamé… Le coffre du jour reste fermé tant qu'il n'a pas mangé.";
   if (hunger === "hungry") return "Puffy a un petit creux. Un repas, et il retrouve toute sa forme !";
-  return petsToday > 0 ? "Puffy est rassasié et ravi de tes câlins." : "Puffy est rassasié. Touche-le pour un câlin !";
+  return petsToday > 0 ? "Puffy est rassasié et ravi de tes câlins." : "Puffy est rassasié. Ouvre son aquarium pour lui faire un câlin !";
 }

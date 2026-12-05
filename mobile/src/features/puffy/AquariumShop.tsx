@@ -68,7 +68,7 @@ function Cell({ item, onBought, onNeedGems }: { item: AquariumItem; onBought: ()
         style={({ pressed }) => [styles.card, { borderColor: has ? c.primary : c.line, backgroundColor: has ? c.tint : c.bg }, pressed && { backgroundColor: c.surface }]}
       >
         <Image source={AQUARIUM_IMAGES[item.id]} style={styles.image} contentFit="contain" />
-        <Txt variant="bodyBold" center numberOfLines={1}>
+        <Txt variant="caption" center numberOfLines={2} style={styles.name}>
           {item.name}
         </Txt>
         {has ? (
@@ -92,4 +92,5 @@ const styles = StyleSheet.create({
   card: { borderWidth: 2, borderRadius: radius.md, padding: space.sm, alignItems: "center", gap: 2 },
   image: { width: 64, height: 64 },
   price: { fontFamily: fonts.black, fontSize: 14, lineHeight: 19 },
+  name: { fontFamily: fonts.bold, minHeight: 36 },
 });

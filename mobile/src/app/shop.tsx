@@ -117,7 +117,7 @@ export default function Shop() {
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
-      <ScreenNav title="Garde-robe de Puffy" modal />
+      <ScreenNav title="Boutique de Puffy" modal />
       <ScrollView ref={scroll} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <View style={[styles.hero, { backgroundColor: c.tint }]}>
           <View style={[styles.balancePill, { backgroundColor: c.bg }]} accessible accessibilityLabel={`Tu as ${gems} gemmes`}>

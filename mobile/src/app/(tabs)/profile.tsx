@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   badges: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   badge: { width: "31%", borderWidth: 2, borderRadius: radius.md, padding: space.sm, alignItems: "center", gap: 4 },
   badgeName: { fontFamily: fonts.bold },
-  topBar: { flexDirection: "row", justifyContent: "flex-end", marginBottom: -space.xl, marginRight: -space.sm, zIndex: 1 },
+  topBar: { flexDirection: "row", justifyContent: "flex-end", marginBottom: -space.md, marginRight: -space.sm },
   proCard: { flexDirection: "row", alignItems: "center", gap: space.md, borderRadius: radius.lg, padding: space.lg },
   flex: { flex: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 2, borderRadius: radius.lg, padding: space.lg, minHeight: 64 },

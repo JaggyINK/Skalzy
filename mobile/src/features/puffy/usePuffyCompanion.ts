@@ -22,7 +22,7 @@ const TRICKS: readonly { pose: PuffyPose; line: string }[] = [
 ];
 
 /** État et actions du compagnon (Profil et aquarium plein écran) : faim, câlin, repas, jeu. */
-export function usePuffyCompanion() {
+export function usePuffyCompanion({ inTank = false }: { inTank?: boolean } = {}) {
   const isPro = useIsPro();
   const care = usePuffy((s) => s.care);
   const autoFeedPro = usePuffy((s) => s.autoFeedPro);
@@ -89,7 +89,9 @@ export function usePuffyCompanion() {
     feeding,
     react,
     pose: moment?.pose ?? HUNGER_POSE[hunger],
-    line: moment?.line ?? moodLine(hunger, care.petsToday.day === null ? 0 : care.petsToday.count),
+    line:
+      moment?.line ??
+      (inTank && hunger === "full" ? "Touche Puffy pour lui faire un câlin." : moodLine(hunger, care.petsToday.day === null ? 0 : care.petsToday.count)),
     pet,
     play,
     feed,
