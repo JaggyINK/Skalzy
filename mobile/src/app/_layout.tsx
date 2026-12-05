@@ -123,6 +123,8 @@ export default function RootLayout() {
         <Stack.Screen name="sheets/streak" options={sheetOptions} />
         <Stack.Screen name="sheets/xp" options={sheetOptions} />
         <Stack.Screen name="sheets/lives" options={sheetOptions} />
+        <Stack.Screen name="sheets/lessons" options={sheetOptions} />
+        <Stack.Screen name="sheets/badges" options={sheetOptions} />
         <Stack.Screen name="trophies" />
         <Stack.Screen name="stats" />
         <Stack.Screen name="alerts" options={{ presentation: "modal" }} />

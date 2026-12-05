@@ -66,13 +66,18 @@ export default function Profile() {
       {signedIn ? <AccountCard /> : <SaveProgressBanner />}
 
       <View style={styles.statsGrid}>
-        <Stat icon="bolt" label="XP total" value={String(xp)} />
-        <Stat icon="flame" label="Série" value={`${streak} j`} />
-        <Stat icon="books" label="Leçons" value={String(completedCount)} />
-        <Stat icon="badge" label="Badges" value={String(badges.length)} />
+        <Stat icon="bolt" label="XP total" value={String(xp)} href="/sheets/xp" />
+        <Stat icon="flame" label="Série" value={`${streak} j`} href="/sheets/streak" />
+        <Stat icon="books" label="Leçons" value={String(completedCount)} href="/sheets/lessons" />
+        <Stat icon="badge" label="Badges" value={String(badges.length)} href="/sheets/badges" />
       </View>
 
-      <View style={[styles.box, { borderColor: c.line }]}>
+      <Pressable
+        onPress={() => router.push("/sheets/xp")}
+        accessibilityRole="button"
+        accessibilityHint="Détail de tes XP et de ton niveau"
+        style={({ pressed }) => [styles.box, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
+      >
         <View style={styles.levelRow}>
           <Txt variant="heading">Niveau {level.level}</Txt>
           <Txt variant="caption" muted>
@@ -80,7 +85,7 @@ export default function Profile() {
           </Txt>
         </View>
         <ProgressBar value={level.current / level.needed} accessibilityLabel={`Niveau ${level.level}`} />
-      </View>
+      </Pressable>
 
       <ProfileMotivationRows />
 
@@ -211,18 +216,32 @@ export default function Profile() {
   );
 }
 
-function Stat({ icon, label, value }: { icon: IconName; label: string; value: string }) {
+type StatHref = "/sheets/xp" | "/sheets/streak" | "/sheets/lessons" | "/sheets/badges";
+
+/** Case de statistique : ouvre sa feuille de détail. */
+function Stat({ icon, label, value, href }: { icon: IconName; label: string; value: string; href: StatHref }) {
   const c = useColors();
   return (
     <View style={styles.statCell}>
-      <View style={[styles.stat, { borderColor: c.line }]} accessible accessibilityLabel={`${label} : ${value}`}>
-        <IconText icon={icon} iconSize={26} style={styles.statValue}>
-          {value}
-        </IconText>
+      <Pressable
+        onPress={() => router.push(href)}
+        accessibilityRole="button"
+        accessibilityLabel={`${label} : ${value}`}
+        accessibilityHint="Affiche le détail"
+        style={({ pressed }) => [styles.stat, { borderColor: c.line }, pressed && { backgroundColor: c.surface }]}
+      >
+        <View style={styles.statTop}>
+          <IconText icon={icon} iconSize={26} style={styles.statValue}>
+            {value}
+          </IconText>
+          <Txt variant="bodyBold" muted>
+            ›
+          </Txt>
+        </View>
         <Txt variant="caption" muted>
           {label}
         </Txt>
-      </View>
+      </Pressable>
     </View>
   );
 }
@@ -234,6 +253,7 @@ const styles = StyleSheet.create({
   statCell: { width: "50%", padding: 6 },
   stat: { borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: 2 },
   statValue: { fontFamily: fonts.black, fontSize: 22, lineHeight: 28 },
+  statTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.xs },
   box: { borderWidth: 2, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
   levelRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },

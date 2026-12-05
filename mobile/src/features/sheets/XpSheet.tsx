@@ -51,6 +51,19 @@ export function XpSheet() {
 
         <SheetCard>
           <View style={styles.goalHead}>
+            <Txt variant="bodyBold">Niveau {level.level}</Txt>
+            <Txt variant="bodyBold" style={styles.tabular}>
+              {level.current} / {level.needed} XP
+            </Txt>
+          </View>
+          <ProgressBar value={level.current / level.needed} accessibilityLabel={`Niveau ${level.level} : ${level.current} XP sur ${level.needed}`} />
+          <Txt variant="caption" muted>
+            Encore {level.needed - level.current} XP pour passer au niveau {level.level + 1}.
+          </Txt>
+        </SheetCard>
+
+        <SheetCard>
+          <View style={styles.goalHead}>
             <Txt variant="bodyBold">Objectif du jour</Txt>
             <Txt variant="bodyBold" color={goal.done ? c.success : c.ink} style={styles.tabular}>
               {xpToday} / {dailyGoal} XP
