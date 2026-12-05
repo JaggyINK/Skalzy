@@ -63,6 +63,7 @@ function fakeSdk(overrides: Partial<RevenueCatSdk> = {}) {
     restorePurchases: jest.fn(async () => rcInfo() as never),
     getCustomerInfo: jest.fn(async () => rcInfo() as never),
     showManageSubscriptions: jest.fn(async () => undefined),
+    checkTrialOrIntroductoryPriceEligibility: jest.fn(async () => ({})),
     logIn: jest.fn(async (id: string) => {
       calls.push(`logIn:${id}`);
       return { customerInfo: rcInfo({ productIdentifier: "app.skalzy.ios.pro.monthly" }) as never, created: false };
@@ -332,5 +333,16 @@ describe("gérer l'abonnement", () => {
     const expoGo = fakeSdk();
     expect(await createRevenueCatPurchases({ apiKey: "test_abc", sdk: expoGo.sdk, nativeStoreAvailable: false }).manageSubscriptions()).toBe(false);
     expect(expoGo.sdk.showManageSubscriptions).not.toHaveBeenCalled();
+  });
+});
+
+describe("essai gratuit", () => {
+  it("masqué si ce compte Apple l'a déjà utilisé (ou s'il n'y en a pas), gardé si l'éligibilité est inconnue", async () => {
+    const { sdk } = fakeSdk({ checkTrialOrIntroductoryPriceEligibility: jest.fn(async () => ({ "app.skalzy.ios.pro.yearly": { status: 1 } })) });
+    const plans = await createRevenueCatPurchases({ apiKey: "appl_abc", sdk }).getPlans();
+    expect(plans.find((p) => p.id === "annual")?.trialDays).toBeUndefined();
+
+    const unknown = fakeSdk({ checkTrialOrIntroductoryPriceEligibility: jest.fn(async () => ({ "app.skalzy.ios.pro.yearly": { status: 0 } })) });
+    expect((await createRevenueCatPurchases({ apiKey: "appl_abc", sdk: unknown.sdk }).getPlans()).find((p) => p.id === "annual")?.trialDays).toBe(7);
   });
 });

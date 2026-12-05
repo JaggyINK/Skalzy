@@ -45,6 +45,7 @@ export interface RevenueCatSdk {
   logOut(): Promise<RcCustomerInfo>;
   isAnonymous(): Promise<boolean>;
   showManageSubscriptions(): Promise<void>;
+  checkTrialOrIntroductoryPriceEligibility(productIdentifiers: string[]): Promise<Record<string, { status: number }>>;
   addCustomerInfoUpdateListener(listener: CustomerInfoUpdateListener): void;
 }
 
@@ -152,6 +153,17 @@ export function consumablesFromProducts(products: readonly PurchasesStoreProduct
   });
 }
 
+/** INTRO_ELIGIBILITY_STATUS : 1 = déjà utilisé, 3 = aucune offre d'essai. Inconnu (0) : on garde l'affichage. */
+const NOT_ELIGIBLE = new Set([1, 3]);
+
+/**
+ * Essai gratuit affiché seulement si ce compte Apple y a encore droit (règle App Store 3.1.2 : ne pas
+ * promettre « 7 jours gratuits » à quelqu'un qui sera débité tout de suite).
+ */
+export function applyTrialEligibility(plans: Plan[], eligibility: Record<string, { status: number }>): Plan[] {
+  return plans.map((plan) => (plan.trialDays && NOT_ELIGIBLE.has(eligibility[plan.productId]?.status ?? 0) ? { ...plan, trialDays: undefined } : plan));
+}
+
 export function createRevenueCatPurchases({
   apiKey,
   sdk,
@@ -201,6 +213,16 @@ export function createRevenueCatPurchases({
     return products.length > 0;
   };
 
+  const withTrialEligibility = async (plans: Plan[]): Promise<Plan[]> => {
+    const ids = plans.filter((p) => p.trialDays && p.source === "store").map((p) => p.productId);
+    if (ids.length === 0) return plans;
+    try {
+      return applyTrialEligibility(plans, await sdk.checkTrialOrIntroductoryPriceEligibility(ids));
+    } catch {
+      return plans;
+    }
+  };
+
   const service: PurchasesService = {
     source: "revenuecat",
 
@@ -210,7 +232,7 @@ export function createRevenueCatPurchases({
         const offerings = await sdk.getOfferings();
         const result = plansFromOffering(offerings.current);
         packages = result.packages;
-        return result.plans;
+        return await withTrialEligibility(result.plans);
       } catch {
         return PLANS.slice();
       }

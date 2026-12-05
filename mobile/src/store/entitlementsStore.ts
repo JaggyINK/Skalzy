@@ -151,7 +151,10 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
           // Refus définitif : on retire le code provisoire (les jours Pro viennent du serveur).
           return state.redeemedCode === code ? { redeemedCode: null } : {};
         }),
-      clearAccountEntitlements: () => set({ proUntil: null, creditedReferrals: 0, redeemedCode: null }),
+      // L'abonnement suit le compte RevenueCat : l'appareil repart sans Pro, RevenueCat le rend s'il appartient
+      // au compte Apple (identité anonyme, ou « Restaurer mes achats »).
+      clearAccountEntitlements: () =>
+        set({ proUntil: null, creditedReferrals: 0, redeemedCode: null, proPurchased: false, plan: null, trialEndsAt: null }),
       resetPurchases: () =>
         set({ proPurchased: false, plan: null, proUntil: null, creditedReferrals: 0, redeemedCode: null, trialEndsAt: null, testPro: false }),
       setTestPro: (testPro) => set({ testPro }),

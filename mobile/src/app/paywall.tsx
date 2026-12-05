@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -47,6 +47,9 @@ export default function Paywall() {
   const purchase = useEntitlements((s) => s.purchase);
   const restore = useEntitlements((s) => s.restore);
   const plans = usePlans();
+  // Prix du store pas encore reçus (réseau, produits en attente chez Apple) : pas de prix codés en dur
+  // affichés comme réels en production (règle 2.1), mais un message et « Réessayer ».
+  const storeReady = __DEV__ || plans.some((p) => p.source === "store");
   const waiver = useWaiverGate();
   const [plan, setPlan] = useState<PlanId>("annual");
   const [busy, setBusy] = useState(false);
@@ -149,7 +152,16 @@ export default function Paywall() {
           ))}
         </View>
 
-        <View style={styles.plans} accessibilityRole="radiogroup">
+        {!storeReady && (
+          <View style={[styles.unavailable, { backgroundColor: c.surface }]}>
+            <Txt variant="body" center>
+              {"Les offres n'ont pas pu être chargées. Vérifie ta connexion, puis réessaie."}
+            </Txt>
+            <Button label="Réessayer" variant="secondary" onPress={() => router.replace({ pathname: "/paywall", params: { reason } })} />
+          </View>
+        )}
+
+        <View style={[styles.plans, !storeReady && styles.hidden]} accessibilityRole="radiogroup">
           {plans.map((p, i) => {
             const active = p.id === plan;
             return (
@@ -206,7 +218,7 @@ export default function Paywall() {
         <Button
           label={busy ? "Un instant…" : selected.trialDays ? `Essayer ${selected.trialDays} jours gratuits` : "S'abonner"}
           onPress={buy}
-          disabled={busy}
+          disabled={busy || !storeReady}
           accessibilityHint={waiver.checked ? undefined : "Coche d'abord la case sur le droit de rétractation"}
         />
         <Txt variant="caption" muted center style={styles.legal}>
@@ -231,6 +243,8 @@ const styles = StyleSheet.create({
   benefitIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   flex: { flex: 1 },
   plans: { gap: space.lg },
+  hidden: { display: "none" },
+  unavailable: { borderRadius: radius.lg, padding: space.lg, gap: space.md },
   plan: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md, minHeight: 68 },
   ribbon: { position: "absolute", top: -12, right: 16, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
   ribbonText: { fontFamily: fonts.black, fontSize: 11, letterSpacing: 0.5 },
