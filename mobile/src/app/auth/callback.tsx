@@ -23,6 +23,13 @@ export default function AuthCallback() {
   const onboarded = useSettings((s) => s.onboarded);
   const [error, setError] = useState<string | null>(null);
 
+  // Jamais bloqué sur « Connexion en cours… » (lien déjà utilisé, réseau qui ne répond pas) : au bout de
+  // 15 s, l'écran d'erreur propose de revenir à l'accueil.
+  useEffect(() => {
+    const timer = setTimeout(() => setError((current) => current ?? "La connexion prend trop de temps. Redemande un lien depuis l'app."), 15_000);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (!url) return;
     let alive = true;

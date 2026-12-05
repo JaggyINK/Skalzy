@@ -60,7 +60,12 @@ export default function Referral() {
       <View style={[styles.nav, { paddingTop: insets.top }]}>
         <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
       </View>
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}
+      >
         <Animated.View entering={FadeInDown} style={styles.hero}>
           <Puffy size={140} pose="bravo" />
           <Txt variant="title" center accessibilityRole="header">

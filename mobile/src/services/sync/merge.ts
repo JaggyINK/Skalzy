@@ -11,7 +11,7 @@
 //   - Exercices ratés : union ; un exercice retiré localement depuis la base est supprimé du serveur.
 // Le résultat dit aussi quoi écrire côté serveur : seulement les lignes qui diffèrent.
 import { FREE_MODULE_LIMIT } from "../../lib/freemium";
-import { type Hearts, MAX_HEARTS, type MissedExercise, normalizeHearts, type ReviewLog, type Streak } from "../../lib/gamification";
+import { dayKey, type Hearts, MAX_HEARTS, type MissedExercise, normalizeHearts, type ReviewLog, type Streak } from "../../lib/gamification";
 import type { DailyMinutes, GoalId } from "../../store/settingsStore";
 import type { ThemeId } from "../../theme/themes";
 import type {
@@ -259,7 +259,14 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
   const serverDaily = new Map(server.dailyXp.map((r) => [r.day, r.xp]));
   const days = new Set([...Object.keys(p.xpByDay), ...serverDaily.keys()]);
   const allDaily: Record<string, number> = {};
+  // Jours plus anciens que la fenêtre lue sur le serveur : gardés tels quels, jamais renvoyés
+  // (sinon « absent du serveur » serait pris pour 0 et l'historique effacé).
+  const since = dayFromNumber(dayNumber(dayKey(new Date(now))) - XP_HISTORY_DAYS);
   for (const day of days) {
+    if (day < since) {
+      allDaily[day] = p.xpByDay[day] ?? 0;
+      continue;
+    }
     const pushed = base?.pushedXpByDay?.[day];
     const dayBase = pushed !== undefined && serverDaily.get(day) === pushed ? pushed : (base?.xpByDay[day] ?? 0);
     allDaily[day] = mergeCounter(p.xpByDay[day] ?? 0, serverDaily.get(day) ?? 0, dayBase);
@@ -268,7 +275,7 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
   const xpByDay: Record<string, number> = {};
   for (const day of keptDays) xpByDay[day] = allDaily[day];
   const dailyPush = keptDays
-    .filter((day) => serverDaily.get(day) !== xpByDay[day])
+    .filter((day) => day >= since && serverDaily.get(day) !== xpByDay[day])
     .map((day) => dailyXpToRow(userId, day, xpByDay[day]));
 
   // Série, révisions, vies, dernier module

@@ -31,7 +31,7 @@ import { useColors, useColorSchemeSetting } from "../theme/useTheme";
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontsError] = useFonts({
     Nunito_400Regular,
     Nunito_600SemiBold,
     Nunito_700Bold,
@@ -42,7 +42,8 @@ export default function RootLayout() {
   const c = useColors();
   const scheme = useColorSchemeSetting();
   const appearance = useSettings((s) => s.appearance);
-  const ready = fontsLoaded && hydrated;
+  // Polices introuvables : police système plutôt qu'un écran de lancement qui ne se ferme jamais.
+  const ready = (fontsLoaded || fontsError !== null) && hydrated;
   const { fontScale } = useWindowDimensions();
   // Feuilles de la barre du haut (série, XP, vies) : moitié d'écran puis plein écran.
   // Avec de grands textes, elles s'ouvrent directement en grand.

@@ -46,6 +46,10 @@ export default function Profile() {
 
   return (
     <ScrollView
+      // Éditeur de pseudo et code de parrainage : le clavier ne cache pas le champ, un seul toucher suffit.
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
       style={{ backgroundColor: c.bg }}
       contentContainerStyle={[styles.scroll, { paddingTop: insets.top + space.md }]}
     >

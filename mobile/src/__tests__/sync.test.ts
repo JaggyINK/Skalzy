@@ -409,4 +409,12 @@ describe("synchro : réponse perdue (2e audit)", () => {
     const lost = mergeWithServer(first.local, snapshot(100, 10), first.pendingBase, { now: T });
     expect(lost.local.progress.xp).toBe(120);
   });
+
+  it("historique d'XP au-delà de 30 jours : gardé, jamais remis à 0 ni renvoyé", () => {
+    const base = { xp: 60, xpByDay: { "2026-10-01": 50 }, hearts: { count: 5, updatedAt: T }, lastModuleId: null, missedIds: [], settings: settingsOf } as SyncBase;
+    const local = { progress: prog({ xp: 60, xpByDay: { "2026-10-01": 50, "2026-12-05": 10 } }), settings: settingsOf } as unknown as LocalState;
+    const result = mergeWithServer(local, snapshot(50, 0), base, { now: T });
+    expect(result.local.progress.xpByDay["2026-10-01"]).toBe(50);
+    expect(result.push.dailyXp.some((r) => r.day === "2026-10-01")).toBe(false);
+  });
 });

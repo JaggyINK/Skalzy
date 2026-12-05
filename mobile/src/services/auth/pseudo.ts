@@ -7,6 +7,8 @@ import { isNetworkError } from "../supabase/errors";
 import { normalizePseudo, validatePseudo } from "./validation";
 
 export type PseudoCheck = "available" | "taken" | "invalid" | "offline";
+
+const CHECK_TIMEOUT_MS = 6000;
 export type PseudoClaim = "ok" | "taken" | "invalid" | "too_soon" | "offline" | "error";
 
 /** Le premier choix est libre ; ensuite, un changement tous les 90 jours (migration 0007). */
@@ -32,7 +34,12 @@ export async function checkPseudo(candidate: string, client: SupabaseClient | nu
   try {
     const pseudo = normalizePseudo(candidate);
     // pseudo_check (migration 0008) distingue « pris » et « refusé » (mot interdit, nom réservé).
-    const { data, error } = await client.rpc("pseudo_check", { candidate: pseudo });
+    // Réseau lent : au-delà de 6 s, « hors ligne » (l'accueil n'est pas bloqué ; vérifié à la création du compte).
+    const timeout = new Promise<{ data: null; error: Error }>((resolve) =>
+      setTimeout(() => resolve({ data: null, error: new Error("timeout") }), CHECK_TIMEOUT_MS),
+    );
+    const { data, error } = await Promise.race([client.rpc("pseudo_check", { candidate: pseudo }), timeout]);
+    if (error instanceof Error && error.message === "timeout") return "offline";
     if (!error) return data === "available" || data === "taken" || data === "invalid" ? data : "offline";
     const legacy = await client.rpc("pseudo_available", { candidate: pseudo });
     if (legacy.error) return "offline";

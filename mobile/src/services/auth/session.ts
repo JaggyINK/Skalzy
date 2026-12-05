@@ -14,6 +14,7 @@ import { isNetworkError } from "../supabase/errors";
 import { startSyncTriggers, syncEngine } from "../sync";
 import { handleAuthUrl, markRecoveryPending } from "./authService";
 import { type AppleCodeResult, type DeletionDeps, type DeletionOutcome, runAccountDeletion, toInvokeResult } from "./deletion";
+import { MAX_HEARTS } from "../../lib/gamification";
 
 /**
  * Efface les données locales du compte. La progression est remise à zéro : elle est sur le serveur
@@ -25,6 +26,8 @@ export function clearLocalAccountData({ resetOnboarding }: { resetOnboarding: bo
   useProgress.getState().reset();
   // Les gemmes du compte restent sur le serveur : l'appareil repart en mode invité, à zéro.
   useProgress.getState().applyWallet({ gemsMode: "local", gems: 0 });
+  // Vies achetées et vies illimitées appartiennent au compte (serveur) : l'appareil repart à 5, sans illimité.
+  useProgress.setState({ hearts: { count: MAX_HEARTS, updatedAt: Date.now() }, energyUntil: null });
   useSocial.getState().clear();
   // Pseudo et alertes (demandes d'ami, résultats de ligue) du compte précédent : jamais montrés au suivant.
   useSettings.getState().setPseudo(null);

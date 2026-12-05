@@ -6,7 +6,7 @@ import { createJSONStorage, type StateStorage } from "zustand/middleware";
 
 const safeAsyncStorage: StateStorage = {
   getItem: async (name) => {
-    const raw = await AsyncStorage.getItem(name);
+    const raw = await AsyncStorage.getItem(name).catch(() => null);
     if (raw === null) return null;
     try {
       JSON.parse(raw);

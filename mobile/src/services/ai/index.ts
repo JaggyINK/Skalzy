@@ -15,10 +15,16 @@ export function aiStatus(): AiStatus {
   }
 }
 
+const ANSWER_TIMEOUT_MS = 25_000;
+
 export async function askOnDevice(instructions: string, prompt: string): Promise<AiAnswer> {
   if (!PuffyAiNativeModule) return { status: "unavailable" };
   try {
-    const answer = await PuffyAiNativeModule.answer(instructions, prompt);
+    // Délai maximum : sans réponse du modèle, on bascule sur les passages des cours (pas de blocage).
+    const answer = await Promise.race([
+      PuffyAiNativeModule.answer(instructions, prompt),
+      new Promise<{ status: "failed" }>((resolve) => setTimeout(() => resolve({ status: "failed" }), ANSWER_TIMEOUT_MS)),
+    ]);
     // Réponse vide : traitée comme un échec (on montre alors les passages).
     return answer.status === "ok" && !answer.text.trim() ? { status: "failed" } : answer;
   } catch {

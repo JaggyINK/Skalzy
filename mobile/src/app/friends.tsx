@@ -75,6 +75,7 @@ export default function Friends() {
       />
       <ScrollView
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}
+        automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={<RefreshControl refreshing={friends.loading} onRefresh={() => void friends.refresh()} tintColor={c.accent} />}
