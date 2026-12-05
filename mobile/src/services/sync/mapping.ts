@@ -75,12 +75,19 @@ export const modulesToRows = (userId: string, moduleIds: string[], now: number):
 
 /**
  * Vies locales -> colonnes serveur. Le stock local = vies naturelles (0 à 5) + vies achetées.
- * Les vies achetées partent en premier et le client ne peut JAMAIS en ajouter (privilège serveur) :
- * extra_lives = min(valeur serveur, stock au-dessus de 5).
+ * Le client ne peut JAMAIS ajouter de vies achetées (privilège serveur, webhook) : on part du stock
+ * serveur et seules les vies réellement perdues depuis sont retirées, les achetées en premier.
+ * Ex. serveur 2 + 5 achetées, local 7 -> 2 + 5 (rien de perdu) ; local 4 -> 0 + 4.
  */
-export function heartsToStats(hearts: Hearts, serverExtraLives: number): Pick<UserStatsUpdate, "lives" | "extra_lives" | "lives_updated_at"> {
+export function heartsToStats(
+  hearts: Hearts,
+  serverExtraLives: number,
+  serverLives: number = MAX_HEARTS,
+): Pick<UserStatsUpdate, "lives" | "extra_lives" | "lives_updated_at"> {
   const count = Math.max(0, Math.floor(hearts.count));
-  const extra = Math.min(Math.max(0, serverExtraLives), Math.max(0, count - MAX_HEARTS));
+  const serverExtra = Math.max(0, serverExtraLives);
+  const lost = Math.max(0, Math.max(0, serverLives) + serverExtra - count);
+  const extra = Math.max(0, serverExtra - lost);
   return {
     lives: Math.min(MAX_HEARTS, count - extra),
     extra_lives: extra,
@@ -95,12 +102,12 @@ export const statsToHearts = (stats: Pick<UserStatsRow, "lives" | "extra_lives" 
 });
 
 /** Ligne user_stats complète décrite par la progression locale. */
-export function progressToStats(progress: SyncedProgress, serverExtraLives: number): UserStatsUpdate {
+export function progressToStats(progress: SyncedProgress, serverExtraLives: number, serverLives?: number): UserStatsUpdate {
   return {
     xp: Math.max(0, Math.round(progress.xp)),
     streak_count: progress.streak.count,
     streak_last_day: progress.streak.lastDay,
-    ...heartsToStats(progress.hearts, serverExtraLives),
+    ...heartsToStats(progress.hearts, serverExtraLives, serverLives),
     review_day: progress.reviewLog.day,
     review_count: Math.min(3, Math.max(0, progress.reviewLog.count)),
     last_module_id: progress.lastModuleId,

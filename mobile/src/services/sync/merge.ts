@@ -156,13 +156,17 @@ export const mergeCounter = (local: number, server: number, base: number) => ser
 const earliest = (a: string, b: string) => ((toMs(a) ?? Infinity) <= (toMs(b) ?? Infinity) ? a : b);
 const sameInstant = (a: string, b: string) => toMs(a) === toMs(b);
 
-function mergeHearts(local: Hearts, server: Hearts | null, base: Hearts | null, now: number): Hearts {
+function mergeHearts(local: Hearts, server: Hearts | null, base: Hearts | null, now: number, serverExtra = 0): Hearts {
   if (!server) return local;
   const l = normalizeHearts(local, now);
   const s = normalizeHearts(server, now);
-  // 1re fusion : les vies de cet appareil gagnent (créer un compte ne doit pas recharger les vies,
-  // et un pack acheté ici n'est pas perdu).
-  if (!base) return l;
+  // 1re fusion (nouvel appareil, réinstallation, invité qui se connecte) : vies naturelles de cet
+  // appareil (créer un compte ne doit pas les recharger) + vies achetées du compte, jamais perdues.
+  // Un pack acheté ici en invité arrive sur le compte par claim-purchases : pas compté deux fois.
+  if (!base) {
+    const serverNatural = Math.max(0, s.count - serverExtra);
+    return { count: Math.min(l.count, MAX_HEARTS, serverNatural) + serverExtra, updatedAt: l.updatedAt };
+  }
   const b = normalizeHearts(base, now);
   return l.count === b.count ? s : l; // modifiées localement depuis la base : le local gagne
 }
@@ -264,7 +268,7 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
     ? mergeReviewLog(p.reviewLog, { day: server.stats.review_day, count: server.stats.review_count })
     : p.reviewLog;
   const serverHearts = server.stats ? statsToHearts(server.stats) : null;
-  const hearts = mergeHearts(p.hearts, serverHearts, base?.hearts ?? null, now);
+  const hearts = mergeHearts(p.hearts, serverHearts, base?.hearts ?? null, now, server.stats?.extra_lives ?? 0);
   const serverLastModule = server.stats?.last_module_id ?? null;
   const lastModuleId = pick3(p.lastModuleId, serverLastModule, base?.lastModuleId, () => p.lastModuleId ?? serverLastModule);
 
@@ -306,7 +310,7 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
 
   // user_stats : une seule ligne, envoyée si elle diffère du serveur.
   const serverExtra = server.stats?.extra_lives ?? 0;
-  const stats = progressToStats(progress, serverExtra);
+  const stats = progressToStats(progress, serverExtra, server.stats?.lives);
   const statsChanged =
     !server.stats ||
     stats.xp !== server.stats.xp ||

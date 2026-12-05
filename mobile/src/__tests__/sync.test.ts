@@ -104,6 +104,17 @@ describe("synchro : mapping du store vers les lignes SQL", () => {
     expect(heartsToStats({ count: 10, updatedAt: NOW }, 0)).toMatchObject({ lives: 5, extra_lives: 0 });
   });
 
+  it("vies achetées : jamais perdues par la répartition (audit 2)", () => {
+    // Pack acheté à 0 vie : serveur 0 + 5 (webhook), local 5 -> rien ne bouge.
+    expect(heartsToStats({ count: 5, updatedAt: NOW }, 5, 0)).toMatchObject({ lives: 0, extra_lives: 5 });
+    // Pack acheté à 2 vies : serveur 2 + 5, local 7 -> 2 + 5 (avant : 5 + 2, puis 3 vies perdues).
+    expect(heartsToStats({ count: 7, updatedAt: NOW }, 5, 2)).toMatchObject({ lives: 2, extra_lives: 5 });
+    // 3 vies perdues depuis : les achetées partent en premier.
+    expect(heartsToStats({ count: 4, updatedAt: NOW }, 5, 2)).toMatchObject({ lives: 2, extra_lives: 2 });
+    // Recharge naturelle depuis la dernière synchro : les achetées restent intactes.
+    expect(heartsToStats({ count: 8, updatedAt: NOW }, 5, 2)).toMatchObject({ lives: 3, extra_lives: 5 });
+  });
+
   it("aucun champ protégé dans les lignes (pro_until, energy_until, referral_code, referred_by)", () => {
     const json = JSON.stringify(rows);
     for (const field of ["pro_until", "energy_until", "referral_code", "referred_by"]) expect(json).not.toContain(field);
