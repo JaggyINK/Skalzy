@@ -56,7 +56,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "export:ios": "expo export --platform ios",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "eas-build-pre-install": "node scripts/eas-build-check.mjs"
   },
   "private": true,
   "jest": {
