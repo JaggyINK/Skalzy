@@ -44,7 +44,11 @@ export default function DeleteAccount() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const finish = () => router.replace("/onboarding");
+  // Toute la pile (Réglages, onglets de l'ancien compte) est fermée avant de repartir à l'accueil.
+  const finish = () => {
+    if (router.canDismiss()) router.dismissAll();
+    router.replace("/onboarding");
+  };
 
   const run = async () => {
     setBusy(true);

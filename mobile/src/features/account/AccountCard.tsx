@@ -13,6 +13,7 @@ import {
   formatPseudoDate,
   nextPseudoChangeAt,
   PSEUDO_COOLDOWN_DAYS,
+  PSEUDO_REFUSED_TEXT,
   PSEUDO_TAKEN_TEXT,
 } from "../../services/auth/pseudo";
 import { OFFLINE_MESSAGE, GENERIC_MESSAGE } from "../../services/supabase/errors";
@@ -46,18 +47,21 @@ export function AccountCard() {
   const email = useAccount((s) => s.email);
   const provider = useAccount((s) => s.provider);
   const pseudo = useAccount((s) => s.profile?.pseudo ?? null);
+  const profileLoaded = useAccount((s) => s.profile !== null);
   const notice = useAccount((s) => s.notice);
   const setNotice = useAccount((s) => s.setNotice);
   const syncLabel = useSyncLabel();
   const now = useNow(60_000);
   const nextChange = useAccount((s) => nextPseudoChangeAt(s.profile?.pseudoChangedAt, now));
-  // Pas encore de pseudo (unique, obligatoire pour les ligues) : l'éditeur est ouvert d'office.
-  const [editing, setEditing] = useState(pseudo === null);
+  const [editing, setEditing] = useState(false);
+  // Pas encore de pseudo (unique, obligatoire pour les ligues) : l'éditeur est ouvert d'office, une fois le
+  // profil serveur lu (sinon un compte qui a déjà un pseudo verrait un champ vide juste après la connexion).
+  const showEditor = editing || (profileLoaded && pseudo === null);
 
   return (
     <Animated.View layout={LinearTransition} style={[styles.card, { borderColor: c.line }]}>
-      {editing ? (
-        <PseudoEditor initial={pseudo ?? ""} onDone={() => setEditing(false)} />
+      {showEditor ? (
+        <PseudoEditor key={pseudo ?? "aucun"} initial={pseudo ?? ""} onDone={() => setEditing(false)} />
       ) : (
         <View style={styles.row}>
           <View style={styles.flex}>
@@ -65,7 +69,7 @@ export function AccountCard() {
               Pseudo
             </Txt>
             <Txt variant="heading" numberOfLines={1}>
-              {pseudo ?? "Choisis ton pseudo"}
+              {pseudo ?? (profileLoaded ? "Choisis ton pseudo" : "…")}
             </Txt>
             {pseudo && nextChange ? (
               <Txt variant="caption" muted>
@@ -73,7 +77,7 @@ export function AccountCard() {
               </Txt>
             ) : null}
           </View>
-          {nextChange === null ? (
+          {nextChange === null && profileLoaded ? (
             <IconButton symbol="pencil" onPress={() => setEditing(true)} accessibilityLabel="Modifier le pseudo" color={c.accent} />
           ) : null}
         </View>
@@ -129,6 +133,7 @@ function PseudoEditor({ initial, onDone }: { initial: string; onDone: () => void
     const result = await claimPseudo(pseudo);
     setSaving(false);
     if (result === "taken") return fail(PSEUDO_TAKEN_TEXT);
+    if (result === "invalid") return fail(PSEUDO_REFUSED_TEXT);
     if (result === "too_soon") return fail(`Tu as déjà changé de pseudo il y a moins de ${PSEUDO_COOLDOWN_DAYS} jours.`);
     if (result === "offline") return fail(OFFLINE_MESSAGE);
     if (result !== "ok") return fail(GENERIC_MESSAGE);

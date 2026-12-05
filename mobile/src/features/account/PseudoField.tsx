@@ -1,6 +1,6 @@
 import { type Ref, useEffect, useState } from "react";
 
-import { checkPseudo, PSEUDO_RULE_TEXT, PSEUDO_TAKEN_TEXT, type PseudoCheck } from "../../services/auth/pseudo";
+import { checkPseudo, PSEUDO_REFUSED_TEXT, PSEUDO_RULE_TEXT, PSEUDO_TAKEN_TEXT, type PseudoCheck } from "../../services/auth/pseudo";
 import { normalizePseudo, PSEUDO_MAX_LENGTH, validatePseudo } from "../../services/auth/validation";
 import { TextField, type TextFieldHandle } from "./TextField";
 
@@ -56,7 +56,12 @@ interface PseudoFieldProps {
 /** Champ pseudo : règles de forme et disponibilité annoncées pendant la frappe. */
 export function PseudoField({ ref, value, onChangeText, status, error, onSubmitEditing, autoFocus }: PseudoFieldProps) {
   const shownError =
-    error ?? (status === "taken" ? PSEUDO_TAKEN_TEXT : status === "invalid" && normalizePseudo(value) ? validatePseudo(value, true) : null);
+    error ??
+    (status === "taken"
+      ? PSEUDO_TAKEN_TEXT
+      : status === "invalid" && normalizePseudo(value)
+        ? (validatePseudo(value, true) ?? PSEUDO_REFUSED_TEXT)
+        : null);
   return (
     <TextField
       ref={ref}

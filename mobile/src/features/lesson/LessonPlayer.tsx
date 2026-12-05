@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 import { Alert, ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, SlideInRight } from "react-native-reanimated";
@@ -19,6 +18,7 @@ import { ExerciseView } from "./exercises/ExerciseView";
 import { type LessonSource, useLessonSession } from "./useLessonSession";
 import { IconText } from "../../components/Icon";
 import { ModuleArt } from "../../components/ModuleArt";
+import { goBack } from "../navigation/goBack";
 
 /** Lecteur de leçon, de quiz et de révision : mêmes composants d'exercices. */
 export function LessonPlayer({ source }: { source: LessonSource }) {
@@ -34,7 +34,7 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
   const [livesGate, setLivesGate] = useState(false);
   if (session.outOfHearts && !livesGate) setLivesGate(true);
 
-  const quit = useCallback(() => router.back(), []);
+  const quit = useCallback(() => goBack(), []);
 
   const confirmQuit = useCallback(() => {
     Alert.alert(

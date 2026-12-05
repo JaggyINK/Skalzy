@@ -33,6 +33,7 @@ import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { Icon, IconText } from "../../components/Icon";
+import { goBack } from "../../features/navigation/goBack";
 
 export default function ModuleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -141,7 +142,7 @@ export default function ModuleScreen() {
   if (!module) {
     return (
       <View style={[styles.root, { paddingTop: insets.top }]}>
-        <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+        <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
         <Txt center>Module introuvable.</Txt>
       </View>
     );
@@ -155,7 +156,7 @@ export default function ModuleScreen() {
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       <PathBackground image={MODULE_IMAGES[module.id]} scrollY={scrollY} reduceMotion={reduceMotion} />
       <View style={[styles.nav, { paddingTop: insets.top }]}>
-        <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+        <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
       </View>
       <Animated.ScrollView
         ref={scrollRef}

@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -30,6 +30,7 @@ import type { Game } from "../../../types/content";
 import { playSound } from "../../../services/sounds";
 import { usePlayGuard } from "../../../hooks/usePlayGuard";
 import { IconText } from "../../../components/Icon";
+import { goBack } from "../../../features/navigation/goBack";
 
 const DEMO_MODULE = "demo";
 
@@ -50,7 +51,7 @@ export default function GameScreen() {
   if (!game) {
     return (
       <View style={[styles.root, { paddingTop: insets.top }]}>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
         <Txt center>Mini-jeu introuvable.</Txt>
       </View>
     );
@@ -77,10 +78,10 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
   );
 
   const quit = () => {
-    if (phase.kind !== "playing") return router.back();
+    if (phase.kind !== "playing") return goBack();
     Alert.alert("Quitter le jeu ?", "Ta partie en cours sera perdue.", [
       { text: "Rester", style: "cancel" },
-      { text: "Quitter", style: "destructive", onPress: () => router.back() },
+      { text: "Quitter", style: "destructive", onPress: () => goBack() },
     ]);
   };
 
@@ -99,7 +100,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
         ]}
         actions={
           <>
-            <Button label="Continuer" onPress={() => router.back()} />
+            <Button label="Continuer" onPress={() => goBack()} />
             <Button
               label="Rejouer"
               variant="secondary"

@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,6 +13,7 @@ import { buildReview, buildTraining } from "../lib/review";
 import { useProgress } from "../store/progressStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { goBack } from "../features/navigation/goBack";
 
 /**
  * Révision (+1 vie) : 5 exercices déjà vus, ratés en priorité.
@@ -43,7 +44,7 @@ export default function ReviewScreen() {
             Termine une leçon : ses exercices serviront à tes {training ? "entraînements" : "révisions"}.
           </Txt>
         </View>
-        <Button label="Retour" onPress={() => router.back()} />
+        <Button label="Retour" onPress={() => goBack()} />
       </View>
     );
   }

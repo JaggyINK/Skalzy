@@ -12,7 +12,7 @@ import { TextField, type TextFieldHandle } from "../../features/account/TextFiel
 import { useAuthAction } from "../../features/account/useAuthAction";
 import { useCloseAccount } from "../../features/account/useCloseAccount";
 import { signInWithEmail, signUpWithEmail } from "../../services/auth/authService";
-import { PSEUDO_TAKEN_TEXT } from "../../services/auth/pseudo";
+import { PSEUDO_REFUSED_TEXT, PSEUDO_TAKEN_TEXT } from "../../services/auth/pseudo";
 import { normalizeEmail, normalizePseudo, PASSWORD_MIN_LENGTH, validateEmail, validatePassword, validatePseudo } from "../../services/auth/validation";
 import { useSettings } from "../../store/settingsStore";
 import { fonts, HIT, radius, space } from "../../theme/tokens";
@@ -52,7 +52,8 @@ export default function EmailAuth() {
 
   const submit = async () => {
     const nextErrors: FieldErrors = {
-      pseudo: mode === "signup" ? (validatePseudo(pseudo, true) ?? (pseudoStatus === "taken" ? PSEUDO_TAKEN_TEXT : null)) : null,
+      pseudo: mode === "signup" ? (validatePseudo(pseudo, true) ??
+            (pseudoStatus === "taken" ? PSEUDO_TAKEN_TEXT : pseudoStatus === "invalid" ? PSEUDO_REFUSED_TEXT : null)) : null,
       email: validateEmail(email),
       password: validatePassword(password, mode),
     };

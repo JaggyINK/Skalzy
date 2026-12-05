@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -9,6 +9,7 @@ import { LegalDocument } from "../../features/legal/LegalDocument";
 import { isLegalPage, LEGAL_TITLES } from "../../lib/legal";
 import { space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { goBack } from "../../features/navigation/goBack";
 
 /** Document légal lu dans l'app (hors ligne) : CGU / CGV, confidentialité, mentions légales. */
 export default function LegalScreen() {
@@ -24,7 +25,7 @@ export default function LegalScreen() {
         <Txt variant="bodyBold" numberOfLines={1} style={styles.title} accessibilityRole="header">
           {known ? LEGAL_TITLES[page] : "Document introuvable"}
         </Txt>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
       </View>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         {known ? (

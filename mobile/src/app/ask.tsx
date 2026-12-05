@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, TextInput, View } from "react-native";
@@ -18,6 +18,7 @@ import type { LessonSource, ScoredPassage } from "../lib/ask/retrieve";
 import { aiStatus } from "../services/ai";
 import { FONT_SCALE, fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
+import { goBack } from "../features/navigation/goBack";
 
 /** « Demande à Puffy » : questions sur les cours, réponses rédigées sur l'iPhone (ou passages des cours). */
 export default function Ask() {
@@ -51,7 +52,7 @@ export default function Ask() {
         <Txt variant="heading" accessibilityRole="header">
           Demande à Puffy
         </Txt>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
       </View>
 
       <ScrollView

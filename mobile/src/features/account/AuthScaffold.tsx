@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -11,6 +10,7 @@ import type { PuffyPose } from "../../mascot/getPuffy";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { useCloseAccount } from "./useCloseAccount";
+import { goBack } from "../navigation/goBack";
 
 interface AuthScaffoldProps {
   title: string;
@@ -41,7 +41,7 @@ export function AuthScaffold({ title, subtitle, pose = "base", puffySize = 120, 
         {root ? (
           <IconButton symbol="xmark" onPress={close} accessibilityLabel="Fermer" />
         ) : (
-          <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+          <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
         )}
       </SafeAreaView>
       <ScrollView

@@ -16,7 +16,8 @@ export const LEGAL_TITLES: Record<LegalPage, string> = {
   legalNotice: "Mentions légales",
 };
 
-export const isLegalPage = (value: unknown): value is LegalPage => typeof value === "string" && value in LEGAL_TITLES;
+// Object.hasOwn : « toString » ou « constructor » (lien skalzy://legal/toString) ne sont pas des pages.
+export const isLegalPage = (value: unknown): value is LegalPage => typeof value === "string" && Object.hasOwn(LEGAL_TITLES, value);
 
 export const SUPPORT_EMAIL = "app.skalzy@gmail.com";
 

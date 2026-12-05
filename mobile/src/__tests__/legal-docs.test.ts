@@ -17,6 +17,8 @@ describe("documents légaux dans l'app", () => {
       expect(LEGAL_DOCS[page as keyof typeof LEGAL_DOCS].length).toBeGreaterThan(1000);
     }
     expect(isLegalPage("autre")).toBe(false);
+    expect(isLegalPage("toString")).toBe(false);
+    expect(isLegalPage("constructor")).toBe(false);
   });
 
   it("chaque document se lit en titres, paragraphes, listes et tableaux", () => {

@@ -17,12 +17,15 @@ const client = (reply: { data?: unknown; error?: unknown } | "network") =>
 
 describe("pseudo unique", () => {
   it("disponibilité : libre, pris, invalide (sans appel serveur), hors ligne", async () => {
-    expect(await checkPseudo("lea.shop", client({ data: true }))).toBe("available");
-    expect(await checkPseudo("lea.shop", client({ data: false }))).toBe("taken");
+    expect(await checkPseudo("lea.shop", client({ data: "available" }))).toBe("available");
+    expect(await checkPseudo("lea.shop", client({ data: "taken" }))).toBe("taken");
+    // Refusé par le serveur (mot interdit, nom réservé) alors que la forme est bonne.
+    expect(await checkPseudo("skalzy_off", client({ data: "invalid" }))).toBe("invalid");
     const unused = client({ data: true });
     expect(await checkPseudo("ab", unused)).toBe("invalid");
     expect(unused.rpc).not.toHaveBeenCalled();
     expect(await checkPseudo("lea.shop", client("network"))).toBe("offline");
+    expect(await checkPseudo("Аnna", client({ data: "available" }))).toBe("invalid"); // « А » cyrillique
     expect(await checkPseudo("lea.shop", null)).toBe("offline");
   });
 

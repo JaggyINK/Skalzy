@@ -112,11 +112,22 @@ describe("état Pro : entitlement `skalzy_pro` OU pro_until", () => {
 
 // --- Choix de l'implémentation ------------------------------------------------------------------
 
+describe("build de production sans clé RevenueCat", () => {
+  it("jamais le mock (qui réussit tout) : aucun achat possible, rien n'est donné", async () => {
+    const mock = createMockPurchases({ delayMs: 0 });
+    const service = selectPurchasesService({ apiKey: undefined, revenueCat: jest.fn(), mock: () => mock, dev: false });
+    expect(service.source).toBe("unavailable");
+    expect((await service.purchase("annual")).ok).toBe(false);
+    expect((await service.purchase("annual")).customer.proActive).toBe(false);
+    expect((await service.purchaseConsumable("gems4000")).ok).toBe(false);
+  });
+});
+
 describe("repli sur le mock sans clé RevenueCat", () => {
   const mock = createMockPurchases({ delayMs: 0 });
   const make = (apiKey: string | undefined) => {
     const revenueCat = jest.fn((): PurchasesService => ({ ...mock, source: "revenuecat" }));
-    const service = selectPurchasesService({ apiKey, revenueCat, mock: () => mock });
+    const service = selectPurchasesService({ apiKey, revenueCat, mock: () => mock, dev: true });
     return { service, revenueCat };
   };
 

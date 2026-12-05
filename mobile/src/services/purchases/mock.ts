@@ -2,6 +2,7 @@
 import { Alert } from "react-native";
 
 import { CONSUMABLES, type Consumable, type CustomerInfo, getConsumable, PLANS, type PurchasesService } from "./catalog";
+import { PURCHASE_MESSAGES } from "./errors";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -26,6 +27,44 @@ export const alertConfirm: ConfirmPurchase = (product) =>
       { cancelable: true, onDismiss: () => resolve(false) },
     ),
   );
+
+/**
+ * Build de production sans clé RevenueCat (variable EAS manquante) : rien ne s'achète, rien n'est donné.
+ * Le mock, qui « réussit » toujours, n'est réservé qu'au développement.
+ */
+export function createUnavailablePurchases(): PurchasesService {
+  const none: CustomerInfo = { proActive: false, activePlan: null };
+  return {
+    source: "unavailable",
+    async getPlans() {
+      return PLANS.slice();
+    },
+    async purchase() {
+      return { ok: false, message: PURCHASE_MESSAGES.unavailable, customer: none };
+    },
+    async getConsumables() {
+      return CONSUMABLES.slice();
+    },
+    async purchaseConsumable(id) {
+      return { ok: false, message: PURCHASE_MESSAGES.unavailable, productId: id };
+    },
+    async restore() {
+      return { customer: null, message: PURCHASE_MESSAGES.unavailable };
+    },
+    async getCustomerInfo() {
+      return null;
+    },
+    async manageSubscriptions() {
+      return false;
+    },
+    async identify() {
+      return null;
+    },
+    subscribe() {
+      return () => {};
+    },
+  };
+}
 
 /**
  * Implémentation factice : l'abonnement réussit toujours ; un consommable réussit

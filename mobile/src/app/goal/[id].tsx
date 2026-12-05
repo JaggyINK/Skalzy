@@ -19,6 +19,7 @@ import { getGoal, goalLessons, goalModuleIds, goalProgress, type ResolvedGoalLes
 import { useProgress } from "../../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
+import { goBack } from "../../features/navigation/goBack";
 
 type RowState = "done" | "todo" | "locked";
 
@@ -40,7 +41,7 @@ export default function GoalScreen() {
     return (
       <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
         <View style={styles.nav}>
-          <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+          <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
         </View>
         <Txt center>Objectif introuvable.</Txt>
       </View>
@@ -58,7 +59,7 @@ export default function GoalScreen() {
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       <View style={[styles.nav, { paddingTop: insets.top }]}>
-        <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+        <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
       </View>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <Animated.View entering={reduceMotion ? undefined : FadeInDown.springify().damping(16)} style={styles.hero}>

@@ -28,6 +28,7 @@ import { APPEARANCES, useSettings } from "../store/settingsStore";
 import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { openManageSubscriptions } from "../services/purchases";
+import { goBack } from "../features/navigation/goBack";
 
 const LEGAL_ORDER: LegalPage[] = ["terms", "privacy", "legalNotice"];
 
@@ -44,7 +45,7 @@ export default function Settings() {
   return (
     <View style={[styles.root, { backgroundColor: c.surface, paddingTop: insets.top }]}>
       <View style={styles.nav}>
-        <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+        <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
         <Txt variant="heading" accessibilityRole="header">
           Réglages
         </Txt>

@@ -30,9 +30,13 @@ export async function checkPseudo(candidate: string, client: SupabaseClient | nu
   if (validatePseudo(candidate, true)) return "invalid";
   if (!client) return "offline";
   try {
-    const { data, error } = await client.rpc("pseudo_available", { candidate: normalizePseudo(candidate) });
-    if (error) return "offline";
-    return data === true ? "available" : "taken";
+    const pseudo = normalizePseudo(candidate);
+    // pseudo_check (migration 0008) distingue « pris » et « refusé » (mot interdit, nom réservé).
+    const { data, error } = await client.rpc("pseudo_check", { candidate: pseudo });
+    if (!error) return data === "available" || data === "taken" || data === "invalid" ? data : "offline";
+    const legacy = await client.rpc("pseudo_available", { candidate: pseudo });
+    if (legacy.error) return "offline";
+    return legacy.data === true ? "available" : "taken";
   } catch {
     return "offline";
   }
@@ -52,3 +56,4 @@ export async function claimPseudo(candidate: string, client: SupabaseClient | nu
 }
 
 export const PSEUDO_TAKEN_TEXT = "Ce pseudo est déjà pris. Essaie une variante (un chiffre, un tiret…).";
+export const PSEUDO_REFUSED_TEXT = "Ce pseudo n'est pas autorisé. Choisis-en un autre.";

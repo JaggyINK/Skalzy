@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -14,6 +13,7 @@ import { useAlerts } from "../store/alertsStore";
 import { radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon } from "../components/Icon";
+import { goBack } from "../features/navigation/goBack";
 
 /** Centre d'alertes : événements récents (badges, parrainage, vies, vies illimitées). Tout est marqué lu à l'ouverture. */
 export default function Alerts() {
@@ -31,7 +31,7 @@ export default function Alerts() {
 
   const open = (alert: AppAlert) => {
     if (!alert.path) return;
-    router.back();
+    goBack();
     openAppPath(alert.path);
   };
 
@@ -42,7 +42,7 @@ export default function Alerts() {
         <Txt variant="heading" accessibilityRole="header">
           Alertes
         </Txt>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
       </View>
 
       <FlatList

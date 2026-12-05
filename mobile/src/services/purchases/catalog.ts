@@ -89,7 +89,8 @@ export interface RestoreResult {
 }
 
 export interface PurchasesService {
-  readonly source: "revenuecat" | "mock";
+  /** « unavailable » : build sans clé RevenueCat hors développement (aucun achat possible, jamais simulé). */
+  readonly source: "revenuecat" | "mock" | "unavailable";
   getPlans(): Promise<Plan[]>;
   purchase(planId: PlanId): Promise<PurchaseResult>;
   getConsumables(): Promise<Consumable[]>;

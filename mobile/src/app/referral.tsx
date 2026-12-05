@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { router, useFocusEffect } from "expo-router";
+import { useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { ScrollView, Share, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -21,6 +21,7 @@ import { useEntitlements, useMyReferralCode } from "../store/entitlementsStore";
 import { fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { IconText } from "../components/Icon";
+import { goBack } from "../features/navigation/goBack";
 
 /** Parrainage : code personnel, partage, filleuls = jours Pro offerts. */
 export default function Referral() {
@@ -57,7 +58,7 @@ export default function Referral() {
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       <View style={[styles.nav, { paddingTop: insets.top }]}>
-        <IconButton symbol="chevron.left" onPress={() => router.back()} accessibilityLabel="Retour" />
+        <IconButton symbol="chevron.left" onPress={() => goBack()} accessibilityLabel="Retour" />
       </View>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]}>
         <Animated.View entering={FadeInDown} style={styles.hero}>

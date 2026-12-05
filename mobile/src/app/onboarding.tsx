@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { Redirect, router } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInRight } from "react-native-reanimated";
@@ -59,6 +59,9 @@ export default function Onboarding() {
   const dailyMinutes = useSettings((s) => s.dailyMinutes);
   const setDailyMinutes = useSettings((s) => s.setDailyMinutes);
   const completeOnboarding = useSettings((s) => s.completeOnboarding);
+  // Déjà fait (lien skalzy://onboarding) : on ne rejoue pas le questionnaire. Lu à l'ouverture seulement,
+  // pour ne pas interrompre la fin de l'accueil (completeOnboarding puis redirection).
+  const [alreadyOnboarded] = useState(() => useSettings.getState().onboarded);
   const savedPseudo = useSettings((s) => s.pseudo);
   const setPseudo = useSettings((s) => s.setPseudo);
   const [pseudoInput, setPseudoInput] = useState(savedPseudo ?? "");
@@ -80,6 +83,8 @@ export default function Onboarding() {
 
   const canContinue =
     (step !== "goal" || goal !== null) && (step !== "level" || level !== null) && (step !== "pseudo" || pseudoAccepted(pseudoStatus));
+
+  if (alreadyOnboarded) return <Redirect href="/learn" />;
 
   return (
     <KeyboardAvoidingView

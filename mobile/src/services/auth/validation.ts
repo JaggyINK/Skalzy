@@ -28,7 +28,7 @@ export function validatePasswordConfirmation(password: string, confirmation: str
   return password === confirmation ? null : "Les deux mots de passe ne sont pas identiques.";
 }
 
-export const normalizePseudo = (pseudo: string) => pseudo.trim().replace(/\s+/g, " ");
+export const normalizePseudo = (pseudo: string) => pseudo.normalize("NFC").trim().replace(/\s+/g, " ");
 
 /**
  * Pseudo : unique, visible dans les ligues et la recherche d'amis. Mêmes règles que le serveur
@@ -39,6 +39,7 @@ export function validatePseudo(pseudo: string, required = false): string | null 
   if (!value) return required ? "Choisis un pseudo." : null;
   if (value.length < PSEUDO_MIN_LENGTH) return `${PSEUDO_MIN_LENGTH} caractères minimum.`;
   if (value.length > PSEUDO_MAX_LENGTH) return `${PSEUDO_MAX_LENGTH} caractères maximum.`;
-  if (!/^[\p{L}\p{N} _.\-']+$/u.test(value)) return "Lettres, chiffres, espaces, - _ . ' seulement.";
+  // Lettres latines (accents compris) : pas de sosies cyrilliques ou grecs (« Аnna »). Même règle que le serveur.
+  if (!/^[A-Za-z0-9À-ÖØ-öø-ÿŒœ _.'-]+$/.test(value)) return "Lettres, chiffres, espaces, - _ . ' seulement.";
   return null;
 }

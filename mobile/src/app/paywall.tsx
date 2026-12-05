@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -23,6 +23,7 @@ import { readableOn } from "../theme/contrast";
 import { FONT_SCALE, fonts, HIT, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon, type IconName } from "../components/Icon";
+import { goBack } from "../features/navigation/goBack";
 
 const REASONS: Record<string, string> = {
   modules: `Tu as choisi tes ${FREE_MODULE_LIMIT} modules gratuits. Passe Pro pour continuer.`,
@@ -41,6 +42,8 @@ export default function Paywall() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const isPro = useIsPro();
+  // Un abonnement Apple seulement (pas le Pro offert par le parrainage) : sinon la page Apple est vide.
+  const proPurchased = useEntitlements((s) => s.proPurchased);
   const purchase = useEntitlements((s) => s.purchase);
   const restore = useEntitlements((s) => s.restore);
   const plans = usePlans();
@@ -91,9 +94,9 @@ export default function Paywall() {
         <Txt variant="body" muted center>
           Tous les modules, tous les mini-jeux et des vies illimitées.
         </Txt>
-        <Button label="C'est parti" onPress={() => router.back()} style={styles.fullWidth} />
+        <Button label="C'est parti" onPress={() => goBack()} style={styles.fullWidth} />
         {/* Passer du mensuel à l'annuel (ou l'inverse) : Apple gère le changement dans le même groupe d'abonnements. */}
-        {!success && (
+        {!success && proPurchased && (
           <Button
             label="Changer de formule"
             variant="secondary"
@@ -111,7 +114,7 @@ export default function Paywall() {
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       {/* Encart mesuré par la vue native : juste en feuille comme en plein écran. */}
       <SafeAreaView edges={["top"]} style={styles.nav}>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
         <Pressable onPress={onRestore} accessibilityRole="button" hitSlop={8} style={styles.restoreTop}>
           <Txt variant="caption" muted>
             Restaurer

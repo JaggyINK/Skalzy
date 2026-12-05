@@ -11,7 +11,7 @@ import Purchases, { PRODUCT_CATEGORY } from "react-native-purchases";
 import { MANAGE_SUBSCRIPTIONS_URL } from "../../lib/legal";
 
 import type { PurchasesService } from "./catalog";
-import { alertConfirm, createMockPurchases } from "./mock";
+import { alertConfirm, createMockPurchases, createUnavailablePurchases } from "./mock";
 import { createRevenueCatPurchases } from "./revenuecat";
 
 export * from "./catalog";
@@ -24,6 +24,10 @@ interface SelectOptions {
   /** Usine du service RevenueCat (injectable pour les tests). */
   revenueCat: (apiKey: string) => PurchasesService;
   mock: () => PurchasesService;
+  /** Sans clé hors développement : service sans achat (jamais le mock qui « réussit » tout). */
+  unavailable?: () => PurchasesService;
+  /** __DEV__ (injectable pour les tests). */
+  dev?: boolean;
 }
 
 /** Erreur RevenueCat non bloquante : journalisée en développement seulement (rien en production). */
@@ -33,10 +37,11 @@ export function warnInDev(error: unknown): void {
   console.warn(`[achats] RevenueCat indisponible : ${message}`);
 }
 
-/** RevenueCat quand la clé publique est présente, sinon le mock (aucun débit). */
-export function selectPurchasesService({ apiKey, revenueCat, mock }: SelectOptions): PurchasesService {
+/** RevenueCat quand la clé publique est présente ; sinon le mock en développement, et aucun achat en production. */
+export function selectPurchasesService({ apiKey, revenueCat, mock, unavailable = createUnavailablePurchases, dev = __DEV__ }: SelectOptions): PurchasesService {
   const key = apiKey?.trim();
-  return key ? revenueCat(key) : mock();
+  if (key) return revenueCat(key);
+  return dev ? mock() : unavailable();
 }
 
 /** Expo Go : pas de StoreKit (le SDK RevenueCat passe en « Preview API Mode »). */

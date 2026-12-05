@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,6 +8,7 @@ import { Txt } from "../../../components/Txt";
 import { LessonPlayer } from "../../../features/lesson/LessonPlayer";
 import { QUIZ_ID, resolveLessonSource } from "../../../features/lesson/useLessonSession";
 import { usePlayGuard } from "../../../hooks/usePlayGuard";
+import { goBack } from "../../../features/navigation/goBack";
 
 export default function LessonScreen() {
   const { moduleId, lessonId } = useLocalSearchParams<{ moduleId: string; lessonId: string }>();
@@ -19,7 +20,7 @@ export default function LessonScreen() {
   if (!source) {
     return (
       <View style={[styles.root, { paddingTop: insets.top }]}>
-        <IconButton symbol="xmark" onPress={() => router.back()} accessibilityLabel="Fermer" />
+        <IconButton symbol="xmark" onPress={() => goBack()} accessibilityLabel="Fermer" />
         <Txt center>Leçon introuvable.</Txt>
       </View>
     );

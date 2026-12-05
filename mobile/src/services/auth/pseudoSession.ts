@@ -16,21 +16,27 @@ export function pseudoToClaim(account: { userId: string | null; profile: { pseud
 
 export function startPseudoSession(deps: PseudoSessionDeps = { claim: claimPseudo }): () => void {
   let inFlight = false;
-  // Essais définitifs (pris, invalide) : pas de nouvel essai pour ce compte et ce pseudo.
+  // Essais définitifs (pris, refusé, trop tôt) : pas de nouvel essai pour ce compte et ce pseudo.
   const settled = new Set<string>();
+  // Hors ligne ou erreur : un seul nouvel essai par synchro réussie (pas un appel à chaque changement du store).
+  let retryAfterSync: number | null = null;
 
   const tryClaim = () => {
     const account = useAccount.getState();
     const pseudo = pseudoToClaim(account, useSettings.getState().pseudo);
     const key = `${account.userId}:${pseudo}`;
     if (!pseudo || inFlight || settled.has(key)) return;
+    if (retryAfterSync !== null && account.lastSyncAt === retryAfterSync) return;
     inFlight = true;
     void deps
       .claim(pseudo)
       .then((result) => {
         if (useAccount.getState().userId !== account.userId) return;
         if (result === "ok") {
+          retryAfterSync = null;
           useAccount.getState().setPseudoLocally(pseudo);
+        } else if (result === "too_soon") {
+          settled.add(key);
         } else if (result === "taken" || result === "invalid") {
           settled.add(key);
           useAccount
@@ -38,10 +44,11 @@ export function startPseudoSession(deps: PseudoSessionDeps = { claim: claimPseud
             .setNotice(
               result === "taken"
                 ? `Le pseudo « ${pseudo} » vient d'être pris. Choisis-en un autre dans ton Profil.`
-                : "Choisis un pseudo dans ton Profil pour apparaître dans les ligues.",
+                : `Le pseudo « ${pseudo} » n'est pas autorisé. Choisis-en un autre dans ton Profil.`,
             );
+        } else {
+          retryAfterSync = useAccount.getState().lastSyncAt;
         }
-        // Hors ligne ou erreur : nouvel essai au prochain changement du compte (synchro suivante).
       })
       .finally(() => {
         inFlight = false;
