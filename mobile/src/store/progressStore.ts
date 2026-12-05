@@ -10,6 +10,8 @@ import {
   addHearts,
   applyActivity,
   applyReviewResult,
+  canEarnReviewHeart,
+  countReviewAttempt,
   dayKey,
   extendEnergy,
   type Hearts,
@@ -198,6 +200,8 @@ interface ProgressActions {
   creditGemPack: (transactionId: string, amount: number) => boolean;
   /** Fin d'une révision : +1 vie si réussie (3 par jour, plafond 5). */
   completeReview: (input: { correct: number }) => ReviewOutcome & RewardSummary;
+  /** Révision quittée après au moins une réponse : la tentative compte quand même (pas de vie). */
+  abandonReview: () => void;
   /** Fin d'un entraînement libre : XP et gemmes réduits, pas de vie. */
   completeTraining: (input: { correct: number }) => TrainingRewards & RewardSummary;
   /** Jours manqués : consomme les gels ou constate la perte de la série (idempotent). */
@@ -472,6 +476,12 @@ export const useProgress = create<ProgressStore>()(
         });
         emitClaims(reward.claims);
         return { ...outcome, gems: reward.amount, quests: quests.completed };
+      },
+      abandonReview: () => {
+        const state = get();
+        const now = Date.now();
+        if (!canEarnReviewHeart(state.hearts, state.reviewLog, now)) return;
+        set({ reviewLog: countReviewAttempt(state.reviewLog, now) });
       },
       completeTraining: ({ correct }) => {
         const state = get();

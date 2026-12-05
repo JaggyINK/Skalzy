@@ -2,6 +2,7 @@ import { createSession, currentStep, firstTryScore, isFinished, sessionReducer }
 import {
   addHearts,
   applyReviewResult,
+  countReviewAttempt,
   canEarnReviewHeart,
   ENERGY_24H_MS,
   ENERGY_7D_MS,
@@ -128,7 +129,8 @@ describe("révision", () => {
   const morning = T0;
   it("4/5 rend 1 vie, 3/5 non ; une erreur en révision ne coûte rien", () => {
     const h = { count: 0, updatedAt: morning };
-    expect(applyReviewResult(h, noLog, 3, morning)).toMatchObject({ passed: false, rewarded: false, hearts: { count: 0 } });
+    // Une révision ratée compte quand même comme un des 3 essais du jour.
+    expect(applyReviewResult(h, noLog, 3, morning)).toMatchObject({ passed: false, rewarded: false, hearts: { count: 0 }, log: { count: 1 } });
     const ok = applyReviewResult(h, noLog, 4, morning);
     expect(ok).toMatchObject({ passed: true, rewarded: true, hearts: { count: 1 }, log: { day: "2026-12-03", count: 1 } });
     // La recharge en cours n'est pas remise à zéro.
@@ -255,4 +257,24 @@ it("formats de durée", () => {
   expect(formatDuration(6 * DAY + 23 * HOUR)).toBe("6 j 23 h");
   expect(formatCountdown(4 * HOUR - 1000)).toBe("3:59:59");
   expect(formatCountdown(65_000)).toBe("1:05");
+});
+
+describe("révision : 3 essais par jour, réussis ou non", () => {
+  const T = Date.parse("2026-12-05T09:00:00Z");
+  it("deux échecs puis une réussite épuisent la journée", () => {
+    let log = { day: null as string | null, count: 0 };
+    const hearts = { count: 0, updatedAt: T };
+    log = applyReviewResult(hearts, log, 1, T).log;
+    log = applyReviewResult(hearts, log, 2, T).log;
+    const third = applyReviewResult(hearts, log, 5, T);
+    expect(third).toMatchObject({ rewarded: true, log: { count: 3 } });
+    expect(applyReviewResult(third.hearts, third.log, 5, T)).toMatchObject({ rewarded: false, log: { count: 3 } });
+  });
+  it("vies pleines : la révision ne compte pas (simple entraînement)", () => {
+    expect(applyReviewResult({ count: 5, updatedAt: T }, { day: null, count: 0 }, 1, T).log.count).toBe(0);
+  });
+  it("quitter en cours compte un essai, jamais plus de 3", () => {
+    expect(countReviewAttempt({ day: null, count: 0 }, T).count).toBe(1);
+    expect(countReviewAttempt({ day: "2026-12-05", count: 3 }, T).count).toBe(3);
+  });
 });

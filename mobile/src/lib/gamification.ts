@@ -181,7 +181,7 @@ export const REVIEW_DAILY_LIMIT = 3;
 export interface ReviewLog {
   /** Jour (dayKey) des révisions comptées. */
   day: string | null;
-  /** Révisions récompensées ce jour-là. */
+  /** Révisions tentées ce jour-là (réussies ou non), quand elles pouvaient rendre une vie. */
   count: number;
 }
 
@@ -208,18 +208,25 @@ export interface ReviewOutcome {
 }
 
 /** Applique le résultat d'une révision : +1 vie si réussie, dans la limite du jour et du plafond. */
+/**
+ * Fin d'une révision : chaque tentative compte (3 par jour), réussie ou non ; une réussite rend 1 vie.
+ * Vies pleines ou tentatives épuisées : rien n'est compté (c'est alors un simple entraînement).
+ */
 export function applyReviewResult(hearts: Hearts, log: ReviewLog, correct: number, now: number): ReviewOutcome {
   const passed = isReviewPassed(correct);
   const current = normalizeHearts(hearts, now);
-  if (!passed || !canEarnReviewHeart(current, log, now)) return { hearts: current, log, passed, rewarded: false };
+  if (!canEarnReviewHeart(current, log, now)) return { hearts: current, log, passed, rewarded: false };
+  const counted = countReviewAttempt(log, now);
+  return passed
+    ? { hearts: addHearts(current, 1, now), log: counted, passed, rewarded: true }
+    : { hearts: current, log: counted, passed, rewarded: false };
+}
+
+/** Une tentative de révision de plus aujourd'hui (aussi quand on quitte en cours de route). */
+export function countReviewAttempt(log: ReviewLog, now: number): ReviewLog {
   const today = dayKey(new Date(now));
   const used = log.day === today ? log.count : 0;
-  return {
-    hearts: addHearts(current, 1, now),
-    log: { day: today, count: used + 1 },
-    passed,
-    rewarded: true,
-  };
+  return { day: today, count: Math.min(REVIEW_DAILY_LIMIT, used + 1) };
 }
 
 export interface MissedExercise {

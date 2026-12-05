@@ -19,6 +19,7 @@ import { type LessonSource, useLessonSession } from "./useLessonSession";
 import { IconText } from "../../components/Icon";
 import { ModuleArt } from "../../components/ModuleArt";
 import { goBack } from "../navigation/goBack";
+import { useProgress } from "../../store/progressStore";
 
 /** Lecteur de leçon, de quiz et de révision : mêmes composants d'exercices. */
 export function LessonPlayer({ source }: { source: LessonSource }) {
@@ -34,7 +35,13 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
   const [livesGate, setLivesGate] = useState(false);
   if (session.outOfHearts && !livesGate) setLivesGate(true);
 
-  const quit = useCallback(() => goBack(), []);
+  const abandonReview = useProgress((s) => s.abandonReview);
+  // Quitter une révision commencée compte comme une tentative (sinon on quitterait dès qu'elle tourne mal).
+  const started = session.progress > 0;
+  const quit = useCallback(() => {
+    if (isReview && started) abandonReview();
+    goBack();
+  }, [isReview, started, abandonReview]);
 
   const confirmQuit = useCallback(() => {
     Alert.alert(
@@ -42,14 +49,16 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
       isTraining
         ? "Cet entraînement ne sera pas compté."
         : isReview
-          ? "Tu ne gagneras pas de vie avec cette révision."
+          ? started
+            ? "Tu ne gagneras pas de vie, et cette révision comptera parmi tes 3 essais du jour."
+            : "Tu ne gagneras pas de vie avec cette révision."
           : "Ta progression dans cette leçon sera perdue.",
       [
         { text: "Rester", style: "cancel" },
         { text: "Quitter", style: "destructive", onPress: quit },
       ],
     );
-  }, [quit, isReview, isTraining]);
+  }, [quit, isReview, isTraining, started]);
 
   const onCheck = useCallback(() => {
     if (step?.kind === "exercise" && response) session.check(step.exercise, response);

@@ -93,8 +93,8 @@ export interface ReviewAvailability {
 /** Explication sous le bouton « Réviser » : révisions restantes, ou pourquoi on ne gagne pas de vie. */
 export function reviewHint(review: ReviewAvailability, livesFull: boolean): string {
   if (!review.enoughExercises) return "Termine une leçon pour débloquer la révision.";
-  if (review.left === 0) return "Plus de vie à gagner en révision aujourd'hui : reviens demain.";
-  const left = `encore ${review.left} vie${review.left > 1 ? "s" : ""} à gagner en révision aujourd'hui`;
+  if (review.left === 0) return "Tes 3 essais de révision du jour sont faits : reviens demain (l'entraînement reste libre).";
+  const left = `${review.left} essai${review.left > 1 ? "s" : ""} de révision restant${review.left > 1 ? "s" : ""} aujourd'hui`;
   if (livesFull) return `Tes vies sont pleines : tu peux t'entraîner, la révision rendra une vie quand il t'en manquera (${left}).`;
   return `${left.charAt(0).toUpperCase()}${left.slice(1)}.`;
 }

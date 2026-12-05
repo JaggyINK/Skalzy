@@ -40,7 +40,7 @@ export function LivesSheet({ packsFirst = false }: { packsFirst?: boolean }) {
         <InfoRow
           icon="refresh"
           title="Une révision réussie : +1 vie"
-          detail={`${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE}. Jusqu'à ${REVIEW_DAILY_LIMIT} vies gagnées par jour (seules les révisions qui rendent une vie comptent).`}
+          detail={`${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE}. ${REVIEW_DAILY_LIMIT} essais par jour, réussis ou non.`}
           value={`${review.left}/${REVIEW_DAILY_LIMIT}`}
         />
         {/* Plus de vie à gagner (quota du jour atteint ou vies pleines) : on propose l'entraînement libre,

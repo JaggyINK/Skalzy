@@ -108,9 +108,9 @@ function ReviewComplete({ params }: { params: Params }) {
     ? "Bien joué, Puffy reprend des forces."
     : passed
       ? review.left === 0
-        ? "Tu as déjà gagné tes 3 vies de révision aujourd'hui."
+        ? "Tes 3 essais de révision du jour sont faits."
         : "Tes vies sont déjà au max : garde ce réflexe !"
-      : `Il faut ${REVIEW_PASS_CORRECT} bonnes réponses sur ${total} pour gagner une vie. Retente !`;
+      : `Il faut ${REVIEW_PASS_CORRECT} bonnes réponses sur ${total} pour gagner une vie. ${review.left > 0 ? `Encore ${review.left} essai${review.left > 1 ? "s" : ""} aujourd'hui.` : "Plus d'essai aujourd'hui : reviens demain."}`;
 
   const stats: CelebrationStat[] = [
     { label: "Bonnes réponses", value: correct, suffix: ` / ${total}`, icon: "target", color: c.accent },
