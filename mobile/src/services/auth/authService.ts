@@ -5,7 +5,7 @@ import * as Crypto from "expo-crypto";
 import * as Linking from "expo-linking";
 
 import { supabase } from "../supabase/client";
-import { authErrorMessage, GENERIC_MESSAGE } from "../supabase/errors";
+import { authErrorMessage, GENERIC_MESSAGE, isNetworkError } from "../supabase/errors";
 import { type AuthRedirect, parseAuthRedirect } from "./redirect";
 import { normalizeEmail, normalizePseudo } from "./validation";
 
@@ -104,7 +104,9 @@ export async function sendMagicLink(email: string): Promise<AuthOutcome> {
   try {
     const { error } = await supabase.auth.signInWithOtp({
       email: normalizeEmail(email),
-      options: { emailRedirectTo: authRedirectUrl(), shouldCreateUser: true },
+      // Connexion seulement : l'inscription passe par l'écran dédié (pseudo, CGU). Évite aussi qu'un
+      // script crée des comptes et épuise le quota d'emails avec la seule clé publique.
+      options: { emailRedirectTo: authRedirectUrl(), shouldCreateUser: false },
     });
     return error ? fail(error) : { ok: true };
   } catch (error) {
@@ -180,6 +182,8 @@ async function openSessionFromRedirect(redirect: AuthRedirect): Promise<AuthOutc
       case "code": {
         // redirectType vient du code_verifier gardé sur l'appareil (« recovery » si la demande était un mot de passe oublié).
         const { data, error } = await supabase.auth.exchangeCodeForSession(redirect.code);
+        // Hors ligne : le vérificateur PKCE est effacé par auth-js, ce lien ne resservira pas.
+        if (error && isNetworkError(error)) return { ok: false, message: "Pas de connexion. Une fois connecté, redemande un lien depuis l'app." };
         if (error) return fail(error);
         // Présent à l'exécution (auth-js ≥ 2.6x) mais absent du type public.
         const recovery = (data as { redirectType?: string | null }).redirectType === "recovery";

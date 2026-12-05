@@ -41,7 +41,7 @@ export function startPurchasesSession(): () => void {
     void purchases
       .identify(userId, { linkGuest: true })
       .then((customer) => {
-        if (!customer) return;
+        if (!customer) return refresh();
         apply(customer);
         linked = true;
         claim();

@@ -83,7 +83,7 @@ export interface MissedExerciseRow {
 }
 
 /** Statuts renvoyés par la RPC redeem_referral. */
-export type RedeemStatus = "ok" | "code_invalide" | "deja_utilise" | "propre_code" | "trop_tard" | "croise";
+export type RedeemStatus = "ok" | "code_invalide" | "deja_utilise" | "propre_code" | "trop_tard" | "croise" | "email_non_confirme";
 
 export interface RedeemReferralResponse {
   status: RedeemStatus | string;

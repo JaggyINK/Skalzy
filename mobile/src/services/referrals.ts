@@ -41,6 +41,7 @@ export const REDEEM_STATUS_ERRORS: Record<Exclude<RedeemStatus, "ok">, RedeemErr
   propre_code: "own_code",
   trop_tard: "too_late",
   croise: "crossed",
+  email_non_confirme: "unconfirmed",
 };
 
 /** Réponse JSON de redeem_referral -> résultat de l'app. Tout statut inconnu devient une erreur serveur. */

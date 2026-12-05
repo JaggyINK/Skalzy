@@ -47,6 +47,8 @@ export type RedeemError =
   | "too_late"
   /** Parrainage croisé A -> B puis B -> A (serveur : croise). */
   | "crossed"
+  /** Email pas encore confirmé (serveur : email_non_confirme, migration 0008). */
+  | "unconfirmed"
   | "network"
   | "server";
 
@@ -60,6 +62,7 @@ export const REDEEM_ERROR_TEXT: Record<RedeemError, string> = {
   unknown_code: "Ce code n'existe pas. Vérifie l'orthographe.",
   too_late: `Trop tard pour ce compte. Un code se saisit dans les ${REFERRAL_WINDOW_DAYS} jours après l'inscription. Tu peux toujours inviter tes amis avec le tien !`,
   crossed: "Vous ne pouvez pas vous parrainer l'un l'autre. Cette personne a déjà utilisé ton code.",
+  unconfirmed: "Confirme d'abord ton adresse email (lien reçu à l'inscription), puis réessaie.",
   network: "Pas de connexion. Vérifie ton réseau et réessaie.",
   server: "Oups, Puffy n'a pas pu vérifier ce code. Réessaie dans un instant.",
 };

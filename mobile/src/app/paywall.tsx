@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -12,7 +12,7 @@ import { Pressable3D } from "../components/Pressable3D";
 import { Puffy } from "../components/Puffy";
 import { Txt } from "../components/Txt";
 import { LegalLinks } from "../features/legal/LegalLinks";
-import { usePlans } from "../features/purchases/useCatalog";
+import { usePlansStatus } from "../features/purchases/useCatalog";
 import { useWaiverGate } from "../features/purchases/useWaiverGate";
 import { WaiverCheckbox } from "../features/purchases/WaiverCheckbox";
 import { FREE_MODULE_LIMIT } from "../lib/freemium";
@@ -46,10 +46,12 @@ export default function Paywall() {
   const proPurchased = useEntitlements((s) => s.proPurchased);
   const purchase = useEntitlements((s) => s.purchase);
   const restore = useEntitlements((s) => s.restore);
-  const plans = usePlans();
+  const { plans, loaded } = usePlansStatus();
   // Prix du store pas encore reçus (réseau, produits en attente chez Apple) : pas de prix codés en dur
-  // affichés comme réels en production (règle 2.1), mais un message et « Réessayer ».
+  // affichés comme réels en production (règle 2.1). Pendant le chargement : rien d'affiché comme erreur ;
+  // après une réponse sans offre du store : un message et « Réessayer ».
   const storeReady = __DEV__ || plans.some((p) => p.source === "store");
+  const storeFailed = loaded && !storeReady;
   const waiver = useWaiverGate();
   const [plan, setPlan] = useState<PlanId>("annual");
   const [busy, setBusy] = useState(false);
@@ -152,7 +154,8 @@ export default function Paywall() {
           ))}
         </View>
 
-        {!storeReady && (
+        {!storeReady && !storeFailed && <ActivityIndicator accessibilityLabel="Chargement des offres" />}
+        {storeFailed && (
           <View style={[styles.unavailable, { backgroundColor: c.surface }]}>
             <Txt variant="body" center>
               {"Les offres n'ont pas pu être chargées. Vérifie ta connexion, puis réessaie."}

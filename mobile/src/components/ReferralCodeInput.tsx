@@ -25,6 +25,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
   const ownCode = useMyReferralCode();
   const referredOnServer = useAccount((s) => !!s.profile?.referredBy);
   const awaitingServer = useAccount((s) => s.queue.some((op) => op.type === "redeem"));
+  const signedIn = useAccount((s) => s.userId !== null);
   const redeem = useEntitlements((s) => s.redeemReferral);
   const [open, setOpen] = useState(!collapsible || !!pending);
   const [code, setCode] = useState(pending ?? "");
@@ -50,7 +51,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
         </IconText>
         <Txt variant="caption" muted>
           {awaitingServer
-            ? `Code enregistré : tes ${REFEREE_BONUS_DAYS} jours de Skalzy Pro arriveront dès que ton compte sera connecté.`
+            ? `Code enregistré : tes ${REFEREE_BONUS_DAYS} jours de Skalzy Pro arriveront ${signedIn ? "dès le retour du réseau" : "dès que tu auras créé ton compte"}.`
             : `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.`}
         </Txt>
       </Animated.View>

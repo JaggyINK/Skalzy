@@ -19,21 +19,22 @@ export function startPseudoSession(deps: PseudoSessionDeps = { claim: claimPseud
   // Essais définitifs (pris, refusé, trop tôt) : pas de nouvel essai pour ce compte et ce pseudo.
   const settled = new Set<string>();
   // Hors ligne ou erreur : un seul nouvel essai par synchro réussie (pas un appel à chaque changement du store).
-  let retryAfterSync: number | null = null;
+  // undefined = pas d'attente ; null = attendre la 1re synchro réussie.
+  let retryAfterSync: number | null | undefined = undefined;
 
   const tryClaim = () => {
     const account = useAccount.getState();
     const pseudo = pseudoToClaim(account, useSettings.getState().pseudo);
     const key = `${account.userId}:${pseudo}`;
     if (!pseudo || inFlight || settled.has(key)) return;
-    if (retryAfterSync !== null && account.lastSyncAt === retryAfterSync) return;
+    if (retryAfterSync !== undefined && account.lastSyncAt === retryAfterSync) return;
     inFlight = true;
     void deps
       .claim(pseudo)
       .then((result) => {
         if (useAccount.getState().userId !== account.userId) return;
         if (result === "ok") {
-          retryAfterSync = null;
+          retryAfterSync = undefined;
           useAccount.getState().setPseudoLocally(pseudo);
         } else if (result === "too_soon") {
           settled.add(key);

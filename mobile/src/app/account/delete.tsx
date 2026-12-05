@@ -46,7 +46,8 @@ export default function DeleteAccount() {
 
   // Toute la pile (Réglages, onglets de l'ancien compte) est fermée avant de repartir à l'accueil.
   const finish = () => {
-    if (router.canDismiss()) router.dismissAll();
+    // dismissTo("/") ferme la feuille « Compte » ET les écrans de la pile principale (onglets, Réglages).
+    router.dismissTo("/");
     router.replace("/onboarding");
   };
 

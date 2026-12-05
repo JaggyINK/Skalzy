@@ -36,7 +36,8 @@ describe("parrainage serveur : les 6 statuts de redeem_referral", () => {
 
   it("chaque statut d'erreur a son propre message", () => {
     const messages = Object.values(REDEEM_STATUS_ERRORS).map((e) => REDEEM_ERROR_TEXT[e]);
-    expect(new Set(messages).size).toBe(5);
+    expect(new Set(messages).size).toBe(Object.keys(REDEEM_STATUS_ERRORS).length);
+    expect(REDEEM_STATUS_ERRORS.email_non_confirme).toBe("unconfirmed");
     expect(REDEEM_ERROR_TEXT.too_late).toMatch(/7 jours/);
     expect(REDEEM_ERROR_TEXT.crossed).toMatch(/l'un l'autre/);
   });

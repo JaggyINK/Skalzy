@@ -47,6 +47,8 @@ const AUTH_MESSAGES: Record<string, string> = {
   flow_state_expired: "Ce lien a expiré. Demande-en un nouveau.",
   signup_disabled: "Les inscriptions sont fermées pour le moment.",
   user_not_found: "Aucun compte avec cet email.",
+  // Lien magique demandé pour un email sans compte (shouldCreateUser: false).
+  otp_disabled: "Aucun compte avec cet email. Crée d'abord ton compte.",
   session_not_found: "Ta session a expiré. Reconnecte-toi.",
   provider_disabled: "Ce mode de connexion n'est pas encore activé.",
 };

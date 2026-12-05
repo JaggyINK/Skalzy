@@ -113,7 +113,9 @@ export async function updateProfile(client: SupabaseClient, userId: string, patc
 
 /** « Réinitialiser la progression » sur un compte : efface la progression serveur (pas les achats). */
 export async function resetRemoteProgress(client: SupabaseClient, userId: string): Promise<void> {
-  const tables = ["lesson_completions", "module_starts", "quiz_results", "game_completions", "daily_xp", "missed_exercises"];
+  // Sans module_starts : les 3 modules gratuits choisis restent acquis (le serveur refuse leur suppression,
+  // sinon chaque réinitialisation rendrait 3 nouveaux modules gratuits).
+  const tables = ["lesson_completions", "quiz_results", "game_completions", "daily_xp", "missed_exercises"];
   await Promise.all(tables.map(async (t) => unwrap(t, await client.from(t).delete().eq("user_id", userId))));
   unwrap(
     "statistiques",
