@@ -133,11 +133,9 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
         }
         const result = await mockReferralService.redeem({ code, ownCode, alreadyRedeemed: redeemedCode !== null });
         if (result.ok) {
-          set((state) => ({
-            redeemedCode: result.code,
-            pendingReferralCode: null,
-            proUntil: extendProUntil(state.proUntil, result.bonusDays, Date.now()),
-          }));
+          // Pas de Pro avant la validation du serveur (sinon n'importe quel code, hors ligne ou sans compte,
+          // donnait 3 jours de Pro, à répéter). Les jours arrivent avec la réponse du serveur (confirmRedeem).
+          set({ redeemedCode: result.code, pendingReferralCode: null });
           // Invité : attend la création du compte. Connecté hors ligne : attend le réseau.
           account.enqueue({ type: "redeem", code: result.code });
         }

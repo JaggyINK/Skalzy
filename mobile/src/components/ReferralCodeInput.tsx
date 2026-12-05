@@ -50,7 +50,7 @@ export function ReferralCodeInput({ collapsible = false }: ReferralCodeInputProp
         </IconText>
         <Txt variant="caption" muted>
           {awaitingServer
-            ? `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts. Validation finale dès que tu es connecté à ton compte.`
+            ? `Code enregistré : tes ${REFEREE_BONUS_DAYS} jours de Skalzy Pro arriveront dès que ton compte sera connecté.`
             : `${REFEREE_BONUS_DAYS} jours de Skalzy Pro offerts.`}
         </Txt>
       </Animated.View>
