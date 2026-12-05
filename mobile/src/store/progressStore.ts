@@ -3,9 +3,8 @@
 // Point d'accès unique à la progression : les écrans n'utilisent que `useProgress`
 // et les actions ci-dessous. Pour le MVP les données vivent dans AsyncStorage ;
 // pour passer à Supabase, il suffit de remplacer `storage` (ou les actions) ici.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import {
   addHearts,
@@ -66,6 +65,7 @@ import { trainingRewards, type TrainingRewards } from "../lib/motivation/trainin
 import { evaluateTrophies, type NewTrophy, type TrophyMetrics, type TrophyUnlocks } from "../lib/motivation/trophies";
 import type { ConsumableGrant } from "../services/purchases";
 import { initialMotivation, LOCAL_ONLY_PROGRESS_KEYS, migrateProgress, PROGRESS_VERSION } from "./progressMigrations";
+import { safeJSONStorage } from "./safeStorage";
 
 export interface LessonRecord {
   completedAt: string;
@@ -320,7 +320,7 @@ function addXp(xpByDay: Record<string, number>, day: string, amount: number): Re
   return next;
 }
 
-const storage = createJSONStorage<ProgressData>(() => AsyncStorage);
+const storage = safeJSONStorage<ProgressData>();
 
 export const useProgress = create<ProgressStore>()(
   persist(

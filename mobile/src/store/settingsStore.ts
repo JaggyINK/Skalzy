@@ -1,7 +1,6 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { type ThemeId } from "../theme/themes";
 import { useAccount } from "./accountStore";
@@ -13,6 +12,7 @@ import { useProgress } from "./progressStore";
 import { useSocial } from "./socialStore";
 import type { IconName } from "../icons/icons.generated";
 import { isLevel, type Level } from "../lib/levelPath";
+import { safeJSONStorage } from "./safeStorage";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
 
@@ -102,7 +102,7 @@ export const useSettings = create<SettingsData & SettingsActions>()(
     {
       name: "skalzy.settings.v1",
       version: SETTINGS_VERSION,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       migrate: migrateSettings,
       // Les champs ajoutés après coup (apparence, sons) prennent leur valeur par défaut à la relecture.
       partialize: ({ onboarded, themeId, goal, level, dailyMinutes, appearance, soundsEnabled, pseudo }) => ({

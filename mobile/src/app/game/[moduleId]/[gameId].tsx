@@ -141,7 +141,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
                 {game.intro}
               </Markdown>
               <IconText icon="bolt" iconSize={20} gap={4} variant="label" color={c.xp}>
-                Jusqu'à +{game.xp} XP
+                {`Jusqu'à +${game.xp} XP`}
               </IconText>
             </Animated.View>
           </View>

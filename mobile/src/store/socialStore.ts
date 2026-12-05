@@ -1,11 +1,11 @@
 // Ligues et amis : dernière réponse du serveur gardée sur l'appareil (affichage hors ligne),
 // et semaine dont le résultat (promu / relégué) a déjà été montré.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import type { FeedEntry, FriendRequests } from "../lib/social/friends";
 import type { LeagueView } from "../lib/social/league";
+import { safeJSONStorage } from "./safeStorage";
 
 interface SocialData {
   league: LeagueView | null;
@@ -51,7 +51,7 @@ export const useSocial = create<SocialData & SocialTransient & SocialActions>()(
     {
       name: "skalzy.social.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({ league, leagueAt, feed, requests, friendsAt, seenResultWeek }) => ({
         league,
         leagueAt,

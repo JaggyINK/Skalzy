@@ -1,10 +1,10 @@
 // Centre d'alertes : journal local (AsyncStorage). Pour le synchroniser plus tard, il suffit
 // de pousser / relire `alerts` ici (les identifiants sont stables, donc idempotents).
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { addAlerts, type AlertLog, type AppAlert, markAllRead, unreadCount } from "../lib/alerts";
+import { safeJSONStorage } from "./safeStorage";
 
 interface AlertsActions {
   push: (incoming: readonly Omit<AppAlert, "read">[]) => void;
@@ -28,7 +28,7 @@ export const useAlerts = create<AlertLog & AlertsActions>()(
     {
       name: "skalzy.alerts.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({ alerts, knownIds }) => ({ alerts, knownIds }),
     },
   ),

@@ -169,7 +169,8 @@ describe("inventaire des données persistées", () => {
     const direct = sourceFiles(SRC)
       .filter((path) => /AsyncStorage\.setItem|SecureStore\.setItemAsync|AsyncStorage\.multiSet|AsyncStorage\.mergeItem/.test(readFileSync(path, "utf8")))
       .map((path) => path.slice(SRC.length + 1));
-    expect(direct).toEqual([join("services", "supabase", "secureStorage.ts")]);
+    // safeStorage : relais des stores persistés (mêmes noms « skalzy.* », données illisibles effacées).
+    expect(direct.sort()).toEqual([join("services", "supabase", "secureStorage.ts"), join("store", "safeStorage.ts")].sort());
     const secure = readFileSync(join(SRC, "services", "supabase", "secureStorage.ts"), "utf8");
     expect(secure).toMatch(/const PREFIX = "skalzy\./);
   });

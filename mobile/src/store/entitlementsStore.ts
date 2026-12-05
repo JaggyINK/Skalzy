@@ -1,7 +1,6 @@
 // Droits de l'utilisateur : abonnement Pro et jours Pro offerts par le parrainage.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { useNow } from "../hooks/useNow";
 import { isProAt, isTestProActive } from "../lib/pro";
@@ -11,6 +10,7 @@ import { type CustomerInfo, type PlanId, PURCHASE_MESSAGES, purchases } from "..
 import { createServerReferralService, mockReferralService, type RedeemResult } from "../services/referrals";
 import { supabase } from "../services/supabase/client";
 import { useAccount } from "./accountStore";
+import { safeJSONStorage } from "./safeStorage";
 
 interface EntitlementsData {
   proPurchased: boolean;
@@ -160,7 +160,7 @@ export const useEntitlements = create<EntitlementsData & EntitlementsActions>()(
     {
       name: "skalzy.entitlements.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({
         proPurchased,
         plan,

@@ -1,9 +1,9 @@
 // Renonciation au droit de rétractation : exigée avant chaque achat, mémorisée en local avec l'heure.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { runWithWaiver, type WaiverRecord } from "../lib/withdrawal";
+import { safeJSONStorage } from "./safeStorage";
 
 export type { WaiverRecord };
 
@@ -24,7 +24,7 @@ export const useConsent = create<ConsentState>()(
     {
       name: "skalzy.consent.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({ waivers }) => ({ waivers }),
     },
   ),

@@ -2,15 +2,15 @@
 //
 // La session elle-même (jetons) est gérée par supabase-js dans un stockage chiffré
 // (services/supabase/secureStorage.ts). Ici on ne garde que ce qui sert à l'affichage hors ligne.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { isSupabaseConfigured } from "../services/supabase/config";
 import type { SyncStatus } from "../services/sync/engine";
 import type { SyncBase } from "../services/sync/merge";
 import type { MotivationBase } from "../services/sync/motivation";
 import { enqueue, type QueueOp } from "../services/sync/queue";
+import { safeJSONStorage } from "./safeStorage";
 
 export interface AccountProfile {
   pseudo: string | null;
@@ -126,7 +126,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
     {
       name: "skalzy.account.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({
         userId,
         email,

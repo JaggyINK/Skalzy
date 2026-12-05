@@ -1,7 +1,6 @@
 // Notifications : réglages par type, heure du rappel, autorisation iOS et historique de planification.
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 import { type PermissionStatus } from "../lib/notifications/permission";
 import { type PlanHistory, settleHistory } from "../lib/notifications/planner";
@@ -12,6 +11,7 @@ import {
   type NotificationPrefs,
   type PlannedNotification,
 } from "../lib/notifications/types";
+import { safeJSONStorage } from "./safeStorage";
 
 interface NotificationsData extends PlanHistory {
   prefs: NotificationPrefs;
@@ -67,7 +67,7 @@ export const useNotifications = create<NotificationsData & NotificationsActions>
     {
       name: "skalzy.notifications.v1",
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: safeJSONStorage(),
       partialize: ({ prefs, permission, canAskAgain, declinedAt, lastPlan, sent, lastMessage }) => ({
         prefs,
         permission,
