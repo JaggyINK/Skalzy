@@ -478,6 +478,8 @@ write(
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()",
     "  X-Frame-Options: DENY",
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+    // Tout est servi par le site (aucun script, style ou police externe) ; seul le formulaire de liste d'attente part chez Brevo.
+    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.sibforms.com; form-action 'self' https://*.sibforms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
     "/fonts/*",
     "  Cache-Control: public, max-age=31536000, immutable",
     "/img/*",
