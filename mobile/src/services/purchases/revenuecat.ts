@@ -311,16 +311,20 @@ export function createRevenueCatPurchases({
       }
     },
 
-    identify(userId) {
+    identify(userId, options) {
+      const linkGuest = options?.linkGuest === true && userId !== null;
       const run = async (): Promise<CustomerInfo | null> => {
-        // Premier appel : `configure` directement avec le bon appUserID (pas de logIn superflu).
+        // Premier appel : `configure` directement avec le bon appUserID (pas de logIn superflu)…
+        // …sauf s'il reste un invité à relier : configurer avec l'id anonyme en cache, puis logIn,
+        // sinon cet id (et ses achats) serait perdu.
         if (!configured) {
           try {
-            ensureConfigured(userId);
+            ensureConfigured(linkGuest ? null : userId);
           } catch {
             // Déjà signalé par onConfigureError : pas de promesse rejetée (« Uncaught (in promise) »).
+            return null;
           }
-          return null;
+          if (!linkGuest) return null;
         }
         if (userId === currentUserId) return null;
         try {

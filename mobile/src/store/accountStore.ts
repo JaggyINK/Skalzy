@@ -41,6 +41,11 @@ interface AccountData {
   queue: QueueOp[];
   /** Invitation « Sauvegarde ta progression » après la 1re leçon : déjà montrée. */
   invitePromptSeen: boolean;
+  /**
+   * Invité devenu compte : l'id anonyme RevenueCat (qui porte les achats faits sans compte) n'est pas encore
+   * relié au compte, ou les achats pas encore livrés. Retenté au démarrage et au retour au premier plan.
+   */
+  guestLinkPending: boolean;
   /** Bannière de l'accueil masquée (ms). */
   bannerDismissedAt: number | null;
   /** Message à montrer une fois (ex. code de parrainage refusé par le serveur après coup). */
@@ -71,6 +76,7 @@ interface AccountActions {
   markInvitePromptSeen: () => void;
   dismissBanner: (at: number) => void;
   setNotice: (notice: string | null) => void;
+  setGuestLinkPending: (pending: boolean) => void;
 }
 
 const initialAccount = {
@@ -90,6 +96,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
     (set) => ({
       ...initialAccount,
       invitePromptSeen: false,
+      guestLinkPending: false,
       bannerDismissedAt: null,
       notice: null,
       sessionChecked: !isSupabaseConfigured,
@@ -122,6 +129,7 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
       markInvitePromptSeen: () => set({ invitePromptSeen: true }),
       dismissBanner: (bannerDismissedAt) => set({ bannerDismissedAt }),
       setNotice: (notice) => set({ notice }),
+      setGuestLinkPending: (guestLinkPending) => set({ guestLinkPending }),
     }),
     {
       name: "skalzy.account.v1",
@@ -138,9 +146,11 @@ export const useAccount = create<AccountData & AccountTransient & AccountActions
         motivationBase,
         queue,
         invitePromptSeen,
+        guestLinkPending,
         bannerDismissedAt,
         notice,
       }) => ({
+        guestLinkPending,
         userId,
         email,
         provider,

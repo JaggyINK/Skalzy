@@ -13,20 +13,20 @@ export function isGuestToAccount(previousUserId: string | null, nextUserId: stri
 
 /**
  * Appelle claim-purchases (JWT envoyé par supabase-js), puis relit le solde si des achats ont été livrés.
- * Renvoie le nombre d'achats livrés (0 en cas d'erreur).
+ * Renvoie le nombre d'achats livrés, ou null en cas d'erreur (réseau, 429, RevenueCat indisponible) : à retenter.
  */
 export async function claimGuestPurchases(deps: {
   invoke: () => Promise<InvokeResponse>;
   onDelivered: (count: number) => void;
-}): Promise<number> {
+}): Promise<number | null> {
   try {
     const { data, error } = await deps.invoke();
-    if (error) return 0;
+    if (error) return null;
     const delivered = Number((data as { delivered?: unknown } | null)?.delivered ?? 0);
     if (!Number.isFinite(delivered) || delivered <= 0) return 0;
     deps.onDelivered(delivered);
     return delivered;
   } catch {
-    return 0;
+    return null;
   }
 }

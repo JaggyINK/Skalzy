@@ -100,8 +100,11 @@ export interface PurchasesService {
   getCustomerInfo(): Promise<CustomerInfo | null>;
   /** Fenêtre native « Abonnements » d'iOS (marche aussi en sandbox). false si indisponible : ouvrir la page web. */
   manageSubscriptions(): Promise<boolean>;
-  /** Compte Supabase connecté (`logIn`) ou invité (`logOut`, client anonyme). */
-  identify(userId: string | null): Promise<CustomerInfo | null>;
+  /**
+   * Compte Supabase connecté (`logIn`) ou invité (`logOut`, client anonyme). `linkGuest` : relier d'abord
+   * l'id anonyme gardé sur l'appareil (achats faits en invité), même au premier appel après un redémarrage.
+   */
+  identify(userId: string | null, options?: { linkGuest?: boolean }): Promise<CustomerInfo | null>;
   /** Changements de droits poussés par le store (renouvellement, expiration). */
   subscribe(listener: (customer: CustomerInfo) => void): () => void;
 }

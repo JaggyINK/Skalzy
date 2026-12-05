@@ -39,20 +39,20 @@ describe("claim-purchases après le passage invité -> compte", () => {
     expect(resyncs).toEqual([]);
   });
 
-  it.each([401, 502, 503, 500])("erreur %i : silencieuse, aucune relecture", async (status) => {
+  it.each([401, 429, 502, 503, 500])("erreur %i : silencieuse, aucune relecture, à retenter (null)", async (status) => {
     const fake = createFakeSupabase(USER);
     fake.functionHandlers["claim-purchases"] = () => ({ status, body: { error: "x" } });
     const { promise, resyncs } = run(fake);
-    await expect(promise).resolves.toBe(0);
+    await expect(promise).resolves.toBeNull();
     expect(resyncs).toEqual([]);
   });
 
-  it("hors ligne ou exception : silencieuse", async () => {
+  it("hors ligne ou exception : silencieuse, à retenter (null)", async () => {
     const fake = createFakeSupabase(USER);
     fake.setOffline(true);
-    await expect(run(fake).promise).resolves.toBe(0);
+    await expect(run(fake).promise).resolves.toBeNull();
     await expect(
       claimGuestPurchases({ invoke: () => Promise.reject(new Error("boom")), onDelivered: () => undefined }),
-    ).resolves.toBe(0);
+    ).resolves.toBeNull();
   });
 });
