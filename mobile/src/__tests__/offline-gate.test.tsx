@@ -1,5 +1,7 @@
 import { act, render, screen } from "@testing-library/react-native";
 
+import { isOffline, OfflineGate } from "../features/offline/OfflineGate";
+
 const network = { isConnected: true as boolean | undefined, isInternetReachable: true as boolean | undefined };
 jest.mock("expo-network", () => ({
   useNetworkState: () => network,
@@ -17,7 +19,6 @@ jest.mock("@react-native-async-storage/async-storage", () =>
 );
 jest.mock("expo-haptics", () => ({ impactAsync: jest.fn(), selectionAsync: jest.fn(), notificationAsync: jest.fn(), ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
 
-import { isOffline, OfflineGate } from "../features/offline/OfflineGate";
 
 describe("hors connexion : l'app devient indisponible", () => {
   beforeEach(() => jest.useFakeTimers());
