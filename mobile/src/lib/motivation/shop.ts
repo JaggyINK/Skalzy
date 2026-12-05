@@ -94,7 +94,7 @@ export function buyFreeze(gems: number, freezes: number): ShopResult<{ gems: num
   return { ok: true, gems: spent.balance, freezes: freezes + 1 };
 }
 
-/** Recharge de vies (+5) : 350 gemmes, version gratuite seulement (inutile avec Pro). */
+/** Recharge de vies (remplit jusqu'à 5) : 350 gemmes, version gratuite seulement (inutile avec Pro). */
 export function buyHeartsRefill(gems: number, isPro: boolean): ShopResult<{ gems: number; hearts: number }> {
   if (isPro) return { ok: false, reason: "pro" };
   const spent = spendGems(gems, HEARTS_REFILL_COST);

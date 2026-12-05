@@ -20,7 +20,7 @@ import { usePackCheckout } from "../features/lives/usePackCheckout";
 import { confirmGemsPurchase } from "../features/motivation/confirmGemsPurchase";
 import { ScreenNav } from "../features/motivation/ScreenNav";
 import { useStreakRepair } from "../features/motivation/StreakNoticeCard";
-import { formatDuration } from "../lib/gamification";
+import { formatDuration, MAX_HEARTS } from "../lib/gamification";
 import { formatGems } from "../lib/motivation/gems";
 import {
   FREEZE_COST,
@@ -57,6 +57,7 @@ export default function Shop() {
   const equipOutfit = useProgress((s) => s.equipOutfit);
   const isPro = useIsPro();
   const lives = useLives();
+  const refillUseless = lives.unlimited || lives.count >= MAX_HEARTS;
   const repair = useStreakRepair();
   const { gemPacks, checkout, openCheckout, closeCheckout, buyProduct, pending } = usePackCheckout();
   // Lien direct vers une catégorie (`/shop?category=prestige`), sinon celle du skin porté ; `/shop?section=gems` : packs de gemmes.
@@ -245,12 +246,14 @@ export default function Shop() {
         {!isPro && (
           <ShopRow
             icon="heart"
-            title={`Recharge de vies (+${HEARTS_REFILL_AMOUNT})`}
-            subtitle={lives.unlimited ? "Tes vies sont déjà illimitées : garde-la pour plus tard" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
-            price={formatGems(HEARTS_REFILL_COST)}
-            gems
-            affordable={gems >= HEARTS_REFILL_COST}
-            onPress={() => confirmGemsPurchase(`+${HEARTS_REFILL_AMOUNT} vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
+            title={`Recharge de vies (jusqu'à ${HEARTS_REFILL_AMOUNT})`}
+            subtitle={lives.unlimited ? "Tes vies sont déjà illimitées" : `Tu as ${lives.count} vie${lives.count > 1 ? "s" : ""}`}
+            // Vies pleines ou illimitées : rien à recharger (pas de gemmes dépensées pour rien).
+            price={refillUseless ? "Déjà pleines" : formatGems(HEARTS_REFILL_COST)}
+            gems={!refillUseless}
+            affordable={gems >= HEARTS_REFILL_COST && !refillUseless}
+            disabled={refillUseless}
+            onPress={() => confirmGemsPurchase(`Recharge de vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
           />
         )}
 

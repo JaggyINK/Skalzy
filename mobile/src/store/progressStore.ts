@@ -513,7 +513,12 @@ export const useProgress = create<ProgressStore>()(
       buyHeartsRefill: (isPro) => {
         const state = get();
         const result = buyHeartsRefill(state.gems, isPro);
-        if (result.ok) set({ gems: result.gems, hearts: addHearts(state.hearts, result.hearts, Date.now()) });
+        if (result.ok) {
+          // Même règle que sur un compte (spend_gems) : remplir jusqu'à 5, jamais au-delà.
+          const now = Date.now();
+          const hearts = normalizeHearts(state.hearts, now);
+          set({ gems: result.gems, hearts: hearts.count >= MAX_HEARTS ? hearts : { count: MAX_HEARTS, updatedAt: now } });
+        }
         return result;
       },
       buyOutfit: (id) => {
