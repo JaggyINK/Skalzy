@@ -341,9 +341,17 @@ export const useProgress = create<ProgressStore>()(
         const now = new Date();
         const previous = state.completedGames[gameId];
         const perfect = score >= 1;
+        // Récompense au mérite : XP selon le score, gemmes à partir de la moitié de bonnes réponses
+        // (rejouer en perdant exprès ne rapporte plus autant qu'une partie réussie).
+        const earnsGems = score >= 0.5;
         const { patch, summary, claims } = rewardSession(
           state,
-          { xp, gems: gameGems(), claims: gameClaims(gameId, previous ? newAttemptId() : null), events: [{ type: "game", perfect }] },
+          {
+            xp: Math.round(xp * Math.min(1, Math.max(0, score))),
+            gems: earnsGems ? gameGems() : 0,
+            claims: earnsGems ? gameClaims(gameId, previous ? newAttemptId() : null) : [],
+            events: [{ type: "game", perfect }],
+          },
           now,
         );
         set({

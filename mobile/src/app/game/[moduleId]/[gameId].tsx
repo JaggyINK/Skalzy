@@ -94,7 +94,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
         pose={pct >= 50 ? "fete" : "bravo"}
         confetti={pct >= 50}
         stats={[
-          { label: "XP gagnés", value: game.xp, prefix: "+", icon: "bolt", color: c.xp },
+          { label: "XP gagnés", value: Math.round(game.xp * Math.min(1, Math.max(0, phase.outcome.score))), prefix: "+", icon: "bolt", color: c.xp },
           { label: "Gemmes", value: phase.rewards.gems, prefix: "+", icon: "gem", color: c.gem },
           { label: "Score", value: pct, suffix: " %", icon: "target", color: c.accent },
         ]}
@@ -141,7 +141,7 @@ function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skip
                 {game.intro}
               </Markdown>
               <IconText icon="bolt" iconSize={20} gap={4} variant="label" color={c.xp}>
-                +{game.xp} XP
+                Jusqu'à +{game.xp} XP
               </IconText>
             </Animated.View>
           </View>
