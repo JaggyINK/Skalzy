@@ -77,8 +77,8 @@ describe("état illimité", () => {
 
 describe("révisions restantes", () => {
   it("indique combien il en reste aujourd'hui", () => {
-    expect(reviewHint({ left: 3, enoughExercises: true, canEarn: true }, false)).toBe("3 révisions récompensées restantes aujourd'hui.");
-    expect(reviewHint({ left: 1, enoughExercises: true, canEarn: true }, false)).toBe("1 révision récompensée restante aujourd'hui.");
+    expect(reviewHint({ left: 3, enoughExercises: true, canEarn: true }, false)).toBe("Encore 3 vies à gagner en révision aujourd'hui.");
+    expect(reviewHint({ left: 1, enoughExercises: true, canEarn: true }, false)).toBe("Encore 1 vie à gagner en révision aujourd'hui.");
   });
 
   it("explique pourquoi on ne gagne pas de vie", () => {

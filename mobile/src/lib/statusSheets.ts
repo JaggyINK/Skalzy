@@ -94,8 +94,8 @@ export interface ReviewAvailability {
 export function reviewHint(review: ReviewAvailability, livesFull: boolean): string {
   if (!review.enoughExercises) return "Termine une leçon pour débloquer la révision.";
   if (review.left === 0) return "Plus de vie à gagner en révision aujourd'hui : reviens demain.";
-  const left = `${review.left} révision${review.left > 1 ? "s" : ""} récompensée${review.left > 1 ? "s" : ""} restante${review.left > 1 ? "s" : ""} aujourd'hui`;
-  if (livesFull) return `Tes vies sont pleines : la révision ne rend pas de vie pour l'instant. ${left}.`;
+  const left = `encore ${review.left} vie${review.left > 1 ? "s" : ""} à gagner en révision aujourd'hui`;
+  if (livesFull) return `Tes vies sont pleines : tu peux t'entraîner, la révision rendra une vie quand il t'en manquera (${left}).`;
   return `${left.charAt(0).toUpperCase()}${left.slice(1)}.`;
 }
 

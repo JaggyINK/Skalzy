@@ -40,10 +40,19 @@ export function LivesSheet({ packsFirst = false }: { packsFirst?: boolean }) {
         <InfoRow
           icon="refresh"
           title="Une révision réussie : +1 vie"
-          detail={`${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE}, ${REVIEW_DAILY_LIMIT} fois par jour au maximum.`}
+          detail={`${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE}. Jusqu'à ${REVIEW_DAILY_LIMIT} vies gagnées par jour (seules les révisions qui rendent une vie comptent).`}
           value={`${review.left}/${REVIEW_DAILY_LIMIT}`}
         />
-        <Button label="Réviser" icon="refresh" variant="secondary" onPress={() => router.push("/review")} disabled={!review.enoughExercises} accessibilityHint={reviewHint(review, full)} />
+        {/* Plus de vie à gagner (quota du jour atteint ou vies pleines) : on propose l'entraînement libre,
+            pour ne pas laisser croire à une révision qui rendrait une vie. */}
+        <Button
+          label={review.canEarn ? "Réviser" : "S'entraîner"}
+          icon="refresh"
+          variant="secondary"
+          onPress={() => router.push(review.canEarn ? "/review" : { pathname: "/review", params: { mode: "training" } })}
+          disabled={!review.enoughExercises}
+          accessibilityHint={reviewHint(review, full)}
+        />
         <Txt variant="caption" muted center>
           {reviewHint(review, full)}
         </Txt>

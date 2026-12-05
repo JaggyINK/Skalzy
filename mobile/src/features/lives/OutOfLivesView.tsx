@@ -66,8 +66,8 @@ export function OutOfLivesView({ onWait, onReview, onResume, resumeLabel }: OutO
   const reviewCaption = !review.enoughExercises
     ? "Termine une leçon pour débloquer la révision."
     : review.left === 0
-      ? "Plus de révision aujourd'hui : reviens demain !"
-      : `${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE} · ${review.left} révision${review.left > 1 ? "s" : ""} restante${review.left > 1 ? "s" : ""} aujourd'hui`;
+      ? "Tu as gagné tes 3 vies de révision du jour : reviens demain !"
+      : `${REVIEW_PASS_CORRECT} bonnes réponses sur ${REVIEW_SIZE} · encore ${review.left} vie${review.left > 1 ? "s" : ""} à gagner en révision aujourd'hui`;
 
   return (
     <ScrollView
