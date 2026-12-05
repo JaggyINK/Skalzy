@@ -1,6 +1,6 @@
 # Skalzy — Cahier des charges (v0.3)
 
-_Dernière mise à jour : 04/12/2026. Légende : [x] fait et vérifié · [~] en cours · [ ] à faire._
+_Dernière mise à jour : 05/12/2026. Légende : [x] fait et vérifié · [~] en cours · [ ] à faire._
 
 > Application **iOS** d'apprentissage de l'e-commerce, au format Mimo / Duolingo :
 > leçons courtes, exercices interactifs, gamification.
@@ -201,6 +201,18 @@ Motivation façon Duolingo :
 - [~] **Pseudo unique** (ligues, amis ; 3 à 20 caractères, majuscules ignorées) : choisi à la fin de l'accueil avec vérification de disponibilité en direct, repris à l'inscription par email, donné au compte à sa création (Apple ou email), modifiable dans le Profil, rappel dans l'onglet Ligue ; migration `0006_unique_pseudo.sql` (index unique, `pseudo_available`, `set_my_pseudo`) ; plus de prénom Apple — tsc, lint, 418 tests ; **reste : exécuter la migration 0006 sur Supabase, tester sur TestFlight**
 - [x] Passer du mensuel à l'annuel : bouton « Changer de formule » (abonnements Apple) sur l'écran Pro des abonnés
 - [~] **Pseudo modifiable une fois tous les 90 jours** (premier choix libre ; règle rappelée à l'accueil, à l'inscription et dans le Profil ; confirmation avec la date ; « Modifiable à nouveau le … ») et **gains de gemmes divisés par ~3** (≈ 35/jour : leçon 2, sans faute +2, mini-jeu 2, quiz 10, quêtes 4 à 8, coffre 10, trophées 5/10/20/40, plafond 300/jour) — migration `0007_pseudo_90j_gemmes.sql`, tsc, lint, 424 tests ; **reste : exécuter la migration 0007, build 9**
+- [~] **Audit de sécurité (05/12/2026, 8 analyses en parallèle)** — corrigé et vérifié (tsc, lint, 433 tests jest, 28 tests serveur, migrations 0001→0008 rejouées dans un Postgres local avec tests d'attaque) :
+  - [x] Connexion forcée par lien fabriqué (flux PKCE seul, jetons et token_hash refusés, écran « nouveau mot de passe » réservé au lien de récupération)
+  - [x] Contenu payant par lien direct (leçons, quiz, mini-jeux protégés) ; modules ouverts pendant le Pro qui restaient gratuits ; 3 places gratuites aussi côté serveur
+  - [x] Gemmes : catalogue serveur du contenu, rejouer = 1 fois par jour, trophées vérifiés, plafonds réduits ; mini-jeux : XP selon le score
+  - [x] Parrainage : une personne réelle = un code (empreinte email/Apple), 10 jours max par an pour le parrain, plus de Pro local non vérifié
+  - [x] Ligues sans XP futur ; vies au rythme de la recharge ; pseudos latins filtrés (insultes, sosies, noms réservés), course des 90 jours fermée
+  - [x] Signaler / bloquer (classement, amis, recherche) ; joueurs bloqués masqués en ligue ; table `reports` (à traiter sous 24 h)
+  - [x] Suppression : registre d'achats anonymisé ; purge des comptes non confirmés (7 j), inactifs (3 ans), signalements (1 an)
+  - [x] Achats : jamais simulés en production, essai gratuit seulement si éligible, pas de prix factices, Pro retiré à la déconnexion, achats invités retentés jusqu'à livraison, claim-purchases limité à 6/h ; paywall : montant facturé en principal
+  - [x] Calcul m03 (réponses négatives) ; recharge de vies homogène ; stores corrompus ; retour sûr ; onboarding non rejouable ; CSP du site ; garde-fou EAS
+  - [ ] **Toi** : migration `0008_durcissement_audit.sql`, redéployer `claim-purchases`, réglages du dashboard Supabase (voir le rapport), build 9
+  - [ ] Plus tard : XP compté deux fois si la réponse réseau se perd, progression hors ligne effacée si la session expire, remboursement de vies illimitées non répercuté, déblocage depuis les Réglages, délai avant nouvelle demande d'ami, identifiant public distinct de l'UUID (RevenueCat)
 - [~] **Toi** : adhérer au médiateur CM2C ; compléter adresse, SIRET, TVA et dates dans `docs/legal/` ; brancher Brevo (SMTP) dans Supabase — documents complétés et Brevo branché ; restent l'adhésion CM2C et le SIRET
 - [ ] Suppression automatique des comptes inactifs depuis 3 ans (annoncée dans la politique de confidentialité)
 - [ ] Synchroniser le niveau avec Supabase (colonne `profiles.level` à ajouter ; gardé en local pour l'instant)
