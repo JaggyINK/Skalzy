@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 // Menu d'un autre joueur (classement, amis) : signaler et bloquer. Exigé par l'App Store (règle 1.2)
 // pour tout contenu publié par les utilisateurs : ici, les pseudos.
 import { ActionSheetIOS } from "react-native";
@@ -34,9 +35,13 @@ interface PlayerMenuActions {
   onBlock: () => void;
 }
 
-/** Feuille d'actions : retirer (amis), signaler, bloquer (destructif). */
+/** Profil public d'un joueur (Puffy, aquarium, stats, vitrine). */
+export const openPlayerProfile = (userId: string) => router.push({ pathname: "/player/[id]", params: { id: userId } });
+
+/** Feuille d'actions : voir le profil, retirer (amis), signaler, bloquer (destructif). */
 export function openPlayerMenu(player: { userId: string; pseudo: string }, actions: PlayerMenuActions) {
   const items: { label: string; run: () => void }[] = [
+    { label: "Voir le profil", run: () => openPlayerProfile(player.userId) },
     ...(actions.onRemove ? [{ label: "Retirer des amis", run: actions.onRemove }] : []),
     { label: "Signaler", run: () => reportPlayer(player) },
     { label: "Bloquer", run: actions.onBlock },

@@ -12,6 +12,8 @@ interface PuffyData {
   autoFeedPro: boolean;
   /** Poissons et décors achetés (aquarium du Profil). */
   aquarium: string[];
+  /** Trophées en vitrine sur le profil public (3 au plus). */
+  showcase: string[];
 }
 
 interface PuffyActions {
@@ -27,6 +29,7 @@ interface PuffyActions {
   setAutoFeedPro: (on: boolean) => void;
   /** Ajoute des objets (achat, ou relecture du compte) ; jamais de retrait. */
   addAquariumItems: (ids: readonly string[]) => void;
+  setShowcase: (ids: string[]) => void;
 }
 
 /** Compagnon Puffy : faim, câlins, jeux et questions surprises. Gardé sur l'appareil. */
@@ -36,6 +39,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       care: emptyCare(),
       autoFeedPro: false,
       aquarium: [],
+      showcase: [],
       ensureStarted: () => {
         const { care } = get();
         if (care.sinceDay === null) set({ care: { ...care, sinceDay: dayKey(new Date()) } });
@@ -50,6 +54,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       },
       answerSurprise: (correct) => set({ care: surpriseAnswered(get().care, correct) }),
       setAutoFeedPro: (autoFeedPro) => set({ autoFeedPro }),
+      setShowcase: (showcase) => set({ showcase: showcase.slice(0, 3) }),
       addAquariumItems: (ids) => {
         const current = get().aquarium;
         const fresh = ids.filter((id) => isAquariumId(id) && !current.includes(id));
@@ -60,7 +65,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       name: "skalzy.puffy.v1",
       version: 1,
       storage: safeJSONStorage(),
-      partialize: ({ care, autoFeedPro, aquarium }) => ({ care, autoFeedPro, aquarium }),
+      partialize: ({ care, autoFeedPro, aquarium, showcase }) => ({ care, autoFeedPro, aquarium, showcase }),
       // Champs ajoutés plus tard : valeurs par défaut.
       merge: (persisted, current) => {
         const data = (persisted ?? {}) as Partial<PuffyData>;

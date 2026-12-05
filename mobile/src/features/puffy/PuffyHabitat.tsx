@@ -4,7 +4,10 @@ import Animated, { FadeOut, ZoomIn } from "react-native-reanimated";
 
 import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
+import { ProgressBar } from "../../components/ProgressBar";
 import { Puffy } from "../../components/Puffy";
+import { TOTAL_LESSONS, useEvolutionStage, useLessonsDone, useNextEvolution } from "../../hooks/useEvolution";
+import { EVOLUTIONS } from "../../lib/puffy/evolution";
 import { Txt } from "../../components/Txt";
 import { FEED_COST } from "../../lib/puffy/care";
 import { radius, space } from "../../theme/tokens";
@@ -41,6 +44,7 @@ export function PuffyHabitat({ title }: { title: string }) {
       <Txt variant="title" accessibilityRole="header" center numberOfLines={2}>
         {title}
       </Txt>
+      <EvolutionProgress />
       <Animated.View key={p.line} entering={ZoomIn.springify().damping(14)} exiting={FadeOut}>
         <Txt variant="caption" muted center accessibilityLiveRegion="polite">
           {p.line}
@@ -48,6 +52,38 @@ export function PuffyHabitat({ title }: { title: string }) {
       </Animated.View>
 
       <CompanionActions companion={p} />
+    </View>
+  );
+}
+
+/** Forme actuelle de Puffy et avancée vers la suivante (leçons terminées dans tout le programme). */
+function EvolutionProgress() {
+  const c = useColors();
+  const stage = useEvolutionStage();
+  const done = useLessonsDone();
+  const next = useNextEvolution();
+  const current = EVOLUTIONS[stage];
+  if (!next) {
+    return (
+      <Txt variant="label" color={c.accent} center>
+        {`${current.name} · forme ultime atteinte`}
+      </Txt>
+    );
+  }
+  const from = current.threshold * TOTAL_LESSONS;
+  const to = next.evolution.threshold * TOTAL_LESSONS;
+  const ratio = Math.max(0, Math.min(1, (done - from) / Math.max(1, to - from)));
+  return (
+    <View style={styles.evolution} accessible accessibilityLabel={`${current.name}. Encore ${next.lessonsLeft} leçons pour évoluer en ${next.evolution.name}.`}>
+      <View style={styles.evolutionHead}>
+        <Txt variant="label" color={c.accent}>
+          {current.name}
+        </Txt>
+        <Txt variant="caption" muted>
+          {`${next.lessonsLeft} leçon${next.lessonsLeft > 1 ? "s" : ""} avant ${next.evolution.name}`}
+        </Txt>
+      </View>
+      <ProgressBar value={ratio} height={8} accessibilityLabel="Avancée vers la prochaine forme" />
     </View>
   );
 }
@@ -90,4 +126,6 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: space.sm },
   flex: { flex: 1 },
   hint: { flexDirection: "row", alignItems: "center", gap: space.xs },
+  evolution: { gap: 4 },
+  evolutionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: space.sm },
 });

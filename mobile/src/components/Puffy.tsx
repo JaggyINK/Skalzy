@@ -19,6 +19,9 @@ import { useProgress } from "../store/progressStore";
 import { getTheme, type ThemeId } from "../theme/themes";
 import { useTheme } from "../theme/useTheme";
 import { AquariumBubbles } from "./AquariumBubbles";
+import { useEvolutionStage } from "../hooks/useEvolution";
+import { EVOLUTIONS, type EvolutionStage } from "../lib/puffy/evolution";
+import { getEvolutionImage } from "../mascot/evolutionImages";
 
 interface PuffyProps {
   size?: number;
@@ -35,6 +38,8 @@ interface PuffyProps {
   outfit?: OutfitId | null;
   /** Bulles d'aquarium autour de Puffy (par défaut : grand Puffy qui flotte). */
   bubbles?: boolean;
+  /** Forme évoluée (profil d'un autre joueur) ; par défaut celle de l'utilisateur. */
+  stage?: EvolutionStage;
 }
 
 /** En dessous, Puffy est une icône (listes, en-têtes) : pas de bulles. */
@@ -46,13 +51,19 @@ const BUBBLES_MIN_SIZE = 110;
  * oups secoue, réfléchit s'incline, gonfle grossit, dégonfle rétrécit. « Réduire les animations » :
  * rien ne bouge (seule la taille finale de gonfle / dégonfle est appliquée, sans mouvement).
  */
-export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit, bubbles }: PuffyProps) {
+export function Puffy({ size: baseSize = 160, pose = "base", theme, float = true, reactKey, style, accessibilityLabel, outfit, bubbles, stage }: PuffyProps) {
   const current = useTheme();
   const equipped = useProgress((s) => s.equippedOutfit);
+  const ownStage = useEvolutionStage();
   const worn = outfit === undefined ? equipped : outfit;
   const themeId = theme ?? current.id;
+  // Une tenue portée s'affiche sur le Puffy de départ ; sinon, sa forme évoluée (plus grande à chaque forme).
   const dressed = getOutfitImage(themeId, worn);
-  const motion = dressed ? poseMotion(pose) : "none";
+  const form = stage ?? ownStage;
+  const evolved = dressed ? null : getEvolutionImage(themeId, form);
+  const single = dressed ?? evolved;
+  const size = evolved ? Math.round(baseSize * EVOLUTIONS[form].scale) : baseSize;
+  const motion = single ? poseMotion(pose) : "none";
   const reduceMotion = useReduceMotion();
   const offset = useSharedValue(0);
   const breath = useSharedValue(1);
@@ -160,11 +171,11 @@ export function Puffy({ size = 160, pose = "base", theme, float = true, reactKey
       importantForAccessibility={accessibilityLabel ? "yes" : "no-hide-descendants"}
     >
       <Image
-        source={dressed ?? getPuffy(themeId, pose)}
+        source={single ?? getPuffy(themeId, pose)}
         style={{ width: size, height: size }}
         contentFit="contain"
         // Habillé : même image pour toutes les poses (aucun fondu, donc aucun clignotement).
-        transition={dressed ? 0 : 150}
+        transition={single ? 0 : 150}
       />
     </Animated.View>
   );

@@ -13,6 +13,7 @@ import {
 import type { TrophyMetrics } from "../../lib/motivation/trophies";
 import { useEntitlements } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
+import { usePuffy } from "../../store/puffyStore";
 
 const MODULE_IDS = MODULES.map((m) => m.id);
 export const MODULE_TOTAL = MODULE_IDS.length;
@@ -26,10 +27,29 @@ export function useTrophyMetrics(): TrophyMetrics {
   const completedGames = useProgress((s) => s.completedGames);
   const passedQuizzes = useProgress((s) => s.passedQuizzes);
   const referrals = useEntitlements((s) => s.creditedReferrals);
+  const activeDays = useProgress((s) => s.activeDays);
+  const xpByDay = useProgress((s) => s.xpByDay);
+  const outfits = useProgress((s) => s.outfits.length);
+  const puffy = usePuffy((s) => s.care);
+  // Mêmes entrées que l'évaluation des trophées (services/motivation/session.ts).
   return useMemo(
     () =>
-      trophyMetrics({ xp, streakCount, learning, completedLessons, completedGames, passedQuizzes, moduleIds: MODULE_IDS, referrals }),
-    [xp, streakCount, learning, completedLessons, completedGames, passedQuizzes, referrals],
+      trophyMetrics({
+        xp,
+        streakCount,
+        learning,
+        completedLessons,
+        completedGames,
+        passedQuizzes,
+        moduleIds: MODULE_IDS,
+        referrals,
+        modules: MODULES,
+        activeDays,
+        xpByDay,
+        outfits,
+        puffy,
+      }),
+    [xp, streakCount, learning, completedLessons, completedGames, passedQuizzes, referrals, activeDays, xpByDay, outfits, puffy],
   );
 }
 

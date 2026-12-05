@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
-import { FlatList, type ListRenderItem, RefreshControl, StyleSheet, View } from "react-native";
+import { FlatList, type ListRenderItem, Pressable, RefreshControl, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -30,7 +30,7 @@ import {
 import { refreshLeague, socialApi, SOCIAL_ERROR_TEXT } from "../../services/social";
 import { IconButton } from "../../components/IconButton";
 import { showToast } from "../../components/Toast";
-import { openPlayerMenu } from "../../features/social/playerMenu";
+import { openPlayerMenu, openPlayerProfile } from "../../features/social/playerMenu";
 import { useAccount } from "../../store/accountStore";
 import { useSocial } from "../../store/socialStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
@@ -259,16 +259,22 @@ const MemberRow = memo(function MemberRow({ member, index }: { member: LeagueMem
   const zoneText = member.zone === "promotion" ? ", zone de promotion" : member.zone === "relegation" ? ", zone de relégation" : "";
   return (
     <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 30).duration(260)}>
-      <View
-        style={[
+      <Pressable
+        // Toucher un autre joueur ouvre son profil public.
+        onPress={!member.isMe && member.userId ? () => openPlayerProfile(member.userId) : undefined}
+        disabled={member.isMe || !member.userId}
+        accessibilityRole={!member.isMe && member.userId ? "button" : undefined}
+        accessibilityHint={!member.isMe && member.userId ? "Ouvre son profil" : undefined}
+        style={({ pressed }) => [
           styles.row,
           { borderColor: member.isMe ? c.primary : c.line, backgroundColor: member.isMe ? c.tint : c.bg },
           member.zone === "relegation" && !member.isMe && { backgroundColor: c.errorTint },
+          pressed && { opacity: 0.7 },
         ]}
         accessible
         accessibilityLabel={`${rankLabel(member.rank)}, ${member.isMe ? "toi" : member.pseudo}, ${member.xp} XP${zoneText}`}
         // La ligne est lue d'un bloc par VoiceOver : le menu « … » passe par une action (règle App Store 1.2).
-        accessibilityActions={!member.isMe && member.userId ? [{ name: "menu", label: "Signaler ou bloquer" }] : undefined}
+        accessibilityActions={!member.isMe && member.userId ? [{ name: "menu", label: "Voir le profil, signaler ou bloquer" }] : undefined}
         onAccessibilityAction={(e) => e.nativeEvent.actionName === "menu" && openMemberMenu(member)}
       >
         <View style={[styles.zoneBar, { backgroundColor: zoneColor }]} />
@@ -297,7 +303,7 @@ const MemberRow = memo(function MemberRow({ member, index }: { member: LeagueMem
             accessibilityLabel={`Options pour ${member.pseudo} : signaler ou bloquer`}
           />
         ) : null}
-      </View>
+      </Pressable>
     </Animated.View>
   );
 });

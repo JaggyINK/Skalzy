@@ -14,6 +14,7 @@ import {
   type SendRequestStatus,
 } from "../../lib/social/friends";
 import { type LeagueView, parseLeague } from "../../lib/social/league";
+import { parsePlayerCard, type PlayerCard } from "../../lib/social/playerCard";
 
 /**
  * - `offline` : pas de réseau ;
@@ -85,6 +86,9 @@ export function createSocialApi({ client, isNetworkError, now = Date.now }: Soci
       call("report_user", { target, reason }, (d) => (d === "ok" || d === "invalid" || d === "plafond" ? d : null)),
     getFriendRequests: (): Promise<SocialResult<FriendRequests>> => call("get_friend_requests", undefined, parseFriendRequests),
     getFriendsFeed: (): Promise<SocialResult<FeedEntry[]>> => call("get_friends_feed", undefined, parseFriendsFeed),
+    getPlayerCard: (target: string): Promise<SocialResult<PlayerCard | "missing">> => call("get_player_card", { p_user: target }, parsePlayerCard),
+    setShowcase: (trophyIds: string[]): Promise<SocialResult<string>> =>
+      call("set_showcase", { trophy_ids: trophyIds }, (d) => ((d as { status?: unknown } | null)?.status as string | undefined) ?? null),
   };
 }
 

@@ -6,21 +6,26 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 import { useReduceMotion } from "../../hooks/useReduceMotion";
 import { AQUARIUM_ITEMS, type AquariumItem } from "../../lib/puffy/aquarium";
 import { usePuffy } from "../../store/puffyStore";
+import type { ThemeId } from "../../theme/themes";
 import { useTheme } from "../../theme/useTheme";
 import { AQUARIUM_IMAGES, decorFor } from "./decor";
 
 interface AquariumSceneProps {
   /** Puffy, posé au centre, entre les décors du fond et ceux de devant. */
   children?: React.ReactNode;
+  /** Aquarium d'un autre joueur : ses objets et son thème (sinon ceux de l'utilisateur). */
+  items?: readonly string[];
+  themeId?: ThemeId;
 }
 
 /**
  * Bac de l'aquarium : fond du thème, décors posés au fond et poissons qui nagent doucement d'un bord à l'autre.
  * Purement décoratif pour VoiceOver (Puffy, au centre, reste accessible).
  */
-export function AquariumScene({ children }: AquariumSceneProps) {
+export function AquariumScene({ children, items: shown, themeId }: AquariumSceneProps) {
   const theme = useTheme();
-  const owned = usePuffy((s) => s.aquarium);
+  const mine = usePuffy((s) => s.aquarium);
+  const owned = shown ?? mine;
   const [box, setBox] = useState({ width: 0, height: 0 });
   const onLayout = (e: LayoutChangeEvent) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height });
   const items = AQUARIUM_ITEMS.filter((i) => owned.includes(i.id) && AQUARIUM_IMAGES[i.id] !== undefined);
@@ -29,7 +34,7 @@ export function AquariumScene({ children }: AquariumSceneProps) {
 
   return (
     <View style={StyleSheet.absoluteFill} onLayout={onLayout}>
-      <Image source={decorFor(theme.id, theme.scheme)} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="bottom" accessibilityIgnoresInvertColors />
+      <Image source={decorFor(themeId ?? theme.id, theme.scheme)} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="bottom" accessibilityIgnoresInvertColors />
       {box.height > 0 && back.map((item) => <Placed key={item.id} item={item} box={box} />)}
       {children}
       {box.height > 0 && front.map((item) => <Placed key={item.id} item={item} box={box} />)}

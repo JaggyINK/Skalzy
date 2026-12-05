@@ -68,3 +68,17 @@ describe("aquarium", () => {
     }
   });
 });
+
+describe("évolutions de Puffy", () => {
+  it("formes selon la part du programme : 15 %, 40 %, 70 %, 100 %", () => {
+    const { evolutionStage, nextEvolution } = jest.requireActual("../lib/puffy/evolution") as typeof import("../lib/puffy/evolution");
+    expect(evolutionStage(0, 231)).toBe(0);
+    expect(evolutionStage(35, 231)).toBe(1);
+    expect(evolutionStage(100, 231)).toBe(2);
+    expect(evolutionStage(162, 231)).toBe(3);
+    expect(evolutionStage(230, 231)).toBe(3);
+    expect(evolutionStage(231, 231)).toBe(4);
+    expect(nextEvolution(0, 231)).toMatchObject({ evolution: { stage: 1 }, lessonsLeft: 35 });
+    expect(nextEvolution(231, 231)).toBeNull();
+  });
+});

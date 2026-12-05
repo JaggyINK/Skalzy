@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { memo, useCallback, useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -12,6 +12,12 @@ import { useProgress } from "../store/progressStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { Icon, IconText } from "../components/Icon";
+import * as Haptics from "expo-haptics";
+import { IconButton } from "../components/IconButton";
+import { showToast } from "../components/Toast";
+import { SOCIAL_ERROR_TEXT, socialApi } from "../services/social";
+import { useAccount } from "../store/accountStore";
+import { usePuffy } from "../store/puffyStore";
 
 /** Trophées à paliers : palier atteint, avancement vers le suivant, gemmes à gagner. */
 export default function Trophies() {
@@ -22,6 +28,23 @@ export default function Trophies() {
   const views = useMemo(() => trophyViews(unlocked, metrics), [unlocked, metrics]);
   const totalTiers = TROPHIES.reduce((n, t) => n + t.tiers.length, 0);
   const reached = views.reduce((n, v) => n + v.tier, 0);
+  const signedIn = useAccount((s) => s.userId !== null);
+  const showcase = usePuffy((s) => s.showcase);
+
+  // Vitrine du profil public : 3 trophées au plus, enregistrés sur le compte.
+  const togglePin = useCallback(
+    (id: string) => {
+      const next = showcase.includes(id) ? showcase.filter((x) => x !== id) : [...showcase, id];
+      if (next.length > 3) return showToast("Ta vitrine contient déjà 3 trophées : retires-en un d'abord.", "error");
+      void Haptics.selectionAsync();
+      usePuffy.getState().setShowcase(next);
+      void socialApi.setShowcase(next).then((result) => {
+        if (!result.ok) showToast(SOCIAL_ERROR_TEXT[result.error], "error");
+        else if (result.data !== "ok") showToast("Ce trophée n'est pas encore enregistré sur ton compte. Réessaie dans un instant.", "error");
+      });
+    },
+    [showcase],
+  );
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -38,9 +61,14 @@ export default function Trophies() {
             </Txt>
           </View>
         </View>
+        {signedIn && (
+          <Txt variant="caption" muted>
+            {`Touche ★ sur un trophée débloqué pour l'afficher sur ton profil public (${showcase.length}/3).`}
+          </Txt>
+        )}
         {views.map((view, i) => (
-          <Animated.View key={view.def.id} entering={FadeInDown.delay(50 * i).duration(300)}>
-            <TrophyCard view={view} />
+          <Animated.View key={view.def.id} entering={FadeInDown.delay(Math.min(i, 12) * 50).duration(300)}>
+            <TrophyCard view={view} pinned={showcase.includes(view.def.id)} onTogglePin={signedIn && view.tier > 0 ? () => togglePin(view.def.id) : undefined} />
           </Animated.View>
         ))}
       </ScrollView>
@@ -48,7 +76,7 @@ export default function Trophies() {
   );
 }
 
-const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
+const TrophyCard = memo(function TrophyCard({ view, pinned, onTogglePin }: { view: TrophyView; pinned: boolean; onTogglePin?: () => void }) {
   const c = useColors();
   const { def, tier, value, next, ratio } = view;
   const tierIndex = tier - 1;
@@ -76,6 +104,15 @@ const TrophyCard = memo(function TrophyCard({ view }: { view: TrophyView }) {
           <Txt variant="label" color={tier > 0 ? medalColor : c.muted}>
             {tier > 0 ? TIER_NAMES[tierIndex] : "À débloquer"}
           </Txt>
+          {onTogglePin && (
+            <IconButton
+              symbol={pinned ? "star.fill" : "star"}
+              size={20}
+              color={pinned ? c.xp : c.muted}
+              onPress={onTogglePin}
+              accessibilityLabel={pinned ? `Retirer ${def.title} de la vitrine` : `Mettre ${def.title} en vitrine`}
+            />
+          )}
         </View>
         <Txt variant="caption" muted numberOfLines={1}>
           {next !== null ? `Prochain : ${def.describe(next)}` : def.describe(def.tiers[def.tiers.length - 1])}
