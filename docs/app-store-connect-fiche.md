@@ -235,7 +235,7 @@ Données collectées, toutes **liées à l'identité de l'utilisateur**, **non u
 | Coordonnées | Nom (s'il est partagé via Sign in with Apple) | Fonctionnalités de l'app |
 | Coordonnées | Adresse e-mail | Fonctionnalités de l'app |
 | Identifiants | Identifiant de l'utilisateur (identifiant de compte, pseudo) | Fonctionnalités de l'app |
-| Achats | Achats | Fonctionnalités de l'app |
+| Achats | Historique d'achats | Fonctionnalités de l'app **et** Analyse (exigé par RevenueCat : ses tableaux de bord de ventes) |
 | Utilisation | Interaction avec le produit (progression, exercices, XP, ligues) | Fonctionnalités de l'app |
 
 Non collectées : localisation, contacts, santé, données financières (Apple gère le paiement), navigation, diagnostics
@@ -249,6 +249,9 @@ Non collectées : localisation, contacts, santé, données financières (Apple g
 - Chiffrement : rien à charger, `ITSAppUsesNonExemptEncryption = false` est déjà dans `app.json`.
 - Notifications du serveur de l'App Store : URL fournie par RevenueCat (Apps → Skalzy iOS → « Apple Server Notification »), la même en production et en Sandbox.
 - Publication : **manuelle** (pour choisir le jour du lancement et prévenir la liste d'attente).
+- ⚠️ **Build à soumettre : uniquement un build `eas build --profile production`**. Les builds `testflight` contiennent
+  les outils de test (Pro et gemmes simulés) et ne doivent jamais être choisis pour la version publique : vérifie le
+  profil dans expo.dev → Builds avant de sélectionner le numéro de build dans App Store Connect.
 - ⏳ Compte de démonstration pour Apple (email + mot de passe) dans « Informations de connexion » : un compte
   **qui a déjà un pseudo**, quelques leçons faites et un ami, pour que la ligue et les amis ne soient pas vides.
 - Notes pour la vérification (en anglais, à coller dans « Remarques ») :
