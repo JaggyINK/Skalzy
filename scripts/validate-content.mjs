@@ -251,7 +251,11 @@ const validateModule = (spec) => {
   const ids = new Set();
   const trackId = (path, id) => {
     if (ids.has(id)) errors.push(`${path}: id en double ${id}`);
+    // La progression est indexée par id seul (leçons, exercices, jeux) : unicité entre tous les modules.
+    if (globalIds.has(id)) errors.push(`${path}: id ${id} déjà utilisé dans ${globalIds.get(id)}`);
+    if (id === "quiz") errors.push(`${path}: « quiz » est réservé au quiz final`);
     ids.add(id);
+    globalIds.set(id, mod.id);
   };
 
   if (!Array.isArray(mod.lessons) || mod.lessons.length < spec.lessons) {
@@ -298,6 +302,9 @@ const requested = process.argv.slice(2);
 const specs = curriculum.modules.filter((m) => requested.length === 0 || requested.includes(m.id));
 let failed = false;
 let totals = { done: 0, lessons: 0, exercises: 0, games: 0 };
+
+/** Identifiants vus dans les modules précédents (id -> module). */
+const globalIds = new Map();
 
 for (const spec of specs) {
   const result = validateModule(spec);

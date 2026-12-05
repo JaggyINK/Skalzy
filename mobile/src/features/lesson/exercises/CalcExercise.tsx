@@ -2,6 +2,7 @@ import * as Haptics from "expo-haptics";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import { IconButton } from "../../../components/IconButton";
 import { Markdown } from "../../../components/Markdown";
 import { Txt } from "../../../components/Txt";
 import { fonts, HIT, radius, space } from "../../../theme/tokens";
@@ -11,7 +12,10 @@ import { parseNumber } from "../engine/grading";
 import { ContextCard } from "./ContextCard";
 import type { ExerciseProps } from "./types";
 
-const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"] as const;
+// « ± » : certaines réponses sont des pertes (nombre négatif). Toujours affiché, pour ne pas trahir la réponse.
+// L'effacement est dans le champ, pour garder une grille de 3 × 4.
+const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "±", "0", ","] as const;
+type Key = (typeof KEYS)[number] | "⌫";
 const MAX_LENGTH = 12;
 
 /** Calcul : clavier numérique intégré (virgule ou point acceptés, tolérance gérée à la correction). */
@@ -19,13 +23,14 @@ export function CalcExercise({ exercise, onChange, result }: ExerciseProps<CalcT
   const c = useColors();
   const [raw, setRaw] = useState("");
 
-  const press = (key: (typeof KEYS)[number]) => {
+  const press = (key: Key) => {
     if (result) return;
     void Haptics.selectionAsync();
     let next = raw;
     if (key === "⌫") next = raw.slice(0, -1);
+    else if (key === "±") next = raw.startsWith("-") ? raw.slice(1) : `-${raw}`;
     else if (key === ",") next = raw.includes(",") ? raw : (raw || "0") + ",";
-    else if (raw.length < MAX_LENGTH) next = raw === "0" ? key : raw + key;
+    else if (raw.length < MAX_LENGTH) next = raw === "0" ? key : raw === "-0" ? `-${key}` : raw + key;
     setRaw(next);
     onChange(parseNumber(next) === null ? null : { kind: "number", raw: next });
   };
@@ -40,16 +45,21 @@ export function CalcExercise({ exercise, onChange, result }: ExerciseProps<CalcT
       <View
         style={[styles.field, { borderColor: fieldColor, backgroundColor: result && !result.correct ? c.errorTint : c.bg }]}
         accessible
-        accessibilityLabel={`Ta réponse : ${raw || "vide"} ${exercise.unit}`}
+        accessibilityLabel={`Ta réponse : ${raw ? raw.replace("-", "moins ") : "vide"} ${exercise.unit}`}
       >
         <Txt style={styles.value} color={raw ? c.ink : c.muted}>
-          {raw || "0"}
+          {raw ? raw.replace("-", "−") : "0"}
         </Txt>
         {!!exercise.unit && (
           <Txt style={styles.unit} muted>
             {exercise.unit}
           </Txt>
         )}
+        {raw && !result ? (
+          <View style={styles.erase}>
+            <IconButton symbol="delete.left" onPress={() => press("⌫")} accessibilityLabel="Effacer" />
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.keypad}>
@@ -59,7 +69,7 @@ export function CalcExercise({ exercise, onChange, result }: ExerciseProps<CalcT
             disabled={!!result}
             onPress={() => press(key)}
             accessibilityRole="button"
-            accessibilityLabel={key === "⌫" ? "Effacer" : key === "," ? "Virgule" : key}
+            accessibilityLabel={key === "±" ? "Plus ou moins" : key === "," ? "Virgule" : key}
             style={({ pressed }) => [
               styles.key,
               { backgroundColor: pressed ? c.line : c.surface, borderColor: c.line },
@@ -86,6 +96,7 @@ const styles = StyleSheet.create({
     minHeight: 64,
   },
   value: { fontFamily: fonts.black, fontSize: 30, lineHeight: 38 },
+  erase: { position: "absolute", right: space.xs, top: 0, bottom: 0, justifyContent: "center" },
   unit: { fontFamily: fonts.extrabold, fontSize: 22 },
   keypad: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, justifyContent: "space-between" },
   key: {
