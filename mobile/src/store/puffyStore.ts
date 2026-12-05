@@ -14,6 +14,8 @@ interface PuffyData {
   aquarium: string[];
   /** Trophées en vitrine sur le profil public (3 au plus). */
   showcase: string[];
+  /** Outils de test : forme évoluée affichée à la place de la vraie (null : la vraie). Jamais enregistrée. */
+  previewStage: number | null;
 }
 
 interface PuffyActions {
@@ -30,6 +32,9 @@ interface PuffyActions {
   /** Ajoute des objets (achat, ou relecture du compte) ; jamais de retrait. */
   addAquariumItems: (ids: readonly string[]) => void;
   setShowcase: (ids: string[]) => void;
+  /** Outils de test : remplace l'état de soin (faim, questions surprises…). */
+  setCareForTests: (patch: Partial<PuffyCare>) => void;
+  setPreviewStage: (stage: number | null) => void;
 }
 
 /** Compagnon Puffy : faim, câlins, jeux et questions surprises. Gardé sur l'appareil. */
@@ -40,6 +45,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       autoFeedPro: false,
       aquarium: [],
       showcase: [],
+      previewStage: null,
       ensureStarted: () => {
         const { care } = get();
         if (care.sinceDay === null) set({ care: { ...care, sinceDay: dayKey(new Date()) } });
@@ -54,6 +60,8 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       },
       answerSurprise: (correct) => set({ care: surpriseAnswered(get().care, correct) }),
       setAutoFeedPro: (autoFeedPro) => set({ autoFeedPro }),
+      setCareForTests: (patch) => set({ care: { ...get().care, ...patch } }),
+      setPreviewStage: (previewStage) => set({ previewStage }),
       setShowcase: (showcase) => set({ showcase: showcase.slice(0, 3) }),
       addAquariumItems: (ids) => {
         const current = get().aquarium;

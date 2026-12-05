@@ -43,7 +43,9 @@ export function AquariumScene({ children, items: shown, themeId }: AquariumScene
 }
 
 const Placed = memo(function Placed({ item, box }: { item: AquariumItem; box: { width: number; height: number } }) {
-  const size = Math.max(24, box.height * item.size);
+  // Taille selon la plus petite dimension utile : le bac compact (large et bas) et le plein écran (haut et
+  // étroit) gardent les mêmes proportions.
+  const size = Math.max(24, Math.min(box.height, box.width * 0.8) * item.size);
   const left = box.width * item.x - size / 2;
   const top = box.height * item.y - size / 2;
   const style = { position: "absolute" as const, left, top, width: size, height: size };

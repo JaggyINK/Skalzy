@@ -16,6 +16,7 @@ import { useAccount } from "../../store/accountStore";
 import { useEntitlements } from "../../store/entitlementsStore";
 import { useNotifications } from "../../store/notificationsStore";
 import { useProgress } from "../../store/progressStore";
+import { usePuffy } from "../../store/puffyStore";
 
 export type ToolResult = { ok: boolean; message: string };
 
@@ -177,4 +178,26 @@ export function techInfo({ userId, serverGems }: { userId: string | null; server
     { label: "Id utilisateur", value: userId ?? "invité (aucun compte)" },
     { label: "Gemmes", value: serverGems ? "serveur" : "locales" },
   ];
+}
+
+// --- Compagnon Puffy ----------------------------------------------------------------------------
+
+/** Puffy affamé (dernier repas il y a 3 jours) : malus du coffre visible. */
+export function starvePuffy(): ToolResult {
+  const day = addDays(dayKey(new Date()), -3);
+  usePuffy.getState().setCareForTests({ lastFedDay: day, sinceDay: day });
+  return done("Puffy est affamé (dernier repas il y a 3 jours)");
+}
+
+/** Question surprise de nouveau possible tout de suite (compteur du jour remis à zéro). */
+export function resetSurprises(): ToolResult {
+  usePuffy.getState().setCareForTests({ surprisesToday: { day: null, count: 0 }, lastSurpriseAt: null });
+  if (!useProgress.getState().lastModuleId) useProgress.getState().rememberModule("m01-bienvenue");
+  return done("Question surprise : elle apparaîtra sur l'accueil");
+}
+
+/** Aperçu d'une forme évoluée (null : la vraie forme). */
+export function previewEvolution(stage: number | null): ToolResult {
+  usePuffy.getState().setPreviewStage(stage);
+  return done(stage === null ? "Forme réelle de Puffy" : `Aperçu de la forme ${stage}`);
 }

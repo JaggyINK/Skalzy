@@ -6,7 +6,7 @@ import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
 import { ProgressBar } from "../../components/ProgressBar";
 import { Puffy } from "../../components/Puffy";
-import { TOTAL_LESSONS, useEvolutionStage, useLessonsDone, useNextEvolution } from "../../hooks/useEvolution";
+import { TOTAL_LESSONS, useEvolutionStage, useLessonsDone } from "../../hooks/useEvolution";
 import { EVOLUTIONS } from "../../lib/puffy/evolution";
 import { Txt } from "../../components/Txt";
 import { FEED_COST } from "../../lib/puffy/care";
@@ -61,8 +61,10 @@ function EvolutionProgress() {
   const c = useColors();
   const stage = useEvolutionStage();
   const done = useLessonsDone();
-  const next = useNextEvolution();
   const current = EVOLUTIONS[stage];
+  // Calculé depuis la forme affichée (et non depuis les leçons seules) : cohérent avec l'aperçu des outils de test.
+  const nextForm = EVOLUTIONS[stage + 1];
+  const next = nextForm ? { evolution: nextForm, lessonsLeft: Math.max(0, Math.ceil(nextForm.threshold * TOTAL_LESSONS) - done) } : null;
   if (!next) {
     return (
       <Txt variant="label" color={c.accent} center>

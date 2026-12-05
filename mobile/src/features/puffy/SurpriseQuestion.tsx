@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
 import { Button } from "../../components/Button";
@@ -84,8 +84,9 @@ export function SurpriseQuestion() {
     <Modal transparent animationType="fade" visible onRequestClose={close} statusBarTranslucent>
       <View style={styles.backdrop}>
         <Animated.View entering={ZoomIn.springify().damping(14)} style={[styles.card, { backgroundColor: c.bg, borderColor: c.line }]} accessibilityViewIsModal>
-          <ScrollView contentContainerStyle={styles.content} bounces={false}>
-            <Puffy size={90} pose={!answered ? "reflechit" : correct ? "fete" : "oups"} bubbles={false} />
+          {/* Vue simple (pas de ScrollView) : l'effet de bord de défilement d'iOS floutait le haut de la carte. */}
+          <View style={styles.content}>
+            <Puffy size={90} pose={!answered ? "reflechit" : correct ? "fete" : "oups"} bubbles={false} style={styles.puffy} />
             <Txt variant="label" color={c.accent} center accessibilityRole="header">
               Question surprise de Puffy !
             </Txt>
@@ -125,7 +126,7 @@ export function SurpriseQuestion() {
                 </Markdown>
               </Animated.View>
             )}
-          </ScrollView>
+          </View>
           {answered ? (
             <Button label="Merci Puffy !" onPress={close} />
           ) : (
@@ -144,4 +145,5 @@ const styles = StyleSheet.create({
   choices: { gap: space.sm },
   choice: { borderWidth: 2, borderRadius: radius.md, padding: space.md },
   feedback: { gap: space.xs },
+  puffy: { alignSelf: "center" },
 });
