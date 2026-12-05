@@ -6,8 +6,9 @@ import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
 import { ProgressBar } from "../../components/ProgressBar";
 import { Puffy } from "../../components/Puffy";
-import { TOTAL_LESSONS, useEvolutionStage, useLessonsDone } from "../../hooks/useEvolution";
-import { EVOLUTIONS } from "../../lib/puffy/evolution";
+import { TOTAL_LESSONS, useEarnedStage, useEvolutionStage, useLessonsDone } from "../../hooks/useEvolution";
+import { EVOLUTIONS, GUEST_MAX_STAGE } from "../../lib/puffy/evolution";
+import { useAccount } from "../../store/accountStore";
 import { Txt } from "../../components/Txt";
 import { FEED_COST } from "../../lib/puffy/care";
 import { radius, space } from "../../theme/tokens";
@@ -60,8 +61,31 @@ export function PuffyHabitat({ title }: { title: string }) {
 function EvolutionProgress() {
   const c = useColors();
   const stage = useEvolutionStage();
+  const earned = useEarnedStage();
+  const signedIn = useAccount((s) => s.userId !== null);
   const done = useLessonsDone();
   const current = EVOLUTIONS[stage];
+  // Invité bloqué à la 1re évolution : la suivante demande un compte (progression sauvegardée).
+  if (!signedIn && stage >= GUEST_MAX_STAGE && (earned > stage || EVOLUTIONS[stage + 1])) {
+    return (
+      <Pressable
+        onPress={() => router.push("/account")}
+        accessibilityRole="button"
+        accessibilityLabel={`${current.name}. Crée ton compte pour que Puffy continue d'évoluer.`}
+        style={[styles.guestEvo, { backgroundColor: c.tint, borderColor: c.primary }]}
+      >
+        <Icon name="lock" size={20} />
+        <Txt variant="caption" style={styles.flex}>
+          {earned > stage
+            ? `Puffy est prêt à devenir ${EVOLUTIONS[earned].name} ! Crée ton compte pour le faire évoluer.`
+            : `Crée ton compte pour que Puffy évolue en ${EVOLUTIONS[stage + 1].name} : ta progression sera sauvegardée.`}
+        </Txt>
+        <Txt variant="bodyBold" color={c.accent}>
+          ›
+        </Txt>
+      </Pressable>
+    );
+  }
   // Calculé depuis la forme affichée (et non depuis les leçons seules) : cohérent avec l'aperçu des outils de test.
   const nextForm = EVOLUTIONS[stage + 1];
   const next = nextForm ? { evolution: nextForm, lessonsLeft: Math.max(0, Math.ceil(nextForm.threshold * TOTAL_LESSONS) - done) } : null;
@@ -129,5 +153,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   hint: { flexDirection: "row", alignItems: "center", gap: space.xs },
   evolution: { gap: 4 },
+  guestEvo: { flexDirection: "row", alignItems: "center", gap: space.sm, borderWidth: 2, borderRadius: radius.md, padding: space.sm },
   evolutionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: space.sm },
 });

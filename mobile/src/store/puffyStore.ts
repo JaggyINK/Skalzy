@@ -1,8 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-import { dayKey } from "../lib/gamification";
-import { emptyCare, feed, pet, play, type PuffyCare, surpriseAnswered, surpriseShown } from "../lib/puffy/care";
+import { emptyCare, feed, parisDay, pet, play, type PuffyCare, surpriseAnswered, surpriseShown } from "../lib/puffy/care";
 import { isAquariumId } from "../lib/puffy/aquarium";
 import { safeJSONStorage } from "./safeStorage";
 
@@ -26,7 +25,7 @@ interface PuffyActions {
   pet: () => void;
   play: () => void;
   /** Question surprise affichée : renvoie son numéro du jour (1 ou 2), pour la réclamation de gemmes. */
-  showSurprise: () => number;
+  showSurprise: () => { day: string; index: number };
   answerSurprise: (correct: boolean) => void;
   setAutoFeedPro: (on: boolean) => void;
   /** Ajoute des objets (achat, ou relecture du compte) ; jamais de retrait. */
@@ -48,7 +47,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       previewStage: null,
       ensureStarted: () => {
         const { care } = get();
-        if (care.sinceDay === null) set({ care: { ...care, sinceDay: dayKey(new Date()) } });
+        if (care.sinceDay === null) set({ care: { ...care, sinceDay: parisDay(new Date()) } });
       },
       markFed: () => set({ care: feed(get().care, new Date()) }),
       pet: () => set({ care: pet(get().care, new Date()) }),
@@ -56,7 +55,7 @@ export const usePuffy = create<PuffyData & PuffyActions>()(
       showSurprise: () => {
         const shown = surpriseShown(get().care, Date.now());
         set({ care: shown.care });
-        return shown.index;
+        return { day: shown.day, index: shown.index };
       },
       answerSurprise: (correct) => set({ care: surpriseAnswered(get().care, correct) }),
       setAutoFeedPro: (autoFeedPro) => set({ autoFeedPro }),

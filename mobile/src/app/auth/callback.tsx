@@ -26,7 +26,11 @@ export default function AuthCallback() {
   // Jamais bloqué sur « Connexion en cours… » (lien déjà utilisé, réseau qui ne répond pas) : au bout de
   // 15 s, l'écran d'erreur propose de revenir à l'accueil.
   useEffect(() => {
-    const timer = setTimeout(() => setError((current) => current ?? "La connexion prend trop de temps. Redemande un lien depuis l'app."), 15_000);
+    // 25 s : un réseau lent peut aboutir après 15-20 s ; si la connexion réussit ensuite, l'écran navigue quand même.
+    const timer = setTimeout(
+      () => setError((current) => current ?? "Ça prend plus de temps que prévu. Vérifie ta connexion ; si rien ne se passe, redemande un lien depuis l'app."),
+      25_000,
+    );
     return () => clearTimeout(timer);
   }, []);
 

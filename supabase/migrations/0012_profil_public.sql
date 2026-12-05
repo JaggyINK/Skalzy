@@ -1,7 +1,7 @@
 -- 0012 : profil public d'un joueur (depuis le classement ou les amis).
 -- Visible par les joueurs connectés, sauf en cas de blocage : pseudo, Puffy (thème, tenue, forme évoluée),
 -- statistiques de jeu, trophées choisis pour la vitrine (3 au plus) et aquarium. Jamais l'email.
--- La forme évoluée est calculée ici, à partir des leçons réellement terminées (catalogue serveur) :
+-- La forme évoluée est calculée ici, à partir des leçons enregistrées sur le compte (catalogue serveur) :
 -- mêmes seuils que mobile/src/lib/puffy/evolution.ts (15 %, 40 %, 70 %, 100 %).
 
 alter table public.profiles add column if not exists showcase text[] not null default '{}';
@@ -47,6 +47,7 @@ begin
   if me is null then
     raise exception 'Connexion requise' using errcode = '28000';
   end if;
+  ids := (select coalesce(array_agg(distinct x), '{}') from unnest(ids) x);
   if cardinality(ids) > 3 then
     return jsonb_build_object('status', 'trop');
   end if;
@@ -54,7 +55,7 @@ begin
               where not exists (select 1 from public.user_trophies t where t.user_id = me and t.trophy_id = x.id)) then
     return jsonb_build_object('status', 'non_debloque');
   end if;
-  update public.profiles set showcase = (select coalesce(array_agg(distinct x), '{}') from unnest(ids) x) where id = me;
+  update public.profiles set showcase = ids where id = me;
   return jsonb_build_object('status', 'ok');
 end;
 $$;
@@ -90,8 +91,8 @@ begin
     'outfit', s.equipped_outfit,
     'stage', public.puffy_stage(p.id),
     'xp', coalesce(s.xp, 0),
-    -- Série en cours seulement (pas encore cassée).
-    'streak', case when s.streak_last_day >= public.paris_today() - 1 then coalesce(s.streak_count, 0) else 0 end,
+    -- Série en cours seulement (pas encore cassée) ; -2 : jour local en retard sur Paris (Antilles, Polynésie).
+    'streak', case when s.streak_last_day >= public.paris_today() - 2 then coalesce(s.streak_count, 0) else 0 end,
     'lessons', (select count(*) from public.lesson_completions l
                   join public.content_catalog cc on cc.kind = 'lesson' and cc.id = l.lesson_id
                  where l.user_id = p.id),

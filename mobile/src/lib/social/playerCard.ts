@@ -33,7 +33,7 @@ export function parsePlayerCard(data: unknown): PlayerCard | "missing" | null {
   const showcase = Array.isArray(d.showcase)
     ? d.showcase.flatMap((t) => {
         const r = t as { id?: unknown; tier?: unknown };
-        return typeof r.id === "string" && getTrophy(r.id) ? [{ id: r.id, tier: Math.min(3, Math.max(1, num(r.tier))) }] : [];
+        return typeof r.id === "string" && getTrophy(r.id) ? [{ id: r.id, tier: Math.min(3, Math.max(1, Math.round(num(r.tier)))) }] : [];
       })
     : [];
   return {

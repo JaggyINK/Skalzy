@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert } from "react-native";
+import { AccessibilityInfo, Alert } from "react-native";
 
 import { SHOP_REFUSAL_TEXT } from "../../lib/motivation/shop";
 import { canFeed, type Hunger, moodLine } from "../../lib/puffy/care";
@@ -41,6 +41,8 @@ export function usePuffyCompanion({ inTank = false }: { inTank?: boolean } = {})
 
   /** Réaction passagère (pose + phrase), puis retour à l'humeur du moment. */
   const flash = useCallback((next: { pose: PuffyPose; line: string }) => {
+    // accessibilityLiveRegion n'existe que sur Android : sur iOS, VoiceOver lit la réaction ainsi.
+    AccessibilityInfo.announceForAccessibility(next.line);
     setMoment(next);
     setReact((k) => k + 1);
     if (timer.current) clearTimeout(timer.current);
@@ -70,6 +72,8 @@ export function usePuffyCompanion({ inTank = false }: { inTank?: boolean } = {})
       setFeeding(true);
       const result = await purchaseWithGems({ kind: "feed" });
       setFeeding(false);
+      // Le serveur dit que Puffy a déjà mangé aujourd'hui (autre appareil, réinstallation) : on le note.
+      if (!result.ok && result.reason === "max") usePuffy.getState().markFed();
       if (!result.ok) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
         Alert.alert("Repas impossible", result.reason === "max" ? "Puffy a déjà mangé aujourd'hui." : SHOP_REFUSAL_TEXT[result.reason]);

@@ -15,6 +15,7 @@ import { startSyncTriggers, syncEngine } from "../sync";
 import { handleAuthUrl, markRecoveryPending } from "./authService";
 import { type AppleCodeResult, type DeletionDeps, type DeletionOutcome, runAccountDeletion, toInvokeResult } from "./deletion";
 import { MAX_HEARTS } from "../../lib/gamification";
+import { usePuffy } from "../../store/puffyStore";
 
 /**
  * Efface les données locales du compte. La progression est remise à zéro : elle est sur le serveur
@@ -32,6 +33,10 @@ export function clearLocalAccountData({ resetOnboarding }: { resetOnboarding: bo
   // Pseudo et alertes (demandes d'ami, résultats de ligue) du compte précédent : jamais montrés au suivant.
   useSettings.getState().setPseudo(null);
   useAlerts.getState().clear();
+  // Compagnon Puffy : aquarium, vitrine et soins du compte précédent ne passent jamais au suivant
+  // (sinon ses trophées « soins » seraient réclamés par le nouveau compte).
+  usePuffy.setState(usePuffy.getInitialState(), true);
+  usePuffy.getState().ensureStarted();
   if (resetOnboarding) useSettings.getState().resetOnboarding();
 }
 

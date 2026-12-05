@@ -5,7 +5,7 @@ import { useAccount } from "../../store/accountStore";
 import { useProgress } from "../../store/progressStore";
 import { usePuffy } from "../../store/puffyStore";
 import { getAquariumItem } from "../../lib/puffy/aquarium";
-import { FEED_COST } from "../../lib/puffy/care";
+import { canFeed, FEED_COST } from "../../lib/puffy/care";
 import { supabase } from "../supabase/client";
 import { isNetworkError } from "../supabase/errors";
 import { syncEngine } from "../sync";
@@ -78,6 +78,7 @@ const shop = createGemShop({
         case "repair":
           return p.repairStreak(purchase.isPro);
         case "feed": {
+          if (!canFeed(usePuffy.getState().care, new Date())) return { ok: false, reason: "max" };
           if (p.gems < FEED_COST) return { ok: false, reason: "insufficient" };
           p.applyWallet({ gems: p.gems - FEED_COST });
           usePuffy.getState().markFed();
@@ -85,7 +86,8 @@ const shop = createGemShop({
         }
         case "aquarium": {
           const item = getAquariumItem(purchase.id);
-          if (!item) return { ok: false, reason: "unknown" };
+          // Invité : pas d'achat d'aquarium (réservé aux comptes).
+          if (!item || !useAccount.getState().userId) return { ok: false, reason: "unknown" };
           if (usePuffy.getState().aquarium.includes(item.id)) return { ok: false, reason: "owned" };
           if (p.gems < item.cost) return { ok: false, reason: "insufficient" };
           p.applyWallet({ gems: p.gems - item.cost });

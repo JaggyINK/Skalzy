@@ -1,6 +1,7 @@
 import { MODULES } from "../lib/content";
-import { type EvolutionStage, evolutionStage, nextEvolution } from "../lib/puffy/evolution";
+import { type EvolutionStage, evolutionStage, GUEST_MAX_STAGE, nextEvolution } from "../lib/puffy/evolution";
 import { TEST_TOOLS_ENABLED } from "../lib/testTools";
+import { useAccount } from "../store/accountStore";
 import { useProgress } from "../store/progressStore";
 import { usePuffy } from "../store/puffyStore";
 
@@ -14,8 +15,15 @@ export function useLessonsDone(): number {
 }
 
 /** Forme évoluée de Puffy pour l'utilisateur. */
+/** Forme que les leçons permettraient, sans la limite des invités. */
+export function useEarnedStage(): EvolutionStage {
+  return evolutionStage(useLessonsDone(), TOTAL_LESSONS);
+}
+
 export function useEvolutionStage(): EvolutionStage {
-  const real = evolutionStage(useLessonsDone(), TOTAL_LESSONS);
+  const earned = useEarnedStage();
+  const signedIn = useAccount((s) => s.userId !== null);
+  const real = signedIn ? earned : (Math.min(earned, GUEST_MAX_STAGE) as EvolutionStage);
   const preview = usePuffy((s) => s.previewStage);
   return TEST_TOOLS_ENABLED && preview !== null ? (Math.min(4, Math.max(0, preview)) as EvolutionStage) : real;
 }

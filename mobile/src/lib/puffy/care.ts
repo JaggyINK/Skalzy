@@ -1,6 +1,14 @@
 // Soins de Puffy (règles pures) : le nourrir chaque jour, le câliner, jouer avec lui, et ses questions surprises.
-// Jours au format dayKey (heure locale). Rien ici ne touche au stockage ni au serveur.
+// Rien ici ne touche au stockage ni au serveur.
+// Repas et faim : jour de Paris, comme le serveur (spend_gems « puffy_food », un repas par jour de Paris) ;
+// sinon un joueur des Antilles ou de la Réunion verrait un repas refusé sans comprendre pourquoi.
+// Câlins, jeux et questions surprises : jour local (simples compteurs).
 import { dayKey } from "../gamification";
+
+const PARIS_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** Jour de Paris (AAAA-MM-JJ) d'un instant. */
+export const parisDay = (now: Date): string => PARIS_DAY.format(now);
 
 /** Prix d'un repas (gemmes), une fois par jour. Même valeur que price.puffy_food (migration 0011). */
 export const FEED_COST = 5;
@@ -57,7 +65,7 @@ export type Hunger = "full" | "hungry" | "starving";
 const dayNum = (day: string) => Math.round(Date.parse(`${day}T12:00:00Z`) / 86_400_000);
 
 export function hungerOf(care: PuffyCare, now: Date): Hunger {
-  const today = dayKey(now);
+  const today = parisDay(now);
   if (care.lastFedDay === today) return "full";
   // Jamais nourri : le jour de la découverte compte comme un repas (pas de faim le premier jour).
   const ref = care.lastFedDay ?? care.sinceDay ?? today;
@@ -66,11 +74,11 @@ export function hungerOf(care: PuffyCare, now: Date): Hunger {
   return missed <= 1 ? "hungry" : "starving";
 }
 
-export const canFeed = (care: PuffyCare, now: Date) => care.lastFedDay !== dayKey(now);
+export const canFeed = (care: PuffyCare, now: Date) => care.lastFedDay !== parisDay(now);
 
 /** Repas du jour : série de jours nourris (consécutifs) et total. Sans effet si déjà nourri aujourd'hui. */
 export function feed(care: PuffyCare, now: Date): PuffyCare {
-  const today = dayKey(now);
+  const today = parisDay(now);
   if (care.lastFedDay === today) return care;
   const consecutive = care.lastFedDay !== null && dayNum(today) - dayNum(care.lastFedDay) === 1;
   const fedStreak = consecutive ? care.fedStreak + 1 : 1;
@@ -102,10 +110,10 @@ export function surpriseDue(care: PuffyCare, now: number): boolean {
 }
 
 /** Question surprise montrée : comptée dès l'apparition (la fermer ne permet pas d'en obtenir une autre). */
-export function surpriseShown(care: PuffyCare, now: number): { care: PuffyCare; index: number } {
+export function surpriseShown(care: PuffyCare, now: number): { care: PuffyCare; index: number; day: string } {
   const today = dayKey(new Date(now));
   const used = care.surprisesToday.day === today ? care.surprisesToday.count : 0;
-  return { care: { ...care, surprisesToday: { day: today, count: used + 1 }, lastSurpriseAt: now }, index: used + 1 };
+  return { care: { ...care, surprisesToday: { day: today, count: used + 1 }, lastSurpriseAt: now }, index: used + 1, day: today };
 }
 
 export function surpriseAnswered(care: PuffyCare, correct: boolean): PuffyCare {

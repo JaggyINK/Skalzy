@@ -218,7 +218,7 @@ interface ProgressActions {
   /** Coffre des quêtes du jour (les 3 faites) : gemmes gagnées (et réclamation serveur), ou null. */
   openQuestChest: () => ChestOpening | null;
   /** Question surprise de Puffy réussie (n° 1 ou 2 du jour) : +2 gemmes. */
-  rewardSurprise: (index: number) => number;
+  rewardSurprise: (day: string, index: number) => number;
   /** Sur un compte : solde, gels, tenues, trophées et quêtes relus sur le serveur (synchro, boutique). */
   applyWallet: (patch: Partial<Pick<ProgressData, WalletKey>>) => void;
   /** Recharge de vies payée sur le serveur (spend_gems) : 5 vies au moins. */
@@ -561,9 +561,10 @@ export const useProgress = create<ProgressStore>()(
         emitClaims(reward.claims);
         return { gems: reward.amount, claim: reward.claims[0] ?? null };
       },
-      rewardSurprise: (index) => {
+      rewardSurprise: (day, index) => {
         const state = get();
-        const reward = credit(state, SURPRISE_GEMS, [surpriseClaim(dayKey(new Date()), index)]);
+        // Jour où la question est apparue (et non celui de la réponse, qui peut passer minuit).
+        const reward = credit(state, SURPRISE_GEMS, [surpriseClaim(day, index)]);
         set({ gems: reward.gems });
         emitClaims(reward.claims);
         return reward.amount;

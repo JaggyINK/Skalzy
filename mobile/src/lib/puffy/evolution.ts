@@ -21,6 +21,9 @@ export const EVOLUTIONS: readonly Evolution[] = [
   { stage: 4, name: "Puffy Légende", threshold: 1, scale: 1.24, description: "La forme ultime : tout le programme terminé." },
 ];
 
+/** Sans compte, Puffy s'arrête à la 1re évolution : la suite demande une progression sauvegardée. */
+export const GUEST_MAX_STAGE: EvolutionStage = 1;
+
 /** Forme atteinte pour `done` leçons terminées sur `total`. */
 export function evolutionStage(done: number, total: number): EvolutionStage {
   if (total <= 0) return 0;

@@ -262,7 +262,6 @@ const MemberRow = memo(function MemberRow({ member, index }: { member: LeagueMem
       <Pressable
         // Toucher un autre joueur ouvre son profil public.
         onPress={!member.isMe && member.userId ? () => openPlayerProfile(member.userId) : undefined}
-        disabled={member.isMe || !member.userId}
         accessibilityRole={!member.isMe && member.userId ? "button" : undefined}
         accessibilityHint={!member.isMe && member.userId ? "Ouvre son profil" : undefined}
         style={({ pressed }) => [

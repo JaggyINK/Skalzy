@@ -8,18 +8,17 @@ import { type Consumable, CONSUMABLES, type Plan, PLANS, purchases } from "../..
 const withoutUnverifiedTrial = (plans: readonly Plan[]): readonly Plan[] =>
   __DEV__ ? plans : plans.map((p) => (p.source === "store" || !p.trialDays ? p : { ...p, trialDays: undefined }));
 let plansCache: readonly Plan[] = withoutUnverifiedTrial(PLANS);
-/** Les offres du store ont été demandées au moins une fois (réponse reçue, réussie ou non). */
-let plansLoaded = false;
+
 let consumablesCache: readonly Consumable[] = CONSUMABLES;
 
 /** Offres Skalzy Pro avec les prix du store (repli : catalogue codé en dur), et si la réponse est arrivée. */
 export function usePlansStatus(): { plans: readonly Plan[]; loaded: boolean } {
-  const [state, setState] = useState({ plans: plansCache, loaded: plansLoaded });
+  // Chaque ouverture repart « en chargement » : « Réessayer » ne réaffiche pas l'erreur avant la réponse.
+  const [state, setState] = useState({ plans: plansCache, loaded: false });
   useEffect(() => {
     let alive = true;
     void purchases.getPlans().then((next) => {
       plansCache = withoutUnverifiedTrial(next);
-      plansLoaded = true;
       if (alive) setState({ plans: plansCache, loaded: true });
     });
     return () => {

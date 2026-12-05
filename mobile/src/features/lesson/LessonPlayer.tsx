@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
 import { Puffy } from "../../components/Puffy";
 import { Txt } from "../../components/Txt";
-import { REVIEW_PASS_CORRECT, REVIEW_SIZE } from "../../lib/gamification";
+import { REVIEW_DAILY_LIMIT, REVIEW_PASS_CORRECT, REVIEW_SIZE } from "../../lib/gamification";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { FeedbackSheet } from "./components/FeedbackSheet";
@@ -20,6 +20,7 @@ import { IconText } from "../../components/Icon";
 import { ModuleArt } from "../../components/ModuleArt";
 import { goBack } from "../navigation/goBack";
 import { useProgress } from "../../store/progressStore";
+import { useReviewAvailability } from "../lives/useLives";
 
 /** Lecteur de leçon, de quiz et de révision : mêmes composants d'exercices. */
 export function LessonPlayer({ source }: { source: LessonSource }) {
@@ -37,7 +38,9 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
 
   const abandonReview = useProgress((s) => s.abandonReview);
   // Quitter une révision commencée compte comme une tentative (sinon on quitterait dès qu'elle tourne mal).
-  const started = session.progress > 0;
+  // Ne compte comme essai que si la révision pouvait rendre une vie (vies pas pleines, essais restants).
+  const canEarn = useReviewAvailability().canEarn;
+  const started = session.progress > 0 && canEarn;
   const quit = useCallback(() => {
     if (isReview && started) abandonReview();
     goBack();
@@ -50,7 +53,7 @@ export function LessonPlayer({ source }: { source: LessonSource }) {
         ? "Cet entraînement ne sera pas compté."
         : isReview
           ? started
-            ? "Tu ne gagneras pas de vie, et cette révision comptera parmi tes 3 essais du jour."
+            ? `Tu ne gagneras pas de vie, et cette révision comptera parmi tes ${REVIEW_DAILY_LIMIT} essais du jour.`
             : "Tu ne gagneras pas de vie avec cette révision."
           : "Ta progression dans cette leçon sera perdue.",
       [

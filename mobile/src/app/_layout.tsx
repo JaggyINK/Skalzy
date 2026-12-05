@@ -27,6 +27,7 @@ import { startSocialSession } from "../services/social";
 import { startSounds } from "../services/sounds";
 import { useSettings, useStoresHydrated } from "../store/settingsStore";
 import { useColors, useColorSchemeSetting } from "../theme/useTheme";
+import { OfflineGate } from "../features/offline/OfflineGate";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -146,6 +147,8 @@ export default function RootLayout() {
       </Stack>
       <TrophyCelebration />
       <ToastHost />
+      {/* En dernier : passe au-dessus de tout, y compris les feuilles et modales natives. */}
+      <OfflineGate />
     </SafeAreaProvider>
     </GestureHandlerRootView>
   );

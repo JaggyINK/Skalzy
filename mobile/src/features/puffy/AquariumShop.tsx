@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
-import { Pressable, StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
 
 import { IconText } from "../../components/Icon";
 import { Txt } from "../../components/Txt";
@@ -7,6 +8,7 @@ import { formatGems } from "../../lib/motivation/gems";
 import { AQUARIUM_ITEMS, type AquariumItem } from "../../lib/puffy/aquarium";
 import { purchaseWithGems } from "../../services/gems";
 import { useProgress } from "../../store/progressStore";
+import { useAccount } from "../../store/accountStore";
 import { usePuffy } from "../../store/puffyStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
@@ -15,6 +17,7 @@ import { AQUARIUM_IMAGES } from "./decor";
 
 /** Boutique : poissons et décors de l'aquarium de Puffy, achetés en gemmes (une fois chacun). */
 export function AquariumShop({ onBought, onNeedGems }: { onBought: () => void; onNeedGems: () => void }) {
+  const signedIn = useAccount((s) => s.userId !== null);
   const fish = AQUARIUM_ITEMS.filter((i) => i.kind === "fish");
   const decor = AQUARIUM_ITEMS.filter((i) => i.kind === "decor");
   return (
@@ -23,7 +26,7 @@ export function AquariumShop({ onBought, onNeedGems }: { onBought: () => void; o
         Aquarium de Puffy
       </Txt>
       <Txt variant="caption" muted>
-        Ajoute des poissons et des décors : ils apparaissent dans son aquarium (Profil).
+        Ajoute des poissons et des décors : ils apparaissent dans son aquarium (Profil){signedIn ? "." : ". Réservé aux comptes : ils sont sauvegardés et visibles sur ton profil public."}
       </Txt>
       <Txt variant="label" muted>
         Poissons
@@ -51,9 +54,17 @@ function Cell({ item, onBought, onNeedGems }: { item: AquariumItem; onBought: ()
   const c = useColors();
   const gems = useProgress((s) => s.gems);
   const has = usePuffy((s) => s.aquarium.includes(item.id));
+  const signedIn = useAccount((s) => s.userId !== null);
   const affordable = gems >= item.cost;
   const buy = () => {
     if (has) return;
+    // Invité : achats de l'aquarium réservés aux comptes (sauvegardés et visibles sur le profil public).
+    if (!signedIn) {
+      return Alert.alert("Crée ton compte", "L'aquarium de Puffy est sauvegardé sur ton compte : crée-le pour y ajouter poissons et décors.", [
+        { text: "Plus tard", style: "cancel" },
+        { text: "Créer mon compte", onPress: () => router.push("/account") },
+      ]);
+    }
     if (!affordable) return onNeedGems();
     confirmGemsPurchase(item.name, item.cost, () => purchaseWithGems({ kind: "aquarium", id: item.id }), onBought);
   };

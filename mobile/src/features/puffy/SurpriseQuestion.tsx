@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { AccessibilityInfo, Modal, Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
 import { Button } from "../../components/Button";
@@ -28,7 +28,7 @@ const APPEAR_DELAY_MS = 1800;
 export function SurpriseQuestion() {
   const c = useColors();
   const [question, setQuestion] = useState<Question | null>(null);
-  const [index, setIndex] = useState(0);
+  const [shown, setShown] = useState({ day: "", index: 0 });
   const [picked, setPicked] = useState<number | null>(null);
   const [gems, setGems] = useState(0);
   const open = useRef(false);
@@ -43,7 +43,7 @@ export function SurpriseQuestion() {
         const next = module ? pickSurprise(module) : null;
         if (!next) return;
         open.current = true;
-        setIndex(puffy.showSurprise());
+        setShown(puffy.showSurprise());
         setPicked(null);
         setGems(0);
         setQuestion(next);
@@ -65,15 +65,18 @@ export function SurpriseQuestion() {
       setPicked(i);
       usePuffy.getState().answerSurprise(correct);
       if (correct) {
-        setGems(useProgress.getState().rewardSurprise(index));
+        const won = useProgress.getState().rewardSurprise(shown.day, shown.index);
+        setGems(won);
+        AccessibilityInfo.announceForAccessibility(`Bravo ! Plus ${won} gemmes. ${question.exercise.explanation.replace(/\*\*/g, "")}`);
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         playSound("correct");
       } else {
+        AccessibilityInfo.announceForAccessibility(`Pas tout à fait. ${question.exercise.explanation.replace(/\*\*/g, "")}`);
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
         playSound("wrong");
       }
     },
-    [question, picked, index],
+    [question, picked, shown],
   );
 
   if (!question) return null;

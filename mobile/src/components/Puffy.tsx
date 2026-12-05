@@ -62,7 +62,8 @@ export function Puffy({ size: baseSize = 160, pose = "base", theme, float = true
   const form = stage ?? ownStage;
   const evolved = dressed ? null : getEvolutionImage(themeId, form);
   const single = dressed ?? evolved;
-  const size = evolved ? Math.round(baseSize * EVOLUTIONS[form].scale) : baseSize;
+  // Petits Puffy (avatars, vignettes, pastilles) : taille fixe, sinon ils débordent de leur case.
+  const size = evolved && baseSize >= 90 ? Math.round(baseSize * EVOLUTIONS[form].scale) : baseSize;
   const motion = single ? poseMotion(pose) : "none";
   const reduceMotion = useReduceMotion();
   const offset = useSharedValue(0);

@@ -161,7 +161,7 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
       onPress={() => (chestReady && starving ? router.push("/profile") : void open())}
       disabled={!ready && !(chestReady && starving)}
       accessibilityRole="button"
-      accessibilityState={{ disabled: !ready }}
+      accessibilityState={{ disabled: !ready && !(chestReady && starving) }}
       accessibilityLabel={label}
       style={({ pressed }) => [
         styles.chest,

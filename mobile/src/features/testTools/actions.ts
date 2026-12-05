@@ -17,6 +17,7 @@ import { useEntitlements } from "../../store/entitlementsStore";
 import { useNotifications } from "../../store/notificationsStore";
 import { useProgress } from "../../store/progressStore";
 import { usePuffy } from "../../store/puffyStore";
+import { parisDay } from "../../lib/puffy/care";
 
 export type ToolResult = { ok: boolean; message: string };
 
@@ -184,7 +185,7 @@ export function techInfo({ userId, serverGems }: { userId: string | null; server
 
 /** Puffy affamé (dernier repas il y a 3 jours) : malus du coffre visible. */
 export function starvePuffy(): ToolResult {
-  const day = addDays(dayKey(new Date()), -3);
+  const day = addDays(parisDay(new Date()), -3);
   usePuffy.getState().setCareForTests({ lastFedDay: day, sinceDay: day });
   return done("Puffy est affamé (dernier repas il y a 3 jours)");
 }

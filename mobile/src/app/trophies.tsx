@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useEffect, useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -28,8 +28,21 @@ export default function Trophies() {
   const views = useMemo(() => trophyViews(unlocked, metrics), [unlocked, metrics]);
   const totalTiers = TROPHIES.reduce((n, t) => n + t.tiers.length, 0);
   const reached = views.reduce((n, v) => n + v.tier, 0);
-  const signedIn = useAccount((s) => s.userId !== null);
+  const userId = useAccount((s) => s.userId);
+  const signedIn = userId !== null;
   const showcase = usePuffy((s) => s.showcase);
+
+  // La vitrine enregistrée sur le compte fait foi (autre appareil, réinstallation).
+  useEffect(() => {
+    if (!userId) return;
+    let alive = true;
+    void socialApi.getPlayerCard(userId).then((result) => {
+      if (alive && result.ok && result.data !== "missing") usePuffy.getState().setShowcase(result.data.showcase.map((t) => t.id));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
 
   // Vitrine du profil public : 3 trophées au plus, enregistrés sur le compte.
   const togglePin = useCallback(
@@ -39,8 +52,10 @@ export default function Trophies() {
       void Haptics.selectionAsync();
       usePuffy.getState().setShowcase(next);
       void socialApi.setShowcase(next).then((result) => {
-        if (!result.ok) showToast(SOCIAL_ERROR_TEXT[result.error], "error");
-        else if (result.data !== "ok") showToast("Ce trophée n'est pas encore enregistré sur ton compte. Réessaie dans un instant.", "error");
+        if (result.ok && result.data === "ok") return;
+        // Refus ou coupure : on revient à la vitrine précédente (l'app et le profil public restent d'accord).
+        usePuffy.getState().setShowcase(showcase);
+        showToast(result.ok ? "Ce trophée n'est pas encore enregistré sur ton compte. Réessaie dans un instant." : SOCIAL_ERROR_TEXT[result.error], "error");
       });
     },
     [showcase],
