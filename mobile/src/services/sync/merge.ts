@@ -74,6 +74,13 @@ export interface SyncBase {
   lastModuleId: string | null;
   missedIds: string[];
   settings: SyncedSettings;
+  /**
+   * Base « en attente » seulement : XP envoyées par la synchro en cours. Si la réponse se perd (coupure,
+   * app tuée) alors que le serveur a bien appliqué l'écriture, la synchro suivante le reconnaît (valeur
+   * serveur = valeur envoyée) et ne recompte pas les mêmes XP.
+   */
+  pushedXp?: number;
+  pushedXpByDay?: Record<string, number>;
 }
 
 export interface PushPlan {
@@ -247,12 +254,15 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
 
   // XP total et XP par jour (compteurs)
   const serverXp = server.stats?.xp ?? 0;
-  const xp = mergeCounter(p.xp, serverXp, base?.xp ?? 0);
+  const xpBase = base?.pushedXp !== undefined && serverXp === base.pushedXp ? base.pushedXp : (base?.xp ?? 0);
+  const xp = mergeCounter(p.xp, serverXp, xpBase);
   const serverDaily = new Map(server.dailyXp.map((r) => [r.day, r.xp]));
   const days = new Set([...Object.keys(p.xpByDay), ...serverDaily.keys()]);
   const allDaily: Record<string, number> = {};
   for (const day of days) {
-    allDaily[day] = mergeCounter(p.xpByDay[day] ?? 0, serverDaily.get(day) ?? 0, base?.xpByDay[day] ?? 0);
+    const pushed = base?.pushedXpByDay?.[day];
+    const dayBase = pushed !== undefined && serverDaily.get(day) === pushed ? pushed : (base?.xpByDay[day] ?? 0);
+    allDaily[day] = mergeCounter(p.xpByDay[day] ?? 0, serverDaily.get(day) ?? 0, dayBase);
   }
   const keptDays = Object.keys(allDaily).sort().slice(-XP_HISTORY_DAYS);
   const xpByDay: Record<string, number> = {};
@@ -374,6 +384,8 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
       lastModuleId: serverLastModule,
       missedIds: [...serverMissed.keys()],
       settings: { themeId: prof.theme, goal: prof.goal, dailyMinutes: prof.daily_minutes },
+      pushedXp: xp,
+      pushedXpByDay: Object.fromEntries(dailyPush.map((row) => [row.day, row.xp])),
     },
   };
 }

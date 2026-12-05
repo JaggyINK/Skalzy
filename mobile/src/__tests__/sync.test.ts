@@ -385,3 +385,28 @@ describe("synchro : moteur et file d'attente hors ligne", () => {
     expect(q[0]).toEqual({ type: "redeem", code: "K7PQ2M" });
   });
 });
+
+describe("synchro : réponse perdue (2e audit)", () => {
+  const T = Date.parse("2026-12-05T10:00:00Z");
+  const profileRow = { id: "u1", pseudo: null, theme: "menthe", goal: null, daily_minutes: 10, referral_code: "X", referred_by: null, pro_until: null, energy_until: null, created_at: "2026-01-01T00:00:00Z", updated_at: "" };
+  const settingsOf = { themeId: "menthe", goal: null, dailyMinutes: 10 } as const;
+  const prog = (o: Partial<SyncedProgress> = {}) =>
+    ({ completedLessons: {}, completedGames: {}, startedModules: [], lastModuleId: null, passedQuizzes: {}, xp: 0, xpByDay: {}, streak: { count: 0, lastDay: null }, hearts: { count: 5, updatedAt: T }, reviewLog: { day: null, count: 0 }, missedExercises: {}, ...o }) as SyncedProgress;
+  const statsRow = (xp: number) => ({ user_id: "u1", xp, streak_count: 0, streak_last_day: null, lives: 5, lives_updated_at: new Date(T).toISOString(), extra_lives: 0, review_day: null, review_count: 0, last_module_id: null });
+  const snapshot = (xp: number, dayXp: number) =>
+    ({ profile: profileRow, stats: statsRow(xp), lessons: [], modules: [], quizzes: [], games: [], dailyXp: [{ user_id: "u1", day: "2026-12-05", xp: dayXp }], missed: [] }) as never;
+
+  it("XP appliquée par le serveur mais réponse perdue : pas comptée deux fois", () => {
+    const base = { xp: 100, xpByDay: { "2026-12-05": 10 }, hearts: { count: 5, updatedAt: T }, lastModuleId: null, missedIds: [], settings: settingsOf } as SyncBase;
+    const local = { progress: prog({ xp: 120, xpByDay: { "2026-12-05": 30 } }), settings: settingsOf } as unknown as LocalState;
+    const first = mergeWithServer(local, snapshot(100, 10), base, { now: T });
+    expect(first.push.stats?.xp).toBe(120);
+    // Le serveur a appliqué 120 / 30, mais la base reste « en attente » : la synchro suivante doit le voir.
+    const second = mergeWithServer(first.local, snapshot(120, 30), first.pendingBase, { now: T });
+    expect(second.local.progress.xp).toBe(120);
+    expect(second.local.progress.xpByDay["2026-12-05"]).toBe(30);
+    // Écriture jamais arrivée : les XP gagnées sont bien envoyées.
+    const lost = mergeWithServer(first.local, snapshot(100, 10), first.pendingBase, { now: T });
+    expect(lost.local.progress.xp).toBe(120);
+  });
+});
