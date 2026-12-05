@@ -13,6 +13,7 @@ import { useSocial } from "./socialStore";
 import type { IconName } from "../icons/icons.generated";
 import { isLevel, type Level } from "../lib/levelPath";
 import { safeJSONStorage } from "./safeStorage";
+import { usePuffy } from "./puffyStore";
 
 export type GoalId = "lancer" | "side" | "scaler" | "curieux";
 
@@ -133,6 +134,7 @@ export const PERSISTED_STORES = [
   useAlerts,
   useSocial,
   useConsent,
+  usePuffy,
 ] as const;
 
 const areAllStoresHydrated = () => PERSISTED_STORES.every((store) => store.persist.hasHydrated());

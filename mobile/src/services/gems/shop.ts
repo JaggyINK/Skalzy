@@ -13,12 +13,18 @@ import {
 } from "../../lib/motivation/claims";
 import { FREEZE_COST, getOutfit, HEARTS_REFILL_COST, MAX_FREEZES, type OutfitId, type ShopRefusal } from "../../lib/motivation/shop";
 import { REPAIR_COST } from "../../lib/motivation/streakGuard";
+import { getAquariumItem } from "../../lib/puffy/aquarium";
+import { FEED_COST } from "../../lib/puffy/care";
 
 export type ShopPurchase =
   | { kind: "freeze" }
   | { kind: "hearts"; isPro: boolean }
   | { kind: "outfit"; id: OutfitId }
-  | { kind: "repair"; isPro: boolean };
+  | { kind: "repair"; isPro: boolean }
+  /** Repas du jour de Puffy (5 gemmes, une fois par jour). */
+  | { kind: "feed" }
+  /** Poisson ou décor de l'aquarium. */
+  | { kind: "aquarium"; id: string };
 
 export type ShopOutcome = { ok: true } | { ok: false; reason: ShopRefusal };
 
@@ -52,6 +58,10 @@ export function spendItemFor(purchase: ShopPurchase): SpendItem {
       return "streak_repair";
     case "outfit":
       return `outfit:${purchase.id}`;
+    case "feed":
+      return "puffy_food";
+    case "aquarium":
+      return `aquarium:${purchase.id}`;
   }
 }
 
@@ -65,6 +75,10 @@ export function priceOf(purchase: ShopPurchase): number {
       return purchase.isPro ? 0 : REPAIR_COST;
     case "outfit":
       return getOutfit(purchase.id).cost;
+    case "feed":
+      return FEED_COST;
+    case "aquarium":
+      return getAquariumItem(purchase.id)?.cost ?? 0;
   }
 }
 

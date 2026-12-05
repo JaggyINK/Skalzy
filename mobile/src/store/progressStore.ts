@@ -37,6 +37,7 @@ import {
   newAttemptId,
   questClaims,
   quizClaims,
+  surpriseClaim,
   trophyClaims,
 } from "../lib/motivation/claims";
 import { creditGemPackOnce } from "../lib/motivation/gemPacks";
@@ -68,6 +69,7 @@ import { evaluateTrophies, type NewTrophy, type TrophyMetrics, type TrophyUnlock
 import type { ConsumableGrant } from "../services/purchases";
 import { initialMotivation, LOCAL_ONLY_PROGRESS_KEYS, migrateProgress, PROGRESS_VERSION } from "./progressMigrations";
 import { safeJSONStorage } from "./safeStorage";
+import { SURPRISE_GEMS } from "../lib/puffy/care";
 
 export interface LessonRecord {
   completedAt: string;
@@ -215,6 +217,8 @@ interface ProgressActions {
   equipOutfit: (id: OutfitId | null) => void;
   /** Coffre des quêtes du jour (les 3 faites) : gemmes gagnées (et réclamation serveur), ou null. */
   openQuestChest: () => ChestOpening | null;
+  /** Question surprise de Puffy réussie (n° 1 ou 2 du jour) : +2 gemmes. */
+  rewardSurprise: (index: number) => number;
   /** Sur un compte : solde, gels, tenues, trophées et quêtes relus sur le serveur (synchro, boutique). */
   applyWallet: (patch: Partial<Pick<ProgressData, WalletKey>>) => void;
   /** Recharge de vies payée sur le serveur (spend_gems) : 5 vies au moins. */
@@ -556,6 +560,13 @@ export const useProgress = create<ProgressStore>()(
         set({ quests: opened.state, gems: reward.gems });
         emitClaims(reward.claims);
         return { gems: reward.amount, claim: reward.claims[0] ?? null };
+      },
+      rewardSurprise: (index) => {
+        const state = get();
+        const reward = credit(state, SURPRISE_GEMS, [surpriseClaim(dayKey(new Date()), index)]);
+        set({ gems: reward.gems });
+        emitClaims(reward.claims);
+        return reward.amount;
       },
       unlockTrophies: (metrics) => {
         const state = get();

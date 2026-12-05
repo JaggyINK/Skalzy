@@ -17,6 +17,7 @@ const KEYS: Record<string, string[]> = {
   missed_exercises: ["user_id", "exercise_id"],
   referrals: ["id"],
   user_outfits: ["user_id", "outfit_id"],
+  user_aquarium: ["user_id", "item_id"],
   user_trophies: ["user_id", "trophy_id"],
   daily_quests: ["user_id", "day"],
 };
@@ -112,6 +113,7 @@ export function createFakeSupabase(userId: string, profile: Partial<Row> = {}, o
     missed_exercises: [],
     referrals: [],
     user_outfits: [],
+    user_aquarium: [],
     user_trophies: [],
     daily_quests: [],
   };

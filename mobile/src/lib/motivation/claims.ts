@@ -3,10 +3,11 @@
 // en attente dans la file (affichage optimiste, corrigé à chaque réponse). En invité, rien ne change (gems.ts).
 import { isOutfitId, type OutfitId, type ShopRefusal } from "./shop";
 import { TIER_GEMS, type NewTrophy } from "./trophies";
+import { SURPRISE_GEMS } from "../puffy/care";
 
 export type GemsMode = "local" | "server";
 
-export type ClaimSource = "lesson" | "perfect_lesson" | "game" | "quiz_first" | "quest" | "chest" | "trophy";
+export type ClaimSource = "lesson" | "perfect_lesson" | "game" | "quiz_first" | "quest" | "chest" | "trophy" | "surprise";
 
 /** Barème du serveur (table game_config). Sert seulement à l'affichage optimiste. */
 export const SERVER_GEMS = {
@@ -64,6 +65,11 @@ export function questClaims(day: string, quests: readonly { id: string; reward: 
   return quests.map((q) => claim("quest", `${day}:${q.id}`, q.reward));
 }
 
+/** Question surprise de Puffy réussie : `<jour>:<1|2>` (2 par jour au plus, migration 0011). */
+export function surpriseClaim(day: string, index: number): GemClaim {
+  return claim("surprise", `${day}:${index}`, SURPRISE_GEMS);
+}
+
 export function chestClaim(day: string): GemClaim {
   return claim("chest", day, SERVER_GEMS.chest);
 }
@@ -111,7 +117,7 @@ export function reconcileGems(serverBalance: number, pendingAmount: number): num
 // Boutique
 // ---------------------------------------------------------------------------
 
-export type SpendItem = "streak_freeze" | "hearts_refill" | "streak_repair" | `outfit:${OutfitId}`;
+export type SpendItem = "streak_freeze" | "hearts_refill" | "streak_repair" | "puffy_food" | `outfit:${OutfitId}` | `aquarium:${string}`;
 
 export type SpendStatus = "ok" | "insuffisant" | "max" | "deja_possede" | "pro" | "inconnu";
 

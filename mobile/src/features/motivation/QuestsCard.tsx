@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -27,6 +28,7 @@ import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { playSound } from "../../services/sounds";
 import { Icon, IconText } from "../../components/Icon";
+import { usePuffyHunger } from "../puffy/usePuffyHunger";
 
 /** Carte « Quêtes du jour » de l'accueil : 3 quêtes, progression, récompenses et coffre bonus. */
 export const QuestsCard = memo(function QuestsCard() {
@@ -92,7 +94,10 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
   const reduceMotion = useReduceMotion();
   const quests = useProgress((s) => s.quests);
   const openQuestChest = useProgress((s) => s.openQuestChest);
-  const ready = canOpenChest(quests, day);
+  // Malus : Puffy affamé (pas nourri depuis 2 jours) garde le coffre fermé.
+  const starving = usePuffyHunger() === "starving";
+  const chestReady = canOpenChest(quests, day);
+  const ready = chestReady && !starving;
   const [won, setWon] = useState<{ amount: number; note: string | null } | null>(null);
   const [counting, setCounting] = useState(false);
   const wobble = useSharedValue(0);
@@ -137,7 +142,9 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
     setWon(chestOutcome(response, opening.gems));
   }, [openQuestChest, reduceMotion, pop]);
 
-  const label = ready
+  const label = chestReady && starving
+    ? "Puffy est affamé : nourris-le dans ton Profil pour ouvrir le coffre."
+    : ready
     ? "Ouvre ton coffre !"
     : opened
       ? counting
@@ -151,8 +158,8 @@ function Chest({ day, doneCount, total, opened }: { day: string; doneCount: numb
 
   return (
     <Pressable
-      onPress={() => void open()}
-      disabled={!ready}
+      onPress={() => (chestReady && starving ? router.push("/profile") : void open())}
+      disabled={!ready && !(chestReady && starving)}
       accessibilityRole="button"
       accessibilityState={{ disabled: !ready }}
       accessibilityLabel={label}

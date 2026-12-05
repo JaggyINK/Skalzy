@@ -50,6 +50,8 @@ export interface SyncDeps {
   motivation?: {
     get: () => LocalMotivation;
     apply: (merged: MotivationMerge) => void;
+    /** Poissons et décors achetés sur le compte (ajoutés à ceux de l'appareil). */
+    applyAquarium?: (ids: string[]) => void;
     getBase: () => MotivationBase | null;
     setBase: (base: MotivationBase | null) => void;
   };
@@ -122,6 +124,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
         pendingGems: pendingClaimGems(deps.getQueue()),
       });
       deps.motivation.apply(merged);
+      deps.motivation.applyAquarium?.(remote.aquarium ?? []);
       if (!isEmptyMotivationPush(merged.push)) await pushMotivation(client, userId, merged.push);
       deps.motivation.setBase(merged.base);
     }

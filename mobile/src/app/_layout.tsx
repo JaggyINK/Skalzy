@@ -120,6 +120,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="notifications-settings" />
         <Stack.Screen name="shop" options={{ presentation: "modal" }} />
+        <Stack.Screen name="aquarium" options={{ presentation: "fullScreenModal", animation: "fade" }} />
         <Stack.Screen name="sheets/streak" options={sheetOptions} />
         <Stack.Screen name="sheets/xp" options={sheetOptions} />
         <Stack.Screen name="sheets/lives" options={sheetOptions} />

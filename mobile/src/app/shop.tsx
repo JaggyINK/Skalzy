@@ -18,6 +18,7 @@ import { PackTile } from "../features/lives/OutOfLivesView";
 import { useLives } from "../features/lives/useLives";
 import { usePackCheckout } from "../features/lives/usePackCheckout";
 import { confirmGemsPurchase } from "../features/motivation/confirmGemsPurchase";
+import { AquariumShop } from "../features/puffy/AquariumShop";
 import { ScreenNav } from "../features/motivation/ScreenNav";
 import { useStreakRepair } from "../features/motivation/StreakNoticeCard";
 import { formatDuration, MAX_HEARTS } from "../lib/gamification";
@@ -256,6 +257,14 @@ export default function Shop() {
             onPress={() => confirmGemsPurchase(`Recharge de vies`, HEARTS_REFILL_COST, () => purchaseWithGems({ kind: "hearts", isPro }), celebrate)}
           />
         )}
+
+        <View
+          onLayout={(e) => {
+            if (params.section === "aquarium") scroll.current?.scrollTo({ y: e.nativeEvent.layout.y, animated: false });
+          }}
+        >
+          <AquariumShop onBought={celebrate} onNeedGems={showGemPacks} />
+        </View>
 
         <View
           style={styles.gemsSection}

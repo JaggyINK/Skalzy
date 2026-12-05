@@ -3,6 +3,9 @@ import type { ClaimResponse } from "../../lib/motivation/claims";
 import { canRepair } from "../../lib/motivation/streakGuard";
 import { useAccount } from "../../store/accountStore";
 import { useProgress } from "../../store/progressStore";
+import { usePuffy } from "../../store/puffyStore";
+import { getAquariumItem } from "../../lib/puffy/aquarium";
+import { FEED_COST } from "../../lib/puffy/care";
 import { supabase } from "../supabase/client";
 import { isNetworkError } from "../supabase/errors";
 import { syncEngine } from "../sync";
@@ -49,6 +52,14 @@ const shop = createGemShop({
           p.applyWallet({ gems });
           p.repairStreakPaid();
           break;
+        case "feed":
+          p.applyWallet({ gems });
+          usePuffy.getState().markFed();
+          break;
+        case "aquarium":
+          p.applyWallet({ gems });
+          usePuffy.getState().addAquariumItems([purchase.id]);
+          break;
       }
       // Le serveur a déjà la tenue / les gels : la base suit, pour ne pas renvoyer l'ancienne valeur.
       const base = useAccount.getState().motivationBase;
@@ -66,6 +77,21 @@ const shop = createGemShop({
           return p.buyOutfit(purchase.id);
         case "repair":
           return p.repairStreak(purchase.isPro);
+        case "feed": {
+          if (p.gems < FEED_COST) return { ok: false, reason: "insufficient" };
+          p.applyWallet({ gems: p.gems - FEED_COST });
+          usePuffy.getState().markFed();
+          return { ok: true };
+        }
+        case "aquarium": {
+          const item = getAquariumItem(purchase.id);
+          if (!item) return { ok: false, reason: "unknown" };
+          if (usePuffy.getState().aquarium.includes(item.id)) return { ok: false, reason: "owned" };
+          if (p.gems < item.cost) return { ok: false, reason: "insufficient" };
+          p.applyWallet({ gems: p.gems - item.cost });
+          usePuffy.getState().addAquariumItems([item.id]);
+          return { ok: true };
+        }
       }
     },
   },

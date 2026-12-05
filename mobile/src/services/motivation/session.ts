@@ -11,8 +11,10 @@ import { MODULES } from "../../lib/content";
 import { trophyMetrics } from "../../lib/motivation/metrics";
 import { useAlerts } from "../../store/alertsStore";
 import { useCelebrations } from "../../store/celebrationsStore";
-import { useEntitlements } from "../../store/entitlementsStore";
+import { isProAt, useEntitlements } from "../../store/entitlementsStore";
+import { canFeed } from "../../lib/puffy/care";
 import { type ProgressStore, useProgress } from "../../store/progressStore";
+import { usePuffy } from "../../store/puffyStore";
 
 const TICK_MS = 60_000;
 const MODULE_IDS = MODULES.map((m) => m.id);
@@ -34,6 +36,7 @@ function evaluateTrophies(): void {
     activeDays: p.activeDays,
     xpByDay: p.xpByDay,
     outfits: p.outfits.length,
+    puffy: usePuffy.getState().care,
   });
   const fresh = p.unlockTrophies(metrics);
   if (fresh.length === 0) return;
@@ -41,14 +44,28 @@ function evaluateTrophies(): void {
   useCelebrations.getState().push(fresh);
 }
 
+/** Pro avec « Nourrir Puffy automatiquement » : son repas du jour est offert. */
+function autoFeedPuffy(): void {
+  const puffy = usePuffy.getState();
+  puffy.ensureStarted();
+  if (!puffy.autoFeedPro || !isProAt(useEntitlements.getState(), Date.now())) return;
+  if (canFeed(puffy.care, new Date())) puffy.markFed();
+}
+
 export function startMotivationSession(): () => void {
-  const checkStreak = () => useProgress.getState().checkStreak();
+  const checkStreak = () => {
+    useProgress.getState().checkStreak();
+    autoFeedPuffy();
+  };
 
   const unsubProgress = useProgress.subscribe((state, previous) => {
     if (state.streakNotice && state.streakNotice !== previous.streakNotice) {
       useAlerts.getState().push(streakAlerts(state.streakNotice, Date.now()));
     }
     if (TROPHY_TRIGGERS.some((key) => state[key] !== previous[key])) evaluateTrophies();
+  });
+  const unsubPuffy = usePuffy.subscribe((state, previous) => {
+    if (state.care !== previous.care) evaluateTrophies();
   });
   const unsubEntitlements = useEntitlements.subscribe((state, previous) => {
     if (state.creditedReferrals !== previous.creditedReferrals) evaluateTrophies();
@@ -61,6 +78,7 @@ export function startMotivationSession(): () => void {
 
   return () => {
     unsubProgress();
+    unsubPuffy();
     unsubEntitlements();
     appState.remove();
     clearInterval(tick);

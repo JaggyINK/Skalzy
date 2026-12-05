@@ -282,32 +282,42 @@ describe("trophées", () => {
     }
   });
 
-  it("série : 3, 7, 30, 100 jours", () => {
+  it("série : 3, 30, 100 jours (facile, moyen, difficile)", () => {
     const streak = TROPHIES.find((t) => t.id === "streak")!;
-    expect(streak.tiers).toEqual([3, 7, 30, 100]);
+    expect(streak.tiers).toEqual([3, 30, 100]);
     expect(tierReached(streak, 2)).toBe(0);
-    expect(tierReached(streak, 7)).toBe(2);
-    expect(tierReached(streak, 365)).toBe(4);
+    expect(tierReached(streak, 30)).toBe(2);
+    expect(tierReached(streak, 365)).toBe(3);
+  });
+
+  it("31 familles à 3 paliers : 93 paliers", () => {
+    expect(TROPHIES).toHaveLength(31);
+    expect(TROPHIES.every((t) => t.tiers.length === 3)).toBe(true);
+  });
+
+  it("un ancien palier Diamant compte comme le dernier palier", () => {
+    const streak = trophyViews({ streak: { tier: 4, at: 0 } }, { ...zero, streak: 120 }).find((v) => v.def.id === "streak")!;
+    expect(streak).toMatchObject({ tier: 3, next: null, ratio: 1 });
   });
 
   it("débloque chaque palier une seule fois, même si plusieurs sont franchis d'un coup", () => {
-    const first = evaluateTrophies({}, { ...zero, xp: 1200, streak: 3 }, 1000);
+    const first = evaluateTrophies({}, { ...zero, xp: 5200, streak: 3 }, 1000);
     expect(first.fresh.map((t) => `${t.id}:${t.tierIndex}`)).toEqual(["streak:0", "xp:0", "xp:1"]);
     expect(first.gems).toBe(TIER_GEMS[0] + TIER_GEMS[0] + TIER_GEMS[1]);
-    const again = evaluateTrophies(first.unlocked, { ...zero, xp: 1200, streak: 3 }, 2000);
+    const again = evaluateTrophies(first.unlocked, { ...zero, xp: 5200, streak: 3 }, 2000);
     expect(again.fresh).toEqual([]);
     expect(again.gems).toBe(0);
     expect(again.unlocked).toBe(first.unlocked);
     // Une métrique qui baisse (série perdue) ne retire rien et ne redonne rien.
-    const lower = evaluateTrophies(first.unlocked, { ...zero, xp: 1200 }, 3000);
+    const lower = evaluateTrophies(first.unlocked, { ...zero, xp: 5200 }, 3000);
     expect(lower.fresh).toEqual([]);
     expect(lower.unlocked.streak.tier).toBe(1);
   });
 
   it("vue : prochain seuil et avancement", () => {
-    const views = trophyViews({ xp: { tier: 1, at: 0 } }, { ...zero, xp: 550 });
+    const views = trophyViews({ xp: { tier: 1, at: 0 } }, { ...zero, xp: 2750 });
     const xp = views.find((v) => v.def.id === "xp")!;
-    expect(xp.next).toBe(1000);
+    expect(xp.next).toBe(5000);
     expect(xp.ratio).toBeCloseTo(0.5);
   });
 

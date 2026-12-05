@@ -19,6 +19,8 @@ export interface MetricsInput {
   activeDays?: readonly string[];
   xpByDay?: Readonly<Record<string, number>>;
   outfits?: number;
+  /** Soins de Puffy (puffyStore). */
+  puffy?: { fedDays: number; bestFedStreak: number; pets: number; plays: number; surprisesCorrect: number; surprisesAnswered: number };
 }
 
 const PARCOURS_IDS: readonly ParcoursId[] = ["demarrer", "trouver", "construire", "vendre", "ia"];
@@ -64,6 +66,12 @@ export function trophyMetrics(input: MetricsInput): TrophyMetrics {
     bestDayXp: Math.max(0, ...Object.values(input.xpByDay ?? {})),
     modulesStarted: modules.filter((m) => m.lessons.some((l) => l.id in input.completedLessons)).length,
     outfits: input.outfits ?? 0,
+    puffyFed: input.puffy?.fedDays ?? 0,
+    puffyFedStreak: input.puffy?.bestFedStreak ?? 0,
+    puffyPets: input.puffy?.pets ?? 0,
+    puffyPlays: input.puffy?.plays ?? 0,
+    surpriseCorrect: input.puffy?.surprisesCorrect ?? 0,
+    surpriseAnswered: input.puffy?.surprisesAnswered ?? 0,
     ...parcours,
   };
 }

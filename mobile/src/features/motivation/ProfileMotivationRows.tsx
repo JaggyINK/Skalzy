@@ -16,7 +16,7 @@ const TOTAL_TIERS = TROPHIES.reduce((n, t) => n + t.tiers.length, 0);
 /** Profil : trophées, statistiques et boutique. */
 export function ProfileMotivationRows() {
   const c = useColors();
-  const tiers = useProgress((s) => Object.values(s.trophies).reduce((n, t) => n + t.tier, 0));
+  const tiers = useProgress((s) => TROPHIES.reduce((n, def) => n + Math.min(s.trophies[def.id]?.tier ?? 0, def.tiers.length), 0));
   const accuracy = useProgress((s) => accuracyPercent(s.learning));
   const gems = useProgress((s) => s.gems);
   const freezes = useProgress((s) => s.streakFreezes);

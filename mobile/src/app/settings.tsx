@@ -29,6 +29,8 @@ import { space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { openManageSubscriptions } from "../services/purchases";
 import { goBack } from "../features/navigation/goBack";
+import { canFeed } from "../lib/puffy/care";
+import { usePuffy } from "../store/puffyStore";
 
 const LEGAL_ORDER: LegalPage[] = ["terms", "privacy", "legalNotice"];
 
@@ -254,7 +256,39 @@ function AppearanceSection({ index }: { index: number }) {
           />
         }
       />
+      <PuffyAutoFeedRow />
     </SettingsSection>
+  );
+}
+
+/** Avantage Pro : le repas du jour de Puffy est offert (à activer). Sans Pro, la ligne invite à s'abonner. */
+function PuffyAutoFeedRow() {
+  const c = useColors();
+  const isPro = useIsPro();
+  const autoFeed = usePuffy((s) => s.autoFeedPro);
+  const setAutoFeed = usePuffy((s) => s.setAutoFeedPro);
+  if (!isPro) {
+    return <SettingsRow icon="heart" title="Repas de Puffy offert" detail="Avec Skalzy Pro, Puffy mange chaque jour sans dépenser de gemmes" onPress={() => router.push("/paywall")} />;
+  }
+  return (
+    <SettingsRow
+      icon="heart"
+      title="Nourrir Puffy automatiquement"
+      detail="Avantage Pro : son repas du jour est offert, sans gemmes"
+      accessory={
+        <Switch
+          value={autoFeed}
+          onValueChange={(value) => {
+            setAutoFeed(value);
+            const puffy = usePuffy.getState();
+            if (value && canFeed(puffy.care, new Date())) puffy.markFed();
+          }}
+          trackColor={{ true: c.primary, false: c.line }}
+          ios_backgroundColor={c.line}
+          accessibilityLabel="Nourrir Puffy automatiquement"
+        />
+      }
+    />
   );
 }
 

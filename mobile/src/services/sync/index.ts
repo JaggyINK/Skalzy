@@ -17,6 +17,7 @@ import { createSyncEngine } from "./engine";
 import { toMs } from "./mapping";
 import type { LocalState } from "./merge";
 import { pendingClaimGems } from "./queue";
+import { usePuffy } from "../../store/puffyStore";
 
 /** Message montré une fois quand un compte prend le relais des gemmes de l'invité (anti-triche : pas d'import). */
 export const GEMS_RESET_NOTICE =
@@ -98,6 +99,7 @@ export const syncEngine = createSyncEngine({
     }
   },
   motivation: {
+    applyAquarium: (ids) => usePuffy.getState().addAquariumItems(ids),
     get: () => {
       const p = useProgress.getState();
       return {

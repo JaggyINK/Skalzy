@@ -26,6 +26,7 @@ import type { ParcoursId } from "../../types/content";
 import { radius, space } from "../../theme/tokens";
 import { useColors } from "../../theme/useTheme";
 import { IconText } from "../../components/Icon";
+import { SurpriseQuestion } from "../../features/puffy/SurpriseQuestion";
 
 export default function Learn() {
   const c = useColors();
@@ -64,6 +65,7 @@ export default function Learn() {
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
+      <SurpriseQuestion />
       <View style={[styles.header, { paddingTop: insets.top, backgroundColor: c.bg, borderBottomColor: c.line }]}>
         <View style={styles.headerRow}>
           <View style={styles.flex}>

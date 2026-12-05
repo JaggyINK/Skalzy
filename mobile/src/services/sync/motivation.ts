@@ -41,6 +41,8 @@ export interface ServerMotivation {
   streakFreezes: number;
   equippedOutfit: string | null;
   outfits: string[];
+  /** Poissons et décors achetés (migration 0011 ; vide si la table n'existe pas encore). */
+  aquarium?: string[];
   trophies: ServerTrophyRow[];
   /** Quêtes du jour (null si aucune ligne). */
   quest: ServerQuestRow | null;
@@ -184,16 +186,19 @@ export async function fetchMotivation(
   stats: { gems: number; streak_freezes?: number; equipped_outfit?: string | null },
   today: string,
 ): Promise<ServerMotivation> {
-  const [outfits, trophies, quest] = await Promise.all([
+  const [outfits, trophies, quest, aquarium] = await Promise.all([
     client.from("user_outfits").select("outfit_id").eq("user_id", userId),
     client.from("user_trophies").select("trophy_id, tier, unlocked_at").eq("user_id", userId),
     client.from("daily_quests").select("day, progress, rewarded, chest_opened").eq("user_id", userId).eq("day", today).maybeSingle(),
+    client.from("user_aquarium").select("item_id").eq("user_id", userId),
   ]);
   return {
     gems: stats.gems,
     streakFreezes: stats.streak_freezes ?? 0,
     equippedOutfit: stats.equipped_outfit ?? null,
     outfits: (unwrap<{ outfit_id: string }[]>("tenues", outfits) ?? []).map((r) => r.outfit_id),
+    // Avant la migration 0011 : pas de table, pas d'erreur bloquante.
+    aquarium: aquarium.error ? [] : ((aquarium.data as { item_id: string }[] | null) ?? []).map((r) => r.item_id),
     trophies: unwrap<ServerTrophyRow[]>("trophées", trophies) ?? [],
     quest: unwrap<ServerQuestRow | null>("quêtes", quest),
   };

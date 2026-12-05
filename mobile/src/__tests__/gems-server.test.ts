@@ -189,7 +189,7 @@ describe("gemmes serveur : réclamations claim_gems", () => {
     expect(quizClaims("01-bienvenue", false)).toEqual([]);
     expect(questClaims(TODAY, [{ id: "xp-30", reward: 10 }])[0].ref).toBe("2026-12-03:xp-30");
     expect(chestClaim(TODAY)).toMatchObject({ source: "chest", ref: TODAY, amount: 10 });
-    expect(trophyClaims([{ id: "streak", tierIndex: 1, gems: 5 }])[0]).toMatchObject({ ref: "streak:2", amount: 5 });
+    expect(trophyClaims([{ id: "streak", tierIndex: 1, gems: 8 }])[0]).toMatchObject({ ref: "streak:2", amount: 8 });
   });
 
   it("file : une réclamation passe toujours après une synchro qui n'a pas encore commencé", () => {

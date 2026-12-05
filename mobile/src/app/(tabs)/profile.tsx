@@ -7,17 +7,16 @@ import { AccountCard } from "../../features/account/AccountCard";
 import { SaveProgressBanner } from "../../features/account/SaveProgressBanner";
 import { ProgressBar } from "../../components/ProgressBar";
 import { ReferralCodeInput } from "../../components/ReferralCodeInput";
-import { Puffy } from "../../components/Puffy";
 import { Txt } from "../../components/Txt";
 import { formatEnergyEnd } from "../../features/lives/format";
 import { ProfileMotivationRows } from "../../features/motivation/ProfileMotivationRows";
+import { PuffyHabitat } from "../../features/puffy/PuffyHabitat";
 import { FriendsProfileRow } from "../../features/social/FriendsProfileRow";
 import { AppVersion, TestProBadge } from "../../features/testTools/ProfileTestTools";
 import { useLives } from "../../features/lives/useLives";
 import { useStats } from "../../hooks/useStats";
 import { MODULES } from "../../lib/content";
 import { formatDuration, MAX_HEARTS } from "../../lib/gamification";
-import { streakPose } from "../../mascot/getPuffy";
 import { useAccount } from "../../store/accountStore";
 import { useEntitlements, useIsPro } from "../../store/entitlementsStore";
 import { useProgress } from "../../store/progressStore";
@@ -29,7 +28,7 @@ import { ModuleArt } from "../../components/ModuleArt";
 export default function Profile() {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const { xp, level, streak, streakLost } = useStats();
+  const { xp, level, streak } = useStats();
   const passedQuizzes = useProgress((s) => s.passedQuizzes);
   const completedCount = useProgress((s) => Object.keys(s.completedLessons).length);
   const signedIn = useAccount((s) => s.userId !== null);
@@ -56,12 +55,7 @@ export default function Profile() {
       <View style={styles.topBar}>
         <IconButton symbol="gearshape.fill" size={24} color={c.ink} onPress={() => router.push("/settings")} accessibilityLabel="Réglages" />
       </View>
-      <View style={styles.hero}>
-        <Puffy size={140} pose={streakPose(streak, streakLost)} />
-        <Txt variant="title" accessibilityRole="header" center numberOfLines={2}>
-          {signedIn && pseudo ? `Salut ${pseudo} !` : "Ton profil"}
-        </Txt>
-      </View>
+      <PuffyHabitat title={signedIn && pseudo ? `Salut ${pseudo} !` : "Ton profil"} />
 
       {signedIn ? <AccountCard /> : <SaveProgressBanner />}
 
@@ -248,7 +242,6 @@ function Stat({ icon, label, value, href }: { icon: IconName; label: string; val
 
 const styles = StyleSheet.create({
   scroll: { paddingHorizontal: space.lg, gap: space.lg },
-  hero: { alignItems: "center", gap: space.xs },
   statsGrid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
   statCell: { width: "50%", padding: 6 },
   stat: { borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: 2 },
