@@ -43,7 +43,7 @@ export default function Modules() {
   const level = useSettings((s) => s.level);
   const setLevel = useSettings((s) => s.setLevel);
   const completedLessons = useProgress((s) => s.completedLessons);
-  const { ensureStarted } = useModuleAccess();
+  const { ensureStarted, allUnlocked, startedModules } = useModuleAccess();
   const ensureLives = useEnsureLives();
   const { groups, featured, recommendedCount } = useModulesPath(level);
   const [editing, setEditing] = useState(false);
@@ -70,7 +70,7 @@ export default function Modules() {
   }, [featured, completedLessons, ensureLives, ensureStarted, openModule]);
 
   // Rail continu : chaque élément sait si le tronçon au-dessus de lui est déjà parcouru.
-  const items = useMemo(() => flattenPath(groups), [groups]);
+  const items = useMemo(() => flattenPath(groups, shelvesFor(groups, allUnlocked, startedModules)), [groups, allUnlocked, startedModules]);
   const enter = (i: number) => (reduceMotion ? undefined : FadeInDown.delay(Math.min(i, 12) * 45).springify().damping(18));
   const showPicker = level === null || editing;
 
@@ -164,6 +164,8 @@ export default function Modules() {
             <Animated.View key={item.key} entering={enter(i)}>
               {item.kind === "stage" ? (
                 <StageHeader group={item.group} index={item.stageIndex} first={i === 0} topDone={item.topDone} />
+              ) : item.kind === "shelf" ? (
+                <ShelfHeader shelf={item.shelf} first={i === 0} topDone={item.topDone} />
               ) : (
                 <ModulePathRow
                   row={item.row}
@@ -181,16 +183,65 @@ export default function Modules() {
   );
 }
 
-type PathItem =
-  | { kind: "stage"; key: string; group: StageGroup; stageIndex: number; topDone: boolean }
-  | { kind: "module"; key: string; row: StageGroup["rows"][number]; topDone: boolean };
+type ModuleRowData = StageGroup["rows"][number];
+
+/** Raccourci en tête ou en fin de parcours (« Ta sélection », « En cours », « Maîtrisés »). */
+interface Shelf {
+  id: "selection" | "current" | "mastered";
+  icon: IconName;
+  label: string;
+  title: string;
+  caption: string;
+  rows: ModuleRowData[];
+}
 
 /**
- * Liste à plat (étapes puis modules) pour un rail continu. Un tronçon est « parcouru » quand le nœud
- * d'où il part est atteint : un module terminé, ou une étape dont le module d'avant est terminé.
+ * Gratuit : « Ta sélection » en tête (les modules offerts choisis), dès la première leçon commencée.
+ * Pro : « En cours » en tête et « Maîtrisés » en fin de parcours. Chaque raccourci reste masqué s'il est vide.
  */
-function flattenPath(groups: readonly StageGroup[]): PathItem[] {
+function shelvesFor(groups: readonly StageGroup[], allUnlocked: boolean, startedModules: readonly string[]): { top: Shelf | null; bottom: Shelf | null } {
+  const rows = groups.flatMap((g) => g.rows);
+  const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
+  if (!allUnlocked) {
+    const picked = startedModules.flatMap((id) => rows.filter((r) => r.module.id === id));
+    return {
+      top: picked.length
+        ? { id: "selection", icon: "gift", label: "Tes modules offerts", title: "Ta sélection", caption: `${picked.length}/3 choisis · ${plural(picked.filter((r) => r.state === "done").length, "terminé")}`, rows: picked }
+        : null,
+      bottom: null,
+    };
+  }
+  const current = rows.filter((r) => r.state !== "done" && r.lessonsDone > 0);
+  const mastered = rows.filter((r) => r.state === "done");
+  return {
+    top: current.length ? { id: "current", icon: "bolt", label: "En ce moment", title: "En cours", caption: `${plural(current.length, "module")} à finir`, rows: current } : null,
+    bottom: mastered.length
+      ? { id: "mastered", icon: "trophy", label: "Bravo !", title: "Maîtrisés", caption: `${plural(mastered.length, "module")} terminé${mastered.length > 1 ? "s" : ""}`, rows: mastered }
+      : null,
+  };
+}
+
+type PathItem =
+  | { kind: "stage"; key: string; group: StageGroup; stageIndex: number; topDone: boolean }
+  | { kind: "shelf"; key: string; shelf: Shelf; topDone: boolean }
+  | { kind: "module"; key: string; row: ModuleRowData; topDone: boolean };
+
+/**
+ * Liste à plat (raccourcis, étapes puis modules) pour un rail continu. Un tronçon est « parcouru » quand le
+ * nœud d'où il part est atteint : un module terminé, ou une étape dont le module d'avant est terminé.
+ * Les modules d'un raccourci sont des copies : clés préfixées, rail calculé dans le raccourci seul.
+ */
+function flattenPath(groups: readonly StageGroup[], shelves: { top: Shelf | null; bottom: Shelf | null }): PathItem[] {
   const items: PathItem[] = [];
+  const pushShelf = (shelf: Shelf, topDone: boolean) => {
+    items.push({ kind: "shelf", key: `shelf-${shelf.id}`, shelf, topDone });
+    let done = topDone;
+    for (const row of shelf.rows) {
+      items.push({ kind: "module", key: `${shelf.id}-${row.module.id}`, row, topDone: done });
+      done = row.state === "done";
+    }
+  };
+  if (shelves.top) pushShelf(shelves.top, true);
   let reached = true;
   groups.forEach((group, stageIndex) => {
     items.push({ kind: "stage", key: `stage-${group.parcours.id}`, group, stageIndex, topDone: reached });
@@ -199,7 +250,32 @@ function flattenPath(groups: readonly StageGroup[]): PathItem[] {
       reached = row.state === "done";
     }
   });
+  if (shelves.bottom) pushShelf(shelves.bottom, reached);
   return items;
+}
+
+function ShelfHeader({ shelf, first, topDone }: { shelf: Shelf; first: boolean; topDone: boolean }) {
+  const c = useColors();
+  return (
+    <View style={styles.stageRow}>
+      <View style={styles.rail} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        {first ? <View style={styles.railStart} /> : <DottedSegment color={topDone ? c.primary : c.line} height={space.md} />}
+        <View style={[styles.stageNode, { backgroundColor: shelf.id === "mastered" ? c.primary : c.tint, borderColor: c.primary }]}>
+          <Icon name={shelf.icon} size={24} />
+        </View>
+        <DottedSegment color={topDone ? c.primary : c.line} />
+      </View>
+      <View style={styles.stageText} accessible accessibilityRole="header">
+        <Txt variant="label" color={c.accent} maxFontSizeMultiplier={FONT_SCALE.compact}>
+          {shelf.label}
+        </Txt>
+        <Txt variant="heading">{shelf.title}</Txt>
+        <Txt variant="caption" muted>
+          {shelf.caption}
+        </Txt>
+      </View>
+    </View>
+  );
 }
 
 function StageHeader({ group, index, first, topDone }: { group: StageGroup; index: number; first: boolean; topDone: boolean }) {
