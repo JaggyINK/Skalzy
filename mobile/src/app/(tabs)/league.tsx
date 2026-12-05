@@ -267,6 +267,9 @@ const MemberRow = memo(function MemberRow({ member, index }: { member: LeagueMem
         ]}
         accessible
         accessibilityLabel={`${rankLabel(member.rank)}, ${member.isMe ? "toi" : member.pseudo}, ${member.xp} XP${zoneText}`}
+        // La ligne est lue d'un bloc par VoiceOver : le menu « … » passe par une action (règle App Store 1.2).
+        accessibilityActions={!member.isMe && member.userId ? [{ name: "menu", label: "Signaler ou bloquer" }] : undefined}
+        onAccessibilityAction={(e) => e.nativeEvent.actionName === "menu" && openMemberMenu(member)}
       >
         <View style={[styles.zoneBar, { backgroundColor: zoneColor }]} />
         <Txt maxFontSizeMultiplier={FONT_SCALE.compact} style={[styles.rank, { color: member.zone === "promotion" ? c.success : member.zone === "relegation" ? c.error : c.muted }]}>

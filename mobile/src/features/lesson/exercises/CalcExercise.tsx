@@ -46,6 +46,9 @@ export function CalcExercise({ exercise, onChange, result }: ExerciseProps<CalcT
         style={[styles.field, { borderColor: fieldColor, backgroundColor: result && !result.correct ? c.errorTint : c.bg }]}
         accessible
         accessibilityLabel={`Ta réponse : ${raw ? raw.replace("-", "moins ") : "vide"} ${exercise.unit}`}
+        // Le bouton « Effacer » est dans ce champ, que VoiceOver lit d'un bloc : action dédiée.
+        accessibilityActions={raw && !result ? [{ name: "delete", label: "Effacer" }] : undefined}
+        onAccessibilityAction={(e) => e.nativeEvent.actionName === "delete" && press("⌫")}
       >
         <Txt style={styles.value} color={raw ? c.ink : c.muted}>
           {raw ? raw.replace("-", "−") : "0"}

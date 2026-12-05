@@ -1,4 +1,5 @@
-import { StyleSheet, View } from "react-native";
+import { useEffect } from "react";
+import { AccessibilityInfo, StyleSheet, View } from "react-native";
 import Animated, { SlideInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -30,6 +31,11 @@ export function FeedbackSheet({ result, explanation, seed, onContinue }: Feedbac
   const title = ok ? PRAISES[seed % PRAISES.length] : "Pas tout à fait…";
   const titleColor = ok ? c.accent : c.errorDark;
 
+  // VoiceOver (iOS) : accessibilityLiveRegion n'existe que sur Android ; on annonce le verdict et la solution.
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(ok ? title : `${title} Bonne réponse : ${result.solution}`);
+  }, [ok, title, result.solution]);
+
   return (
     <Animated.View
       entering={SlideInDown.duration(260)}
@@ -38,7 +44,6 @@ export function FeedbackSheet({ result, explanation, seed, onContinue }: Feedbac
         { backgroundColor: ok ? c.tint : c.errorTint, paddingBottom: insets.bottom + space.md },
       ]}
       accessibilityViewIsModal
-      accessibilityLiveRegion="polite"
     >
       <View style={styles.head}>
         <Puffy size={64} pose={ok ? "bravo" : "oups"} float={false} reactKey={seed} />

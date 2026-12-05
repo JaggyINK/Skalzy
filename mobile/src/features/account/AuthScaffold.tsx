@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import { type ReactNode, useEffect } from "react";
+import { AccessibilityInfo, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -27,6 +27,10 @@ interface AuthScaffoldProps {
 
 /** Mise en page des écrans de compte : Puffy, titre, formulaire qui remonte avec le clavier. */
 export function AuthScaffold({ title, subtitle, pose = "base", puffySize = 120, root = false, banner, children, footer }: AuthScaffoldProps) {
+  // VoiceOver (iOS) : le message d'erreur est annoncé (accessibilityLiveRegion n'existe que sur Android).
+  useEffect(() => {
+    if (banner) AccessibilityInfo.announceForAccessibility(banner);
+  }, [banner]);
   const c = useColors();
   const insets = useSafeAreaInsets();
   const close = useCloseAccount();
@@ -65,7 +69,6 @@ export function AuthScaffold({ title, subtitle, pose = "base", puffySize = 120, 
           <Animated.View
             entering={FadeInDown.duration(200)}
             style={[styles.banner, { backgroundColor: c.errorTint, borderColor: c.error }]}
-            accessibilityLiveRegion="polite"
           >
             <Txt variant="caption" color={c.errorDark}>
               {banner}

@@ -1,6 +1,6 @@
 import { SymbolView } from "expo-symbols";
-import { type ComponentRef, type Ref, useState } from "react";
-import { Pressable, StyleSheet, TextInput, type TextInputProps, View } from "react-native";
+import { type ComponentRef, type Ref, useEffect, useState } from "react";
+import { AccessibilityInfo, Pressable, StyleSheet, TextInput, type TextInputProps, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { Txt } from "../../components/Txt";
@@ -23,6 +23,10 @@ export function TextField({ ref, label, error, hint, secure = false, onFocus, on
   const c = useColors();
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Erreur annoncée par VoiceOver dès qu'elle apparaît (iOS ignore accessibilityLiveRegion).
+  useEffect(() => {
+    if (error) AccessibilityInfo.announceForAccessibility(`${label} : ${error}`);
+  }, [error, label]);
   const borderColor = error ? c.error : focused ? c.primary : c.line;
 
   return (
@@ -65,7 +69,7 @@ export function TextField({ ref, label, error, hint, secure = false, onFocus, on
       </View>
       {error ? (
         <Animated.View entering={FadeIn.duration(150)}>
-          <Txt variant="caption" color={c.errorDark} accessibilityLiveRegion="polite">
+          <Txt variant="caption" color={c.errorDark}>
             {error}
           </Txt>
         </Animated.View>
