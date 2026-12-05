@@ -27,7 +27,10 @@ import {
   tierInfo,
   zoneBoundaries,
 } from "../../lib/social/league";
-import { SOCIAL_ERROR_TEXT } from "../../services/social";
+import { refreshLeague, socialApi, SOCIAL_ERROR_TEXT } from "../../services/social";
+import { IconButton } from "../../components/IconButton";
+import { showToast } from "../../components/Toast";
+import { openPlayerMenu } from "../../features/social/playerMenu";
 import { useAccount } from "../../store/accountStore";
 import { useSocial } from "../../store/socialStore";
 import { FONT_SCALE, fonts, radius, space } from "../../theme/tokens";
@@ -228,6 +231,19 @@ const LeagueHeader = memo(function LeagueHeader({ league, endsAt, now, notice }:
   );
 });
 
+/** Signaler ou bloquer un joueur du groupe (un joueur bloqué reste classé, mais masqué). */
+function openMemberMenu(member: LeagueMember) {
+  openPlayerMenu(member, {
+    onBlock: () => {
+      void socialApi.blockUser(member.userId).then((result) => {
+        if (!result.ok) return showToast(SOCIAL_ERROR_TEXT[result.error], "error");
+        showToast(`${member.pseudo} est bloqué·e. Vous ne vous verrez plus dans Skalzy.`);
+        void refreshLeague();
+      });
+    },
+  });
+}
+
 function ZoneLabel({ kind, text }: { kind: "promotion" | "relegation"; text: string }) {
   const c = useColors();
   return (
@@ -270,6 +286,14 @@ const MemberRow = memo(function MemberRow({ member, index }: { member: LeagueMem
         <Txt maxFontSizeMultiplier={FONT_SCALE.compact} style={styles.xp}>
           {member.xp} XP
         </Txt>
+        {!member.isMe && member.userId ? (
+          <IconButton
+            symbol="ellipsis"
+            size={18}
+            onPress={() => openMemberMenu(member)}
+            accessibilityLabel={`Options pour ${member.pseudo} : signaler ou bloquer`}
+          />
+        ) : null}
       </View>
     </Animated.View>
   );

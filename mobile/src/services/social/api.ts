@@ -80,9 +80,14 @@ export function createSocialApi({ client, isNetworkError, now = Date.now }: Soci
     removeFriend: (other: string) => call("remove_friend", { other }, (d) => parseStatus(d, ACTION_STATUSES)),
     blockUser: (other: string) => call("block_user", { other }, (d) => parseStatus(d, ACTION_STATUSES)),
     unblockUser: (other: string) => call("unblock_user", { other }, (d) => parseStatus(d, ACTION_STATUSES)),
+    /** Signale un joueur (migration 0008) : 'ok', 'invalid' ou 'plafond' (20 par jour). */
+    reportUser: (target: string, reason: ReportReason) =>
+      call("report_user", { target, reason }, (d) => (d === "ok" || d === "invalid" || d === "plafond" ? d : null)),
     getFriendRequests: (): Promise<SocialResult<FriendRequests>> => call("get_friend_requests", undefined, parseFriendRequests),
     getFriendsFeed: (): Promise<SocialResult<FeedEntry[]>> => call("get_friends_feed", undefined, parseFriendsFeed),
   };
 }
 
 export type SocialApi = ReturnType<typeof createSocialApi>;
+
+export type ReportReason = "pseudo" | "harcelement" | "autre";

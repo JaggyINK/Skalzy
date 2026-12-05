@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { memo, type ReactNode, useState } from "react";
-import { ActionSheetIOS, Pressable, RefreshControl, ScrollView, Share, StyleSheet, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Share, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -24,6 +24,7 @@ import { useMyReferralCode } from "../store/entitlementsStore";
 import { FONT_SCALE, fonts, radius, space } from "../theme/tokens";
 import { useColors } from "../theme/useTheme";
 import { IconText, type IconName } from "../components/Icon";
+import { openPlayerMenu } from "../features/social/playerMenu";
 
 type Tab = "friends" | "requests" | "add";
 
@@ -137,22 +138,12 @@ export default function Friends() {
   );
 }
 
-/** Menu « … » d'un ami : retirer ou bloquer (feuille d'actions iOS, avec confirmation destructive). */
+/** Menu « … » d'un ami ou d'un résultat de recherche : retirer, signaler, bloquer. */
 function openFriendMenu(profile: PublicProfile, actions: { onRemove?: (p: PublicProfile) => void; onBlock: (p: PublicProfile) => void }) {
-  const options = [...(actions.onRemove ? ["Retirer des amis"] : []), "Bloquer", "Annuler"];
-  ActionSheetIOS.showActionSheetWithOptions(
-    {
-      title: profile.pseudo,
-      message: "Bloquer retire l'amitié et vous rend invisibles l'un pour l'autre.",
-      options,
-      destructiveButtonIndex: options.length - 2,
-      cancelButtonIndex: options.length - 1,
-    },
-    (index) => {
-      if (actions.onRemove && index === 0) actions.onRemove(profile);
-      else if (index === options.length - 2) actions.onBlock(profile);
-    },
-  );
+  openPlayerMenu(profile, {
+    onRemove: actions.onRemove ? () => actions.onRemove?.(profile) : undefined,
+    onBlock: () => actions.onBlock(profile),
+  });
 }
 
 function FriendsList({
