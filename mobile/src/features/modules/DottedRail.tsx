@@ -32,9 +32,13 @@ export const DottedSegment = memo(function DottedSegment({ color, height }: Dott
       onLayout={height === undefined ? onLayout : undefined}
       style={[styles.segment, height === undefined ? styles.fill : { height }]}
     >
-      {Array.from({ length: count }, (_, k) => (
-        <View key={k} style={[styles.dot, { backgroundColor: color }]} />
-      ))}
+      {/* Points dans un calque absolu : ils ne donnent aucune hauteur au segment. Sinon, une carte
+          dépliée puis repliée resterait aussi haute que les points dessinés pour la version dépliée. */}
+      <View style={styles.dots}>
+        {Array.from({ length: count }, (_, k) => (
+          <View key={k} style={[styles.dot, { backgroundColor: color }]} />
+        ))}
+      </View>
     </View>
   );
 });
@@ -62,7 +66,8 @@ export function PulseRing({ size, color, active }: { size: number; color: string
 }
 
 const styles = StyleSheet.create({
-  segment: { width: RAIL_DOT, overflow: "hidden", alignItems: "center", gap: RAIL_GAP, alignSelf: "center" },
+  segment: { width: RAIL_DOT, overflow: "hidden", alignSelf: "center" },
+  dots: { position: "absolute", top: 0, left: 0, right: 0, alignItems: "center", gap: RAIL_GAP },
   fill: { flex: 1, minHeight: RAIL_DOT },
   dot: { width: RAIL_DOT, height: RAIL_DOT, borderRadius: RAIL_DOT / 2 },
   ring: { position: "absolute", borderWidth: 3 },
