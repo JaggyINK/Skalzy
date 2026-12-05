@@ -42,9 +42,9 @@ Réglages communs aux deux :
 | Prix (pays de référence France) | **59,99 €** |
 | Offre d'introduction | Tous les pays · **Gratuit** · **1 semaine** · nouveaux abonnés uniquement |
 | FR : nom d'affichage | `Skalzy Pro – annuel` |
-| FR : description | `Tout Skalzy, 7 jours offerts puis 59,99 €/an` |
+| FR : description | `Tous les modules, mini-jeux et vies illimitées` (pas de prix ni d'essai : ils varient selon le pays et l'éligibilité) |
 | EN : nom d'affichage | `Skalzy Pro – Yearly` |
-| EN : description | `All of Skalzy, 7 days free then yearly` |
+| EN : description | `All modules, mini-games and unlimited lives` |
 | Remarques pour la vérification | Voir ci-dessous |
 
 > Skalzy Pro débloque les 26 modules, tous les mini-jeux et des vies illimitées. L'abonnement annuel inclut un essai gratuit de 7 jours. L'écran d'abonnement s'ouvre depuis l'onglet Profil ou lorsqu'un utilisateur gratuit tente d'ouvrir un 4e module.
@@ -212,9 +212,13 @@ Assistance : https://skalzy.app/support
 ## E. Classification par âge (questionnaire)
 
 Réponds **« Aucun »** à toutes les catégories de contenu (violence, contenu sexuel, langage grossier, jeux d'argent
-**simulés**, alcool, drogues, horreur, contenu médical…), **Non** à « Accès web non restreint » et
-**Non** à « Concours ». Résultat attendu : **4+** (Apple), ce qui est compatible avec nos CGU (15 ans minimum pour
-créer un compte, accord parental pour les achats des mineurs).
+**simulés**, alcool, drogues, horreur, contenu médical…), **Non** à « Accès web non restreint » et **Non** à « Concours ».
+
+Mais Skalzy a du **contenu créé par les utilisateurs** (pseudos publics) et des **fonctions sociales** (ligues,
+recherche d'amis, fil des amis) : réponds **Oui** à ces questions, en précisant qu'il y a un **signalement**, un
+**blocage**, un **filtre des pseudos** et une modération sous 24 h. Il n'y a **pas de messagerie** (aucun texte libre
+échangé entre joueurs). Depuis 2026, ces fonctions imposent au moins **13+**. Comme nos CGU fixent **15 ans minimum**,
+choisis la classification la plus proche au-dessus : **16+** (option « âge minimum plus élevé »).
 
 ---
 
@@ -245,6 +249,20 @@ Non collectées : localisation, contacts, santé, données financières (Apple g
 - Chiffrement : rien à charger, `ITSAppUsesNonExemptEncryption = false` est déjà dans `app.json`.
 - Notifications du serveur de l'App Store : URL fournie par RevenueCat (Apps → Skalzy iOS → « Apple Server Notification »), la même en production et en Sandbox.
 - Publication : **manuelle** (pour choisir le jour du lancement et prévenir la liste d'attente).
-- ⏳ Compte de démonstration pour Apple (email + mot de passe) dans « Informations de connexion ».
-- ⏳ Notes pour la vérification de l'app : expliquer le parcours, le Pro, et où trouver la suppression de compte
-  (Profil → Réglages → Supprimer mon compte).
+- ⏳ Compte de démonstration pour Apple (email + mot de passe) dans « Informations de connexion » : un compte
+  **qui a déjà un pseudo**, quelques leçons faites et un ami, pour que la ligue et les amis ne soient pas vides.
+- Notes pour la vérification (en anglais, à coller dans « Remarques ») :
+
+```
+Skalzy teaches e-commerce in short French lessons. No account is required to learn; an account (Sign in with Apple or email) is only needed for leagues, friends and cloud backup.
+
+Demo account (has a nickname, progress and a friend): <email> / <password>
+
+- Account deletion: Profile → gear icon (Settings) → "Supprimer mon compte".
+- Subscriptions (Skalzy Pro, monthly / yearly with a 7-day free trial for eligible users) and consumables (lives packs, unlimited lives 24 h / 7 days, gem packs) are sold only through In-App Purchase. "Restaurer mes achats" and "Gérer mon abonnement" are in Settings.
+- Before any purchase, the user must tick a checkbox waiving the EU 14-day right of withdrawal for digital content (French consumer law, article L221-28). The purchase button explains this if the box is not ticked: it is not a broken button.
+- Referral program: a user can enter a friend's code once and both get a few free days of Pro. It is a free, limited reward; codes are never sold and Pro is otherwise only available through In-App Purchase.
+- Gems are a virtual currency with no real-money value, earned by playing or bought as consumables, spent on mascot outfits, streak freezes and life refills.
+- User-generated content is limited to nicknames (filtered, unique). Players can report or block anyone from the league, friends list and search; reports are reviewed within 24 hours.
+- "Demande à Puffy" answers questions about the lessons with Apple's on-device Foundation Models (iOS 26+, Apple Intelligence); without it, the app falls back to a local search in the lessons. Nothing is sent to a server.
+```
