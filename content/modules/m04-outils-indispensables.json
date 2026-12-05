@@ -949,12 +949,12 @@
           "type": "order",
           "prompt": "Remets dans l'ordre une petite routine de veille hebdomadaire.",
           "items": [
-            "Regarder l'évolution de tes mots-clés sur Google Trends",
-            "Parcourir les nouvelles pubs de tes concurrents",
-            "Lire leurs dernières newsletters",
-            "Noter les idées dans ton carnet de veille"
+            "Observer tes tendances et tes concurrents (Google Trends, pubs, newsletters)",
+            "Noter les idées dans ton carnet de veille",
+            "Choisir l'idée la plus prometteuse",
+            "La tester la semaine suivante"
           ],
-          "explanation": "Observer, puis **noter**. Sans trace écrite, la veille s'oublie en deux jours."
+          "explanation": "Observer, puis **noter** (sans trace écrite, la veille s'oublie en deux jours), puis trier et passer à l'action."
         },
         {
           "id": "m04-l07-e08",

@@ -287,7 +287,7 @@
           "pairs": [
             ["Zapier", "Très simple, énormément d'apps connectées"],
             ["Make", "Éditeur visuel en bulles, idéal pour les branches"],
-            ["n8n", "Code source ouvert, installable sur ton propre serveur"]
+            ["n8n", "Code source disponible, installable sur ton propre serveur"]
           ],
           "explanation": "Simplicité, visuel, contrôle : trois philosophies. Tous peuvent faire le job pour une petite boutique."
         },

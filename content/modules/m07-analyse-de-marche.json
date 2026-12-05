@@ -596,9 +596,9 @@
         {
           "id": "m07-l05-e02",
           "type": "true_false",
-          "statement": "Une pub qui tourne depuis plusieurs mois est souvent un signe qu'elle est rentable.",
+          "statement": "Dans une bibliothèque publicitaire, mieux vaut étudier d'abord les pubs actives depuis longtemps que les toutes nouvelles.",
           "answer": true,
-          "explanation": "Les annonceurs coupent vite les pubs qui ne rapportent pas. La durée est donc un bon indice (pas une preuve absolue)."
+          "explanation": "Une pub qui dure a de bonnes chances d'être rentable : c'est elle qui t'en apprend le plus. Une pub toute neuve peut être un simple test."
         },
         {
           "id": "m07-l05-e03",

@@ -1250,7 +1250,7 @@
           "id": "m18-l09-e08",
           "type": "calc",
           "context": "Pub B : **60 €** dépensés, **4 ventes** à **35 €** chacune.",
-          "prompt": "Quel est le ROAS de la pub B ?",
+          "prompt": "Quel est le ROAS de la pub B ? (arrondis au centième)",
           "answer": 2.33,
           "tolerance": 0.02,
           "unit": "",

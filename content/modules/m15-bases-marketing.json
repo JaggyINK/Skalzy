@@ -539,11 +539,10 @@
           "items": [
             "Lister des idées de noms",
             "Tester leur prononciation auprès de proches",
-            "Vérifier le nom de domaine et les réseaux sociaux",
-            "Vérifier qu'il n'est pas déjà déposé comme marque",
+            "Vérifier que le nom est libre : marque déposée, nom de domaine, réseaux sociaux",
             "Déposer ta marque si tu le souhaites"
           ],
-          "explanation": "On brainstorme, on teste, on vérifie la **disponibilité** puis la **protection** avant de se lancer."
+          "explanation": "On brainstorme, on teste, on vérifie la **disponibilité** (marque, domaine, réseaux) avant de **protéger** le nom."
         },
         {
           "id": "m15-l04-e05",

@@ -1486,7 +1486,7 @@
         {
           "text": "Gestion des cookies",
           "side": "left",
-          "why": "Les cookies non essentiels (pub, statistiques) demandent en principe un consentement conforme."
+          "why": "Les cookies non essentiels (pub, statistiques) demandent en principe un consentement (sauf certains outils de mesure d'audience exemptés par la CNIL) conforme."
         },
         {
           "text": "Page À propos",

@@ -148,12 +148,11 @@
           "prompt": "Remets dans l'ordre la méthode pour construire ton budget de lancement.",
           "items": [
             "Lister toutes les dépenses prévues",
-            "Les classer par poste",
-            "Séparer ponctuel et récurrent",
+            "Les classer par poste, en séparant le ponctuel et le récurrent",
             "Calculer le total sur la période",
             "Ajouter une marge de sécurité"
           ],
-          "explanation": "Lister, classer, distinguer ponctuel et récurrent, totaliser, puis prévoir une **marge de sécurité** pour les imprévus (il y en a toujours)."
+          "explanation": "Lister, classer (en distinguant ponctuel et récurrent), totaliser, puis prévoir une **marge de sécurité** pour les imprévus (il y en a toujours)."
         }
       ]
     },
