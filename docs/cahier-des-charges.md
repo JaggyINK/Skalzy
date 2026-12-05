@@ -213,6 +213,17 @@ Motivation façon Duolingo :
   - [x] Calcul m03 (réponses négatives) ; recharge de vies homogène ; stores corrompus ; retour sûr ; onboarding non rejouable ; CSP du site ; garde-fou EAS
   - [ ] **Toi** : migration `0008_durcissement_audit.sql`, redéployer `claim-purchases`, réglages du dashboard Supabase (voir le rapport), build 9
   - [ ] Plus tard : XP compté deux fois si la réponse réseau se perd, progression hors ligne effacée si la session expire, remboursement de vies illimitées non répercuté, déblocage depuis les Réglages, délai avant nouvelle demande d'ami, identifiant public distinct de l'UUID (RevenueCat)
+- [~] **Compagnon Puffy et social (05/12/2026)** — code vérifié (449 tests, migrations 0010→0012 rejouées), à valider sur iPhone :
+  - [x] Profil : cases XP / Série / Leçons / Badges cliquables (feuilles Leçons et Badges, niveau dans la feuille XP)
+  - [x] Modules : « Ta sélection » (gratuit), « En cours » et « Maîtrisés » (Pro) ; carte qui se replie correctement
+  - [x] Révision : 3 essais par jour, réussis ou non (quitter en cours compte)
+  - [x] Trophées : 31 familles × 3 paliers (facile, moyen, difficile) = 93 ; vitrine de 3 trophées
+  - [x] Aquarium sobre (fond par thème clair/sombre), 6 poissons + 6 décors en boutique, plein écran ; poissons qui apparaissent et disparaissent au hasard ; bulles
+  - [x] Repas du jour (5 gemmes ; offert en option avec Pro), câlins, jeux ; faim : coffre du jour fermé si affamé
+  - [x] Question surprise (module en cours, 2/jour, +2 gemmes)
+  - [x] 4 évolutions de Puffy par thème (15 / 40 / 70 / 100 % du programme), calculées aussi par le serveur
+  - [x] Profil public d'un joueur (classement, amis) ; confidentialité mise à jour
+  - [ ] **Toi** : migrations 0010, 0011, 0012 ; nouveau build ; tester sur iPhone
 - [~] **2e audit (05/12/2026, 8 analyses)** — corrigé et vérifié (436 tests, migrations 0001→0009 rejouées avec attaques) :
   - [x] Vies achetées jamais perdues à la synchro (régression de la 0008 corrigée) ; XP jamais comptée deux fois ; historique d'XP > 30 j gardé
   - [x] Serveur (0009) : plafond de parrainage incontournable, modules gratuits ni remplaçables ni supprimables, fausse date de révision sans effet, pseudos (chiffres, ø, i/l, faux officiels, « puffy ») sans faux positifs, pas de pseudo réservé sans email confirmé, 5 rejeux/jour et 80 gemmes/jour, dette de gemmes après remboursement, remboursement débité au bon compte, achats sandbox désactivables, ligues (fuseaux, clôture), purge qui épargne les abonnés
