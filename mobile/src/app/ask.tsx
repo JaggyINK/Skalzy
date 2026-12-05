@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -39,6 +39,9 @@ export default function Ask() {
     }
   }, [q, ask]);
 
+  const top = useRef<ComponentRef<typeof View>>(null);
+  const [sheetOffset, setSheetOffset] = useState(0);
+
   const send = (text: string) => {
     if (busy || !text.trim()) return;
     setDraft("");
@@ -46,8 +49,18 @@ export default function Ask() {
   };
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={[styles.root, { backgroundColor: c.bg }]}>
-      <View style={styles.nav}>
+    // Feuille iOS décalée sous le haut de l'écran : KeyboardAvoidingView compare des coordonnées locales à
+    // celles de l'écran ; le décalage mesuré est compensé, sinon le champ reste en partie sous le clavier.
+    <KeyboardAvoidingView
+      behavior="padding"
+      keyboardVerticalOffset={sheetOffset}
+      style={[styles.root, { backgroundColor: c.bg }]}
+    >
+      <View
+        ref={top}
+        style={styles.nav}
+        onLayout={() => top.current?.measureInWindow((_x: number, y: number) => setSheetOffset(Math.max(0, y)))}
+      >
         <View style={styles.navSpacer} />
         <Txt variant="heading" accessibilityRole="header">
           Demande à Puffy
