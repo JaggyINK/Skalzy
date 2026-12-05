@@ -28,6 +28,7 @@ import { space } from "../../../theme/tokens";
 import { useColors } from "../../../theme/useTheme";
 import type { Game } from "../../../types/content";
 import { playSound } from "../../../services/sounds";
+import { usePlayGuard } from "../../../hooks/usePlayGuard";
 import { IconText } from "../../../components/Icon";
 
 const DEMO_MODULE = "demo";
@@ -44,6 +45,8 @@ export default function GameScreen() {
   const { moduleId, gameId, play } = useLocalSearchParams<{ moduleId: string; gameId: string; play?: string }>();
   const game = useMemo(() => resolveGame(moduleId, gameId), [moduleId, gameId]);
   const insets = useSafeAreaInsets();
+  const demo = moduleId === DEMO_MODULE;
+  const guard = usePlayGuard(moduleId, game && !demo ? { kind: "game", game } : null);
   if (!game) {
     return (
       <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -52,7 +55,7 @@ export default function GameScreen() {
       </View>
     );
   }
-  return <GamePlayer game={game} demo={moduleId === DEMO_MODULE} skipIntro={play === "1"} />;
+  return guard ?? <GamePlayer game={game} demo={demo} skipIntro={play === "1"} />;
 }
 
 function GamePlayer({ game, demo, skipIntro }: { game: Game; demo: boolean; skipIntro: boolean }) {

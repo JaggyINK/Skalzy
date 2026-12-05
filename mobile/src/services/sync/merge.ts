@@ -10,6 +10,7 @@
 //     1re fusion : vies de l'appareil, réglages de l'invité si le profil serveur n'a jamais été personnalisé.
 //   - Exercices ratés : union ; un exercice retiré localement depuis la base est supprimé du serveur.
 // Le résultat dit aussi quoi écrire côté serveur : seulement les lignes qui diffèrent.
+import { FREE_MODULE_LIMIT } from "../../lib/freemium";
 import { type Hearts, MAX_HEARTS, type MissedExercise, normalizeHearts, type ReviewLog, type Streak } from "../../lib/gamification";
 import type { DailyMinutes, GoalId } from "../../store/settingsStore";
 import type { ThemeId } from "../../theme/themes";
@@ -235,8 +236,9 @@ export function mergeWithServer(local: LocalState, server: ServerSnapshot, base:
   const serverModuleIds = [...server.modules]
     .sort((a, b) => (toMs(a.started_at) ?? 0) - (toMs(b.started_at) ?? 0))
     .map((r) => r.module_id);
-  const localOnlyModules = p.startedModules.filter((id) => !serverModuleIds.includes(id));
-  const startedModules = [...serverModuleIds, ...localOnlyModules];
+  // Au plus 3 places gratuites (le serveur ignore les suivantes, migration 0008).
+  const localOnlyModules = p.startedModules.filter((id) => !serverModuleIds.includes(id)).slice(0, Math.max(0, FREE_MODULE_LIMIT - serverModuleIds.length));
+  const startedModules = [...serverModuleIds, ...localOnlyModules].slice(0, FREE_MODULE_LIMIT);
   const modulesPush = modulesToRows(userId, localOnlyModules, now);
 
   // XP total et XP par jour (compteurs)

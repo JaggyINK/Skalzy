@@ -428,10 +428,17 @@ describe("migration du store (v3 -> v4)", () => {
     expect(migrated.quests).toEqual(emptyQuestState());
     expect(migrated.trophies).toEqual({});
     expect(migrated.equippedOutfit).toBeNull();
-    expect(PROGRESS_VERSION).toBe(4);
+    expect(PROGRESS_VERSION).toBe(5);
   });
 
   it("les données de motivation restent hors de la synchro", () => {
     expect(LOCAL_ONLY_PROGRESS_KEYS).toEqual(expect.arrayContaining(["gems", "streakFreezes", "trophies", "outfits", "quests"]));
+  });
+});
+
+describe("places gratuites (v5) et accès aux écrans de jeu", () => {
+  it("v4 -> v5 : au plus 3 modules gratuits gardés", () => {
+    const migrated = migrateProgress({ startedModules: ["a", "b", "c", "d", "e"] }, 4);
+    expect(migrated.startedModules).toEqual(["a", "b", "c"]);
   });
 });

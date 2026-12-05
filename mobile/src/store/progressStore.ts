@@ -179,7 +179,10 @@ function credit(state: ProgressData, localAmount: number, claims: GemClaim[]): {
 
 interface ProgressActions {
   /** Marque le module comme démarré (consomme une place gratuite la première fois). */
+  /** Module choisi comme place gratuite (consomme une des 3 places) ; devient aussi le dernier module ouvert. */
   startModule: (moduleId: string) => void;
+  /** Dernier module ouvert, sans consommer de place (Pro, ou module déjà choisi). */
+  rememberModule: (moduleId: string) => void;
   completeGame: (input: { gameId: string; xp: number; score: number }) => RewardSummary;
   completeLesson: (input: { lessonId: string; xp: number; mistakes: number }) => RewardSummary;
   completeQuiz: (input: { moduleId: string; xp: number; score: number; passed: boolean }) => RewardSummary;
@@ -331,6 +334,7 @@ export const useProgress = create<ProgressStore>()(
             ? state.startedModules
             : [...state.startedModules, moduleId],
         })),
+      rememberModule: (moduleId) => set({ lastModuleId: moduleId }),
 
       completeGame: ({ gameId, xp, score }) => {
         const state = get();

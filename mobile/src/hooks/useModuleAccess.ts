@@ -13,6 +13,7 @@ export function useModuleAccess() {
   const allUnlocked = isPro || testUnlocked;
   const startedModules = useProgress((s) => s.startedModules);
   const startModule = useProgress((s) => s.startModule);
+  const rememberModule = useProgress((s) => s.rememberModule);
 
   const accessOf = useCallback(
     (moduleId: string) => moduleAccess(moduleId, startedModules, allUnlocked),
@@ -27,10 +28,13 @@ export function useModuleAccess() {
         router.push({ pathname: "/paywall", params: { reason: "modules" } });
         return false;
       }
-      startModule(moduleId);
+      // Seule une vraie place gratuite est enregistrée : un module ouvert pendant le Pro (essai,
+      // parrainage) ne reste pas gratuit après la fin du Pro.
+      if (access === "free_slot") startModule(moduleId);
+      else rememberModule(moduleId);
       return true;
     },
-    [startedModules, allUnlocked, startModule],
+    [startedModules, allUnlocked, startModule, rememberModule],
   );
 
   return { isPro, allUnlocked, startedModules, accessOf, ensureStarted };

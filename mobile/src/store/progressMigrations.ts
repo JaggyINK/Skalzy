@@ -1,10 +1,11 @@
 // Migrations du store de progression (fonctions pures, testées dans motivation.test.ts).
 import { MODULES } from "../lib/content";
+import { FREE_MODULE_LIMIT } from "../lib/freemium";
 import { emptyQuestState } from "../lib/motivation/quests";
 import { emptyLearningStats } from "../lib/motivation/stats";
 import type { ProgressData } from "./progressStore";
 
-export const PROGRESS_VERSION = 4;
+export const PROGRESS_VERSION = 5;
 
 /** Données de motivation encore locales : exclues de la synchro Supabase. */
 export const LOCAL_ONLY_PROGRESS_KEYS = [
@@ -71,6 +72,11 @@ export function migrateProgress(persisted: unknown, version: number): ProgressDa
         .filter((day) => (xpByDay[day] ?? 0) > 0)
         .sort(),
     });
+  }
+  if (version < 5) {
+    // v4 -> v5 : startedModules = places gratuites seulement (3). Les modules ouverts pendant le Pro
+    // n'en consomment plus ; ceux déjà enregistrés au-delà de 3 sont retirés.
+    data.startedModules = (data.startedModules ?? []).slice(0, FREE_MODULE_LIMIT);
   }
   return data as ProgressData;
 }
