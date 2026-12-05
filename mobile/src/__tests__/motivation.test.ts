@@ -270,7 +270,17 @@ describe("gel et réparation de série", () => {
 });
 
 describe("trophées", () => {
-  const zero: TrophyMetrics = { streak: 0, xp: 0, modules: 0, perfectGames: 0, perfectLessons: 0, reviews: 0, referrals: 0 };
+  const zero = Object.fromEntries(TROPHIES.map((t) => [t.metric, 0])) as TrophyMetrics;
+
+  it("au moins 93 paliers, ids uniques et seuils croissants", () => {
+    expect(TROPHIES.reduce((n, t) => n + t.tiers.length, 0)).toBeGreaterThanOrEqual(93);
+    expect(new Set(TROPHIES.map((t) => t.id)).size).toBe(TROPHIES.length);
+    for (const t of TROPHIES) {
+      expect(t.tiers.length).toBeLessThanOrEqual(4);
+      expect(t.tiers.every((v, i) => i === 0 || v > t.tiers[i - 1])).toBe(true);
+      expect(t.id).toMatch(/^[a-z0-9-]{1,40}$/);
+    }
+  });
 
   it("série : 3, 7, 30, 100 jours", () => {
     const streak = TROPHIES.find((t) => t.id === "streak")!;

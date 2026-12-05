@@ -17,7 +17,7 @@ import { type ProgressStore, useProgress } from "../../store/progressStore";
 const TICK_MS = 60_000;
 const MODULE_IDS = MODULES.map((m) => m.id);
 
-const TROPHY_TRIGGERS: (keyof ProgressStore)[] = ["xp", "streak", "completedLessons", "completedGames", "passedQuizzes", "learning"];
+const TROPHY_TRIGGERS: (keyof ProgressStore)[] = ["xp", "streak", "completedLessons", "completedGames", "passedQuizzes", "learning", "activeDays", "outfits", "xpByDay"];
 
 function evaluateTrophies(): void {
   const p = useProgress.getState();
@@ -30,6 +30,10 @@ function evaluateTrophies(): void {
     passedQuizzes: p.passedQuizzes,
     moduleIds: MODULE_IDS,
     referrals: useEntitlements.getState().creditedReferrals,
+    modules: MODULES,
+    activeDays: p.activeDays,
+    xpByDay: p.xpByDay,
+    outfits: p.outfits.length,
   });
   const fresh = p.unlockTrophies(metrics);
   if (fresh.length === 0) return;
